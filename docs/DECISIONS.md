@@ -384,6 +384,9 @@ excuse and was withdrawn.)
   specifies otherwise** (owner: "The little front photo is the original. I think it should remain the master
   unless otherwise specified"); other photos cover only what it does not see.
   `docs/MORE_PHOTOS.md` §8.
+- **The yardstick, measured** (2026-12-03, method approved by the owner 2026-11-19): his eye spacing / eyes to
+  nose, in 3D. The three same-moment shots wobble 4.9% (the points 0.6%; the rest is the depth model): tolerance
+  9.7%. Head raised: inside; head lowered: +21% / +42%. Not yet pose-proof (lesson 35). tools/his_variation.py.
 - **Was open (Q47, answered above):** with the models' cameras his approved width and his approved height cannot
   both hold: at 15.5 cm wide, the top of his head is 16.7 cm (MoGe-2) or 18.3 cm (Depth Pro) up, not 12.7.
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models
@@ -636,6 +639,11 @@ excuse and was withdrawn.)
    "the first edge out from the middle" (his glossy eye's reflections are edges too). The earlier "two eyes the
    same size" check was weak (his eyes are seen at different angles); now 38.1 / 40.8 px. Other photos use the
    plain oval (no owner guidance there). The lash-line, dark-region and convex-shape code is gone.
+35. **A detection rule that hid an unfavourable result** (caught 2026-12-03 by looking, before reporting). A
+   "nose hidden" rule (pinkness) dropped photos 13 and 14 from the pose-proof test; on 13 the point is plainly on his
+   nose's Y (pale, not pink), and both photos fall far outside the tolerance. Dropping them would have made the
+   measure look pose-proof. -> Look at what every rejection rule rejected, and report rejected cases that would
+   change the verdict.
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
   blanket under him ("some of the blueness from underneath is from that"); "are you sure it needs two
   lights? The light might just be at a very shallow angle on his right". Checked with no shape assumed: along

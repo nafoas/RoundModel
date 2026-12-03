@@ -100,6 +100,13 @@ deviations: 95%, the usual convention). `tools/his_variation.py` -> `data/scene/
   his variation between moments has to come from photos taken at other moments (owner: use other angles).
 - Open: few photos from other moments show both his eyes and his nose (12; 11 with a clean eye fit); a spread
   needs more. Being decided with the owner.
+- **Third try (2026-12-03), the method the owner approved:** rigid measures only (his skull does not change), so
+  the three same-moment shots (anchor, 01, 18) show the measuring's own wobble, and the tolerance is twice it. Eyes:
+  plain ovals; nose: the pinkest spot (box-independent; lands on the anchor's nose landmark). Wobble 4.9% (the
+  points themselves: 0.6% flat on the picture; the rest is the depth model): **tolerance 9.7%**. Head raised (12):
+  inside (its right eye partly hidden). Head lowered (13, 14): +21% and +42%, far outside; 13's nose point is
+  right (the pinkness rule wrongly called it hidden). **Not yet pose-proof**: with his head lowered the measure
+  jumps; whether the nose point or the depth model causes it is open.
 - **How strongly the anchor is favoured** (the one choice measurement cannot make): owner, 2026-11-19, "it should
   remain the master unless otherwise specified": it masters everything it sees; no factor to tune.
 

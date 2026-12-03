@@ -1,386 +1,310 @@
 {
- "about": "How much Prince varies between moments, measured from him: the yardsticks for comparing photos.",
- "method": "Owner, 2026-11-19: \"We need to determine how to determine objectivity from a little fluffy creature that moves a lot.\" Answer: let him set the yardstick. Photos of him from about the same angle, taken at different moments, show how much a measurement of him changes when only time changes (he moved, fluffed, blinked, the camera moved). That measured spread is the tolerance: within it, two photos agree; beyond it, the difference is real and the owner looks. Nothing here is picked by hand.",
+ "about": "How much a measurement of Prince wobbles, measured from him: the yardstick for comparing photos.",
+ "method": "Owner, 2026-11-19: \"We need to determine how to determine objectivity from a little fluffy creature that moves a lot.\" Method (owner: \"Yes\", 2026-11-19; history in docs/DECISIONS.md lessons 32-34 and docs/PROGRESS.md): - Only RIGID measures: his skull does not change between moments, so any difference in a rigid measure between   photos is the measuring, not him. - The anchor, 01_front and 18_staring_at_boss are ONE moment (owner: three shots in quick succession). Their spread   is the measuring's own wobble when nothing changed; the tolerance is twice it (2 standard deviations, 95%). - Photos from OTHER moments test whether the measure is pose-proof: each one that can be measured must land inside   the tolerance. With fewer than 3 of them the test is weak, and is reported as weak.",
+ "measure": "distance between his eyes / from the middle of his eyes to his nose, both in 3D (no units)",
  "per_photo": {
   "data/photos/anchor_front.webp": {
+   "same_moment_as_anchor": true,
    "eyes": {
     "eye_his_right": {
      "centre_px": [
       337.0,
       474.09
      ],
-     "semi_axes_px": [
-      35.33,
-      19.64
-     ],
      "fit_rms_px": 0.68,
-     "kept": 0.61,
-     "size": 15.48
+     "kept": 0.61
     },
     "eye_his_left": {
      "centre_px": [
       698.81,
       445.33
      ],
-     "semi_axes_px": [
-      41.77,
-      17.73
-     ],
      "fit_rms_px": 1.16,
-     "kept": 0.87,
-     "size": 18.063
+     "kept": 0.87
     }
    },
    "nose": {
-    "pixels": 6564,
-    "centre_px": [
-     544.8,
-     733.8
+    "at_px": [
+     547.5,
+     743.5
     ],
-    "pink_threshold_a": 8.26,
-    "found": false
+    "pinker_than_box_middle": 10.5,
+    "found": true
    },
-   "head": "level",
-   "ratio": 4.7182,
+   "eye_fits_ok": true,
    "spacing": 79.133,
-   "eye_size": 16.772,
-   "eyes_to_nose": 80.16,
-   "ratio_3d": 0.9872,
-   "units": "the photo's own depth units (cancel in the ratios)"
+   "eyes_to_nose": 82.627,
+   "ratio": 0.9577,
+   "units": "the photo's own depth units (cancel in the ratio)",
+   "measured": true
   },
   "data/photos/by_angle/01_front/01_front.webp": {
+   "same_moment_as_anchor": true,
    "eyes": {
     "eye_his_right": {
      "centre_px": [
       377.73,
       419.61
      ],
-     "semi_axes_px": [
-      40.86,
-      21.32
-     ],
      "fit_rms_px": 1.0,
-     "kept": 0.79,
-     "size": 6.069
+     "kept": 0.79
     },
     "eye_his_left": {
      "centre_px": [
       738.18,
       402.93
      ],
-     "semi_axes_px": [
-      36.24,
-      19.89
-     ],
      "fit_rms_px": 0.5,
-     "kept": 0.64,
-     "size": 5.336
+     "kept": 0.64
     }
    },
    "nose": {
-    "pixels": 4977,
-    "centre_px": [
-     578.5,
-     680.9
+    "at_px": [
+     580.5,
+     691.5
     ],
-    "pink_threshold_a": 10.55,
-    "found": false
+    "pinker_than_box_middle": 13.5,
+    "found": true
    },
-   "head": "level",
-   "ratio": 4.687,
+   "eye_fits_ok": true,
    "spacing": 26.728,
-   "eye_size": 5.703,
-   "eyes_to_nose": 28.354,
-   "ratio_3d": 0.9426,
-   "units": "the photo's own depth units (cancel in the ratios)"
+   "eyes_to_nose": 28.884,
+   "ratio": 0.9254,
+   "units": "the photo's own depth units (cancel in the ratio)",
+   "measured": true
   },
   "data/photos/by_angle/01_front/18_staring_at_boss.webp": {
+   "same_moment_as_anchor": true,
    "eyes": {
     "eye_his_right": {
      "centre_px": [
       371.6,
       414.69
      ],
-     "semi_axes_px": [
-      38.09,
-      19.94
-     ],
      "fit_rms_px": 0.85,
-     "kept": 0.84,
-     "size": 5.565
+     "kept": 0.84
     },
     "eye_his_left": {
      "centre_px": [
       716.65,
       399.84
      ],
-     "semi_axes_px": [
-      37.27,
-      18.46
-     ],
      "fit_rms_px": 0.91,
-     "kept": 0.81,
-     "size": 5.376
+     "kept": 0.81
     }
    },
    "nose": {
-    "pixels": 5379,
-    "centre_px": [
-     567.8,
-     668.0
+    "at_px": [
+     568.5,
+     674.5
     ],
-    "pink_threshold_a": 10.0,
-    "found": false
+    "pinker_than_box_middle": 13.9,
+    "found": true
    },
-   "head": "level",
-   "ratio": 4.5878,
+   "eye_fits_ok": true,
    "spacing": 25.096,
-   "eye_size": 5.47,
-   "eyes_to_nose": 28.346,
-   "ratio_3d": 0.8853,
-   "units": "the photo's own depth units (cancel in the ratios)"
+   "eyes_to_nose": 28.857,
+   "ratio": 0.8697,
+   "units": "the photo's own depth units (cancel in the ratio)",
+   "measured": true
   },
   "data/photos/by_angle/01_front/11_looking_up_slight.webp": {
+   "same_moment_as_anchor": false,
    "eyes": {
     "eye_his_right": {
      "centre_px": [
       356.73,
       244.6
      ],
-     "semi_axes_px": [
-      43.82,
-      20.84
-     ],
      "fit_rms_px": 13.37,
-     "kept": 1.0,
-     "size": 10.074
+     "kept": 1.0
     },
     "eye_his_left": {
      "centre_px": [
       665.09,
       248.64
      ],
-     "semi_axes_px": [
-      36.85,
-      17.25
-     ],
      "fit_rms_px": 1.1,
-     "kept": 0.83,
-     "size": 6.427
+     "kept": 0.83
     }
    },
    "nose": {
-    "pixels": 5462,
-    "centre_px": [
-     501.4,
-     396.3
+    "at_px": [
+     500.5,
+     396.5
     ],
-    "pink_threshold_a": 9.34,
-    "found": false
+    "pinker_than_box_middle": 17.4,
+    "found": true
    },
-   "head": "raised",
-   "ratio": 5.6206,
+   "eye_fits_ok": false,
    "spacing": 46.375,
-   "eye_size": 8.251,
-   "eyes_to_nose": 45.907,
-   "ratio_3d": 1.0102,
-   "units": "the photo's own depth units (cancel in the ratios)"
+   "eyes_to_nose": 46.179,
+   "ratio": 1.0042,
+   "units": "the photo's own depth units (cancel in the ratio)",
+   "measured": false
   },
   "data/photos/by_angle/01_front/12_looking_up_more.webp": {
+   "same_moment_as_anchor": false,
    "eyes": {
     "eye_his_right": {
      "centre_px": [
       377.84,
       241.49
      ],
-     "semi_axes_px": [
-      23.83,
-      11.87
-     ],
      "fit_rms_px": 0.89,
-     "kept": 0.72,
-     "size": 3.899
+     "kept": 0.72
     },
     "eye_his_left": {
      "centre_px": [
       707.22,
       213.34
      ],
-     "semi_axes_px": [
-      36.51,
-      17.06
-     ],
      "fit_rms_px": 0.92,
-     "kept": 0.71,
-     "size": 5.578
+     "kept": 0.71
     }
    },
    "nose": {
-    "pixels": 4809,
-    "centre_px": [
-     534.2,
-     347.0
+    "at_px": [
+     534.5,
+     351.5
     ],
-    "pink_threshold_a": 10.1,
-    "found": false
+    "pinker_than_box_middle": 16.1,
+    "found": true
    },
-   "head": "raised",
-   "ratio": 5.6755,
+   "eye_fits_ok": true,
    "spacing": 26.893,
-   "eye_size": 4.738,
-   "eyes_to_nose": 29.2,
-   "ratio_3d": 0.921,
-   "units": "the photo's own depth units (cancel in the ratios)"
+   "eyes_to_nose": 29.531,
+   "ratio": 0.9107,
+   "units": "the photo's own depth units (cancel in the ratio)",
+   "measured": true
   },
   "data/photos/by_angle/01_front/13_looking_down_slight.webp": {
+   "same_moment_as_anchor": false,
    "eyes": {
     "eye_his_right": {
      "centre_px": [
       357.46,
       653.83
      ],
-     "semi_axes_px": [
-      70.4,
-      27.41
-     ],
      "fit_rms_px": 1.23,
-     "kept": 0.8,
-     "size": 12.508
+     "kept": 0.8
     },
     "eye_his_left": {
      "centre_px": [
       743.37,
       645.51
      ],
-     "semi_axes_px": [
-      54.3,
-      25.59
-     ],
      "fit_rms_px": 1.81,
-     "kept": 0.93,
-     "size": 9.814
+     "kept": 0.93
     }
    },
    "nose": {
-    "pixels": 12154,
-    "centre_px": [
-     566.3,
-     980.3
+    "at_px": [
+     558.5,
+     998.5
     ],
-    "pink_threshold_a": 4.69,
+    "pinker_than_box_middle": 3.3,
     "found": false
    },
-   "head": "lowered",
-   "ratio": 3.1014,
+   "eye_fits_ok": true,
    "spacing": 34.615,
-   "eye_size": 11.161,
-   "eyes_to_nose": 30.099,
-   "ratio_3d": 1.15,
-   "units": "the photo's own depth units (cancel in the ratios)"
+   "eyes_to_nose": 31.213,
+   "ratio": 1.109,
+   "units": "the photo's own depth units (cancel in the ratio)",
+   "measured": false
   },
   "data/photos/by_angle/01_front/14_looking_down_more.webp": {
+   "same_moment_as_anchor": false,
    "eyes": {
     "eye_his_right": {
      "centre_px": [
       338.11,
       768.88
      ],
-     "semi_axes_px": [
-      58.44,
-      25.05
-     ],
      "fit_rms_px": 1.1,
-     "kept": 0.81,
-     "size": 9.958
+     "kept": 0.81
     },
     "eye_his_left": {
      "centre_px": [
       729.76,
       733.14
      ],
-     "semi_axes_px": [
-      61.85,
-      33.1
-     ],
      "fit_rms_px": 0.82,
-     "kept": 0.74,
-     "size": 10.374
+     "kept": 0.74
     }
    },
    "nose": {
-    "pixels": 9900,
-    "centre_px": [
-     576.0,
-     1041.0
+    "at_px": [
+     573.5,
+     1059.5
     ],
-    "pink_threshold_a": 3.87,
+    "pinker_than_box_middle": 3.3,
     "found": false
    },
-   "head": "lowered",
-   "ratio": 3.2736,
+   "eye_fits_ok": true,
    "spacing": 33.281,
-   "eye_size": 10.166,
-   "eyes_to_nose": 24.425,
-   "ratio_3d": 1.3626,
-   "units": "the photo's own depth units (cancel in the ratios)"
+   "eyes_to_nose": 25.5,
+   "ratio": 1.3051,
+   "units": "the photo's own depth units (cancel in the ratio)",
+   "measured": false
   }
  },
- "rejected_fits": [
-  "data/photos/by_angle/01_front/11_looking_up_slight.webp"
- ],
- "nose_not_found": [
-  "data/photos/anchor_front.webp",
-  "data/photos/by_angle/01_front/01_front.webp",
-  "data/photos/by_angle/01_front/12_looking_up_more.webp",
-  "data/photos/by_angle/01_front/13_looking_down_slight.webp",
-  "data/photos/by_angle/01_front/14_looking_down_more.webp",
-  "data/photos/by_angle/01_front/18_staring_at_boss.webp"
- ],
- "pose_proof_rule": "decided before running: pose-proof if the spread over every head pose is at most 2x the spread with his head level",
- "eyes_3d_between_moments": {
-  "n": 0,
-  "pose_proof": false,
-  "note": "too few photos measured to say anything",
-  "measure": "distance between his eyes / from the middle of his eyes to his nose, both in 3D: rigid points only, no units",
-  "usable": false,
-  "finding": "NOT usable yet: the nose finder's pink piece runs from his nose down the stem of his upper lip and past the box in every photo, so the 'middle of his nose' depended on where the box was drawn (and with his head lowered, 13 and 14, his nose hides: the piece was faint fur). Before that check, head level gave 0.885-0.987 (5.4%). Next: a nose point that does not depend on the box, tested by growing the box.",
-  "tolerance_is": "2 standard deviations of his spread between moments (95%)"
+ "same_moment": {
+  "photos": [
+   "01_front",
+   "18_staring_at_boss",
+   "anchor_front"
+  ],
+  "n": 3,
+  "ratios": [
+   0.9577,
+   0.9254,
+   0.8697
+  ],
+  "mean": 0.9176,
+  "wobble_sd": 0.0445,
+  "wobble_percent": 4.85
  },
- "first_try_eyes_flat": {
-  "n": 6,
-  "mean": 4.3406,
-  "spread_percent": 22.53,
-  "same_moment_spread_percent": 1.46,
-  "same_moment_is": "the anchor, 01 and 18: one moment (owner), so this is the measuring's own repeatability, not his variation",
-  "by_head": {
-   "level": [
-    4.718,
-    4.687,
-    4.588
-   ],
-   "raised": [
-    5.676
-   ],
-   "lowered": [
-    3.101,
-    3.274
-   ]
-  },
-  "pose_proof": false,
-  "measure": "distance between his eyes (3D) / an eye's long diameter read flat off the picture",
-  "usable": false,
-  "finding": "follows his head's nod: an eye's flat size changes with the angle it is seen at"
+ "tolerance": {
+  "ratio": 0.089,
+  "percent": 9.7,
+  "is_": "2 x the same-moment wobble (95%)"
  },
- "surface_bumpiness": {
-  "patch_cm": 1.0,
-  "patch_px": 63,
-  "patches": 120,
-  "departure_cm": {
-   "median": 0.006,
-   "p90": 0.0262
+ "other_moments": {
+  "measured": {
+   "12_looking_up_more": 0.9107
   },
-  "slope": 0.0119,
-  "usable": false,
-  "finding": "the measured surface is far smoother than his fur: a seam rule of 'no steeper than this' would spread a 1 mm disagreement over 8 cm. Not used (docs/MORE_PHOTOS.md: the less-sure surface bends to meet the surer one instead)"
+  "inside_tolerance": {
+   "12_looking_up_more": true
+  },
+  "not_measured": {
+   "11_looking_up_slight": "eye fit rejected",
+   "13_looking_down_slight": "nose hidden",
+   "14_looking_down_more": "nose hidden"
+  },
+  "also_not_usable": {
+   "17_from_below_da_boss": "his eyes show only as slivers at the edge of his head"
+  },
+  "nose_called_hidden_but_shown": {
+   "13_looking_down_slight": {
+    "ratio": 1.109,
+    "off_percent": 20.9,
+    "inside_tolerance": false
+   },
+   "14_looking_down_more": {
+    "ratio": 1.3051,
+    "off_percent": 42.2,
+    "inside_tolerance": false
+   }
+  },
+  "checked_by_eye": "13: the nose point is plainly on his nose's Y (pale, not pink): the pinkness rule is wrong there. 12: his right eye is partly hidden behind his raised head, so its oval covers only part of it"
+ },
+ "pose_proof": {
+  "passed": false,
+  "established": false,
+  "why": "head raised (12): inside; head lowered (13, 14): far outside, and 13's nose point is right. Not settled whether the nose point or the depth model causes it",
+  "photos_tested": 1,
+  "weak": true,
+  "note": "fewer than 3 other-moment photos could be measured: a weak test"
  }
 }

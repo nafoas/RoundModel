@@ -1255,3 +1255,19 @@ check.py output (if applicable), and the next step.
   face 46.9 / 46.3 deg to the sides; eyes-to-nose 40 deg below level; eyes 16 deg up), 3D page, his_variation.
 - Tests: 60 passed. check.py: does not exist.
 - **Next:** owner's look; then the his_variation eye boxes and the nose point (owner said yes).
+
+## 2026-12-03 — Session 6 (cont.): the yardstick, measured (owner: eyes approved, "Proceed")
+- Owner approved the eyes ("These are good"). Nose point: the pinkest spot of his nose (CIELAB a*, smoothed 4 px):
+  growing its box by 40 px moves it on no photo; smoothing 4 lands on the anchor's nose landmark (0.5 px). Found if
+  >= 7.5 pinker than its box (visible 10.5-18.8, head lowered 3.3-4.7).
+- tools/his_variation.py rewritten around the approved method (rigid measures; the anchor, 01, 18 = one moment =
+  the measuring's wobble; tolerance = 2x; other moments test pose-proofness; fewer than 3 = weak). Eyes: plain
+  ovals on every photo. Photo 11's right eye: rejected (fit ran into the couch; its centre moves 10 px with the
+  box). 17: eyes only slivers.
+- Result: same-moment ratios 0.958 / 0.925 / 0.870, wobble 4.9% (flat on the picture 0.6%: the depth model is the
+  wobbly part) -> tolerance 9.7%. 12 (head raised): 0.911, inside (flat ratio doubles, 3D holds: the 3D measure
+  removes his pose there), but its right eye is partly hidden. 13, 14 (head lowered): 1.109 (+21%), 1.305 (+42%),
+  far outside; the pinkness rule called them "nose hidden" but 13's point is on his nose (lesson 35): shown, not
+  hidden. NOT yet pose-proof. Tests: 63 passed. check.py: does not exist.
+- **Next (owner's call):** find out whether the nose point or the depth model makes the head-lowered jump (e.g.
+  the second depth model on 13/14, a close look at 14's point), or accept the yardstick for level/raised poses.

@@ -1,23 +1,53 @@
-"""How much he varies between moments (tools/his_variation.py -> data/scene/his_variation.json)."""
+"""How much a measurement of him wobbles (tools/his_variation.py -> data/scene/his_variation.json)."""
 import json
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_no_measure_is_offered_as_a_tolerance_yet():
-    doc = json.loads((ROOT / "data/scene/his_variation.json").read_text())
-    first, three = doc["first_try_eyes_flat"], doc["eyes_3d_between_moments"]
-    assert first["usable"] is False and three["usable"] is False
-    assert "tolerance_percent" not in first and "tolerance_percent" not in three   # nothing to pick up by mistake
-    assert doc["rejected_fits"] == ["data/photos/by_angle/01_front/11_looking_up_slight.webp"]
-    assert doc["surface_bumpiness"]["usable"] is False
+def load(p):
+    return json.loads((ROOT / p).read_text())
 
 
 def test_the_burst_is_one_moment():
     """Owner: the anchor, 01_front and 18_staring_at_boss are three shots of one moment."""
-    idx = json.loads((ROOT / "data/photos/index.json").read_text())
+    idx = load("data/photos/index.json")
     same = {e["file"].split("/")[-1] for e in idx["measuring_photos"] if e.get("same_moment_as_anchor")}
     assert same == {"01_front.webp", "18_staring_at_boss.webp"}
-    first = json.loads((ROOT / "data/scene/his_variation.json").read_text())["first_try_eyes_flat"]
-    assert "repeatability" in first["same_moment_is"]                  # not "head level": not his variation
+    doc = load("data/scene/his_variation.json")
+    assert set(doc["same_moment"]["photos"]) == {"anchor_front", "01_front", "18_staring_at_boss"}
+    assert doc["same_moment"]["n"] == 3
+
+
+def test_tolerance_is_twice_the_same_moment_wobble():
+    doc = load("data/scene/his_variation.json")
+    assert doc["tolerance"]["ratio"] == pytest.approx(2 * doc["same_moment"]["wobble_sd"], abs=2e-4)
+
+
+def test_what_could_not_be_measured_is_left_out_and_said_so():
+    doc = load("data/scene/his_variation.json")
+    per = {p.split("/")[-1][:-5]: r for p, r in doc["per_photo"].items()}
+    assert not per["11_looking_up_slight"]["eye_fits_ok"]                     # an eye fit ran into the couch
+    assert not per["13_looking_down_slight"]["nose"]["found"] and not per["14_looking_down_more"]["nose"]["found"]
+    assert set(doc["other_moments"]["measured"]) == {"12_looking_up_more"}
+    assert doc["pose_proof"]["weak"] is (doc["pose_proof"]["photos_tested"] < 3)  # one photo: said to be weak
+
+
+def test_the_nose_point_lands_on_the_anchors_nose_landmark():
+    doc = load("data/scene/his_variation.json")
+    lm = load("data/strands/landmarks.json")["landmarks"]
+    nose = doc["per_photo"]["data/photos/anchor_front.webp"]["nose"]["at_px"]
+    assert abs(nose[0] - lm["nose_y_centre"]["at_px"][0]) <= 1 and abs(nose[1] - lm["nose_y_centre"]["at_px"][1]) <= 1
+
+
+def test_unfavourable_results_are_shown_not_hidden():
+    """Rule 8: the head-lowered photos, called 'nose hidden' by the pinkness rule, are still reported, and the
+    measure is not claimed to be pose-proof."""
+    doc = load("data/scene/his_variation.json")
+    pale = doc["other_moments"]["nose_called_hidden_but_shown"]
+    assert {"13_looking_down_slight", "14_looking_down_more"} <= set(pale)
+    assert doc["pose_proof"]["established"] is False
+    if not all(v["inside_tolerance"] for v in pale.values()):
+        assert doc["pose_proof"]["passed"] is False
