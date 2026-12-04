@@ -1,0 +1,273 @@
+{
+ "about": "Every angle of him as a pixel model, overlaid in one box, one master per point (owner's method, 2026-12-04; docs/MORE_PHOTOS.md \u00a70). Rough placement: nothing aligned yet (the seam optimizer is next).",
+ "status": "first pass, not yet verified",
+ "photos_used": {
+  "anchor": "data/photos/anchor_front.webp",
+  "17": "data/photos/by_angle/11_front_low/17_from_below_da_boss.webp",
+  "08": "data/photos/by_angle/08_front_3q_his_left/08_front_3q_left.webp",
+  "03": "data/photos/by_angle/03_side_his_right/03_right_profile.webp",
+  "07": "data/photos/by_angle/07_side_his_left/07_left_profile.webp",
+  "09": "data/photos/by_angle/09_top/09_top_down.webp",
+  "10": "data/photos/by_angle/10_underneath/10_bottom_up.webp",
+  "04": "data/photos/by_angle/04_back_3q_his_right/04_back_3q_right.webp",
+  "06": "data/photos/by_angle/06_back_3q_his_left/06_back_3q_left.webp",
+  "05": "data/photos/by_angle/05_back/05_back.webp"
+ },
+ "held_out": {
+  "02": "label says from his right, the picture shows more of his left cheek (as 08): the owner decides"
+ },
+ "box": {
+  "width_cm": 15.5,
+  "height_to_top_of_head_cm": 16.65,
+  "length_cm": 18.47,
+  "length_from": {
+   "03": {
+    "length_over_height": 1.1247,
+    "length_cm": 18.73
+   },
+   "07": {
+    "length_over_height": 1.0939,
+    "length_cm": 18.21
+   }
+  },
+  "front_z_cm": 5.846,
+  "centre_cm": [
+   0.502,
+   8.325,
+   -3.389
+  ],
+  "semi_axes_cm": [
+   7.75,
+   8.325,
+   9.234968552788674
+  ],
+  "rule": "15.5 wide, 16.65 to the top of his head (approved); length from the two side profiles, each scaled so his height matches; front at the anchor's front-most point; centred across on the anchor; floor at y = 0"
+ },
+ "grid": {
+  "cell_deg": 0.25,
+  "centre": "the box centre",
+  "rows": "straight up to straight down",
+  "columns": "behind him (-180), his right (-90), his front (0), his left (+90)"
+ },
+ "placements": {
+  "anchor": {
+   "rank_deg": 0,
+   "labelled_view": {
+    "yaw_deg": 0,
+    "pitch_deg": 0
+   },
+   "note": null,
+   "scales": {
+    "all": 0.07306
+   },
+   "aim_off_picture_centre_deg": null,
+   "seen_pixels": 614547,
+   "his_pixels": 637497
+  },
+  "17": {
+   "rank_deg": 30,
+   "labelled_view": {
+    "yaw_deg": 0,
+    "pitch_deg": -30
+   },
+   "note": "'front, from well below': 30 deg below is an estimate",
+   "scales": {
+    "right": 0.21308,
+    "up": 0.21308,
+    "forward": 0.21308
+   },
+   "aim_off_picture_centre_deg": 7.18,
+   "seen_pixels": 981254,
+   "his_pixels": 1038336
+  },
+  "08": {
+   "rank_deg": 45,
+   "labelled_view": {
+    "yaw_deg": 45,
+    "pitch_deg": 0
+   },
+   "note": null,
+   "scales": {
+    "right": 0.19193,
+    "up": 0.17748,
+    "forward": 0.1847
+   },
+   "aim_off_picture_centre_deg": 0.6,
+   "seen_pixels": 516946,
+   "his_pixels": 545592
+  },
+  "03": {
+   "rank_deg": 90,
+   "labelled_view": {
+    "yaw_deg": -90,
+    "pitch_deg": 0
+   },
+   "note": null,
+   "scales": {
+    "right": 0.28923,
+    "up": 0.30382,
+    "forward": 0.29653
+   },
+   "aim_off_picture_centre_deg": 2.65,
+   "seen_pixels": 584356,
+   "his_pixels": 604965
+  },
+  "07": {
+   "rank_deg": 90,
+   "labelled_view": {
+    "yaw_deg": 90,
+    "pitch_deg": 0
+   },
+   "note": null,
+   "scales": {
+    "right": 0.26637,
+    "up": 0.26412,
+    "forward": 0.26524
+   },
+   "aim_off_picture_centre_deg": 3.05,
+   "seen_pixels": 541243,
+   "his_pixels": 559992
+  },
+  "09": {
+   "rank_deg": 90,
+   "labelled_view": {
+    "yaw_deg": 0,
+    "pitch_deg": 90
+   },
+   "note": "from above, his head at the bottom of the picture",
+   "scales": {
+    "right": 0.08259,
+    "up": 0.07751,
+    "forward": 0.08005
+   },
+   "aim_off_picture_centre_deg": 0.9,
+   "seen_pixels": 657359,
+   "his_pixels": 681644
+  },
+  "10": {
+   "rank_deg": 90,
+   "labelled_view": {
+    "yaw_deg": 0,
+    "pitch_deg": -90
+   },
+   "note": "from underneath (belly up, mid-roll), his head at the top of the picture",
+   "scales": {
+    "right": 0.16714,
+    "up": 0.17699,
+    "forward": 0.17207
+   },
+   "aim_off_picture_centre_deg": 0.85,
+   "seen_pixels": 635317,
+   "his_pixels": 669485
+  },
+  "04": {
+   "rank_deg": 135,
+   "labelled_view": {
+    "yaw_deg": -135,
+    "pitch_deg": 0
+   },
+   "note": null,
+   "scales": {
+    "right": 0.24715,
+    "up": 0.23446,
+    "forward": 0.2408
+   },
+   "aim_off_picture_centre_deg": 0.75,
+   "seen_pixels": 577383,
+   "his_pixels": 603388
+  },
+  "06": {
+   "rank_deg": 135,
+   "labelled_view": {
+    "yaw_deg": 135,
+    "pitch_deg": 0
+   },
+   "note": null,
+   "scales": {
+    "right": 0.34559,
+    "up": 0.29186,
+    "forward": 0.31873
+   },
+   "aim_off_picture_centre_deg": 2.94,
+   "seen_pixels": 553560,
+   "his_pixels": 575475
+  },
+  "05": {
+   "rank_deg": 180,
+   "labelled_view": {
+    "yaw_deg": 180,
+    "pitch_deg": 0
+   },
+   "note": null,
+   "scales": {
+    "right": 0.31874,
+    "up": 0.28172,
+    "forward": 0.30023
+   },
+   "aim_off_picture_centre_deg": 0.53,
+   "seen_pixels": 591866,
+   "his_pixels": 615609
+  }
+ },
+ "ownership": {
+  "anchor": {
+   "share_of_his_surface": 0.4137,
+   "sees": 0.4137
+  },
+  "17": {
+   "share_of_his_surface": 0.0168,
+   "sees": 0.2123
+  },
+  "08": {
+   "share_of_his_surface": 0.0928,
+   "sees": 0.3075
+  },
+  "03": {
+   "share_of_his_surface": 0.1356,
+   "sees": 0.3195
+  },
+  "07": {
+   "share_of_his_surface": 0.0552,
+   "sees": 0.3148
+  },
+  "09": {
+   "share_of_his_surface": 0.1458,
+   "sees": 0.3734
+  },
+  "10": {
+   "share_of_his_surface": 0.0996,
+   "sees": 0.344
+  },
+  "04": {
+   "share_of_his_surface": 0.0157,
+   "sees": 0.2872
+  },
+  "06": {
+   "share_of_his_surface": 0.0187,
+   "sees": 0.311
+  },
+  "05": {
+   "share_of_his_surface": 0.0003,
+   "sees": 0.2707
+  }
+ },
+ "gaps": {
+  "share_of_directions_nobody_sees": 0.0058
+ },
+ "seams": {
+  "same_master": {
+   "cells": 1834991,
+   "median_mm": 0.069,
+   "mean_mm": 0.124,
+   "median_dE": 0.75,
+   "mean_dE": 1.17
+  },
+  "seam": {
+   "cells": 31843,
+   "median_mm": 10.887,
+   "mean_mm": 18.699,
+   "median_dE": 10.42,
+   "mean_dE": 15.02
+  }
+ }
+}

@@ -35,6 +35,18 @@ Replaces precise placement from landmarks (§3-§5 below are kept as history; §
    identity parts move only as a whole; moving far or changing colour costs score (no blurring or erasing his
    markings to win); whiskers and wisps stay out until last. Scored on less seam and more cohesion.
 
+**Built (2026-12-04, first pass, not yet verified):** `tools/pixel_models.py` (steps 1-3 ->
+`data/scene/overlay/overlay.json`, `docs/images/overlay/overlay_*.png`) and `tools/seam_optimizer.py` (step 4 ->
+`optimized.json`, `optimized_*.png`). Details:
+- **His pixels in each photo:** by colour (white fur; his marks and eyes inside him), cut at jumps in measured
+  distance. Used for measuring only.
+- **Placement:** each photo is turned to its labelled angle, then its extent is fitted to the box's ellipsoid as
+  seen from that angle. It is then moved along its line of sight onto the box's near side.
+- **One master per point** on a 0.25 deg grid of directions from the box centre.
+- **The optimizer:** stage A is one small rigid move plus a white balance per photo, paid for by its size. Stage B
+  is a fur-only blend within 13 mm.
+- 02 is held out (label conflict).
+
 ## 1. Three layers of him
 | Layer | Between photos | What it is |
 |---|---|---|

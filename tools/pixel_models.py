@@ -1,0 +1,564 @@
+"""Every angle of him as a pixel model, overlaid in one box, one master per point (owner's method, 2026-12-04).
+
+Owner: "Turn every single angle of him into a pixel model ... set a fixed width, length, and height for him using
+the prior measurements. Then, overlay every single one of the angles, scaled and angled to fit the anchor and his
+actual size, ignoring any foreshortening or camera weirdness or him doing a thing. Then, for any pixel overlap
+regions ... have the highest ranked one in the hierarchy structure (starting at his front anchor) govern
+exclusively that point, with the hierarchy going off of deviation from that front anchor."
+Steps (docs/MORE_PHOTOS.md §0; agreed 2026-12-04):
+1. HIS BOX: 15.5 cm wide and 16.65 cm to the top of his head (approved; the anchor's own placement). His length:
+   from the two side profiles (03, 07), each one's length / height (top of his head without his ears) times 16.65.
+   Its front: the anchor's front-most point; across: centred on the anchor.
+2. EACH PHOTO'S PIXEL MODEL: the photo's own measured surface (MoGe-2, its own camera), only the pixels of him that
+   it really sees (his outermost 4 px and anything edge-on, more than 80 deg, left out), turned to its LABELLED
+   angle (the line from its camera to the middle of him), then scaled and moved so his extent fits the box (an
+   ellipsoid inside the box, seen from that angle) and his surface lies on the box's near side, in the middle. No landmarks; his pose and the camera's quirks not corrected.
+   The anchor is not moved: its approved placement defines the box.
+3. ONE MASTER PER POINT: a point on him is a direction from the box centre (a 0.25 deg grid). Each photo's pixel
+   model lands on that grid; the point belongs only to the highest-ranked photo that sees it (rank = how far the
+   photo's angle is from the front; the anchor first); a tie goes to the photo that sees that point more head-on.
+   Output: who owns what, the gaps nobody sees, and how big the seams are.
+His pixels are found by colour (white fur, his dark marks and eyes inside him) cut at jumps in measured distance;
+the photos' backgrounds differ (a blanket, a couch, a light wall). Measuring only: nothing is traced from a photo.
+
+Usage: python tools/pixel_models.py   -> data/scene/overlay/overlay.json + docs/images/overlay/*.png
+                                         (+ .cache/overlay.npz, the grid, not committed)
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import photo_measure as pm  # noqa: E402
+import visible_depth as vd  # noqa: E402
+
+OUT = ROOT / "data/scene/overlay"
+IMG = ROOT / "docs/images/overlay"
+CACHE = ROOT / ".cache"
+ANCHOR = "data/photos/anchor_front.webp"
+BY = "data/photos/by_angle/"
+
+WIDTH_CM = vd.WIDTH_CM            # 15.5, owner-approved
+HEAD_TOP_CM = 16.65               # top of his head, owner-approved (the anchor's placement: 16.64)
+EDGE_PX = vd.EDGE_INSET_PX        # his outermost 4 px are not seen (they blend into the background)
+BAND_PX = 10                      # his extent is read from the pixels 4-10 px inside his outline
+EDGE_ON_DEG = 80.0                # seen more edge-on than this: not seen
+JUMP = 1.05                       # a 5% jump in measured distance between neighbours: an edge in depth
+FUR_L, FUR_C = 25.0, 15.0         # his fur: lightness above 25 and colourfulness below 15 (backgrounds measured:
+                                  # light wall C* 16-25, blanket L* 4-17, couch L* 6-27 with C* 4-18)
+EARS_OFF = 0.12                   # ears (and peets) removed for his extent: an opening 12% of his width across
+                                  # (8%: ears kept; 12% and 16% agree to 1.5% on his length)
+CELL_DEG = 0.25                   # the grid of points on him (about 0.35 mm at his side)
+
+# The photos overlaid (data/photos/index.json): one per angle (the other front photos see nothing the anchor does
+# not). rank = how far the labelled angle is from the front (deg). yaw: the camera's direction from him (orbit
+# sense, docs/SPACE.md: 0 in front, +90 on his left); pitch > 0 above. 02 is held out: its label (his right) and
+# its picture (more of his left cheek) disagree; the owner decides.
+PHOTOS = {
+    "anchor": dict(path=ANCHOR, rank=0, yaw=0, pitch=0),
+    "17": dict(path=BY + "11_front_low/17_from_below_da_boss.webp", rank=30, yaw=0, pitch=-30,
+               note="'front, from well below': 30 deg below is an estimate"),
+    "08": dict(path=BY + "08_front_3q_his_left/08_front_3q_left.webp", rank=45, yaw=45, pitch=0),
+    "03": dict(path=BY + "03_side_his_right/03_right_profile.webp", rank=90, yaw=-90, pitch=0),
+    "07": dict(path=BY + "07_side_his_left/07_left_profile.webp", rank=90, yaw=90, pitch=0),
+    "09": dict(path=BY + "09_top/09_top_down.webp", rank=90, yaw=0, pitch=90, up=(0, 0, -1),
+               note="from above, his head at the bottom of the picture"),
+    "10": dict(path=BY + "10_underneath/10_bottom_up.webp", rank=90, yaw=0, pitch=-90, up=(0, 0, 1),
+               note="from underneath (belly up, mid-roll), his head at the top of the picture"),
+    "04": dict(path=BY + "04_back_3q_his_right/04_back_3q_right.webp", rank=135, yaw=-135, pitch=0),
+    "06": dict(path=BY + "06_back_3q_his_left/06_back_3q_left.webp", rank=135, yaw=135, pitch=0),
+    "05": dict(path=BY + "05_back/05_back.webp", rank=180, yaw=180, pitch=0),
+}
+HELD_OUT = {"02": "label says from his right, the picture shows more of his left cheek (as 08): the owner decides"}
+PROFILES = ("03", "07")
+COLOURS = {"anchor": (230, 25, 75), "17": (245, 130, 48), "08": (255, 225, 25), "03": (60, 180, 75),
+           "07": (70, 240, 240), "09": (0, 130, 200), "10": (145, 30, 180), "04": (240, 50, 230),
+           "06": (128, 128, 0), "05": (0, 0, 128)}
+
+
+# ---------------------------------------------------------------------------------------------- his pixels
+def opening(m, r):
+    """Binary opening with a disk of radius r (by distances: big radii stay cheap)."""
+    if r <= 0:
+        return m.copy()
+    p = int(r) + 2
+    e = ndi.distance_transform_edt(np.pad(m, p)) > r
+    return (ndi.distance_transform_edt(~e) <= r)[p:-p, p:-p]
+
+
+def depth_edges(P, jump=JUMP):
+    D = np.linalg.norm(P, axis=-1)
+    return ndi.maximum_filter(D, 3) / np.maximum(ndi.minimum_filter(D, 3), 1e-9) > jump
+
+
+def his_pixels(rgb, P):
+    """The pixels of him in a photo: fur-coloured (or enclosed by fur: eyes, marks), cut at jumps in measured
+    distance, the piece over the middle of the photo, small notches closed. For MEASURING only."""
+    from skimage import color
+    lab = color.rgb2lab(rgb)
+    fur = (lab[..., 0] > FUR_L) & (np.hypot(lab[..., 1], lab[..., 2]) < FUR_C)
+    ok = ndi.binary_opening(fur & ~depth_edges(P), structure=disk(3))
+    lab_, n = ndi.label(ok)
+    H, W = ok.shape
+    mid = np.zeros_like(ok); mid[H // 4:3 * H // 4, W // 4:3 * W // 4] = True
+    k = 1 + int(np.argmax(ndi.sum(mid, lab_, range(1, n + 1))))
+    return ndi.binary_fill_holes(ndi.binary_closing(lab_ == k, structure=disk(6)))
+
+
+def disk(r):
+    y, x = np.mgrid[-r:r + 1, -r:r + 1]
+    return x * x + y * y <= r * r
+
+
+# ---------------------------------------------------------------------------------------------- one photo
+def load(key):
+    """A photo's own pixel model before it is placed: camera-frame points (H, W, 3, cm, its own units), colours,
+    the pixels of him, the ones it really sees, and how head-on it sees each (cos of the viewing angle)."""
+    cfg = PHOTOS[key]
+    rgb = np.asarray(Image.open(ROOT / cfg["path"]).convert("RGB"))
+    m = pm.run_moge2(cfg["path"])
+    if key == "anchor":                                          # the approved anchor surface (its own distances)
+        P, _, _ = vd.surface_camera_frame("moge2")
+        mask = vd.him_mask(*P.shape[:2])
+    else:
+        P = m["P"]
+        mask = his_pixels(rgb, P)
+    N = m["N"]
+    ray = P / np.maximum(np.linalg.norm(P, axis=-1, keepdims=True), 1e-12)
+    cos = np.abs((ray * N / np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-12)).sum(-1))
+    sticking_out = mask & ~opening(mask, EARS_OFF * np.ptp(np.nonzero(mask)[1]))   # ears, peets out of his outline
+    inner = ndi.distance_transform_edt(mask)
+    seen = (inner > EDGE_PX) & ~ndi.binary_dilation(depth_edges(np.nan_to_num(P)), iterations=EDGE_PX) \
+        & np.isfinite(P[..., 0]) & (cos > np.cos(np.radians(EDGE_ON_DEG)))
+    return dict(key=key, rgb=rgb, P=P, mask=mask, inner=inner, seen=seen, cos=cos, sticking_out=sticking_out)
+
+
+def view_axes(yaw=0.0, pitch=0.0, up=None, **_):
+    """The labelled view as room axes: (right, up, forward) of the picture; forward = from the camera toward him."""
+    y, p = np.radians([yaw, pitch])
+    f = -np.array([np.sin(y) * np.cos(p), np.sin(p), np.cos(y) * np.cos(p)])
+    u = np.array(up if up is not None else (0.0, 1.0, 0.0), float)
+    u = u - (u @ f) * f
+    if np.linalg.norm(u) < 1e-9:
+        raise ValueError("picture-up is along the view: give `up`")
+    u /= np.linalg.norm(u)
+    return np.cross(f, u), u, f                                  # right = down x forward = forward x up
+
+
+def camera_axes(P, where):
+    """The same three axes in the photo's own camera frame: forward = the line from its camera to the middle of
+    him (the photo may be cropped, so not the picture's centre); up = the picture's up, square to it."""
+    d = P[where]
+    d = d / np.linalg.norm(d, axis=1, keepdims=True)
+    f = d.mean(0); f /= np.linalg.norm(f)
+    u = np.array([0.0, -1.0, 0.0]); u = u - (u @ f) * f; u /= np.linalg.norm(u)
+    return np.cross(f, u), u, f
+
+
+def turn(model):
+    """Rotation (3x3) taking the photo's camera frame to the room, at its labelled angle."""
+    cfg = PHOTOS[model["key"]]
+    room = np.stack(view_axes(**cfg))
+    cam = np.stack(camera_axes(model["P"], model["seen"]))
+    return room.T @ cam
+
+
+def band(model, mask, lo=EDGE_PX, hi=BAND_PX):
+    d = ndi.distance_transform_edt(mask)
+    return (d > lo) & (d <= hi) & model["seen"]
+
+
+def extent(values, q=99.8):
+    return float(np.percentile(values, 100 - q)), float(np.percentile(values, q))
+
+
+def ellipsoid_extent(box, axis):
+    return 2.0 * float(np.sqrt(np.sum((np.asarray(box["semi_axes_cm"]) * axis) ** 2)))
+
+
+def fit_to_box(model, box):
+    """Place a photo's pixel model: turned to its labelled angle, then each picture axis scaled so his extent
+    (without ears and peets; with his peets at the bottom when he sits upright) fills the box's ellipsoid seen
+    from that angle; the depth axis by the mean of the two scales (the depth model's own shape); then moved along
+    the view so that, in the middle, his surface sits on the near side of that ellipsoid (the side the camera faces).
+    (First pass put his outline's depth at the box centre: 3-5 cm too deep, because a close camera's outline runs
+    in front of his widest part.)"""
+    cfg = PHOTOS[model["key"]]
+    Q = turn(model)
+    X = model["P"] @ Q.T                                         # room directions, its own units
+    right, up, fwd = view_axes(**cfg)
+    w = np.ptp(np.nonzero(model["mask"])[1])
+    no_ears = opening(model["mask"], EARS_OFF * w)
+    b_open, b_raw = band(model, no_ears), band(model, model["mask"])
+    centre = np.asarray(box["centre_cm"])
+    scales, shift = {}, np.zeros(3)
+    cut = cut_by_frame(model["mask"])
+    if cut.any():                                                # he runs off the picture: his extent is unknown
+        s, a0, b0 = fit_outline_to_ellipse(X[b_open & ~ndi.binary_dilation(cut, iterations=2 * BAND_PX)],
+                                           right, up, box)
+        scales.update(right=s, up=s)
+        shift += right * a0 + up * b0
+    else:
+        a_lo, a_hi = extent(X[b_open] @ right)
+        v_lo = extent(X[b_raw if abs(cfg["pitch"]) <= 30 else b_open] @ up)[0]  # sitting upright: down to his peets
+        v_hi = extent(X[b_open] @ up)[1]                                   # up to the top of his head, not ears
+        for name, axis, lo, hi in (("right", right, a_lo, a_hi), ("up", up, v_lo, v_hi)):
+            e = ellipsoid_extent(box, axis)
+            scales[name] = e / (hi - lo)
+            shift += axis * (centre @ axis - scales[name] * (lo + hi) / 2)
+    scales["forward"] = (scales["right"] + scales["up"]) / 2
+    A = scales["right"] * np.outer(right, right) + scales["up"] * np.outer(up, up) \
+        + scales["forward"] * np.outer(fwd, fwd)
+    M = A @ Q                                                    # camera frame -> room (before the shift)
+    Y = model["P"][model["seen"]] @ M.T + shift
+    depth = float(np.nanmedian(to_near_side(Y, fwd, box)))
+    shift += fwd * depth
+    return dict(M=M, shift=shift, scales=scales, depth_shift_cm=depth,
+                aim_off_picture_centre_deg=float(np.degrees(np.arccos(np.clip(camera_axes(model["P"], model["seen"])[2][2], -1, 1)))))
+
+
+def cut_by_frame(mask, margin=12):
+    """Pixels of him within `margin` px of the picture's border: there the frame, not his outline, ends him."""
+    near = np.zeros_like(mask)
+    near[:margin] = near[-margin:] = True
+    near[:, :margin] = near[:, -margin:] = True
+    return mask & near
+
+
+def fit_outline_to_ellipse(Xb, right, up, box):
+    """For a photo that cuts him off: one scale and a shift across the picture so the uncut part of his outline
+    (points just inside it) lies on the outline of the box's ellipsoid seen from that angle."""
+    from scipy.optimize import least_squares
+    Pm = np.stack([right, up])
+    M = Pm @ np.diag(np.asarray(box["semi_axes_cm"]) ** 2) @ Pm.T
+    Mi = np.linalg.inv(M)
+    c2 = Pm @ np.asarray(box["centre_cm"])
+    ab = Xb @ Pm.T
+
+    def res(q):
+        y = np.exp(q[0]) * ab + q[1:] - c2
+        return np.sqrt(np.einsum("ni,ij,nj->n", y, Mi, y)) - 1
+
+    s0 = np.sqrt(np.trace(M) / 2) / np.sqrt(np.mean(np.sum((ab - ab.mean(0)) ** 2, 1)))
+    q0 = np.r_[np.log(s0), c2 - s0 * ab.mean(0)]
+    q = least_squares(res, q0, loss="soft_l1", f_scale=0.02).x
+    return float(np.exp(q[0])), float(q[1]), float(q[2])
+
+
+def to_near_side(Y, f, box):
+    """How far along the view (cm; negative: toward the camera) each point must move to sit on the near side of the
+    box's ellipsoid, the side its camera faces. NaN where its line of sight misses the ellipsoid."""
+    s, c = np.asarray(box["semi_axes_cm"]), np.asarray(box["centre_cm"])
+    d = (Y - c) / s; g = f / s
+    A = g @ g; B = 2 * d @ g; C = (d * d).sum(1) - 1
+    disc = B * B - 4 * A * C
+    return np.where(disc >= 0, (-B - np.sqrt(np.maximum(disc, 0))) / (2 * A), np.nan)
+
+
+def anchor_placement(model):
+    """The anchor stays exactly where it was approved (data/scene/visible_depth_moge2.json)."""
+    meta = json.loads((ROOT / "data/scene/visible_depth_moge2.json").read_text())["placed_in_the_room"]
+    from prince.space import Camera
+    cam = Camera.from_dict(meta["camera"])
+    return dict(M=meta["scale"] * cam.R.T, shift=cam.C, scales=dict(all=meta["scale"]), depth_shift_cm=None,
+                aim_off_picture_centre_deg=None)
+
+
+def room(model, placement):
+    return model["P"] @ placement["M"].T + placement["shift"]
+
+
+# ---------------------------------------------------------------------------------------------- his box
+def profile_ratio(key):
+    """A side profile's length / height: his whole length (nose to rump) over floor to the top of his head (ears
+    and peets removed by the opening for the top; the bottom from his peets), in the picture."""
+    model = load(key)
+    m = model["mask"]
+    ys, xs = np.nonzero(m)
+    no_ears = opening(m, EARS_OFF * np.ptp(xs))
+    yo = np.nonzero(no_ears)[0]
+    return float((np.ptp(xs) + 1) / (ys.max() - yo.min() + 1))
+
+
+def his_box():
+    anchor = load("anchor")
+    pl = anchor_placement(anchor)
+    X = room(anchor, pl)[anchor["seen"]]
+    ratios = {k: profile_ratio(k) for k in PROFILES}
+    L = HEAD_TOP_CM * float(np.mean(list(ratios.values())))
+    x_lo, x_hi = extent(X[:, 0])
+    front = float(X[:, 2].max())
+    centre = np.array([(x_lo + x_hi) / 2, HEAD_TOP_CM / 2, front - L / 2])
+    return dict(width_cm=WIDTH_CM, height_to_top_of_head_cm=HEAD_TOP_CM, length_cm=round(L, 3),
+                length_from={k: dict(length_over_height=round(v, 4), length_cm=round(HEAD_TOP_CM * v, 2))
+                             for k, v in ratios.items()},
+                front_z_cm=round(front, 3), centre_cm=np.round(centre, 3).tolist(),
+                semi_axes_cm=[WIDTH_CM / 2, HEAD_TOP_CM / 2, L / 2],
+                rule="15.5 wide, 16.65 to the top of his head (approved); length from the two side profiles, each "
+                     "scaled so his height matches; front at the anchor's front-most point; centred across on the "
+                     "anchor; floor at y = 0")
+
+
+# ---------------------------------------------------------------------------------------------- the grid
+def grid_shape():
+    return int(round(180 / CELL_DEG)), int(round(360 / CELL_DEG))
+
+
+def cell_dirs():
+    """Unit direction of every grid cell from the box centre: rows from straight up (top) to straight down;
+    columns from behind him (-180), through his right (-90), his front (0), his left (+90)."""
+    R, C = grid_shape()
+    el = np.radians(90 - (np.arange(R) + 0.5) * CELL_DEG)
+    az = np.radians(-180 + (np.arange(C) + 0.5) * CELL_DEG)
+    E, A = np.meshgrid(el, az, indexing="ij")
+    return np.stack([np.cos(E) * np.sin(A), np.sin(E), np.cos(E) * np.cos(A)], -1)
+
+
+def to_cells(X, centre):
+    d = X - centre
+    r = np.linalg.norm(d, axis=-1)
+    el = np.degrees(np.arcsin(np.clip(d[..., 1] / np.maximum(r, 1e-12), -1, 1)))
+    az = np.degrees(np.arctan2(d[..., 0], d[..., 2]))
+    return r, (90 - el) / CELL_DEG, (az + 180) / CELL_DEG               # fractional row, col
+
+
+def dense(Xg, seen, *fields):
+    """Each pixel of him plus the points halfway to its right / lower / diagonal neighbours (both seen): the
+    photo's surface sampled finer than the grid, so the grid has no pinholes."""
+    out_X, out_f = [Xg[seen]], [[f[seen] for f in fields]]
+    for dy, dx in ((0, 1), (1, 0), (1, 1)):
+        a = seen[:seen.shape[0] - dy, :seen.shape[1] - dx]
+        b = seen[dy:, dx:]
+        ok = a & b
+        if dy and dx:
+            ok &= seen[dy:, :seen.shape[1] - dx] & seen[:seen.shape[0] - dy, dx:]
+        sl0 = (slice(0, seen.shape[0] - dy), slice(0, seen.shape[1] - dx))
+        sl1 = (slice(dy, None), slice(dx, None))
+        out_X.append((Xg[sl0][ok] + Xg[sl1][ok]) / 2)
+        out_f.append([(f[sl0][ok].astype(float) + f[sl1][ok]) / 2 for f in fields])
+    return np.concatenate(out_X), [np.concatenate([o[i] for o in out_f]) for i in range(len(fields))]
+
+
+def splat(X, centre, rgb, cos):
+    """One photo's points onto the grid: per cell its outermost point (seen from outside him), its colour (and any
+    other per-pixel values given with it) and how head-on the photo saw it; tiny cracks (a cell with 5+ of 8 neighbours filled) closed. NaN: not seen."""
+    R, C = grid_shape()
+    r, row, col = to_cells(X, centre)
+    cell = np.clip(row.astype(int), 0, R - 1) * C + np.clip(col.astype(int), 0, C - 1)
+    order = np.lexsort((r, cell))
+    cell, last = cell[order], np.r_[cell[order][1:] != cell[order][:-1], True]
+    pick = order[last]
+    out_r = np.full(R * C, np.nan); out_r[cell[last]] = r[pick]
+    out_c = np.full((R * C, rgb.shape[1]), np.nan); out_c[cell[last]] = rgb[pick]
+    out_k = np.full(R * C, np.nan); out_k[cell[last]] = cos[pick]
+    out_r, out_c, out_k = out_r.reshape(R, C), out_c.reshape(R, C, -1), out_k.reshape(R, C)
+    for _ in range(2):
+        have = np.isfinite(out_r)
+        nb = sum(np.roll(np.pad(have, ((1, 1), (0, 0)))[1 + dy:R + 1 + dy], -dx, 1)
+                 for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx)
+        fill = ~have & (nb >= 5)
+        if not fill.any():
+            break
+        for arr in (out_r, out_k):
+            arr[fill] = neighbour_mean(arr)[fill]
+        for ch in range(out_c.shape[-1]):
+            out_c[..., ch][fill] = neighbour_mean(out_c[..., ch])[fill]
+    return out_r, out_c, out_k
+
+
+def neighbour_mean(a):
+    R = a.shape[0]
+    v = np.where(np.isfinite(a), a, 0.0); w = np.isfinite(a).astype(float)
+    pv, pw = np.pad(v, ((1, 1), (0, 0))), np.pad(w, ((1, 1), (0, 0)))
+    s = sum(np.roll(pv[1 + dy:R + 1 + dy], -dx, 1) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx)
+    n = sum(np.roll(pw[1 + dy:R + 1 + dy], -dx, 1) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx)
+    return s / np.maximum(n, 1)
+
+
+def on_grid(model, placement, centre):
+    Xg = room(model, placement)
+    X, (rgb, cos) = dense(Xg, model["seen"], model["rgb"], model["cos"])
+    return splat(X, centre, rgb, cos)
+
+
+# ---------------------------------------------------------------------------------------------- one master
+def owners(keys, r, cos):
+    """Per cell the one photo that governs it: the lowest rank that sees it; a tie (same rank) goes to the one that
+    sees it more head-on. -1: nobody sees it (a gap)."""
+    rank = np.array([PHOTOS[k]["rank"] for k in keys], float)[:, None, None]
+    score = np.where(np.isfinite(r), rank - 0.5 * np.nan_to_num(cos, nan=0.0), np.inf)
+    own = np.argmin(score, 0)
+    return np.where(np.isfinite(score.min(0)), own, -1)
+
+
+def composite(own, r, rgb):
+    R, C = own.shape
+    rr = np.full((R, C), np.nan); cc = np.full((R, C, 3), np.nan)
+    for k in range(r.shape[0]):
+        m = own == k
+        rr[m] = r[k][m]; cc[m] = rgb[k][m]
+    return rr, cc
+
+
+def lab(rgb):
+    from skimage import color
+    return color.rgb2lab(np.clip(np.nan_to_num(rgb), 0, 255).astype(np.uint8))
+
+
+def seams(own, rr, cc):
+    """How big the seams are: across neighbouring cells with different masters, the jump in distance (mm) and in
+    colour (CIE76 dE), against the same jumps between neighbours with the same master (his surface's own slope and
+    fur texture). Horizontal neighbours are compared at the same physical spacing as vertical ones."""
+    L = lab(cc)
+    out = {"same_master": {"mm": [], "dE": []}, "seam": {"mm": [], "dE": []}}
+    pairs = []
+    for dy, dx in ((1, 0), (0, 1)):
+        a = (slice(0, own.shape[0] - dy), slice(None))
+        b = (slice(dy, None), slice(None))
+        oa, ob = own[a], np.roll(own, -dx, 1)[b]
+        ra, rb = rr[a], np.roll(rr, -dx, 1)[b]
+        La, Lb = L[a], np.roll(L, -dx, 1)[b]
+        ok = (oa >= 0) & (ob >= 0)
+        jump = np.abs(ra - rb) * 10
+        if dx:                                                  # horizontal neighbours sit cos(elevation) closer
+            el = np.radians(90 - (np.arange(own.shape[0]) + 0.5) * CELL_DEG)[:, None]
+            ok &= np.cos(el) > 0.25
+            jump = jump / np.maximum(np.cos(el), 0.25)
+        dE = np.linalg.norm(La - Lb, axis=-1)
+        for name, sel in (("same_master", ok & (oa == ob)), ("seam", ok & (oa != ob))):
+            out[name]["mm"].append(jump[sel]); out[name]["dE"].append(dE[sel])
+        pairs.append((oa[ok & (oa != ob)], ob[ok & (oa != ob)], jump[ok & (oa != ob)], dE[ok & (oa != ob)]))
+    stats = {}
+    for name, v in out.items():
+        mm, de = np.concatenate(v["mm"]), np.concatenate(v["dE"])
+        stats[name] = dict(cells=int(len(mm)), median_mm=round(float(np.median(mm)), 3) if len(mm) else None,
+                           mean_mm=round(float(np.mean(mm)), 3) if len(mm) else None,
+                           median_dE=round(float(np.median(de)), 2) if len(de) else None,
+                           mean_dE=round(float(np.mean(de)), 2) if len(de) else None)
+    return stats, pairs
+
+
+# ---------------------------------------------------------------------------------------------- run
+def build(keys=None):
+    keys = list(keys or PHOTOS)
+    box = his_box()
+    centre = np.asarray(box["centre_cm"])
+    R, C = grid_shape()
+    r = np.full((len(keys), R, C), np.nan, np.float32)
+    rgb = np.full((len(keys), R, C, 3), np.nan, np.float32)
+    cos = np.full((len(keys), R, C), np.nan, np.float32)
+    placements, models = {}, {}
+    for i, k in enumerate(keys):
+        model = load(k)
+        pl = anchor_placement(model) if k == "anchor" else fit_to_box(model, box)
+        r[i], rgb[i], cos[i] = on_grid(model, pl, centre)
+        placements[k] = pl
+        models[k] = dict(seen_pixels=int(model["seen"].sum()), his_pixels=int(model["mask"].sum()))
+        print(f"  {k}: {models[k]['seen_pixels']} pixels seen, on {int(np.isfinite(r[i]).sum())} grid cells", flush=True)
+    return dict(keys=keys, box=box, r=r, rgb=rgb, cos=cos, placements=placements, models=models)
+
+
+def main(argv) -> int:
+    OUT.mkdir(parents=True, exist_ok=True); IMG.mkdir(parents=True, exist_ok=True)
+    g = build()
+    keys = g["keys"]
+    own = owners(keys, g["r"], g["cos"])
+    rr, cc = composite(own, g["r"], g["rgb"])
+    stats, _ = seams(own, rr, cc)
+    np.savez_compressed(CACHE / "overlay.npz", keys=np.array(keys), r=g["r"], rgb=g["rgb"], cos=g["cos"],
+                        own=own, centre=np.asarray(g["box"]["centre_cm"]))
+    area = np.cos(np.radians(90 - (np.arange(own.shape[0]) + 0.5) * CELL_DEG))[:, None] * np.ones_like(own)
+    tot = area.sum()
+    doc = dict(
+        about="Every angle of him as a pixel model, overlaid in one box, one master per point (owner's method, "
+              "2026-12-04; docs/MORE_PHOTOS.md §0). Rough placement: nothing aligned yet (the seam optimizer is next).",
+        status="first pass, not yet verified",
+        photos_used={k: PHOTOS[k]["path"] for k in keys}, held_out=HELD_OUT,
+        box=g["box"],
+        grid=dict(cell_deg=CELL_DEG, centre="the box centre", rows="straight up to straight down",
+                  columns="behind him (-180), his right (-90), his front (0), his left (+90)"),
+        placements={k: dict(rank_deg=PHOTOS[k]["rank"], labelled_view=dict(yaw_deg=PHOTOS[k]["yaw"], pitch_deg=PHOTOS[k]["pitch"]),
+                            note=PHOTOS[k].get("note"),
+                            scales={a: round(float(v), 5) for a, v in p["scales"].items()},
+                            aim_off_picture_centre_deg=None if p["aim_off_picture_centre_deg"] is None
+                            else round(p["aim_off_picture_centre_deg"], 2), **g["models"][k])
+                    for k, p in g["placements"].items()},
+        ownership={k: dict(share_of_his_surface=round(float(area[own == i].sum() / tot), 4),
+                           sees=round(float(area[np.isfinite(g["r"][i])].sum() / tot), 4))
+                   for i, k in enumerate(keys)},
+        gaps=dict(share_of_directions_nobody_sees=round(float(area[own < 0].sum() / tot), 4)),
+        seams=stats)
+    (OUT / "overlay.json").write_text(json.dumps(doc, indent=1))
+    pictures(g, own, rr, cc)
+    print(json.dumps({k: doc[k] for k in ("box", "ownership", "gaps", "seams")}, indent=1))
+    return 0
+
+
+# ---------------------------------------------------------------------------------------------- pictures
+def view_render(points, colours, view, px_per_cm=24, size_cm=26, centre=None, splat=None):
+    """Orthographic picture of points (N, 3) from a room direction, nearest point wins. Each point is drawn as a
+    square about one grid cell wide (2 px at 24 px/cm), so the far side never shows through gaps."""
+    right, up, fwd = view_axes(**view)
+    c = np.asarray(centre)
+    u = (points - c) @ right; v = (points - c) @ up; d = (points - c) @ fwd
+    n = int(size_cm * px_per_cm)
+    x = np.floor(n / 2 + u * px_per_cm).astype(int); y = np.floor(n / 2 - v * px_per_cm).astype(int)
+    k = splat or max(2, int(np.ceil(px_per_cm / 12)))
+    img = np.full((n, n, 3), 255, np.uint8)
+    offs = [(dy, dx) for dy in range(k) for dx in range(k)]
+    xx = np.concatenate([x + dx - k // 2 for dy, dx in offs])
+    yy = np.concatenate([y + dy - k // 2 for dy, dx in offs])
+    dd, cc = np.tile(d, len(offs)), np.tile(colours, (len(offs), 1))
+    order = np.argsort(-dd, kind="stable")                       # far first, near last overwrites
+    xx, yy, cc = xx[order], yy[order], cc[order]
+    ok = (xx >= 0) & (xx < n) & (yy >= 0) & (yy < n)
+    img[yy[ok], xx[ok]] = cc[ok]
+    return img
+
+
+VIEWS = {"front": dict(yaw=0), "his left": dict(yaw=90), "back": dict(yaw=180), "his right": dict(yaw=-90),
+         "top": dict(pitch=90, up=(0, 0, -1)), "underneath": dict(pitch=-90, up=(0, 0, 1))}
+
+
+def pictures(g, own, rr, cc):
+    from PIL import ImageDraw
+    keys = g["keys"]; centre = np.asarray(g["box"]["centre_cm"])
+    D = cell_dirs()
+    have = own >= 0
+    pts = centre + rr[have][:, None] * D[have]
+    col = np.clip(cc[have], 0, 255).astype(np.uint8)
+    pal = np.array([COLOURS[k] for k in keys], np.uint8)
+    owncol = pal[own[have]]
+    sheet_rows = []
+    for colours in (col, owncol):
+        tiles = []
+        for name, v in VIEWS.items():
+            im = Image.fromarray(view_render(pts, colours, v, centre=centre)).resize((390, 390), Image.LANCZOS)
+            ImageDraw.Draw(im).text((6, 4), name, fill=(0, 0, 0))
+            tiles.append(im)
+        row = Image.new("RGB", (6 * 394, 394), "white")
+        for i, t in enumerate(tiles):
+            row.paste(t, (i * 394, 0))
+        sheet_rows.append(row)
+    legend = Image.new("RGB", (6 * 394, 26), "white"); dr = ImageDraw.Draw(legend)
+    for i, k in enumerate(keys):
+        dr.rectangle([8 + i * 150, 6, 22 + i * 150, 20], fill=COLOURS[k]); dr.text((28 + i * 150, 7), k, fill=(0, 0, 0))
+    sheet = Image.new("RGB", (6 * 394, 2 * 394 + 26), "white")
+    sheet.paste(sheet_rows[0], (0, 0)); sheet.paste(sheet_rows[1], (0, 394)); sheet.paste(legend, (0, 788))
+    sheet.save(IMG / "overlay_views.png")
+    # the grid itself: colour and masters (equirectangular: up at the top, his front in the middle)
+    canvas = np.full(own.shape + (3,), 255, np.uint8)
+    canvas[have] = col
+    masters = np.full(own.shape + (3,), 40, np.uint8); masters[have] = owncol
+    Image.fromarray(np.vstack([canvas, masters])).resize((own.shape[1] // 2, own.shape[0])).save(IMG / "overlay_grid.png")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

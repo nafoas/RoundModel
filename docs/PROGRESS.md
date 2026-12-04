@@ -1351,3 +1351,44 @@ check.py output (if applicable), and the next step.
 - Owner interrupted: "Can I propose a new method?" -> waiting for it.
 - Tests: not run for this step (no tests added yet). check.py: does not exist.
 
+
+## 2026-12-04 — Session 6 (cont.): the owner's new method built: box, pixel models, one master, seam optimizer (FIRST PASS, NOT YET VERIFIED)
+- Owner: "Yes, I agree to all your points, make the optimizer". Method: docs/MORE_PHOTOS.md §0, DECISIONS (NEW
+  METHOD). New: `tools/pixel_models.py` (steps 1-3), `tools/seam_optimizer.py` (step 4),
+  `tests/test_pixel_models.py` (9 synthetic tests), outputs `data/scene/overlay/{overlay,optimized}.json`,
+  pictures `docs/images/overlay/`.
+- Photos used: the anchor, 17_from_below_da_boss, 08_front_3q_left, 03_right_profile, 07_left_profile, 09_top_down,
+  10_bottom_up, 04_back_3q_right, 06_back_3q_left, 05_back. Held out: 02 (label says his right, picture shows his
+  left cheek: owner to decide). The other front photos add nothing the anchor does not see.
+- **His box:** 15.5 wide, 16.65 to the top of his head (approved), **18.47 cm long** (03: 18.73, 07: 18.21; each
+  profile's length / height x 16.65; ears off by an opening 12% of his width, 8% kept the ears, 16% agrees to 1.5%).
+- **His pixels in each photo:** colour + depth (BiRefNet was blocked, so not used). Full-resolution edge crops of all
+  nine (top, sides, bottom): they follow his dense fur, whiskers and wisps outside. 17 runs off the frame (bottom,
+  right): its uncut outline is fitted to the box (lesson 38).
+- **Placement:** turned to the labelled angle, extent fitted to the box's ellipsoid from that angle, then moved
+  along the line of sight onto the box's near side. The first version put each outline at the box's middle: seams
+  36 mm (lesson 37); now 10.9 mm before optimizing.
+- **One master per point** (0.25 deg grid from the box centre; seen = not in the outer 4 px, not over 80 deg
+  edge-on). Shares of his surface: anchor 41%, 09 15%, 03 14%, 10 10%, 08 9%, 07 6%, 06 2%, 17 2%, 04 2%, 05 0.03%;
+  gaps 0.6%. The back photos own little: by the rank rule his back goes first to the side, top and underneath
+  photos (even at a 60 deg limit 05 owns 1%).
+- **Optimizer, stage A** (one small move + white balance per photo, paid for by size; anchor fixed): disagreement
+  in the overlap near its seams, median mm before -> after (move): 17 13.1 -> 4.4 (10.7 mm, 2.5 deg), 08 3.0 -> 2.5,
+  03 4.0 -> 3.9, 07 1.9 -> 1.3, 04 6.8 -> 4.2, 06 8.5 -> 5.6, 05 6.6 -> 1.9 (6.6 mm, 2.5 deg); **09 20.1 -> 18.2 and
+  10 22.3 -> 19.5: not fixable by moving** (09: lying flat; 10: belly up mid-roll: his pose).
+- **Stage B** (fur-only blend within 13 mm, lower side only): the first run smeared dark marks and background into
+  his fur and pulled flaps out by 44 mm while the seam score fell to 0.5 mm (lesson 39, rule 8); fixed and tested.
+- **Seam score** (jump across seams; same-master neighbours: 0.07 mm, dE 0.8): median 10.9 mm / dE 10.4 (rough) ->
+  8.8 / 9.6 (A) -> **3.3 mm / dE 5.5 (B)**; mean 18.7 -> 12.9 mm (pose differences flagged, not blended: 4241 seam
+  cells on 09, 282 on 10). Largest move in B 13 mm; colour change median 1-13 dE, none on his identity pixels.
+- **Rule 6, full-resolution crops with the seams outlined** (`optimized_seam_crops.png`, `optimized_*_seams.png`;
+  my first crops had render holes, fixed): still wrong:
+  1. extra ears: each photo's ears in its own pose stand behind the anchor's;
+  2. 10's peets (in the air while he rolled) hang below the floor;
+  3. his shadowed underside differs between photos (baked-in light): patchy;
+  4. grazing pixels smear into streaks near the floor;
+  5. the anchor owns its sides up to 80 deg edge-on, where it is 6x blurred (his eye smears seen from the side);
+  6. ties (03/07/09/10) are decided cell by cell: speckled masters near his ears.
+- Tests: 77 passed. check.py: does not exist.
+- **Next (owner to choose):** ears and peets out of the body overlay, each as its own part (the agreed part order);
+  a stricter "sees" limit (e.g. 60 deg); ties decided by area, not cell by cell; 02's side.

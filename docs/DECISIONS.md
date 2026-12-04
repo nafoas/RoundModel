@@ -695,6 +695,29 @@ excuse and was withdrawn.)
    "brighter than the brightest background next to him" (99.9th percentile of a ring 20-60 px outside, whiskers
    removed first: 65), and how much of each pixel is him is read against the solid fur and the background next to
    it, as on the anchor. Now it follows the end of his fur all round (a shadowed test disk checks it).
+37. **Each photo's outline put at the middle of his box** (caught 2026-12-04 in the first overlay picture, before
+   reporting). To place each photo along its line of sight I put the depth of its outline at the box's centre,
+   assuming the outline runs round his widest part. It does not: a camera 25-30 cm away sees his outline in front
+   of his widest part, so every photo sat 3-5 cm too deep, the seams jumped 36 mm and the back photos owned
+   nothing. -> Each photo's surface is now moved along its line of sight onto the near side of the box (the side
+   its camera faces), in the middle (median); seams 11 mm before any optimizing. Re-checked where the same
+   assumption could hide: the anchor's placement does not use it (his peets on the floor); the sideways extents
+   are read 4 px inside the outline, which for a ball seen from 30 cm is about 4% short: left to the optimizer's
+   scale (the owner: ignore foreshortening). A search that tried every depth found a second, inside-out fit for the
+   belly photo (+10 cm): fitting to the near side along each line of sight has only one answer.
+38. **A photo's frame taken for his outline** (caught 2026-12-04 in the zoomed edge crops, before reporting). On
+   17 (from well below) he runs off the bottom and right of the picture; his outline there is the frame, and his
+   extent there is unknown. A first test missed it because his pixels stop 6 px short of the frame (the closing
+   step). -> Pixels of him within 12 px of the frame are "cut by the frame"; such a photo gets one scale and a shift
+   that put the uncut part of its outline on the box's outline. Checked all nine photos: only 17 is cut.
+39. **The seam score dropped from 10.9 mm to 0.5 mm while the blend smeared him** (caught 2026-12-04 in the
+   first optimized pictures, before reporting: rule 8). Stage B (the blend on the lower side of each seam) took
+   its target from whatever was across the seam: dark eye marks, shadow, edge pixels with background colour, and
+   ears; it spread dark and brown smudges into his white fur and pulled flaps and a column out of his outline (up to
+   44 mm), because a pose or ear difference was treated as a seam. -> Only fur against fur is blended (no mark,
+   eye, ear or peet on either side), and only up to twice the expected disagreement (13 mm); bigger leftovers are
+   flagged for the owner, not blended. Tests: a dark mark beside a seam stays out of the fur, a 20 mm difference
+   is left alone. The guard was in the plan for his own identity parts but not for the OTHER side's.
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
   blanket under him ("some of the blueness from underneath is from that"); "are you sure it needs two
   lights? The light might just be at a very shallow angle on his right". Checked with no shape assumed: along
