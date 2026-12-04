@@ -407,6 +407,30 @@ excuse and was withdrawn.)
   down in a 'better' position. I care about him a lot"). The one fleeting, mid-roll photo is his underside's only
   source: it is used as it is, its pose bent home by rule, and never asked to be retaken. The same goes for any
   pose he would not take on his own: never ask for one.
+- **NEW METHOD for more photos: rough placement, one master per point, an optimizer for the seams** (owner,
+  2026-12-04; replaces placing each photo precisely from landmarks, which went in circles: "This has been going
+  around in circles for a while. I have a new proposition"). Owner's words: "Turn every single angle of him into a
+  pixel model ... set a fixed width, length, and height for him using the prior measurements. Then, overlay every
+  single one of the angles, scaled and angled to fit the anchor and his actual size, ignoring any foreshortening or
+  camera weirdness or him doing a thing. Then, for any pixel overlap regions ... have the highest ranked one in the
+  hierarchy structure (starting at his front anchor) govern exclusively that point, with the hierarchy going off of
+  deviation from that front anchor ... This will make odd gaps ... be fed into an algorithm ... It is scored higher
+  the less seam, and more cohesiveness there is". Agreed with Claude's additions ("Yes, I agree to all your points,
+  make the optimizer"):
+  - his box: width 15.5 cm and 16.65 cm to the top of his head (approved); his length from the two side profiles,
+    scaled by his height;
+  - each photo: its measured surface (MoGe-2), turned to its LABELLED angle, scaled and moved to fit his box; no
+    landmarks;
+  - one master per point: rank = how far the photo's angle is from the front (the anchor first and owns all it
+    sees); a tie goes to the photo that sees that spot more head-on;
+  - the optimizer: only the lower-ranked side of a seam moves (the anchor never moves); his identity parts (eyes and
+    marks, ears, peets, nose, mouth) move only as a whole, never smudged or recoloured; a pixel that moves far or
+    changes colour costs score (else "no seams" is won by blurring or erasing his markings: rule 8); whiskers and
+    wisps stay out until last;
+  - a step-by-step (deterministic) optimizer, not a genetic one: the same score, the same answer every run.
+  This builds his surface from the photos' measured pixels, as the anchor's visible depth already does
+  ("Depth: only what each photo sees"); masks still only pick which pixels are him (rule 1's ban on tracing or
+  extruding outlines holds).
 - **Was open (Q47, answered above):** with the models' cameras his approved width and his approved height cannot
   both hold: at 15.5 cm wide, the top of his head is 16.7 cm (MoGe-2) or 18.3 cm (Depth Pro) up, not 12.7.
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models

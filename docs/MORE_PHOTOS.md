@@ -20,6 +20,21 @@ is around HIS body (`by_angle/01_front` ... `11_front_low`, from the old branch,
 sheet). His underside: `by_angle/10_underneath/10_bottom_up.webp` (belly up, mid-roll). Not for measuring:
 `expressions/` (made from the front photo; for his face later).
 
+## 0. THE METHOD NOW (owner, 2026-12-04): rough placement, one master per point, an optimizer for the seams
+Replaces precise placement from landmarks (§3-§5 below are kept as history; §1, §2, §6, §7 still hold).
+1. **His box:** width 15.5 cm, 16.65 cm to the top of his head (approved); his length from the two side profiles
+   (03, 07), each scaled so his height matches.
+2. **Each photo's pixel model:** its measured surface (MoGe-2, its own camera; his outermost 4 px left out), turned
+   to its labelled angle (front 0, three-quarter 45, side 90, back three-quarter 135, back 180 deg; top and
+   underneath 90 deg up / down), scaled and moved to fit his box. No landmarks; his poses are not corrected for.
+   One photo per angle; the front photos besides the anchor add nothing the anchor does not see.
+3. **One master per point:** each spot on him belongs only to the highest-ranked photo that sees it (not edge-on);
+   rank = how far the photo's angle is from the front; the anchor first; a tie goes to the photo that sees that
+   spot more head-on. Output: a map of who owns what, and the gaps.
+4. **The optimizer** (deterministic): moves only the lower-ranked side of each seam; the anchor never moves; his
+   identity parts move only as a whole; moving far or changing colour costs score (no blurring or erasing his
+   markings to win); whiskers and wisps stay out until last. Scored on less seam and more cohesion.
+
 ## 1. Three layers of him
 | Layer | Between photos | What it is |
 |---|---|---|
