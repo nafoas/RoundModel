@@ -397,6 +397,16 @@ excuse and was withdrawn.)
   (his nose sniffing, his eyes turning). Policy (MORE_PHOTOS §7): each check's tolerance = 2x its own
   geometry-based expected wobble; beyond it: flagged with the part named, shown to the owner, never a stop; moving
   parts (his nose) are not fixed checks and carry their own measured give.
+- **Photos are placed in a chain** (owner, 2026-12-04, Q48: "Sounds good, chain it"). Each photo is placed
+  against the already-placed photo it shares the most with (rigid points first), starting from the anchor. The
+  belly-up photo shares only his nose with the anchor, so `17_from_below_da_boss` (from below the front: eyes,
+  nose, mouth shared with the anchor) is placed first, then the belly-up photo against it (both see his nose,
+  the stem of his upper lip, his mouth and his chin from below).
+- **No more belly-up photos, ever asked for** (owner, 2026-12-04: "I can't get another picture of him belly up
+  ... Rabbits don't like being belly up ... I also don't wanna make the little guy uncomfortable by holding him
+  down in a 'better' position. I care about him a lot"). The one fleeting, mid-roll photo is his underside's only
+  source: it is used as it is, its pose bent home by rule, and never asked to be retaken. The same goes for any
+  pose he would not take on his own: never ask for one.
 - **Was open (Q47, answered above):** with the models' cameras his approved width and his approved height cannot
   both hold: at 15.5 cm wide, the top of his head is 16.7 cm (MoGe-2) or 18.3 cm (Depth Pro) up, not 12.7.
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models

@@ -35,6 +35,8 @@ No neutral pose is invented. Every other photo is bent back into how he sat in t
 ~5 deg, turned 0.5 deg; `docs/SPACE.md`).
 
 ## 3. Placing a new photo: rigid parts first
+**In a chain** (owner, 2026-12-04): each photo is placed against the already-placed photo it shares the most with,
+starting from the anchor (17_from_below_da_boss before the belly-up photo). Below, "the anchor" means that photo.
 1. **Head first** (a skull: the most rigid part): the photo's camera from head landmarks it shares with the
    anchor (eyes, nose, ear bases), least squares.
 2. **Other rigid-ish parts** (each ear, each peet) from their own landmarks: their pose numbers.
@@ -69,7 +71,8 @@ The quality map lists every patch no photo sees well, and where a camera would h
 Gaps are covered by photos, never filled by hand. Physical rule in the home pose: nothing of him goes below the
 surface he sits on.
 **His underside:** owner, 2026-11-18: a belly-up photo exists, taken while he was midway through rolling over
-("the only view of him belly up we have"; not posed: "I don't wanna hurt him"). His peets are rigid parts, so
+("the only view of him belly up we have"; not posed: "I don't wanna hurt him"; 2026-12-04: no other can be
+taken, and none is ever to be asked for: "I also don't wanna make the little guy uncomfortable"). His peets are rigid parts, so
 their undersides come over cleanly; his belly is soft and mid-roll, so it takes the biggest bend: its biology
 checks and seam agreement are shown to the owner.
 

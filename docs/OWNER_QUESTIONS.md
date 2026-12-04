@@ -268,4 +268,6 @@ the owner's official opinion later. Each says what I did in the meantime.
    it shares the most with.
    (b) place it straight against the anchor by his nose and mouth points alone (moving parts; weak);
    (c) leave it until the side photos (03, 07) are placed, and place it by his sides (soft: he is mid-roll).
+   **[ANSWERED 2026-12-04: (a) "Sounds good, chain it." And: no other belly-up photo can be taken ("Rabbits don't
+   like being belly up ... I also don't wanna make the little guy uncomfortable"): this one is used as it is.]**
 

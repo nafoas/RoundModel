@@ -1307,3 +1307,24 @@ check.py output (if applicable), and the next step.
   the nose point; what it cannot see). check.py: does not exist.
 - **Next:** the owner's answer to Q48; then placing (17 first if (a)).
 
+## 2026-12-04 — Session 6 (cont.): chain decided; what the first link can stand on
+- Owner (Q48): "Sounds good, chain it"; no other belly-up photo can or will be asked for ("Rabbits don't like
+  being belly up ... I also don't wanna make the little guy uncomfortable"). Recorded: DECISIONS, MORE_PHOTOS §3
+  and §6, OWNER_QUESTIONS Q48.
+- Photos looked at: the anchor, `11_front_low/17_from_below_da_boss`, `10_underneath/10_bottom_up`,
+  `01_front/12_looking_up_more`. MoGe-2 run on 17 (cached in .cache/).
+- **Correction to what I told the owner:** 17 does not share both eyes. His left eye fits (plain oval, 2.4 px RMS,
+  same with the box grown 20 px); his right eye is seen too edge-on to fit (as on the belly photo).
+- Muzzle points, the same rule on all three photos (anchor, 17, belly):
+  - the middle of his nose's Y (the pinkest spot): found on all three, box-independent;
+  - the ends of the Y's arms: they fade, so their ends move ~20 px with the level chosen: NOT usable as points;
+  - where his mouth splits (the darkest point straight down the philtrum): on the anchor 6 px from the
+    philtrum_bottom landmark, on the belly photo on the split; on 17 his mouth is a little open and the point
+    lands in the gap, ~12 px off the split. A moving part: a check, not something to place by.
+- So no link stands on points alone (anchor-17: left eye + nose; 17-belly: nose only). Plan (MORE_PHOTOS §3
+  and §5: overlaps place photos): fix the nose point, size from biology (17: eye to nose; belly: front peet width,
+  checked against the nose-mouth length), and turn the photo until its face surface lies on the placed photo's
+  face surface; eyes and the mouth split are checks. Not yet built.
+- check.py: does not exist.
+- **Next:** build that placement for anchor -> 17 and show the owner the overlap agreement.
+
