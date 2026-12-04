@@ -1284,3 +1284,26 @@ check.py output (if applicable), and the next step.
   wobble; beyond it: flagged with the part named, shown to the owner, never a stop; moving parts (his nose) are
   not fixed checks and carry their own measured give. Tests: see the commit. check.py: does not exist.
 - **Next:** the owner's look; then place the next photo with this method (the belly-up one, or another angle).
+
+## 2026-12-04 — Session 6 (cont.): the belly-up photo, measured (MORE_PHOTOS §9 steps 2-3; owner: "Go ahead")
+- Photo: `data/photos/by_angle/10_underneath/10_bottom_up.webp` (belly up, mid-roll). Compared against: the
+  anchor, and `11_front_low/17_from_below_da_boss.webp` (for what it shares).
+- New `tools/photo_measure.py` -> `data/scene/photos/10_bottom_up.json` + `10_bottom_up_moge2.png` (distances
+  of him); pictures `docs/images/space/photo_10_bottom_up_{outline,edges,quality,surface}.png`. MoGe-2's raw
+  output is cached in `.cache/` (ignored by git; 88 s to rerun on this CPU).
+- His outline, for MEASURING only (rule 1), by the anchor's furry-sides rule (50% coverage against the fur and the
+  background next to it; narrower than 9 px removed; 2 px RMS). First try: a single brightness threshold cut 30 px
+  into his shadowed fur between his hind peets (seen in the 3x crops; lesson 36); fixed by measuring the
+  background (brightest blanket next to him: 65). Every edge checked in 3x crops: chin/top of head, both sides,
+  between and around his hind peets.
+- His surface (MoGe-2): round across his belly, his peets standing out toward the camera, his chin farthest away
+  (the camera was down by his hind peets). Its size is its own guess (no size cues: it thinks he is ~90 cm
+  wide); his size comes from his biology when placed. 96% of him seen (the rest: his outermost 4 px, edge-on).
+- Shared with the anchor: only his nose (pinkest spot, on the middle of the Y; box +40 px: no move). Not
+  visible: his eyes (slivers), ears; his front peets are seen from the other side; his hind peets are not in the
+  anchor. So MORE_PHOTOS §3 (place by shared head points) cannot place it directly: OWNER_QUESTIONS Q48
+  (recommended: place 17_from_below_da_boss first, then the belly photo against it).
+- Tests: 68 passed (new tests/test_photo_measure.py: a shadowed disk; the belly outline reaches his shadowed fur;
+  the nose point; what it cannot see). check.py: does not exist.
+- **Next:** the owner's answer to Q48; then placing (17 first if (a)).
+

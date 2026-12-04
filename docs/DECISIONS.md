@@ -654,6 +654,13 @@ excuse and was withdrawn.)
    nose's Y (pale, not pink), and both photos fall far outside the tolerance. Dropping them would have made the
    measure look pose-proof. -> Look at what every rejection rule rejected, and report rejected cases that would
    change the verdict.
+36. **One brightness threshold cut into his shadowed fur** (caught 2026-12-04 in the zoomed edge crops, before
+   reporting). On the belly-up photo, an outline from a single threshold (Otsu, 95-98 grey levels) ran about
+   30 px inside his fur between his hind peets, where his fur is in deep shadow (60-90 grey levels) but still
+   far brighter than the blanket (about 12). -> Measure the background itself: the outline's rough body is now
+   "brighter than the brightest background next to him" (99.9th percentile of a ring 20-60 px outside, whiskers
+   removed first: 65), and how much of each pixel is him is read against the solid fur and the background next to
+   it, as on the anchor. Now it follows the end of his fur all round (a shadowed test disk checks it).
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
   blanket under him ("some of the blueness from underneath is from that"); "are you sure it needs two
   lights? The light might just be at a very shallow angle on his right". Checked with no shape assumed: along

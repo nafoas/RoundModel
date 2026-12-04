@@ -255,3 +255,17 @@ the owner's official opinion later. Each says what I did in the meantime.
    **[ANSWERED 2026-11-17: "I agree with whatever the model says. If the model says so then I agree." The model
    cannot give his real size from this photo, so the approved width stays: 15.5 cm wide, 16.7 cm to the top of
    his head (above the 12.7 floor).]**
+48. **How to place the belly-up photo (2026-12-04).** Measured (`data/scene/photos/10_bottom_up.json`): his
+   outline, his surface (MoGe-2), and what it sees (his whole underside: chin from below, all four peets'
+   undersides, belly; 96% of him seen). But it shares almost nothing rigid with the anchor: his eyes show only as
+   slivers, his ears are behind his head, his front peets are seen from the other side (anchor: their tops; here:
+   their undersides), and his hind peets do not show in the anchor at all. The only point both photos see is his
+   nose, which moves (sniffing). MORE_PHOTOS §3 places a photo by the head points it shares with the anchor (eyes,
+   nose, ear bases), so this photo needs another way in. Options:
+   (a) **a chain (recommended):** place `11_front_low/17_from_below_da_boss` first (from below the front: it shares
+   his eyes, nose and mouth with the anchor), then place the belly photo against it: both see his nose, the stem
+   of his upper lip, his mouth and his chin from below. Rule: each photo is placed against the already-placed photo
+   it shares the most with.
+   (b) place it straight against the anchor by his nose and mouth points alone (moving parts; weak);
+   (c) leave it until the side photos (03, 07) are placed, and place it by his sides (soft: he is mid-roll).
+

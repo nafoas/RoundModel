@@ -131,6 +131,9 @@ deviations: 95%, the usual convention). `tools/his_variation.py` -> `data/scene/
 4. Placed: head, then rigid parts, then body; scale from biology.
 5. Its mastered patches brought into the home pose; seams by rule.
 6. Shown to the owner: the biology checks, the seam agreement, the remaining gaps.
+Steps 2-3 are `tools/photo_measure.py` -> `data/scene/photos/<photo>.json` (his outline for measuring only, by
+the anchor's rule; his surface, MoGe-2 in its own camera; the quality map; the landmarks it shares with the
+anchor, or why not). Done so far: the belly-up photo (2026-12-04); how to place it is OWNER_QUESTIONS Q48.
 
 ## Precedent
 Research that builds animals which move between shots keeps one fixed body shape and fits a few pose numbers
