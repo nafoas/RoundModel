@@ -1,0 +1,109 @@
+{
+ "status": "FIRST PASS, NOT TRUSTWORTHY (2026-12-04): on 17 his left eye is seen from below as a narrow slit that runs into his dark marking and lashes; the plain oval fitted the marking, ~35 px from his eyeball (its catchlight), and that point was used to place it. Do not build on this placement until the eye point is fixed.",
+ "about": "Place a photo of Prince in the room, against a photo already placed (docs/MORE_PHOTOS.md \u00a73 and \u00a75; the chain:\nowner, 2026-12-04, \"Sounds good, chain it\"). First link: the anchor -> 11_front_low/17_from_below_da_boss.",
+ "photo": "data/photos/by_angle/11_front_low/17_from_below_da_boss.webp",
+ "placed_against": "data/photos/anchor_front.webp",
+ "points_px": {
+  "anchor": {
+   "nose": [
+    547.5,
+    743.5
+   ],
+   "eye_his_left": [
+    698.81,
+    445.33
+   ],
+   "mouth_split": [
+    550.5,
+    813.5
+   ],
+   "eye_fit_rms_px": 1.16
+  },
+  "17": {
+   "nose": [
+    518.5,
+    315.5
+   ],
+   "eye_his_left": [
+    739.35,
+    213.42
+   ],
+   "mouth_split": [
+    533.5,
+    447.5
+   ],
+   "eye_fit_rms_px": 2.37
+  }
+ },
+ "size": {
+  "rule": "his left eye to his nose, 3D, in each photo (biology)",
+  "scale_room_cm_per_model_cm": 0.17755,
+  "eye_to_nose_cm": 6.498
+ },
+ "pose": {
+  "rotation": [
+   [
+    0.91652,
+    -0.356159,
+    -0.182049
+   ],
+   [
+    -0.233506,
+    -0.845947,
+    0.479425
+   ],
+   [
+    -0.324755,
+    -0.396893,
+    -0.858493
+   ]
+  ],
+  "pin": "his nose",
+  "turned_from_start_deg": 22.5,
+  "camera_in_room_cm": [
+   1.19,
+   2.17,
+   12.41
+  ],
+  "camera_looks": [
+   -0.182,
+   0.479,
+   -0.858
+  ],
+  "note": "room: cm, floor y=0, +x his left, +y up, +z his forward"
+ },
+ "agreement": {
+  "what": "distance from each of its face points to the anchor's head surface (the best 70% were fitted; all are reported)",
+  "fitted_mm": {
+   "median": 9.93,
+   "p90": 27.75
+  },
+  "all_mm": {
+   "median": 19.65,
+   "p90": 47.38
+  },
+  "points": 349012
+ },
+ "where_both_see": {
+  "what": "each anchor head point that faces the placed photo's camera, along that camera's line of sight: the placed photo's measured surface minus the anchor's point (mm; + = further from its camera)",
+  "head_seen_by_both_fraction": 0.364,
+  "median_mm": -0.87,
+  "median_abs_mm": 5.68,
+  "p90_abs_mm": 33.1,
+  "expected_wobble_mm": 6.6,
+  "tolerance_mm": 13.2,
+  "within_tolerance_fraction": 0.743,
+  "tolerance_rule": "MORE_PHOTOS \u00a77: 2x the expected wobble; the depth model wobbles 0.081 eye spacings toward each camera (data/scene/his_variation.json), two photos: sqrt(2) x that"
+ },
+ "checks": {
+  "eye_his_left": {
+   "off_mm": 5.2,
+   "as_fraction_of_eye_to_nose": 0.08,
+   "note": "used in the fit (direction from the nose); its distance is set by the size"
+  },
+  "mouth_split": {
+   "off_mm": 4.6,
+   "as_fraction_of_eye_to_nose": 0.071
+  }
+ }
+}

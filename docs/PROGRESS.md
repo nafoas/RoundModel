@@ -1328,3 +1328,26 @@ check.py output (if applicable), and the next step.
 - check.py: does not exist.
 - **Next:** build that placement for anchor -> 17 and show the owner the overlap agreement.
 
+## 2026-12-04 — Session 6 (cont.): chain link 1 (anchor -> 17), FIRST PASS, NOT TRUSTWORTHY
+- Owner: "go ahead". New `tools/place_photo.py` -> `data/scene/placed/17_from_below_da_boss.json`, pictures
+  `docs/images/space/placed_17_from_below_da_boss_{agreement,room,points}.png`. Photos: the anchor and
+  `11_front_low/17_from_below_da_boss`.
+- Method tried: pinned at his nose, sized by his left eye to his nose (3D), turned until 17's face lies on the
+  anchor's head surface (iterative closest points). Surfaces alone slid 74 deg (17's camera at his side, his eye
+  75 mm off: the eye check caught it), so his left eye's direction was added to the fit; then the mouth split was
+  4.6 mm off and 17's camera low in front of him looking up 29 deg (as the photo was taken).
+- Agreement, compared fairly (along 17's own lines of sight, only anchor head points 17 can see: facing it, not
+  hidden behind his muzzle, not in 17's silhouette band found from depth jumps): middle -0.9 mm, typical 5.7 mm,
+  expected wobble 6.6 mm, 74% within the 13 mm tolerance; flagged: his outer left cheek (+20 mm) and lower right
+  jowl (-20 mm). Two unfair comparisons were tried and dropped on the way (non-coverage counted as disagreement;
+  17's chest counted as his face; his forehead hidden behind his muzzle counted as seen).
+- **Then the zoomed points picture showed the flaw:** on 17 his left eye, seen from below, is a narrow slit that
+  runs into his dark marking and lashes; the plain oval (2.4 px RMS, "fine" by its score: rule 8) fitted the
+  marking, ~35 px from his eyeball. That point was used to place 17, so the placement is NOT trustworthy (marked
+  in the JSON). Rule 7 re-check of every yardstick eye fit at 3x: anchor, 01, 18 and both of 12's eyes sit on the
+  eyeball; 11's right was already rejected; on 13 and 14 (head lowered) the ovals may take in a little of the
+  lighter rim at the bottom of the eye (not yet measured).
+- The light-wall photo also showed the brightness outline rule only works on a dark background (not patched).
+- Owner interrupted: "Can I propose a new method?" -> waiting for it.
+- Tests: not run for this step (no tests added yet). check.py: does not exist.
+
