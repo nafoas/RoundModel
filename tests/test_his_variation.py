@@ -51,3 +51,15 @@ def test_unfavourable_results_are_shown_not_hidden():
     assert doc["pose_proof"]["established"] is False
     if not all(v["inside_tolerance"] for v in pale.values()):
         assert doc["pose_proof"]["passed"] is False
+
+
+def test_perspective_is_measured_and_used():
+    """Owner, 2026-12-04: account for perspective. The depth model wobbles more toward the camera than across the
+    picture, and each photo's expected wobble follows its own geometry."""
+    doc = load("data/scene/his_variation.json")
+    per = doc["perspective"]
+    assert per["depth_wobble_eye_spacings"] > per["picture_wobble_eye_spacings"]
+    ph = {p.split("/")[-1][:-5]: r["perspective"] for p, r in doc["per_photo"].items()}
+    assert ph["12_looking_up_more"]["expected_wobble_percent"] > ph["13_looking_down_slight"]["expected_wobble_percent"]
+    for r in ph.values():
+        assert r["within"] == (abs(r["change_percent"]) <= 2 * r["expected_wobble_percent"] + 0.2)

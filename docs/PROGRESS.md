@@ -1271,3 +1271,16 @@ check.py output (if applicable), and the next step.
   hidden. NOT yet pose-proof. Tests: 63 passed. check.py: does not exist.
 - **Next (owner's call):** find out whether the nose point or the depth model makes the head-lowered jump (e.g.
   the second depth model on 13/14, a close look at 14's point), or accept the yardstick for level/raised poses.
+
+## 2026-12-04 — Session 6 (cont.): perspective and his moving parts, accounted for (owner)
+- Owner: the head-up/down jump is perspective, or him sniffing (13 definitely sniffing); normal, but account for
+  it "to avoid the problem of this process breaking every time he does a thing".
+- Measured (tools/his_variation.py, `perspective` in data/scene/his_variation.json): the depth model wobbles 0.081
+  eye spacings toward the camera vs 0.005 across the picture (17x), from the three same-moment shots. Each photo's
+  expected wobble from its own geometry: head raised (11, 12): the eyes-to-nose line points 95% at the camera ->
+  7-8% expected, both within. Head lowered (13, 14): 19-26% -> 2.9% expected, actual +21% / +42%: him (nose
+  sniffing, eyes turning), not the measuring. Perspective accounted for; the lowered jump is his moving parts.
+- Policy written into MORE_PHOTOS §7 and DECISIONS: tolerance = 2x each check's own geometry-based expected
+  wobble; beyond it: flagged with the part named, shown to the owner, never a stop; moving parts (his nose) are
+  not fixed checks and carry their own measured give. Tests: see the commit. check.py: does not exist.
+- **Next:** the owner's look; then place the next photo with this method (the belly-up one, or another angle).

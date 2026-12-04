@@ -77,6 +77,14 @@ checks and seam agreement are shown to the owner.
 The only consistency checked between photos: does his biology come out the same (eye spacing, ear length,
 peet size, ...) within a tolerance? Everything else differing is expected (pose, fur) and never an error. A
 biology check outside tolerance is shown to the owner; the owner's eye decides. A photo is never "wrong".
+**Perspective is part of every tolerance** (owner, 2026-12-04: "it should be accounted for somehow, as to avoid
+the problem of this process breaking every time he does a thing"): measured on the three same-moment shots, the
+depth model wobbles about 17x more toward the camera than across the picture. So each check's tolerance is twice
+its own expected wobble, worked out from which way its distances point in that photo (more toward the camera =
+looser). Beyond it is him, not the measuring: a part that moved (his nose sniffing, his eyes turning) or a
+mis-found point; it is flagged with the part named and shown to the owner, and nothing stops. Parts that move
+(his nose: up to +42% when sniffing with his head lowered) are not fixed checks; they carry their own measured
+give.
 **Fixed before any new photo is placed** (so no number is tuned to make a result look good, rule 8): the
 tolerances, the seam rule, and the quality score's formula.
 
@@ -107,6 +115,12 @@ deviations: 95%, the usual convention). `tools/his_variation.py` -> `data/scene/
   inside (its right eye partly hidden). Head lowered (13, 14): +21% and +42%, far outside; 13's nose point is
   right (the pinkness rule wrongly called it hidden). **Not yet pose-proof**: with his head lowered the measure
   jumps; whether the nose point or the depth model causes it is open.
+- **Answered (2026-12-04), perspective:** the depth model wobbles about 17x more toward the camera than across the
+  picture (measured on the three same-moment shots). Head raised (11, 12), his eyes-to-nose line points almost at
+  the camera, so the expected wobble is wider (7-8%) and both are within it. Head lowered (13, 14), that line runs
+  across the picture, so the expected wobble is tight (2.9%) and +21% / +42% is far beyond it: the depth model
+  cannot explain it; it is him (owner: "that was definitely him sniffing"). His nose is a moving part, not a fixed
+  check (§7).
 - **How strongly the anchor is favoured** (the one choice measurement cannot make): owner, 2026-11-19, "it should
   remain the master unless otherwise specified": it masters everything it sees; no factor to tune.
 

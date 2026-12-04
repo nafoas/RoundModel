@@ -387,6 +387,16 @@ excuse and was withdrawn.)
 - **The yardstick, measured** (2026-12-03, method approved by the owner 2026-11-19): his eye spacing / eyes to
   nose, in 3D. The three same-moment shots wobble 4.9% (the points 0.6%; the rest is the depth model): tolerance
   9.7%. Head raised: inside; head lowered: +21% / +42%. Not yet pose-proof (lesson 35). tools/his_variation.py.
+- **Perspective and his moving parts, accounted for** (owner, 2026-12-04: "I think it's a perspective thing ...
+  It could also just be him sniffing/moving his nose, especially on the one with him looking down, since that was
+  definitely him sniffing. I'd say it's normal, but also that it should be accounted for somehow, as to avoid the
+  problem of this process breaking every time he does a thing"). Measured: the depth model wobbles 0.081 eye
+  spacings toward the camera vs 0.005 across the picture (17x). Head raised: the eyes-to-nose line points almost at
+  the camera (95%): wider expected wobble (7-8%), and both raised photos are within it. Head lowered: the line runs
+  across the picture (19-26%): tighter expected wobble (2.9%), and 13, 14 are 7-14x outside: him, not the measuring
+  (his nose sniffing, his eyes turning). Policy (MORE_PHOTOS §7): each check's tolerance = 2x its own
+  geometry-based expected wobble; beyond it: flagged with the part named, shown to the owner, never a stop; moving
+  parts (his nose) are not fixed checks and carry their own measured give.
 - **Was open (Q47, answered above):** with the models' cameras his approved width and his approved height cannot
   both hold: at 15.5 cm wide, the top of his head is 16.7 cm (MoGe-2) or 18.3 cm (Depth Pro) up, not 12.7.
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models

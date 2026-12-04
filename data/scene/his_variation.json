@@ -1,6 +1,13 @@
 {
  "about": "How much a measurement of Prince wobbles, measured from him: the yardstick for comparing photos.",
  "method": "Owner, 2026-11-19: \"We need to determine how to determine objectivity from a little fluffy creature that moves a lot.\" Method (owner: \"Yes\", 2026-11-19; history in docs/DECISIONS.md lessons 32-34 and docs/PROGRESS.md): - Only RIGID measures: his skull does not change between moments, so any difference in a rigid measure between   photos is the measuring, not him. - The anchor, 01_front and 18_staring_at_boss are ONE moment (owner: three shots in quick succession). Their spread   is the measuring's own wobble when nothing changed; the tolerance is twice it (2 standard deviations, 95%). - Photos from OTHER moments test whether the measure is pose-proof: each one that can be measured must land inside   the tolerance. With fewer than 3 of them the test is weak, and is reported as weak.",
+ "perspective": {
+  "depth_wobble_eye_spacings": 0.0807,
+  "picture_wobble_eye_spacings": 0.0048,
+  "ratio": 16.7,
+  "reading": "the depth model wobbles far more toward the camera than across the picture. Head raised (11, 12): the nose line points almost at the camera (95%), so a wider expected wobble, and both are within it. Head lowered (13, 14): the line runs across the picture (19-26% toward the camera), a tighter expected wobble (2.9%), and they are 7-14x outside: not the measuring but him (his nose moving, sniffing; his eyes turning toward the camera) or a mis-found point",
+  "policy": "each check's tolerance is 2x its own expected wobble from its geometry; beyond it: flagged with the part named and shown to the owner, never a stop; parts that move (his nose) are not used as fixed checks and carry their own measured give"
+ },
  "measure": "distance between his eyes / from the middle of his eyes to his nose, both in 3D (no units)",
  "per_photo": {
   "data/photos/anchor_front.webp": {
@@ -36,7 +43,31 @@
    "eyes_to_nose": 82.627,
    "ratio": 0.9577,
    "units": "the photo's own depth units (cancel in the ratio)",
-   "measured": true
+   "points_camera": {
+    "eye_his_left": [
+     32.3304,
+     -58.6499,
+     388.1975
+    ],
+    "eye_his_right": [
+     -46.4423,
+     -53.1235,
+     393.3241
+    ],
+    "nose": [
+     -0.2802,
+     5.0432,
+     335.3637
+    ],
+    "frame": "the photo's own camera: x right, y down, z away from the camera"
+   },
+   "measured": true,
+   "perspective": {
+    "toward_camera_share": 0.659,
+    "expected_wobble_percent": 5.3,
+    "change_percent": 4.4,
+    "within": true
+   }
   },
   "data/photos/by_angle/01_front/01_front.webp": {
    "same_moment_as_anchor": true,
@@ -71,7 +102,31 @@
    "eyes_to_nose": 28.884,
    "ratio": 0.9254,
    "units": "the photo's own depth units (cancel in the ratio)",
-   "measured": true
+   "points_camera": {
+    "eye_his_left": [
+     12.7376,
+     -21.5354,
+     82.801
+    ],
+    "eye_his_right": [
+     -13.9595,
+     -20.4686,
+     83.5134
+    ],
+    "nose": [
+     0.8423,
+     -0.2246,
+     63.1454
+    ],
+    "frame": "the photo's own camera: x right, y down, z away from the camera"
+   },
+   "measured": true,
+   "perspective": {
+    "toward_camera_share": 0.695,
+    "expected_wobble_percent": 5.2,
+    "change_percent": 0.9,
+    "within": true
+   }
   },
   "data/photos/by_angle/01_front/18_staring_at_boss.webp": {
    "same_moment_as_anchor": true,
@@ -106,7 +161,31 @@
    "eyes_to_nose": 28.857,
    "ratio": 0.8697,
    "units": "the photo's own depth units (cancel in the ratio)",
-   "measured": true
+   "points_camera": {
+    "eye_his_left": [
+     10.8904,
+     -21.3274,
+     83.6393
+    ],
+    "eye_his_right": [
+     -14.1695,
+     -20.5025,
+     84.7084
+    ],
+    "nose": [
+     0.1636,
+     -1.145,
+     63.23
+    ],
+    "frame": "the photo's own camera: x right, y down, z away from the camera"
+   },
+   "measured": true,
+   "perspective": {
+    "toward_camera_share": 0.738,
+    "expected_wobble_percent": 4.9,
+    "change_percent": -5.2,
+    "within": true
+   }
   },
   "data/photos/by_angle/01_front/11_looking_up_slight.webp": {
    "same_moment_as_anchor": false,
@@ -141,7 +220,31 @@
    "eyes_to_nose": 46.179,
    "ratio": 1.0042,
    "units": "the photo's own depth units (cancel in the ratio)",
-   "measured": false
+   "points_camera": {
+    "eye_his_left": [
+     8.6328,
+     -38.923,
+     94.9101
+    ],
+    "eye_his_right": [
+     -24.1991,
+     -51.5597,
+     125.1256
+    ],
+    "nose": [
+     -4.3165,
+     -19.6696,
+     71.7217
+    ],
+    "frame": "the photo's own camera: x right, y down, z away from the camera"
+   },
+   "measured": false,
+   "perspective": {
+    "toward_camera_share": 0.949,
+    "expected_wobble_percent": 8.4,
+    "change_percent": 9.4,
+    "within": true
+   }
   },
   "data/photos/by_angle/01_front/12_looking_up_more.webp": {
    "same_moment_as_anchor": false,
@@ -176,7 +279,31 @@
    "eyes_to_nose": 29.531,
    "ratio": 0.9107,
    "units": "the photo's own depth units (cancel in the ratio)",
-   "measured": true
+   "points_camera": {
+    "eye_his_left": [
+     10.8429,
+     -36.8354,
+     86.0942
+    ],
+    "eye_his_right": [
+     -15.3419,
+     -37.1427,
+     92.216
+    ],
+    "nose": [
+     -1.7906,
+     -19.8697,
+     65.097
+    ],
+    "frame": "the photo's own camera: x right, y down, z away from the camera"
+   },
+   "measured": true,
+   "perspective": {
+    "toward_camera_share": 0.949,
+    "expected_wobble_percent": 6.9,
+    "change_percent": -0.8,
+    "within": true
+   }
   },
   "data/photos/by_angle/01_front/13_looking_down_slight.webp": {
    "same_moment_as_anchor": false,
@@ -211,7 +338,31 @@
    "eyes_to_nose": 31.213,
    "ratio": 1.109,
    "units": "the photo's own depth units (cancel in the ratio)",
-   "measured": false
+   "points_camera": {
+    "eye_his_left": [
+     16.0871,
+     -4.5145,
+     99.0312
+    ],
+    "eye_his_right": [
+     -18.4779,
+     -3.7258,
+     97.3427
+    ],
+    "nose": [
+     -0.5261,
+     22.7747,
+     82.3613
+    ],
+    "frame": "the photo's own camera: x right, y down, z away from the camera"
+   },
+   "measured": false,
+   "perspective": {
+    "toward_camera_share": 0.259,
+    "expected_wobble_percent": 2.9,
+    "change_percent": 20.9,
+    "within": false
+   }
   },
   "data/photos/by_angle/01_front/14_looking_down_more.webp": {
    "same_moment_as_anchor": false,
@@ -246,7 +397,31 @@
    "eyes_to_nose": 25.5,
    "ratio": 1.3051,
    "units": "the photo's own depth units (cancel in the ratio)",
-   "measured": false
+   "points_camera": {
+    "eye_his_left": [
+     13.7546,
+     3.1826,
+     95.0837
+    ],
+    "eye_his_right": [
+     -19.3514,
+     6.2306,
+     96.6016
+    ],
+    "nose": [
+     0.5907,
+     26.8774,
+     83.7099
+    ],
+    "frame": "the photo's own camera: x right, y down, z away from the camera"
+   },
+   "measured": false,
+   "perspective": {
+    "toward_camera_share": 0.186,
+    "expected_wobble_percent": 2.9,
+    "change_percent": 42.2,
+    "within": false
+   }
   }
  },
  "same_moment": {

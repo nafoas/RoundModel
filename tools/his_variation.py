@@ -20,6 +20,13 @@ that photo's measured depth (MoGe-2, its own camera; the ratio has no units, so 
 - Rough boxes only say where to look; the fits measure.
 Not usable here: 17 (from below: his eyes show only as slivers at the edge of his head).
 
+PERSPECTIVE, ACCOUNTED FOR (owner, 2026-12-04: "I think it's a perspective thing ... It could also just be him
+sniffing ... it should be accounted for somehow, as to avoid the problem of this process breaking every time he
+does a thing"): the depth model wobbles far more toward the camera than across the picture (measured on the three
+same-moment shots), so each photo's expected wobble follows from which way its eyes-to-nose line points. Beyond
+that it is HIM (a part that moved: his nose sniffing, his eyes turning) or a mis-found point: flagged with the part
+named, shown to the owner, never a stop.
+
 RESULT (2026-12-03): same-moment wobble 4.9% (flat on the picture the points wobble only 0.6%: the rest is the depth
 model), so the tolerance is 9.7%. Head raised (12): inside, but 12's right eye is partly hidden behind his raised
 head. Head lowered: the pinkness rule calls 13 and 14 "nose hidden", but on 13 the point is plainly on his nose's
@@ -103,7 +110,10 @@ def measure(path):
                              kept=round(e["kept_fraction"], 2)) for k, e in eyes.items()},
                nose=dict(at_px=nose_px.tolist(), pinker_than_box_middle=round(pinker, 1), found=pinker >= NOSE_FOUND),
                eye_fits_ok=fits_ok, spacing=round(spacing, 3), eyes_to_nose=round(to_nose, 3),
-               ratio=round(spacing / to_nose, 4), units="the photo's own depth units (cancel in the ratio)")
+               ratio=round(spacing / to_nose, 4), units="the photo's own depth units (cancel in the ratio)",
+               points_camera=dict(eye_his_left=np.round(EL, 4).tolist(), eye_his_right=np.round(ER, 4).tolist(),
+                                  nose=np.round(N, 4).tolist(),
+                                  frame="the photo's own camera: x right, y down, z away from the camera"))
     res["measured"] = bool(fits_ok and res["nose"]["found"])
     return res, eyes, nose_px
 
@@ -148,8 +158,34 @@ def main() -> int:
     pale = {Path(p).stem: dict(ratio=r["ratio"], off_percent=round(100 * (r["ratio"] - mean) / mean, 1),
                                inside_tolerance=bool(abs(r["ratio"] - mean) <= tol))
             for p, r in results.items() if not r["same_moment_as_anchor"] and r["eye_fits_ok"] and not r["nose"]["found"]}
+    # perspective: the nose's offset from the middle of his eyes (in eye spacings), split into the part along the
+    # camera's line of sight and the part across the picture; their wobble on the same-moment shots
+    def split(r):
+        q = r["points_camera"]; EL, ER, N = (np.array(q[k]) for k in ("eye_his_left", "eye_his_right", "nose"))
+        v = (N - (EL + ER) / 2) / np.linalg.norm(EL - ER); ray = N / np.linalg.norm(N)
+        dep = float(v @ ray); lat = float(np.linalg.norm(v - dep * ray))
+        return dep, lat
+    sm = [split(r) for r in results.values() if r["same_moment_as_anchor"] and r["measured"]]
+    dep_sd = float(np.std([a for a, _ in sm], ddof=1)); lat_sd = float(np.std([b for _, b in sm], ddof=1))
+    for path, r in results.items():
+        dep, lat = split(r); n = float(np.hypot(dep, lat)); uz = abs(dep) / n
+        exp = r["ratio"] * float(np.hypot(uz * dep_sd, np.sqrt(1 - uz * uz) * lat_sd)) / n
+        r["perspective"] = dict(toward_camera_share=round(uz, 3), expected_wobble_percent=round(100 * exp / mean, 1),
+                                change_percent=round(100 * (r["ratio"] - mean) / mean, 1),
+                                within=bool(abs(r["ratio"] - mean) <= SPREAD * exp))
     doc = dict(
         about=__doc__.split("\n\n")[0], method=__doc__.split("\n\n")[1].replace("\n", " "),
+        perspective=dict(
+            depth_wobble_eye_spacings=round(dep_sd, 4), picture_wobble_eye_spacings=round(lat_sd, 4),
+            ratio=round(dep_sd / lat_sd, 1),
+            reading=("the depth model wobbles far more toward the camera than across the picture. Head raised (11, 12): "
+                     "the nose line points almost at the camera (95%), so a wider expected wobble, and both are within it. "
+                     "Head lowered (13, 14): the line runs across the picture (19-26% toward the camera), a tighter expected "
+                     "wobble (2.9%), and they are 7-14x outside: not the measuring but him (his nose moving, sniffing; his "
+                     "eyes turning toward the camera) or a mis-found point"),
+            policy=("each check's tolerance is 2x its own expected wobble from its geometry; beyond it: flagged with the "
+                    "part named and shown to the owner, never a stop; parts that move (his nose) are not used as fixed "
+                    "checks and carry their own measured give")),
         measure="distance between his eyes / from the middle of his eyes to his nose, both in 3D (no units)",
         per_photo=results,
         same_moment=dict(photos=sorted(SAME_MOMENT), n=len(same), ratios=np.round(same, 4).tolist(),
