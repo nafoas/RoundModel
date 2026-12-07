@@ -718,6 +718,25 @@ excuse and was withdrawn.)
    eye, ear or peet on either side), and only up to twice the expected disagreement (13 mm); bigger leftovers are
    flagged for the owner, not blended. Tests: a dark mark beside a seam stays out of the fur, a 20 mm difference
    is left alone. The guard was in the plan for his own identity parts but not for the OTHER side's.
+40. **The master stayed fixed but his front still changed** (owner, 2026-12-07: "when I said the master, anchor
+   photo has priority- I meant it. It changed the front too much. It should never change a photo that is higher in
+   priority, only make the one next to it conform to it ... Viewing it from that same angle should produce an
+   almost exactly identical result as simply looking at the master's PNG, as that is literally just how the little
+   guy looks from the front."). Cause: I kept the anchor's own pixels unmoved and unrecoloured, and called that
+   "the anchor never moves", but I never checked what he looks like FROM the anchor's camera. Four things changed it:
+   (1) I left out the anchor's outer 4 px and anything it saw more than 80 deg edge-on, so other photos (moved and
+   blended) filled those; (2) other photos were allowed to stick out past his outline, or sit in front of his
+   surface, as seen from the anchor camera (peets at the bottom, ear pieces, flaps at his sides); (3) the anchor
+   was resampled onto the grid of directions, which blurs it; (4) my "front" picture was not taken from the
+   anchor's camera at all. -> The rule, generalised down the ranks: a photo is never changed by anything ranked
+   below it; seen from its own camera, the model must look like it, pixel for pixel, where it is master. Lower
+   photos conform: inside the higher photo's outline and behind its surface, as seen from its camera. Check: a
+   render from the anchor's exact camera against the PNG, pixel by pixel (to become a test).
+- **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
+  means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
+  fix this". Proposed (not yet agreed): he is white all over, so each photo's brightness is mostly its light;
+  measure how each photo's light falls on him by surface direction (his marks, eyes, nose, ear insides and peets
+  left out of the measuring), take it out, and put the anchor's light back on; then blend what is left at seams.
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
   blanket under him ("some of the blueness from underneath is from that"); "are you sure it needs two
   lights? The light might just be at a very shallow angle on his right". Checked with no shape assumed: along
