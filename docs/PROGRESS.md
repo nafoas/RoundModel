@@ -1516,7 +1516,8 @@ check.py output (if applicable), and the next step.
   - Eyes (17 both, 08, 03, 07, 09 both, 04): eye with its shine, ring and lashes as one not-touched element. Darkness
     alone does not split eye from ring (tested on the anchor: overlap 0.3-0.8) nor his glints from pale gaps between
     lashes. Known gap: the big glint in 17's right eye (seen almost edge-on) opens onto the fur through a pale gap
-    and stays flagged "brighter" (19 px; 5 px in 09's right eye), for the owner.
+    and stays flagged "brighter" (about 50 px, in 17's right eye only), for the owner. (Corrected the same day: this
+    first said "19 px; 5 px in 09's right eye". 09's glint is inside his eye; the 19 px counted only part of 17's.)
   - Nose and mouth (17, 08, 10; 09 from above: the top of his cleft): the anchor's nose rule; the mouth joined along
     the philtrum and each lip line to its corner (lesson 45). 03 and 07 see his nose only edge-on at their outline.
   - Pink fur around his nose (17: 11,518; 08: 16,254; 10: 4,259; 09: 854), each photo's own threshold (a* 6.79,
@@ -1539,3 +1540,26 @@ check.py output (if applicable), and the next step.
 - Tests: 96 passed (13 in tests/test_light.py, 3 new). check.py: does not exist.
 - **Next:** the owner reviews the nine feature sheets (especially the ear skin in 03, the crevice spots in 08 and
   03, the 41 paw marks in 10, the glint in 17's right eye). Then L1 (each photo's own surface directions).
+
+## 2026-12-08 — Session 7 (cont.): one review sheet for the owner; boxes that cut parts off (lesson 46), FIRST PASS
+- Owner: "Can you compile a sheet of everything you want me to look at more specifically, in the future, so that I
+  don't need to dig for it?" -> `docs/images/review/2026-12-08_L0_other_photos.png`, built by
+  `python tools/light.py review` with the new `tools/review_sheet.py`. Seven numbered items, each with what each
+  answer does; per place: where it is on him, the close-up outlined on the photo, and the same without lines. Now
+  standing practice (METHOD §8, DECISIONS).
+- Photos used: `by_angle` 17, 08, 03, 07, 09, 10, 04, 06, 05 (each on its own). Expression edits never used.
+- Checking the sheet at full size: 06's ear skin ran into its search box's edge. Every photo's rules run again with
+  every box 40 px bigger found 9 boxes that cut a part in two (lesson 46). Fixed and made permanent:
+  - `cut_off_by_boxes` runs in every L0 run (l0.json: `cut_off_by_its_box_px`); a new test fails on any cut that is
+    not named;
+  - bigger boxes where the same thing carried on: 04's ear (skin 6,009 -> 6,502 px), 08's left peet (its crevice
+    spot now whole), 10's first paw (41 -> 45 marks: cores near the old box edge were not found before);
+  - named for the owner, box kept until they answer (sheet item 7): 06's ear (a dark slit at its base), 03's ear (a
+    parting below the skin), the folds by 03's and 07's eyes, the streak above 09's lashes;
+  - his nose and mouth stay stopped by their boxes on purpose (as the anchor's nose by its 70 px circle, which also
+    stops 45 px of the same pink); 09's mouth box is narrow to keep off his outline.
+- Corrected: the glint left out of 17's right eye is about 50 px; 09's is inside his eye (an earlier line said 5 px
+  in 09).
+- His white still sRGB (221, 211, 203) (sheet item 6 asks to keep it).
+- Tests: see the commit (tests/test_light.py: 15, 2 new). check.py: does not exist.
+- **Next:** the owner answers the sheet's seven items; apply them; then L1 (each photo's own surface directions).

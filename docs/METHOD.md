@@ -325,6 +325,16 @@ until last, never removed or painted over.
   PROGRESS and the Lessons in DECISIONS, and show the fix with zoomed proof.
 - **Ask only what only the owner can answer** (is this bump his head or fur?
   whisker or wisp?), with a picture. Resolve everything else yourself.
+- **One review sheet per report** (owner, 2026-12-08: "so that I don't need to
+  dig for it"). Every report that asks the owner anything comes with one
+  picture: `docs/images/review/<date>_<step>.png`, built with
+  `tools/review_sheet.py`, sent first. On it: what is being asked, numbered
+  exactly as in the message, with what each answer would do (and which one
+  you'd suggest); for each place, where it is on him (a small picture of him,
+  the place boxed), the close-up at full resolution outlined on the photo, and
+  the same close-up without lines; a legend for every line colour; the photos
+  used; "first pass, not yet verified" until it is. Only him, never the room
+  (public repo). Check the sheet itself at full size before sending it.
 - **One bounded task per session**; don't run long loops on your own decisions.
   If a step isn't going well, stop and say so before writing another fix.
 - **Report honestly**: what was done, what failed, what was undone, numbers with

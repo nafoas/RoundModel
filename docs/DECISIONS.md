@@ -777,6 +777,17 @@ excuse and was withdrawn.)
    lips (not joined to the philtrum). Cause: I had left the anchor's rule, which joins the mouth to his philtrum and
    uses approved mouth corners. -> the same rule: joined along the philtrum and along each lip line to its corner,
    the points chosen by looking at each photo (like the search boxes).
+46. **A search box decided where a part ends** (caught 2026-12-08 while checking the review sheet at full size: 06's
+   ear skin ran into the edge of its box). Running every photo's rules again with every box 40 px bigger found 9 boxes
+   that cut a found part in two, so the box's edge, not the rule, decided where his ear skin, an eye's ring or a peet
+   mark ended (a peet mark's core near a box edge was not found at all). Cause: the boxes were drawn by looking at each
+   feature, and nothing checked that what the rule found stayed clear of the edge. -> every run now does that check
+   (`cut_off_by_boxes`, in l0.json as `cut_off_by_its_box_px`; a test fails on any unnamed cut). Where the same thing
+   carried on (04's ear skin, the spots in 08 and 10) the box was made bigger; where what lies past the edge may be
+   something else (06's ear, 03's ear, the folds by 03's and 07's eyes, 09's lashes) it is named for the owner
+   (`BOX_CUTS_TO_DECIDE`); his nose and mouth are stopped by their boxes on purpose, as the anchor's nose is by its
+   circle (past it his pink fur runs on down his philtrum). Also found by the same rule as before (lesson 41): checking
+   a few places by eye is not checking all of them.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
@@ -889,3 +900,8 @@ excuse and was withdrawn.)
   - after seeing the peets: "Everything seems fine with how you classified it. Proceed." -> all seven dark spots on his
     peets stay not touched (the two landmarked marks, the faint one on his right peet, and the four in the inner
     corners under the underfluff); the pink fur around his nose as shown.
+- **One review sheet per report** (owner, 2026-12-08: "Can you compile a sheet of everything you want me to look at
+  more specifically, in the future, so that I don't need to dig for it?"): every report that asks the owner anything
+  comes with one picture, `docs/images/review/<date>_<step>.png` (built with `tools/review_sheet.py`), numbered as in
+  the message; each place shown close up outlined on the photo, the same without lines, and where it is on him. See
+  METHOD §8.

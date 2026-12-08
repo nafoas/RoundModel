@@ -138,7 +138,10 @@ bounce, so they are not used to fit the light, but they get their true colour li
   shown to the owner.
 - **The other photos have no landmarks:** each is done case by case. Search boxes (and, for a mouth, a philtrum
   bottom and lip corners) are chosen by looking at full-resolution crops; the anchor's measured rules decide inside
-  them (`PHOTO_FEATURES` in `tools/light.py`). Their fur maps are shown too.
+  them (`PHOTO_FEATURES` in `tools/light.py`). Their fur maps are shown too. A box must never decide where a part
+  ends (lesson 46): every run does the rules again with each box 40 px bigger and records what carries on past each
+  edge; his eyes, ears and peets must show none unless the owner has been asked (`BOX_CUTS_TO_DECIDE`); his nose and
+  mouth are stopped by their boxes on purpose, as the anchor's nose is by its circle.
 - **Never used for any of this:** the expression edits (only real photos measure him).
 - **Clipped pixels:** none now (checked), but any pure-white or pure-black pixel would be left out of fitting.
 

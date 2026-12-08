@@ -151,3 +151,45 @@ def test_every_place_looked_at_is_inside_its_photo():
             assert 0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H, (key, (x0, y0, x1, y1))
         if "mouth" in f:
             assert "nose" in f and "philtrum_bottom" in f
+
+
+def test_no_box_cuts_his_eye_ear_or_peet_off_unnoticed():
+    """Lesson 46: in the latest run (data/scene/light/l0.json), wherever a box, not the rule, decides where his eye,
+    ear skin or a peet mark ends, it is named for the owner (BOX_CUTS_TO_DECIDE); every other such box cuts nothing
+    off. His nose and mouth are stopped by their boxes on purpose."""
+    import json
+    doc = json.loads((ROOT / "data/scene/light/l0.json").read_text())
+    named = {(k, light.box_name(kind, light.PHOTO_FEATURES[k][kind][i])) for k, kind, i in light.BOX_CUTS_TO_DECIDE}
+    checked = 0
+    for key, p in doc["flat_maps"]["photos"].items():
+        if key == "anchor":
+            continue
+        cuts = p["measured"]["cut_off_by_its_box_px"]
+        f = light.PHOTO_FEATURES[key]
+        assert set(cuts) == {light.box_name(kind, b) for kind in light.BOX_KINDS
+                             for b in (f.get(kind, []) if kind in ("eyes", "ears", "peets") else
+                                       [f[kind]] if kind in f else [])}, key    # this run used today's boxes
+        for name, n in cuts.items():
+            checked += 1
+            assert n == 0 or "on purpose" in name or (key, name) in named, (key, name, n)
+    assert checked > 20
+    for (k, kind, i), (alt, what) in light.BOX_CUTS_TO_DECIDE.items():
+        x0, y0, x1, y1 = light.PHOTO_FEATURES[k][kind][i]
+        assert alt[0] <= x0 and alt[1] <= y0 and alt[2] >= x1 and alt[3] >= y1 and what   # a bigger box
+
+
+def test_a_box_that_cuts_a_part_in_two_is_caught():
+    """The check behind lesson 46, on a made-up ear: pink skin running past the box's edge is counted."""
+    H, W = 200, 300
+    yy, xx = np.mgrid[0:H, 0:W]
+    a = np.where((abs(yy - 100) < 20) & (xx > 60) & (xx < 220), 16.0, 2.0)  # a pink strip, x 61-219
+    L = np.full((H, W), 60.0)
+    mask = np.ones((H, W), bool)
+    inner = np.full((H, W), 50.0)
+    cut_box, whole_box = (40, 40, 150, 160), (40, 40, 260, 160)
+    for box, carries_on in ((cut_box, True), (whole_box, False)):
+        skin, _ = light.ear_skin(a, L, light.box_mask(H, W, box) & mask, inner)
+        bigger = (box[0] - 40, box[1] - 40, box[2] + 40, box[3] + 40)
+        skin_big, _ = light.ear_skin(a, L, light.box_mask(H, W, bigger) & mask, inner)
+        past = skin_big & ~light.box_mask(H, W, box)
+        assert past.any() == carries_on
