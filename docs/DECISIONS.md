@@ -745,6 +745,24 @@ excuse and was withdrawn.)
    (1-107 points) touched nothing in 3D, visible under him. -> the final test is in 3D (1 mm voxels). Same cause
    both times: I tested a stand-in for the rule (samples, the grid) instead of the rule itself (the final points,
    in the room).
+42. **A flat map built from all the photos put together** (owner, 2026-12-08: "I don't like that you're building the
+   map from all the parts put together like that, since there are aformentioned holes and large imperfections. I'd
+   rather you just did it for each image at a time"). I unwrapped the combined model (the master plus the conformed
+   lower photos), so the map carried every hole, seam and stretched master edge into what should be a clean picture
+   of his fur, and the sections and their colours were measured on that patchwork. Cause: I reached for the
+   finished model as "his surface" when each photo is its own, cleaner measurement of him (my own plan, L1, already
+   said each photo's own surface is used for its own pixels). -> one flat map per photo, from its own pixels only
+   (its own rigid placement; nothing merged, conformed or filled from another photo). Re-checked where the same
+   cause could apply: the sections (were on the combined map; now each photo's sheet shows it in context beside its
+   own map); his white (already measured per photo); the light fit (L2, per photo, on its own pixels); the true
+   colour (L3: each photo's own, compared with the others where they see the same place, never merged).
+43. **A band around an approved line instead of measuring where the seam is** (caught 2026-12-08 by measuring,
+   before reporting). I marked his form (the neck seam) as +-12 px around the approved head line. Measured across
+   the line, the seam is darkest under his mouth 20-70 px ABOVE the line (12-17 L* deep), the band caught only its
+   edge, and along most of the fold line there is no darker seam at all (as deep as plain fur gives by chance).
+   Cause: I took the part boundary for the darkness. -> the seam is measured: the dark valley across each approved
+   line, its edges at half its depth, kept only where deeper than 95% of the valleys plain fur gives by chance
+   (measured each run). The approved lines are unchanged; they mark where his parts meet, not where he is darker.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
@@ -835,3 +853,8 @@ excuse and was withdrawn.)
   be pushed either way). Also found: the pink-nose filter (red minus blue > 15) had been dropping the warm-lit
   fur on his right side everywhere; it must be limited to the area around his nose.
 
+- **His flat maps, one per photo** (owner, 2026-12-08, lesson 42): "I'd rather you just did it for each image at
+  a time". Each real photo (the anchor and data/photos/by_angle) gets its own flat map from its own pixels only, on
+  the same grid (same centre, same directions) so the maps can be laid side by side and compared; nothing is merged.
+  The map built from the combined model, and its sections, are withdrawn. His top and underneath, as round maps,
+  are drawn from each photo's own points too.

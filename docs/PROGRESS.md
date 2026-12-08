@@ -1447,3 +1447,38 @@ check.py output (if applicable), and the next step.
 - Plan: `docs/LIGHT_PLAN.md`. Checked for it: all ten photos are sRGB, none is clipped (his brightest fur is below
   pure white in every photo).
 - Next: the owner reviews the plan (two decisions in it), then L1-L6.
+
+## 2026-12-08 — Session 7 (cont.): light step L0, FIRST PASS, NOT YET VERIFIED BY THE OWNER
+- Photos used: `data/photos/anchor_front.webp` (his elements, his white) and, each on its own, `by_angle` 17, 08,
+  03, 07, 09, 10, 04, 06, 05 (their own flat maps, their own white). 02 is held out of the model (no placement yet).
+  The expression edits are never used. Tool: `python tools/light.py l0` -> `data/scene/light/l0.json`,
+  `docs/images/light/l0_*.png`.
+- **His elements on the anchor** (pixels): fur 562,359; eyes 4,572; eye shine 569; eye rings and lashes 4,181;
+  nose 3,767; mouth 958; whiskers and wisps 27,503; edge 12,166; his form 20,238; flagged darker 540, brighter 644.
+  - Mouth: was only its darkest core (281 px). Now its core joined to the philtrum (nose to lips), its edge half way
+    between the core and the fur around it.
+  - His form (the neck seam): the +-12 px band around the approved head line is withdrawn (lesson 43). Measured: the
+    seam is darkest under his mouth, 20-70 px above the line, 12.7-16.7 L* deep (about 7.5 mm across at 54 px/cm);
+    up the flanks it is weak (4-5 L*) and patchy; along the fold line, nothing deeper than plain fur gives by chance
+    (95%: 4.1 L*).
+  - Flags: his left peet's two dark marks (exactly at landmarks peet_mark_his_left_1/2), the shaded hair tips
+    between his peets, a few bright pixels by his lashes. No ear insides from the front (warm off-white fur).
+- **Flat maps, one per photo** (owner's correction mid-step, lesson 42: the first map was built from the combined
+  model and carried its holes and seams; withdrawn). Each photo's own pixels on one shared grid (0.125 deg), with
+  its elements and how head-on it saw each cell. Share of all directions (of that, head-on): anchor 40.5% (55.9%),
+  17 22.6 (56.1), 08 28.0 (58.0), 03 30.9 (77.1), 07 29.7 (76.2), 09 35.6 (52.5), 10 31.9 (64.5), 04 24.5 (52.6),
+  06 25.6 (60.8), 05 21.9 (55.5). Round maps (equal-area, from the photo's own points): top from 09 and the anchor;
+  underneath from 10, 17 and the anchor. The first round maps (resampled from the world map) had a starburst at the
+  pole; drawing them from the points removed it. Each sheet's context photo shows only him (never the room).
+- **His white:** sRGB (220, 211, 203) `#dcd3cb`, L*a*b* (85.0, 1.9, 5.0): a warm off-white, from 20,686 pixels on top
+  of his head, between his ears and on his upper right cheek (lit from above toward his right, as measured before).
+  Its bluest tenth is (215, 208, 205). The same measurement in the other photos: (216-227, 201-220, 190-213), their
+  light and camera. The lavender-blue shows mostly in his shade, which faces the navy blanket: his colour or the
+  blanket's light is what L2-L3 decide (seen in several photos -> his colour).
+- Docs: DECISIONS (lessons 42, 43; the per-photo decision), LIGHT_PLAN (L0 rewritten; L1: surface directions over
+  about 1 cm, each photo's own surface; the combined filled shape withdrawn).
+- Tests: 92 passed (9 new, `tests/test_light.py`). check.py: does not exist.
+- Not done in L0 yet: the other photos' own element maps beyond colour flags (their eyes, nose, mouth, ear insides:
+  03 and 07 show his ear insides from the side).
+- **Next:** the owner reviews L0 (the seam on his flanks, ear insides from the side, the pink inside his nose's V,
+  his left peet's marks, his white). Then L1.

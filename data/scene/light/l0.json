@@ -1,0 +1,667 @@
+{
+ "about": "The light step: the Fullbright Bnuy (docs/LIGHT_PLAN.md, owner 2026-12-08).",
+ "status": "L0 first pass, for the owner's review",
+ "photo": "data/photos/anchor_front.webp",
+ "his_pixels": 637497,
+ "elements": {
+  "his fur": 562359,
+  "eye (not touched)": 4572,
+  "eye shine (not touched)": 569,
+  "eye ring and lashes (not touched)": 4181,
+  "nose (not touched)": 3767,
+  "mouth (not touched)": 958,
+  "whisker or wisp (weight 0, added last)": 27503,
+  "edge: part background (left out until the edge step)": 12166,
+  "his form: the neck seam and fold, where measured darker (kept, not light)": 20238,
+  "flagged: darker than the fur around it": 540,
+  "flagged: brighter than the fur around it": 644
+ },
+ "measured": {
+  "mouth": {
+   "core_px": 323,
+   "core_L": 15.9,
+   "edge": "half way between the core and the fur around it (L* 31 px median)",
+   "px_before_growing": 934
+  },
+  "form": {
+   "chance_valley_depth_L": {
+    "profiles": 2718,
+    "median": 0.04,
+    "p90": 2.73,
+    "p95": 4.14,
+    "p99": 8.25
+   },
+   "counts_when_deeper_than_L": 4.14,
+   "head_line": {
+    "length_px": 974,
+    "kept_share": 0.508,
+    "by_eighth": [
+     {
+      "around_px": [
+       203,
+       711
+      ],
+      "depth_L": 1.6,
+      "across_px": [
+       -32.0,
+       1.2
+      ],
+      "kept_share": 0.0
+     },
+     {
+      "around_px": [
+       288,
+       798
+      ],
+      "depth_L": 4.1,
+      "across_px": [
+       -27.5,
+       9.5
+      ],
+      "kept_share": 0.52
+     },
+     {
+      "around_px": [
+       376,
+       879
+      ],
+      "depth_L": 1.4,
+      "across_px": [
+       -78.8,
+       -51.8
+      ],
+      "kept_share": 0.42
+     },
+     {
+      "around_px": [
+       494,
+       896
+      ],
+      "depth_L": 16.7,
+      "across_px": [
+       -63.0,
+       -20.2
+      ],
+      "kept_share": 1.0
+     },
+     {
+      "around_px": [
+       616,
+       896
+      ],
+      "depth_L": 12.7,
+      "across_px": [
+       -67.5,
+       -27.8
+      ],
+      "kept_share": 1.0
+     },
+     {
+      "around_px": [
+       733,
+       878
+      ],
+      "depth_L": 4.2,
+      "across_px": [
+       -65.5,
+       -27.5
+      ],
+      "kept_share": 0.51
+     },
+     {
+      "around_px": [
+       821,
+       797
+      ],
+      "depth_L": 4.6,
+      "across_px": [
+       -61.5,
+       -19.0
+      ],
+      "kept_share": 0.62
+     },
+     {
+      "around_px": [
+       905,
+       711
+      ],
+      "depth_L": 1.0,
+      "across_px": [
+       -74.5,
+       -38.5
+      ],
+      "kept_share": 0.0
+     }
+    ]
+   },
+   "fold_line": {
+    "length_px": 898,
+    "kept_share": 0.098,
+    "by_eighth": [
+     {
+      "around_px": [
+       198,
+       906
+      ],
+      "depth_L": 1.4,
+      "across_px": [
+       0.5,
+       21.0
+      ],
+      "kept_share": 0.0
+     },
+     {
+      "around_px": [
+       289,
+       973
+      ],
+      "depth_L": 1.8,
+      "across_px": [
+       -29.0,
+       -7.0
+      ],
+      "kept_share": 0.11
+     },
+     {
+      "around_px": [
+       389,
+       1023
+      ],
+      "depth_L": 3.9,
+      "across_px": [
+       -16.0,
+       14.5
+      ],
+      "kept_share": 0.38
+     },
+     {
+      "around_px": [
+       498,
+       1043
+      ],
+      "depth_L": 2.0,
+      "across_px": [
+       0.5,
+       28.8
+      ],
+      "kept_share": 0.0
+     },
+     {
+      "around_px": [
+       610,
+       1048
+      ],
+      "depth_L": 2.1,
+      "across_px": [
+       -2.0,
+       29.5
+      ],
+      "kept_share": 0.0
+     },
+     {
+      "around_px": [
+       722,
+       1044
+      ],
+      "depth_L": 0.9,
+      "across_px": [
+       15.5,
+       33.5
+      ],
+      "kept_share": 0.0
+     },
+     {
+      "around_px": [
+       821,
+       997
+      ],
+      "depth_L": 1.1,
+      "across_px": [
+       10.0,
+       27.0
+      ],
+      "kept_share": 0.0
+     },
+     {
+      "around_px": [
+       910,
+       929
+      ],
+      "depth_L": 0.9,
+      "across_px": [
+       32.5,
+       37.8
+      ],
+      "kept_share": 0.29
+     }
+    ]
+   }
+  }
+ },
+ "elements_by_part": {
+  "head": {
+   "his fur": 284087,
+   "eye (not touched)": 4572,
+   "eye shine (not touched)": 569,
+   "eye ring and lashes (not touched)": 4181,
+   "nose (not touched)": 3767,
+   "mouth (not touched)": 958,
+   "whisker or wisp (weight 0, added last)": 20056,
+   "edge: part background (left out until the edge step)": 3174,
+   "his form: the neck seam and fold, where measured darker (kept, not light)": 17028,
+   "flagged: darker than the fur around it": 121,
+   "flagged: brighter than the fur around it": 155
+  },
+  "intermediate bnuy": {
+   "his fur": 130566,
+   "whisker or wisp (weight 0, added last)": 7306,
+   "edge: part background (left out until the edge step)": 1726,
+   "his form: the neck seam and fold, where measured darker (kept, not light)": 2085,
+   "flagged: darker than the fur around it": 6,
+   "flagged: brighter than the fur around it": 141
+  },
+  "undercarriage": {
+   "his fur": 96606,
+   "whisker or wisp (weight 0, added last)": 141,
+   "edge: part background (left out until the edge step)": 2276,
+   "his form: the neck seam and fold, where measured darker (kept, not light)": 1125,
+   "flagged: darker than the fur around it": 57,
+   "flagged: brighter than the fur around it": 220
+  },
+  "ears": {
+   "his fur": 13324,
+   "edge: part background (left out until the edge step)": 2100,
+   "flagged: brighter than the fur around it": 2
+  },
+  "cream peet (his right)": {
+   "his fur": 17673,
+   "edge: part background (left out until the edge step)": 1064,
+   "flagged: darker than the fur around it": 69,
+   "flagged: brighter than the fur around it": 20
+  },
+  "underfluff tuft": {
+   "his fur": 4367,
+   "edge: part background (left out until the edge step)": 583,
+   "flagged: darker than the fur around it": 157,
+   "flagged: brighter than the fur around it": 82
+  },
+  "grey peet (his left)": {
+   "his fur": 15736,
+   "edge: part background (left out until the edge step)": 1027,
+   "flagged: darker than the fur around it": 130,
+   "flagged: brighter than the fur around it": 24
+  }
+ },
+ "flat_maps": {
+  "cell_deg": 0.125,
+  "rows": "straight up (row 0) to straight down",
+  "columns": "from behind him (-180), his right (-90), his front (0), his left (+90), to behind (+180)",
+  "centre_cm": [
+   0.502,
+   8.325,
+   -3.389
+  ],
+  "photos": {
+   "anchor": {
+    "photo": "data/photos/anchor_front.webp",
+    "his_pixels": 637497,
+    "share_of_all_directions_percent": 40.5,
+    "of_that_seen_head_on_percent": 55.9,
+    "his_pixels_shown": 576805,
+    "pole_caps_seen": {
+     "top": 0.252,
+     "underneath": 0.262
+    },
+    "elements": {
+     "his fur": 1200467,
+     "eye (not touched)": 11557,
+     "eye shine (not touched)": 1740,
+     "eye ring and lashes (not touched)": 13907,
+     "nose (not touched)": 1810,
+     "mouth (not touched)": 1138,
+     "whisker or wisp (weight 0, added last)": 59547,
+     "edge: part background (left out until the edge step)": 17497,
+     "his form: the neck seam and fold, where measured darker (kept, not light)": 37578,
+     "flagged: darker than the fur around it": 2279,
+     "flagged: brighter than the fur around it": 2503
+    },
+    "cells_a_pixel_landed_in": 1237773,
+    "cracks_filled": 112250
+   },
+   "17": {
+    "photo": "data/photos/by_angle/11_front_low/17_from_below_da_boss.webp",
+    "his_pixels": 1038336,
+    "share_of_all_directions_percent": 22.64,
+    "of_that_seen_head_on_percent": 56.1,
+    "his_pixels_shown": 543978,
+    "pole_caps_seen": {
+     "top": 0.021,
+     "underneath": 0.322
+    },
+    "elements": {
+     "his fur": 743930,
+     "flagged: darker than the fur around it": 3444,
+     "flagged: brighter than the fur around it": 1652,
+     "flagged: colour unlike his fur": 3
+    },
+    "cells_a_pixel_landed_in": 729117,
+    "cracks_filled": 19912
+   },
+   "08": {
+    "photo": "data/photos/by_angle/08_front_3q_his_left/08_front_3q_left.webp",
+    "his_pixels": 545592,
+    "share_of_all_directions_percent": 27.95,
+    "of_that_seen_head_on_percent": 58.0,
+    "his_pixels_shown": 428398,
+    "pole_caps_seen": {
+     "top": 0.103,
+     "underneath": 0.097
+    },
+    "elements": {
+     "his fur": 867440,
+     "flagged: darker than the fur around it": 4576,
+     "flagged: brighter than the fur around it": 799
+    },
+    "cells_a_pixel_landed_in": 808311,
+    "cracks_filled": 64504
+   },
+   "03": {
+    "photo": "data/photos/by_angle/03_side_his_right/03_right_profile.webp",
+    "his_pixels": 604965,
+    "share_of_all_directions_percent": 30.9,
+    "of_that_seen_head_on_percent": 77.1,
+    "his_pixels_shown": 542901,
+    "pole_caps_seen": {
+     "top": 0.198,
+     "underneath": 0.066
+    },
+    "elements": {
+     "his fur": 958984,
+     "flagged: darker than the fur around it": 1672,
+     "flagged: brighter than the fur around it": 1417
+    },
+    "cells_a_pixel_landed_in": 922337,
+    "cracks_filled": 39736
+   },
+   "07": {
+    "photo": "data/photos/by_angle/07_side_his_left/07_left_profile.webp",
+    "his_pixels": 559992,
+    "share_of_all_directions_percent": 29.65,
+    "of_that_seen_head_on_percent": 76.2,
+    "his_pixels_shown": 497161,
+    "pole_caps_seen": {
+     "top": 0.164,
+     "underneath": 0.074
+    },
+    "elements": {
+     "his fur": 914936,
+     "flagged: darker than the fur around it": 1820,
+     "flagged: brighter than the fur around it": 594
+    },
+    "cells_a_pixel_landed_in": 869477,
+    "cracks_filled": 47873
+   },
+   "09": {
+    "photo": "data/photos/by_angle/09_top/09_top_down.webp",
+    "his_pixels": 681644,
+    "share_of_all_directions_percent": 35.62,
+    "of_that_seen_head_on_percent": 52.5,
+    "his_pixels_shown": 528042,
+    "pole_caps_seen": {
+     "top": 0.959,
+     "underneath": 0.0
+    },
+    "elements": {
+     "his fur": 1537136,
+     "flagged: darker than the fur around it": 8391,
+     "flagged: brighter than the fur around it": 212
+    },
+    "cells_a_pixel_landed_in": 1358835,
+    "cracks_filled": 186904
+   },
+   "10": {
+    "photo": "data/photos/by_angle/10_underneath/10_bottom_up.webp",
+    "his_pixels": 669485,
+    "share_of_all_directions_percent": 31.86,
+    "of_that_seen_head_on_percent": 64.5,
+    "his_pixels_shown": 505714,
+    "pole_caps_seen": {
+     "top": 0.0,
+     "underneath": 0.893
+    },
+    "elements": {
+     "his fur": 1398334,
+     "flagged: darker than the fur around it": 5493,
+     "flagged: brighter than the fur around it": 120
+    },
+    "cells_a_pixel_landed_in": 1234238,
+    "cracks_filled": 169709
+   },
+   "04": {
+    "photo": "data/photos/by_angle/04_back_3q_his_right/04_back_3q_right.webp",
+    "his_pixels": 603388,
+    "share_of_all_directions_percent": 24.51,
+    "of_that_seen_head_on_percent": 52.6,
+    "his_pixels_shown": 411659,
+    "pole_caps_seen": {
+     "top": 0.066,
+     "underneath": 0.06
+    },
+    "elements": {
+     "his fur": 776113,
+     "flagged: darker than the fur around it": 1824,
+     "flagged: brighter than the fur around it": 1562
+    },
+    "cells_a_pixel_landed_in": 721119,
+    "cracks_filled": 58380
+   },
+   "06": {
+    "photo": "data/photos/by_angle/06_back_3q_his_left/06_back_3q_left.webp",
+    "his_pixels": 575475,
+    "share_of_all_directions_percent": 25.59,
+    "of_that_seen_head_on_percent": 60.8,
+    "his_pixels_shown": 419245,
+    "pole_caps_seen": {
+     "top": 0.135,
+     "underneath": 0.035
+    },
+    "elements": {
+     "his fur": 819751,
+     "flagged: darker than the fur around it": 2532,
+     "flagged: brighter than the fur around it": 1253
+    },
+    "cells_a_pixel_landed_in": 765430,
+    "cracks_filled": 58106
+   },
+   "05": {
+    "photo": "data/photos/by_angle/05_back/05_back.webp",
+    "his_pixels": 615609,
+    "share_of_all_directions_percent": 21.89,
+    "of_that_seen_head_on_percent": 55.5,
+    "his_pixels_shown": 396960,
+    "pole_caps_seen": {
+     "top": 0.152,
+     "underneath": 0.015
+    },
+    "elements": {
+     "his fur": 704930,
+     "flagged: darker than the fur around it": 700,
+     "flagged: brighter than the fur around it": 50
+    },
+    "cells_a_pixel_landed_in": 649856,
+    "cracks_filled": 55824
+   }
+  }
+ },
+ "his_white": {
+  "rule": "his most directly lit normal fur in the anchor: the brightest 5% of his fur by its lightness over 0.5 cm, then the mean in linear light between the 10% and 90% by lightness",
+  "his_white": {
+   "srgb": [
+    220,
+    211,
+    203
+   ],
+   "hex": "#dcd3cb",
+   "lab": [
+    85.0,
+    1.9,
+    5.0
+   ],
+   "linear": [
+    0.7175,
+    0.6501,
+    0.598
+   ],
+   "pixels": 20686,
+   "layers_as_photographed": {
+    "bluer / more lavender (10% by b*)": [
+     215,
+     208,
+     205
+    ],
+    "middle": [
+     221,
+     211,
+     202
+    ],
+    "warmer (90% by b*)": [
+     223,
+     213,
+     202
+    ]
+   },
+   "where": {
+    "head": 18354,
+    "ears": 2332
+   }
+  },
+  "same_measurement_in_the_other_photos": {
+   "17": {
+    "photo": "data/photos/by_angle/11_front_low/17_from_below_da_boss.webp",
+    "srgb": [
+     216,
+     201,
+     190
+    ],
+    "lab": [
+     81.9,
+     3.2,
+     7.6
+    ],
+    "pixels": 40406
+   },
+   "08": {
+    "photo": "data/photos/by_angle/08_front_3q_his_left/08_front_3q_left.webp",
+    "srgb": [
+     223,
+     213,
+     206
+    ],
+    "lab": [
+     85.9,
+     2.0,
+     4.9
+    ],
+    "pixels": 21269
+   },
+   "03": {
+    "photo": "data/photos/by_angle/03_side_his_right/03_right_profile.webp",
+    "srgb": [
+     226,
+     215,
+     208
+    ],
+    "lab": [
+     86.7,
+     2.5,
+     4.5
+    ],
+    "pixels": 24080
+   },
+   "07": {
+    "photo": "data/photos/by_angle/07_side_his_left/07_left_profile.webp",
+    "srgb": [
+     216,
+     203,
+     195
+    ],
+    "lab": [
+     82.5,
+     3.1,
+     5.6
+    ],
+    "pixels": 21883
+   },
+   "09": {
+    "photo": "data/photos/by_angle/09_top/09_top_down.webp",
+    "srgb": [
+     227,
+     220,
+     213
+    ],
+    "lab": [
+     88.2,
+     1.4,
+     4.1
+    ],
+    "pixels": 26694
+   },
+   "10": {
+    "photo": "data/photos/by_angle/10_underneath/10_bottom_up.webp",
+    "srgb": [
+     226,
+     216,
+     208
+    ],
+    "lab": [
+     86.8,
+     2.1,
+     5.2
+    ],
+    "pixels": 26220
+   },
+   "04": {
+    "photo": "data/photos/by_angle/04_back_3q_his_right/04_back_3q_right.webp",
+    "srgb": [
+     220,
+     207,
+     197
+    ],
+    "lab": [
+     83.8,
+     2.7,
+     6.7
+    ],
+    "pixels": 23604
+   },
+   "06": {
+    "photo": "data/photos/by_angle/06_back_3q_his_left/06_back_3q_left.webp",
+    "srgb": [
+     224,
+     212,
+     204
+    ],
+    "lab": [
+     85.6,
+     2.7,
+     5.3
+    ],
+    "pixels": 22607
+   },
+   "05": {
+    "photo": "data/photos/by_angle/05_back/05_back.webp",
+    "srgb": [
+     221,
+     206,
+     196
+    ],
+    "lab": [
+     83.7,
+     3.3,
+     6.7
+    ],
+    "pixels": 23892
+   }
+  }
+ }
+}

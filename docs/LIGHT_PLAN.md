@@ -137,35 +137,47 @@ bounce, so they are not used to fit the light, but they get their true colour li
 
 ## Steps
 
-### L0. His flat texture map, cut into sections, for the owner (before any light is fitted)
+### L0. His flat maps, one per photo, and his elements, for the owner (before any light is fitted)
 Owner: "decompress his model from being 3D, into being a flat texture map"; "cutting him up into sections, and
-manually examining each section both locally and in context with the rest of his little round body".
-- **His flat texture map:** his whole surface unwrapped like a map of the world.
-  - Around him goes across: his face in the middle, his back split at the left and right edges.
-  - Up and down goes up and down: his top along the top edge, his underside along the bottom edge.
-  - As on a world map, the top and bottom edges are stretched, so his top and underneath are also shown as round
-    maps, unstretched.
-  - This map is also his albedo (true colour) texture: the base-colour map any engine takes.
-- **Sections:** his approved parts on the anchor, plus the other photos' parts of him by direction:
-  - from the anchor's approved parts: head (forehead and crown, around each eye, each cheek, muzzle), ears,
-    intermediate bnuy (with the neck seam), undercarriage, peets, underfluff tuft;
-  - from the other photos, by direction: his sides, back, rump, top, belly.
-- **Each section, examined twice:**
-  - close up, at full size;
-  - in context, with where it sits on his round body.
-  - Each element in it is marked: fur, not touched, part of his form, shine, or background.
+manually examining each section both locally and in context with the rest of his little round body". Then, seeing a
+map built from the combined model (2026-12-08): "I'd rather you just did it for each image at a time" (DECISIONS,
+lesson 42).
+- **One flat map per photo:** each real photo's own pixels, unwrapped like a map of the world, nothing merged.
+  - All on the same grid (0.125 deg cells from his box centre), so the maps can be laid side by side.
+  - Around him goes across: his face in the middle, his back split at the left and right edges. Up and down goes
+    up and down: his top along the top edge, his underside along the bottom edge.
+  - Each photo's own rigid placement (the anchor's approved one; the others fitted to his box plus their stage A
+    move). Not conformed, not filled from another photo: a cell this photo doesn't see stays empty (grey checks).
+  - Per cell: the photo pixel it shows (the outermost point that way), its element, and how head-on the photo saw
+    it (edge-on cells are stretched and are shown red).
+  - His top and underneath as round maps (equal-area, unstretched), drawn from the photo's own points, for each
+    photo that sees at least a quarter of that cap.
+  - After L3 each photo's map holds that photo's true colour (albedo); they are compared where they overlap. How
+    one texture for an engine is made from them is decided with the owner later.
+- **His elements on the anchor:** fur, not touched (eyes, eye shine, eye rings and lashes, nose, mouth, ear
+  insides), his form, whiskers and wisps, edge, and flags (darker, brighter or more colourful than the fur around).
+  - His mouth: its dark core joined to the philtrum; its edge half way between that core and the fur around it.
+  - His form (the neck seam): measured, not assumed (lesson 43): the dark valley across each approved line, its
+    edges at half its depth, kept where deeper than 95% of the valleys plain fur gives by chance.
+  - The other photos: by colour only for now (flags); their eyes, nose, mouth and ear insides are marked later.
+- **Sections:** each photo's sheet shows the photo (in context) beside its own map (close up, at full size). The
+  anchor's sections are its approved parts.
 - **Pixel grid views:** his eyes and eye rings, nose and mouth, one square per pixel (precision protocol §5).
 - **His white:** the measured colour, its swatch, and the fur it was taken from.
-  - "Most directly lit" is judged here with the earlier measurement of the anchor's light, then measured again in
-    L2 with the fitted light.
+  - "Most directly lit" read the owner's way: the parts that look the most directly lit, i.e. his brightest fur
+    over about 0.5 cm (single hairs averaged out), the brightest 5%; then the mean in linear light between the
+    10% and 90% by lightness. Measured again in L2 with the fitted light.
+  - The same measurement in every other photo, to show how each photo's light and camera shift it.
 - **Then stop:** wait for the owner's OK before L1.
 
 ### L1. His shape, for light only
-- **Surface directions:** from the model's surface, smoothed over about 5 mm (fur is noisy; light varies
-  smoothly).
-- **The shape for shading:** the current model with its holes filled smoothly. This filled shape is used only to
-  work out shading, never as his shape. It is marked *inferred*.
+- **Surface directions:** from each photo's own surface, smoothed over about 1 cm (fur is noisy; light varies
+  smoothly). That is wider than his creases (the seam under his mouth is about 7.5 mm across), so their darkness
+  stays his and is never read as light.
 - **Each photo's own surface:** used for its own pixels (where they sit after its placement and stage A move).
+  Not the combined model with its holes filled (withdrawn 2026-12-08 with lesson 42: it carries the combined
+  model's holes and seams). Where a photo saw him edge-on (stretched cells), its surface directions are least sure,
+  so those pixels count less in the fit.
 
 ### L2. Each photo's light, fitted on his white fur only
 - **Pixels used:** his white fur only. Left out:
