@@ -1,6 +1,6 @@
-# Light plan: the Fullbright Bnuy (FOR OWNER REVIEW, not started)
+# Light plan: the Fullbright Bnuy (approved 2026-12-08; L0 in progress)
 
-Written 2026-12-08. Nothing here is built yet. The owner reviews this plan before work begins.
+Written 2026-12-08, revised with the owner's answers the same day. Owner: "After that, begin."
 
 ## The goal, in the owner's words
 - "each pixel of him is his true fur color, light independent, and yet when the lighting conditions of the photo
@@ -26,8 +26,13 @@ How bright a bit of his fur looks in a photo depends on:
 1. **How squarely it faces the main light.** The light is far away compared with his size, so its distance hardly
    changes across him. The anchor's main light was measured earlier (DECISIONS, "The light in the anchor photo"):
    one soft light from above, about 33 deg from straight up toward his right, explaining 94%.
-2. **Whether something shades it from that light:** his chin over his chest, his body over his peets, the crease
-   where his peets meet his body.
+2. **His body's own shading is NOT light** (owner, 2026-12-08: "don't mistake parts of his body that cast a shadow
+   as being a shadow caused by the light, as those genuinely are baked into how he is"):
+   - the darker greyish seam rising from his mouth through his cheeks, where his neck rotates (the approved head
+     line's crease);
+   - creases and folds, and the shade his own parts cast on him.
+   These are part of him and stay in his true colour. The light model has no self-shadowing: it takes out only the
+   broad light (items 1, 3 and 4).
 3. **The soft fill from the room:** light from the ceiling and walls, from above; light bounced off the floor, from
    below. In the anchor this is the navy blanket's blue. Fill is coloured, so everything is done per colour
    channel.
@@ -38,8 +43,6 @@ Each photo's light is a handful of numbers (about 13), far too few to copy the p
 - the main light's direction, colour and softness;
 - the fill colour from above;
 - the fill colour from below.
-
-The shading in item 2 is not a number. It is computed from his 3D shape.
 
 All the light maths is done in linear light. The photos are sRGB (checked: every photo carries an sRGB profile),
 and they are converted back to sRGB only for drawing. No photo is clipped: his brightest fur is below pure white
@@ -83,18 +86,27 @@ in all ten (checked), so the light can be read everywhere.
 
 **How each part is handled:**
 
+Owner, 2026-12-08: "for his little eye rings, nose, mouth, and ear insides, just don't touch those, as those
+wouldn't change nearly as much as his white fur, due to them being so dark. Change the fur around his eyes and
+mouth, but not his eye rings or the inside of his mouth"; his peets: "that is still fur"; eye shine: "as that isn't
+a physical thing, treat anything like that as something not to change".
+
+"Not touched" means kept exactly as in the photo: no light taken out, never whitened, never treated as fur.
+
 | Not his normal fur | How it is found (anchor) | What happens to it |
 |---|---|---|
-| Eye shine (catchlights) | measured catchlight landmarks + the eye ovals | kept exactly as it is: it is a reflection of the room, not colour, and is never tinted or relit |
-| His eyes, the eye surface, lashes | fitted eye ovals, grown by a margin | own colour; light divided out (matte) or kept (shine) |
-| His dark eye rings | the precision-protocol rule: every pixel darker than 130 joined to the eye's dark core, plus a margin | own colour, light divided out; never lightened toward fur |
-| Nose, nostrils, wet shine on the nose | nose and nostril landmarks, plus pink and very bright spots near them | own colour; shine kept as it is |
-| Mouth, lips, the dark line of his mouth, philtrum | lip and mouth corner and philtrum landmarks | own colour, light divided out |
-| Ear insides (pink skin, thin fur) | the ear parts, plus pink near the ears | own colour |
-| Peet pads, toes, the peet marks | the peet parts and peet-mark landmarks | own colour |
+| Eye shine (catchlights), and any reflection or glint | measured catchlight landmarks + the eye ovals; elsewhere, spots far brighter than the light there can make his fur | not touched |
+| His eyes, the eye surface, lashes | fitted eye ovals, grown by a margin | not touched |
+| His dark eye rings | the precision-protocol rule: every pixel darker than 130 joined to the eye's dark core, plus a margin | not touched (the fur around them IS fur) |
+| Nose, nostrils | nose and nostril landmarks, plus pink near them | not touched |
+| Mouth: its inside, the dark line of his lips, philtrum | lip and mouth corner and philtrum landmarks | not touched (the fur around it IS fur) |
+| Ear insides (pink skin, thin fur) | the ear parts, plus pink near the ears | not touched |
 | Whiskers, eyebrow whiskers, wisps | the traced whiskers and wisps | left out entirely: weight 0, added last, never painted over |
 | Background showing at his edge | the outer 4 px of his outline | left out (the pale rim, fixed in the edge step) |
-| Any other white spot that is shine, not fur | much brighter than the light there can make his fur | kept as it is, never tinted |
+| His body's own shading: the neck seam, creases, folds | the approved head line and fold line, then case by case | part of him: kept in his true colour, never taken out as light |
+
+**His peets are fur,** treated like his coat. They sit mostly under him, in his own shade and near the floor's
+bounce, so they are not used to fit the light, but they get their true colour like the rest of his coat.
 
 **Colour tests, on top of the named parts:**
 - **Way too dark:** darker than the light reaching that spot can explain for his fur.
@@ -115,6 +127,9 @@ in all ten (checked), so the light can be read everywhere.
 - **Blur or compression smudges at feature edges:** the margins around named parts cover them.
 - **Ears and peets sticking out:** their fur gets its true colour, but it is not used to fit the light. Their
   shape is less certain.
+- **Case by case** (owner: "this entire thing needs to operate on an entirely case by case basis"): every rule
+  above is a first sort. Each section of him is then examined (L0) and anything unusual is decided on its own and
+  shown to the owner.
 - **The other photos have no landmarks:** their non-fur pixels are found by colour and by what sticks out of his
   outline. Their fur maps are shown too.
 - **Never used for any of this:** the expression edits (only real photos measure him).
@@ -122,12 +137,27 @@ in all ten (checked), so the light can be read everywhere.
 
 ## Steps
 
-### L0. The fur map, for the owner (before any light is fitted)
-- **Every photo:** each pixel is marked as normal fur, or not normal fur with its reason, in colours on top of the
-  photo.
-- **Anchor crops at full size:** his eyes and eye rings, nose and mouth, ears, peets and edges.
-- **Pixel grid views:** his eyes, eye rings and nose, one square per pixel (precision protocol §5).
+### L0. His flat texture map, cut into sections, for the owner (before any light is fitted)
+Owner: "decompress his model from being 3D, into being a flat texture map"; "cutting him up into sections, and
+manually examining each section both locally and in context with the rest of his little round body".
+- **His flat texture map:** his whole surface unwrapped like a map of the world.
+  - Around him goes across: his face in the middle, his back split at the left and right edges.
+  - Up and down goes up and down: his top along the top edge, his underside along the bottom edge.
+  - As on a world map, the top and bottom edges are stretched, so his top and underneath are also shown as round
+    maps, unstretched.
+  - This map is also his albedo (true colour) texture: the base-colour map any engine takes.
+- **Sections:** his approved parts on the anchor, plus the other photos' parts of him by direction:
+  - from the anchor's approved parts: head (forehead and crown, around each eye, each cheek, muzzle), ears,
+    intermediate bnuy (with the neck seam), undercarriage, peets, underfluff tuft;
+  - from the other photos, by direction: his sides, back, rump, top, belly.
+- **Each section, examined twice:**
+  - close up, at full size;
+  - in context, with where it sits on his round body.
+  - Each element in it is marked: fur, not touched, part of his form, shine, or background.
+- **Pixel grid views:** his eyes and eye rings, nose and mouth, one square per pixel (precision protocol §5).
 - **His white:** the measured colour, its swatch, and the fur it was taken from.
+  - "Most directly lit" is judged here with the earlier measurement of the anchor's light, then measured again in
+    L2 with the fitted light.
 - **Then stop:** wait for the owner's OK before L1.
 
 ### L1. His shape, for light only
@@ -139,7 +169,8 @@ in all ten (checked), so the light can be read everywhere.
 
 ### L2. Each photo's light, fitted on his white fur only
 - **Pixels used:** his white fur only. Left out:
-  - his marks, eyes, nose, ear insides and peets (dark or colourful; the same identity test stage B uses);
+  - everything not touched (eye rings, eyes, eye shine, nose, mouth, ear insides) and his body's own shading;
+  - his peets (fur, but in his shade and near the floor's bounce);
   - anything sticking out of his outline;
   - the outer 4 px (part background);
   - anything seen more than 80 deg edge-on.
@@ -196,11 +227,22 @@ in all ten (checked), so the light can be read everywhere.
    bright belly should be gone.
 6. **Same spot, two photos:** colour difference across every seam, raw against true colour.
 7. **Identity (precision protocol):**
-   - His marks, eyes, nose, ear insides and peets under the anchor's light are pixel-identical (part of check 3).
+   - The parts not touched (eye rings, eyes, eye shine, nose, mouth, ear insides) are exactly the photo in the
+     albedo too, and so pixel-identical under the anchor's light (part of check 3).
    - Pixel-grid views of his eyes and marks, in true colour and under the anchor's light, are shown to the owner.
    - Eye shine and other shine spots are unchanged in the true colour too, never tinted.
 8. **His layers survive:** the variety of his fur's colour (its greys and lavender) is measured before and after
    taking the light out. A one-colour coat is a failure.
+
+### L5b. Albedo tests (owner: "I think doing an albedo test could also help a lot")
+- **Albedo = his true colour.** The model is drawn three ways:
+  - albedo only (the Fullbright Bnuy);
+  - albedo under one plain, even white light from all around;
+  - albedo under the anchor's light.
+- **The even-light test:** under an even light he should look evenly coloured all over. Any bright spot or shadow
+  that is still there was left in the albedo by mistake. Exceptions: his own form (the neck seam, creases) and his
+  real colour layers.
+- **Agreement:** where two photos see the same spot, their albedos should agree (L5 check 6).
 
 ### L6. Pictures (rule 6: full size, crops of ears, peets, sides, eyes)
 - **Each photo:** the photo | its light alone (grey) | its true colour.
@@ -226,8 +268,18 @@ in all ten (checked), so the light can be read everywhere.
 - **The shape has holes** (1.76% of his surface): shading near them comes from the smoothly filled shape (inferred).
 - **This does not fix** the holes, the pale rim or the stretched sides. Those come next, on the consistent texture.
 
+## Brought back later: his finer details
+Deferred on purpose (owner, 2026-12-08: "write in those three exceptions ... so we can bring them back later once
+we move on to his finer details"):
+1. **The sheen and glow of his fur:** fur catches the light and lets some through. The light model treats his coat
+   as matte, so a little of that stays in his true colour for now.
+2. **The shine in his eyes:** kept exactly as in the photo now. A real eye reflects the room, so its shine should
+   move with the light and the view. It comes back with his eyes.
+3. **The master's pale rim:** its outermost pixels are part fur, part white background. They are left out of all
+   light work until the edge step separates the two.
+
 ## Owner decisions
 1. **How white is "true white":** decided (owner, 2026-12-08): measured from his most directly lit normal fur,
    off-white with his greys and lavender. See "His true white".
-2. **Still open: broad leftovers that only the master sees:** proposal: shown to the owner one by one, defaulting to the light,
-   so the texture stays clean.
+2. **Broad leftovers that only the master sees:** agreed (owner, 2026-12-08): shown to the owner one by one,
+   defaulting to the light, so the texture stays clean.

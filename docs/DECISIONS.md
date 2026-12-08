@@ -790,7 +790,39 @@ excuse and was withdrawn.)
   - way too dark (for the light that reaches there), pink, or otherwise unlike his fur: not normal fur. But warm
     light on his right side makes fur look pinkish (the old pink-nose filter dropped it): the pink test applies
     only near his nose, mouth and ears; shadowed fur is still fur;
-  - the fur map (every pixel: normal fur or not, and why) is shown to the owner before any light is fitted. I took the anchor's light as the target
+  - the fur map (every pixel: normal fur or not, and why) is shown to the owner before any light is fitted.
+  **Owner, 2026-12-08 (answers and more):** "not for his peets, since that is still fur, just one mostly always
+  under his body. I just want to make sure you don't treat his little dark eye rings or mouth as being a fur part
+  and making it white. As for his eye shine, as that isn't a physical thing, treat anything like that as something
+  not to change. I would honestly say that for his little eye rings, nose, mouth, and ear insides, just don't touch
+  those, as those wouldn't change nearly as much as his white fur, due to them being so dark. Change the fur around
+  his eyes and mouth, but not his eye rings or the inside of his mouth, obviously. As for the "fur map", what I'd
+  say is that maybe it would be best to somehow decompress his model from being 3D, into being a flat texture map
+  ... don't mistake parts of his body that cast a shadow as being a shadow caused by the light, as those genuinely
+  are baked into how he is. For example, look at his anchor photo, and look at the area extending up from around
+  where his mouth is, that separates his little head from his undercarriage. Do you see that little darker greyish
+  seam? that's where his neck rotates. That isn't something to change, since it is a part of his body. Basically,
+  this entire thing needs to operate on an entirely case by case basis. I would recommend cutting him up into
+  sections, and manually examining each section both locally and in context with the rest of his little round body
+  ... I think doing an albedo test could also help a lot ... In my opinion, the light should be done first, so he
+  has a consistently lit little body. Right now it is hard to line up, at all". So:
+  - his peets are fur (treated like his coat);
+  - his eye rings, nose, mouth (its inside and lips' dark line) and ear insides are NOT TOUCHED: kept exactly as
+    in the photo, never whitened, never treated as fur; the fur around his eyes and mouth IS treated as fur;
+  - eye shine and anything like it (reflections, glints: not physical) is never changed;
+  - darkness that is part of his body's form is kept, not taken out as light: the neck seam (the approved head
+    line's crease, "where his neck rotates"), creases, folds, the shade his own parts cast on him. The light
+    takes out only the broad light: which way his surface faces it, the room's fill, the camera;
+  - case by case: he is cut into sections, each examined close up and in context, and each element decided (fur,
+    not touched, part of his form, shine, background) and shown to the owner;
+  - the fur map is a flat texture map of his whole surface (his model unwrapped), which is also his albedo
+    texture; albedo tests check it;
+  - lighting comes before the holes, the rim and the stretched sides.
+  **Deferred to his finer details (owner, 2026-12-08: "write in those three exceptions ... so we can bring them
+  back later"):** (1) the sheen and glow of his fur, not modelled by the light; (2) the shine in his eyes, kept as
+  it is now (a real eye shows the room's reflection, which moves with the light and the view); (3) the master's
+  pale rim, its outermost pixels part fur and part white background, left out until the edge step. Listed in
+  docs/LIGHT_PLAN.md, "Brought back later". I took the anchor's light as the target
   and so left the master as it is, mixing up "looks right under the anchor's light" with "has no light in it".
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
   blanket under him ("some of the blueness from underneath is from that"); "are you sure it needs two
