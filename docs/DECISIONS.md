@@ -750,7 +750,25 @@ excuse and was withdrawn.)
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
   white all over, so each photo's brightness is mostly its light; measure how each photo's light falls on him by
   surface direction (his marks, eyes, nose, ear insides and peets left out of the measuring), take it out, and put
-  the anchor's light back on; then blend what is left at seams. The master itself is never relit.
+  the anchor's light back on; then blend what is left at seams.
+  **Owner's refinement (2026-12-08): the "Fullbright Bnuy".** "we can figure out what each pixel's 'true color'
+  actually is, light-independent ... The end goal is getting a 'Fullbright Bnuy', where each pixel of him is his true
+  fur color, light independent, and yet when the lighting conditions of the photo are recreated, it looks the same
+  as it does in the normal anchor. That way he is dynamically lit, and there aren't bright spots/shadows baked into
+  his fur texture." And: "the only issue is that his master is also affected by where the light is." So:
+  - the model stores his true colour, with no light in it, everywhere, the master included;
+  - the master's true colour = its PNG with the anchor's light taken out; the master check becomes: true colour lit
+    by the anchor's light = the PNG, pixel for pixel; each other photo's true colour = that photo with its own
+    light taken out;
+  - how much light reaches each bit of him: mostly how squarely it faces the light (the light is far away compared
+    with his size, so its distance hardly changes across him), whether something shades it (chin over chest), and
+    the soft fill from the room, per colour channel (the navy blanket's blue);
+  - checks: his white fur should come out nearly the same true colour everywhere, and two photos seeing the same
+    spot should agree on it; what is left over is where the light model is wrong, measured, not judged by eye;
+  - his eyes keep their catchlights (reflections, not colour); marks, nose, ear insides and peets are left out of
+    working out the light but get their true colour too.
+  Withdrawn (my mistake, 2026-12-08): "The master itself is never relit." I took the anchor's light as the target
+  and so left the master as it is, mixing up "looks right under the anchor's light" with "has no light in it".
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
   blanket under him ("some of the blueness from underneath is from that"); "are you sure it needs two
   lights? The light might just be at a very shallow angle on his right". Checked with no shape assumed: along
