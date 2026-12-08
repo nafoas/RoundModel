@@ -1502,3 +1502,40 @@ check.py output (if applicable), and the next step.
 - Tests: 93 passed (10 in tests/test_light.py). check.py: does not exist.
 - **Next:** the owner looks at the peets; then the other photos' element maps (eyes, nose, ear insides from the
   side, peet marks), then L1.
+
+## 2026-12-08 — Session 7 (cont.): L0, the other photos' own element maps, FIRST PASS, NOT YET VERIFIED BY THE OWNER
+- Owner: "Everything seems fine with how you classified it. Proceed." (the anchor's seven peet marks and its pink
+  nose fur stand as shown; recorded in DECISIONS).
+- Photos used, each on its own: `by_angle` 17, 08, 03, 07, 09, 10, 04, 06, 05 (02 still has no placement). The
+  expression edits are never used. Tool: `python tools/light.py l0`.
+- **Case by case:** for each photo, search boxes (and for a mouth, a philtrum bottom and lip corners) chosen by
+  looking at full-resolution crops (`PHOTO_FEATURES`); inside them the anchor's measured rules, now shared functions
+  (the anchor's element map is bit-for-bit unchanged: 0 px differ, all measurements equal).
+- **What each photo shows** (pixels, with soft edges): `docs/images/light/l0_features_<photo>.png` (outlines at full
+  resolution, only him).
+  - Eyes (17 both, 08, 03, 07, 09 both, 04): eye with its shine, ring and lashes as one not-touched element. Darkness
+    alone does not split eye from ring (tested on the anchor: overlap 0.3-0.8) nor his glints from pale gaps between
+    lashes. Known gap: the big glint in 17's right eye (seen almost edge-on) opens onto the fur through a pale gap
+    and stays flagged "brighter" (19 px; 5 px in 09's right eye), for the owner.
+  - Nose and mouth (17, 08, 10; 09 from above: the top of his cleft): the anchor's nose rule; the mouth joined along
+    the philtrum and each lip line to its corner (lesson 45). 03 and 07 see his nose only edge-on at their outline.
+  - Pink fur around his nose (17: 11,518; 08: 16,254; 10: 4,259; 09: 854), each photo's own threshold (a* 6.79,
+    4.63, 4.92, 5.17: their light and camera differ).
+  - Ear skin (03: 7,687; 07: 5,593; 04: 6,009; 08: 2,199; 06: 301; none in 05 or 09): core a* over 10 (no ear showing
+    no skin reaches it), edge half way to the ear fur, the brighter hairs over it left as fur (lesson 44). Limit:
+    colour in these photos is stored in 8-16 px blocks, so the skin's edge is known to about one block; in 03 sparse
+    fine hairs over the skin are inside the mark.
+  - Peet marks, not touched (caution, as on the anchor): 08: 7 (two dark spots on its right-hand peet, a brownish
+    patch under the left one, and one spot where its left peet meets his body, which looks like shade in the
+    crevice); 03: 2 (a smudge on the sole; one where its two peets meet, likely shade); 10: 41 small brownish marks
+    on his four paw soles (between the toes and in the middle); 07: none.
+  - Flags (for the owner): the darker grey-brown fur on the backs of his ears (03, 04, 05, 06) and the shade along his
+    underside; whiskers in the other photos (only the anchor's are traced).
+- His white, other photos: now measured from each photo's own plain fur (its element map), not by colour alone.
+- **Found and reported:** his white is sRGB (221, 211, 203), one step redder than the (220, 211, 203) the owner
+  approved. It moved in the previous commit, when the pink fur around his nose became its own part (about 965 of
+  its pixels left the fur his white is measured from); Delta E 0.38, below what an eye can see. Not reported then.
+- Docs: DECISIONS (lessons 44, 45; the note on his white), LIGHT_PLAN (L0: the other photos' element maps).
+- Tests: 96 passed (13 in tests/test_light.py, 3 new). check.py: does not exist.
+- **Next:** the owner reviews the nine feature sheets (especially the ear skin in 03, the crevice spots in 08 and
+  03, the 41 paw marks in 10, the glint in 17's right eye). Then L1 (each photo's own surface directions).

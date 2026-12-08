@@ -136,8 +136,9 @@ bounce, so they are not used to fit the light, but they get their true colour li
 - **Case by case** (owner: "this entire thing needs to operate on an entirely case by case basis"): every rule
   above is a first sort. Each section of him is then examined (L0) and anything unusual is decided on its own and
   shown to the owner.
-- **The other photos have no landmarks:** their non-fur pixels are found by colour and by what sticks out of his
-  outline. Their fur maps are shown too.
+- **The other photos have no landmarks:** each is done case by case. Search boxes (and, for a mouth, a philtrum
+  bottom and lip corners) are chosen by looking at full-resolution crops; the anchor's measured rules decide inside
+  them (`PHOTO_FEATURES` in `tools/light.py`). Their fur maps are shown too.
 - **Never used for any of this:** the expression edits (only real photos measure him).
 - **Clipped pixels:** none now (checked), but any pure-white or pure-black pixel would be left out of fitting.
 
@@ -165,7 +166,14 @@ lesson 42).
   - His mouth: its dark core joined to the philtrum; its edge half way between that core and the fur around it.
   - His form (the neck seam): measured, not assumed (lesson 43): the dark valley across each approved line, its
     edges at half its depth, kept where deeper than 95% of the valleys plain fur gives by chance.
-  - The other photos: by colour only for now (flags); their eyes, nose, mouth and ear insides are marked later.
+  - The other photos, each its own element map (`docs/images/light/l0_features_<photo>.png`, outlines at full
+    resolution): the anchor's rules inside places chosen by looking. Differences, because they have no approved
+    outlines: eye with its shine, eye ring and lashes are one not-touched element (darkness alone does not split
+    them: tested on the anchor, overlap 0.3-0.8; nor his glints from pale gaps between his lashes); a mouth is joined along the philtrum and each lip
+    line; ear skin is a pink core (a* over 10, which no ear showing no skin reaches) with its edge half way to the
+    ear fur and the brighter hairs over it left as fur; peet marks are found inside each peet's box; the pink nose fur
+    threshold is each photo's own (its light and camera). Whiskers in the other photos show as flags (only the
+    anchor's are traced).
 - **Sections:** each photo's sheet shows the photo (in context) beside its own map (close up, at full size). The
   anchor's sections are its approved parts.
 - **Pixel grid views:** his eyes and eye rings, nose and mouth, one square per pixel (precision protocol §5).

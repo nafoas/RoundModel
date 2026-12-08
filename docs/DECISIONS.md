@@ -763,6 +763,20 @@ excuse and was withdrawn.)
    Cause: I took the part boundary for the darkness. -> the seam is measured: the dark valley across each approved
    line, its edges at half its depth, kept only where deeper than 95% of the valleys plain fur gives by chance
    (measured each run). The approved lines are unchanged; they mark where his parts meet, not where he is darker.
+44. **An untested threshold carried over to the other photos' ears** (caught 2026-12-08 at full resolution, before
+   reporting). The anchor's ear-inside rule (a* over 6) had never marked a pixel: the anchor's ears show no skin. On
+   the other photos (lightly smoothed) it marked the brownish-grey fur on the backs of his ears in 05 and 06, and in
+   03, 07 and 04 about twice the skin, taking in the fur over it. Cause: a threshold that was never tested where it
+   mattered, and smoothing that spreads the skin's pink into the fur. -> measured on both sides: the skin's core is
+   a* over 10, which no ear showing no skin reaches (anchor 4.4, 09 5.6, 05's backs 8.9) and every ear showing skin
+   does; its edge is half way to the ear fur (the rule used for his mouth and peet marks); the brighter hairs over it
+   stay fur (lightness is stored at full resolution). Limit, shown to the owner: these photos store colour in 8-16 px
+   blocks, so the skin's edge is known to about one block (03: sparse fine hairs over the skin are inside the mark).
+45. **A shortcut in the mouth rule** (caught 2026-12-08 at full resolution). For the other photos I first kept every
+   dark patch of 30 px or more in the mouth's box: in 17 that took two dark gaps in his fur. Dropping it lost 10's
+   lips (not joined to the philtrum). Cause: I had left the anchor's rule, which joins the mouth to his philtrum and
+   uses approved mouth corners. -> the same rule: joined along the philtrum and along each lip line to its corner,
+   the points chosen by looking at each photo (like the search boxes).
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
@@ -865,7 +879,13 @@ excuse and was withdrawn.)
   - the dark marks on his peets: "I believe the little dark marks on his peets are probably his hocks? Err on the
     side of caution. Don't mess with them, show me how it looks afterwards" -> not touched (kept exactly as in the
     photo), found as compact dark spots well inside his peets;
-  - his white, sRGB (220, 211, 203): "that white seems right to me" -> approved;
+  - his white, sRGB (220, 211, 203): "that white seems right to me" -> approved; (found 2026-12-08, after: making
+    the pink fur around his nose its own part took ~965 of its pixels out of the fur his white is measured from,
+    which moved it one step to (221, 211, 203), Delta E 0.38, below what an eye can see; by the rule his nose's pink
+    is not his white, so the new value stands unless the owner says otherwise. It was not reported at the time.)
   - the pale pink inside the V of his nose: "fine as long as it doesn't get pulled to his average fur color. It needs
     to maintain its' pinkish nose identity" -> fur (the light is taken out) but its own element: never pulled toward
     his white, never blended or smoothed into the fur around it; checked in L5.
+  - after seeing the peets: "Everything seems fine with how you classified it. Proceed." -> all seven dark spots on his
+    peets stay not touched (the two landmarked marks, the faint one on his right peet, and the four in the inner
+    corners under the underfluff); the pink fur around his nose as shown.

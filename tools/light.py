@@ -37,7 +37,7 @@ ANCHOR = ROOT / "data/photos/anchor_front.webp"
 
 # ---------------------------------------------------------------------------------------------- his elements
 FUR, EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, STRAND, EDGE, FORM, FLAG_DARK, FLAG_BRIGHT, FLAG_COLOUR, HOCK, \
-    NOSE_FUR = range(1, 16)
+    NOSE_FUR, EYE_AND_RING = range(1, 17)
 NAMES = {FUR: "his fur", EYE: "eye (not touched)", SHINE: "eye shine (not touched)",
          RING: "eye ring and lashes (not touched)", NOSE: "nose (not touched)", MOUTH: "mouth (not touched)",
          EAR_INSIDE: "ear inside (not touched)", STRAND: "whisker or wisp (weight 0, added last)",
@@ -46,12 +46,13 @@ NAMES = {FUR: "his fur", EYE: "eye (not touched)", SHINE: "eye shine (not touche
          FLAG_DARK: "flagged: darker than the fur around it", FLAG_BRIGHT: "flagged: brighter than the fur around it",
          FLAG_COLOUR: "flagged: colour unlike his fur",
          HOCK: "dark marks on his peets, probably his hocks (not touched)",
-         NOSE_FUR: "pink fur around his nose (fur: light out, its pink always kept)"}
-NOT_TOUCHED = (EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, HOCK)
+         NOSE_FUR: "pink fur around his nose (fur: light out, its pink always kept)",
+         EYE_AND_RING: "eye with its shine, eye ring and lashes together (not touched; not split in this photo)"}
+NOT_TOUCHED = (EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, HOCK, EYE_AND_RING)
 TINT = {FUR: None, EYE: (40, 90, 255), SHINE: (0, 230, 255), RING: (150, 40, 220), NOSE: (255, 60, 160),
         MOUTH: (255, 140, 0), EAR_INSIDE: (255, 0, 255), STRAND: (0, 200, 60), EDGE: (120, 120, 120),
         FORM: (240, 210, 0), FLAG_DARK: (220, 0, 0), FLAG_BRIGHT: (0, 0, 0), FLAG_COLOUR: (130, 70, 0),
-        HOCK: (0, 150, 150), NOSE_FUR: (255, 175, 205)}
+        HOCK: (0, 150, 150), NOSE_FUR: (255, 175, 205), EYE_AND_RING: (95, 65, 255)}
 
 EDGE_PX = vd.EDGE_INSET_PX          # his outermost 4 px blend into the removed background
 EYE_GROW_PX = 2                     # each named part grown by this much (its soft, anti-aliased edge)
@@ -64,7 +65,15 @@ NOSE_CORE_A = 11.5                  # the pinkest middle of his Y; the fine fur 
 LASH_PX = 30                        # dark hairs within this of his eye are his lashes (part of his eye ring)
 EYE_RIM_PX = 6                      # bright pixels within this of his eye: the wet rim's shine
 MOUTH_DARK = 8.0                    # this much darker (L*) than the fur around it, along his mouth, is his mouth
-EAR_A = 6.0                         # pinker than this (a*) inside his ears would be ear inside (skin showing)
+EAR_CORE_A = 10.0                   # skin showing inside an ear: its core pinker (a*, smoothed 3 px) than this. Ears
+#                                   showing no skin never are (measured: anchor 4.4, 09 5.6, the backs in 05 8.9);
+#                                   every ear showing skin is (03 16.2, 07 15.3, 04 13.0, 06 11.8, 08 10.8). Its edge is
+#                                   half way to the ear fur around it; hairs over it, brighter than half way between
+#                                   the skin's and the fur's lightness, stay fur ("the actual furry bits of his ears
+#                                   are still furs"). Colour in these photos is stored in 8-16 px blocks, so the
+#                                   skin's edge is known only to about one block.
+EAR_FUR_AWAY_PX = 20                # "the ear fur around it": at least this far from its core
+EAR_CORE_MIN_PX = 10                # a core smaller than this is not skin showing
 STRAND_MIN_RADIUS_PX = 1.0          # a traced whisker or wisp, at least this half-width
 FORM_LINES = {"head_line": (-90, 40), "fold_line": (-40, 40)}   # how far across each approved line to look for
 #                                   its darker seam (px; minus is up, toward his head and mouth)
@@ -298,6 +307,95 @@ def form_seams(L, ok, plain, lines, cut):
     return mask, report
 
 
+# ---------------------------------------------------------------------------------------------- shared rules
+def dark_marks(L, Lm, region):
+    """His peets' dark marks (the hock rule): compact cores well inside the region, HOCK_DARK darker than the fur
+    around them, each one's edge half way between its core and that fur. Returns the marks and one dict per mark."""
+    inside = ndi.distance_transform_edt(region)
+    core_k = region & (L < Lm - HOCK_DARK) & (inside >= HOCK_INSIDE_PX)
+    lab_k, n_k = ndi.label(core_k, structure=np.ones((3, 3), int))
+    size_k = ndi.sum(core_k, lab_k, range(1, n_k + 1))
+    marks = np.zeros(L.shape, bool)
+    found = []
+    for i in np.nonzero(size_k >= HOCK_MIN_PX)[0] + 1:
+        c = lab_k == i
+        level = float(np.median(L[c]))
+        near = ndi.distance_transform_edt(~c) <= HOCK_REACH_PX
+        half = region & near & ((L < (level + Lm) / 2) | c)
+        lab_h, _ = ndi.label(half, structure=np.ones((3, 3), int))
+        k = np.unique(lab_h[c]); k = k[k > 0]
+        mk = np.isin(lab_h, k)
+        marks |= mk
+        ys_, xs_ = np.nonzero(mk)
+        found.append(dict(at_px=[round(float(xs_.mean()) + 0.5, 1), round(float(ys_.mean()) + 0.5, 1)],
+                          core_px=int(c.sum()), core_L=round(level, 1), px_before_growing=int(mk.sum()), _mask=mk))
+    return marks, found
+
+
+def ear_skin(a_s, L, region, inner):
+    """Skin showing inside an ear (see EAR_CORE_A): the pinkest core, its edge half way to the ear fur around it,
+    the brighter hairs over it left as fur. Returns the skin and what was measured."""
+    core = region & (a_s >= EAR_CORE_A)
+    if core.sum() < EAR_CORE_MIN_PX:
+        return np.zeros(L.shape, bool), dict(skin_px=0, pinkest_a=round(float(a_s[region].max()), 2)
+                                             if region.any() else None)
+    away = region & (ndi.distance_transform_edt(~core) > EAR_FUR_AWAY_PX) & (inner > EDGE_PX + 2)
+    level, fur = float(np.median(a_s[core])), float(np.median(a_s[away]))
+    lab_h, _ = ndi.label(region & (a_s >= (level + fur) / 2), structure=np.ones((3, 3), int))
+    k = np.unique(lab_h[core]); k = k[k > 0]
+    pink = np.isin(lab_h, k)
+    Lc, Lf = float(np.median(L[core])), float(np.median(L[away]))
+    hair = pink & (L > (Lc + Lf) / 2) if Lf > Lc else np.zeros_like(pink)
+    skin = pink & ~hair
+    return skin, dict(core_px=int(core.sum()), core_a=round(level, 2), ear_fur_a=round(fur, 2), core_L=round(Lc, 1),
+                      ear_fur_L=round(Lf, 1), hairs_over_it_left_as_fur_px=int(hair.sum()), skin_px=int(skin.sum()))
+
+
+def nose_pixels(a, L, Lm):
+    """His nose's pink Y and its dark lines (the anchor's rule)."""
+    return ((a > NOSE_LINE_A) & (L < Lm - NOSE_LINE_DARK)) | (a > NOSE_CORE_A)
+
+
+def philtrum_seed(H, W, nose_centre, philtrum_bottom, corners=()):
+    """Little squares along his philtrum (nose to lips) and, where given, along each lip line to its corner."""
+    seed = np.zeros((H, W), bool)
+    for a0, a1 in [(nose_centre, philtrum_bottom)] + [(philtrum_bottom, c) for c in corners]:
+        a0, a1 = np.asarray(a0, float), np.asarray(a1, float)
+        for t in np.linspace(0, 1, 40):
+            p = a0 + t * (a1 - a0)
+            seed[int(p[1]) - 3:int(p[1]) + 4, int(p[0]) - 3:int(p[0]) + 4] = True
+    return seed
+
+
+def mouth_rule(L, Lm, zone, seed):
+    """His mouth: its dark core (MOUTH_DARK darker than the fur around it) joined to the philtrum seed; its edge
+    half way between that core and the fur around it. Returns the mouth, its core and the core's lightness."""
+    dark = zone & (L < Lm - MOUTH_DARK)
+    lab_m, _ = ndi.label(dark)
+    keep = np.unique(lab_m[seed & dark])
+    core = np.isin(lab_m, keep[keep > 0])
+    if not core.any():
+        return np.zeros(L.shape, bool), core, None
+    level = float(np.median(L[core]))
+    half = zone & ((L < (level + Lm) / 2) | core)
+    lab_h, _ = ndi.label(half, structure=np.ones((3, 3), int))
+    keep = np.unique(lab_h[core | (seed & half)])
+    return np.isin(lab_h, keep[keep > 0]), core, level
+
+
+def pink_nose_fur(a, him, el, dn, plain, near_px):
+    """The pink fur around his nose (owner: "It needs to maintain its pinkish nose identity"): pinker (a*, lightly
+    smoothed) than his plain fur away from his nose almost ever is (NOSE_FUR_PCT), joined to his nose, within near_px
+    of it. Fur: the light comes out, its pink is kept."""
+    a_thr = float(np.percentile(a[plain], NOSE_FUR_PCT))
+    a_s = smooth_inside(a, him & ~np.isin(el, NOT_TOUCHED), 3.0)
+    pinkish = him & (el == FUR) & (a_s > a_thr) & (dn < near_px)
+    lab_n, _ = ndi.label(pinkish | (el == NOSE), structure=np.ones((3, 3), int))
+    k = np.unique(lab_n[el == NOSE]); k = k[k > 0]
+    nose_fur = np.isin(lab_n, k) & pinkish
+    return ndi.binary_closing(nose_fur, iterations=2) & (el == FUR), a_thr
+
+
 def anchor_elements(rgb=None):
     """Every pixel of him in the anchor, as one element (see NAMES), plus the approved part it lies in."""
     rgb = np.asarray(Image.open(ANCHOR).convert("RGB")) if rgb is None else rgb
@@ -327,36 +425,23 @@ def anchor_elements(rgb=None):
     # on the side of caution. Don't mess with them"): compact dark spots well inside his peets; each one's edge half
     # way between its core and the fur around it
     peets = np.isin(reg, (6, 8))
-    in_peet = ndi.distance_transform_edt(peets)
-    core_k = peets & (L < Lm - HOCK_DARK) & (in_peet >= HOCK_INSIDE_PX)
-    lab_k, n_k = ndi.label(core_k, structure=np.ones((3, 3), int))
-    size_k = ndi.sum(core_k, lab_k, range(1, n_k + 1))
-    hock = np.zeros((H, W), bool)
-    marks = []
-    for i in np.nonzero(size_k >= HOCK_MIN_PX)[0] + 1:
-        c = lab_k == i
-        level = float(np.median(L[c]))
-        near = ndi.distance_transform_edt(~c) <= HOCK_REACH_PX
-        half = peets & near & ((L < (level + Lm) / 2) | c)
-        lab_h, _ = ndi.label(half, structure=np.ones((3, 3), int))
-        k = np.unique(lab_h[c]); k = k[k > 0]
-        mk = np.isin(lab_h, k)
-        hock |= mk
-        ys_, xs_ = np.nonzero(mk)
-        marks.append(dict(at_px=[round(float(xs_.mean()) + 0.5, 1), round(float(ys_.mean()) + 0.5, 1)],
-                          peet=REGION_NAMES[int(np.bincount(reg[mk]).argmax())], core_px=int(c.sum()),
-                          core_L=round(level, 1), px_before_growing=int(mk.sum())))
+    hock, marks = dark_marks(L, Lm, peets)
+    for d in marks:
+        mk = d.pop("_mask")
+        d["peet"] = REGION_NAMES[int(np.bincount(reg[mk]).argmax())]
+    marks = [{k: d[k] for k in ("at_px", "peet", "core_px", "core_L", "px_before_growing")} for d in marks]
     el[grow(hock) & peets] = HOCK
     measured["hock_marks"] = marks
 
-    # ear insides: skin showing inside his ears (pink)
-    ear_in = (reg == 5) & (a > EAR_A)
-    el[grow(ear_in, 1) & (reg == 5)] = EAR_INSIDE
+    # ear insides: skin showing inside his ears (pink; none shows in the anchor: its ears' pinkest is a* 4.4)
+    inner = ndi.distance_transform_edt(him)
+    ear_in, measured["ear_insides"] = ear_skin(smooth_inside(a, him, 3.0), L, reg == 5, inner)
+    el[ear_in] = EAR_INSIDE
 
     # nose: the pink Y and its dark lines, around the middle of the Y
     nc = np.array(lm["nose_y_centre"]["at_px"])
     near_nose = np.hypot(xx - nc[0], yy - nc[1]) < NOSE_RADIUS_PX
-    pink = near_nose & him & (((a > NOSE_LINE_A) & (L < Lm - NOSE_LINE_DARK)) | (a > NOSE_CORE_A))
+    pink = near_nose & him & nose_pixels(a, L, Lm)
     lab_p, _ = ndi.label(pink)
     keep = np.unique(lab_p[pink & (np.hypot(xx - nc[0], yy - nc[1]) < 40)])
     nose = np.isin(lab_p, keep[keep > 0])
@@ -369,19 +454,8 @@ def anchor_elements(rgb=None):
     poly = [nc + [-12, 0], nc + [12, 0], [cl[0] + 10, cl[1] - 12], [cl[0] + 10, cl[1] + 18],
             [pb[0], pb[1] + 40], [cr[0] - 10, cr[1] + 18], [cr[0] - 10, cr[1] - 12]]
     zone = polygon_mask(H, W, poly) & him
-    seed = np.zeros((H, W), bool)
-    for t in np.linspace(0, 1, 40):                                 # along the philtrum, nose to lips
-        p = nc + t * (pb - nc)
-        seed[int(p[1]) - 3:int(p[1]) + 4, int(p[0]) - 3:int(p[0]) + 4] = True
-    dark = zone & (L < Lm - MOUTH_DARK)
-    lab_m, _ = ndi.label(dark)
-    keep = np.unique(lab_m[seed & dark])
-    core = np.isin(lab_m, keep[keep > 0])
-    level = float(np.median(L[core]))
-    half = zone & ((L < (level + Lm) / 2) | core)
-    lab_h, _ = ndi.label(half, structure=np.ones((3, 3), int))
-    keep = np.unique(lab_h[core | (seed & half)])
-    mouth = np.isin(lab_h, keep[keep > 0])
+    seed = philtrum_seed(H, W, nc, pb)                              # along the philtrum, nose to lips
+    mouth, core, level = mouth_rule(L, Lm, zone, seed)
     el[grow(mouth) & ~(el == NOSE)] = MOUTH
     measured["mouth"] = dict(core_px=int(core.sum()), core_L=round(level, 1), edge="half way between the core "
                              "and the fur around it (L* 31 px median)", px_before_growing=int(mouth.sum()))
@@ -409,7 +483,6 @@ def anchor_elements(rgb=None):
     el[shine] = SHINE
 
     # his form: the darker seam along the approved head line (neck) and fold line, measured, not assumed
-    inner = ndi.distance_transform_edt(him)
     ok = him & ~np.isin(el, NOT_TOUCHED) & (inner > EDGE_PX + 2)
     lines = json.loads((ROOT / "data/lines/body_parts_lines.json").read_text())
     form, measured["form"] = form_seams(L, ok, ok & (el == FUR) & (inner > 50), lines, np.isin(el, NOT_TOUCHED))
@@ -420,13 +493,7 @@ def anchor_elements(rgb=None):
     # kept: pinker than his head fur almost ever is (away from his nose), joined to his nose
     dn = np.hypot(xx - nc[0], yy - nc[1])
     plain = (reg == 1) & (el == FUR) & (dn > NOSE_FUR_FAR_PX)
-    a_thr = float(np.percentile(a[plain], NOSE_FUR_PCT))
-    a_s = smooth_inside(a, him & ~np.isin(el, NOT_TOUCHED), 3.0)
-    pinkish = him & (el == FUR) & (a_s > a_thr) & (dn < NOSE_FUR_PX)
-    lab_n, _ = ndi.label(pinkish | (el == NOSE), structure=np.ones((3, 3), int))
-    k = np.unique(lab_n[el == NOSE]); k = k[k > 0]
-    nose_fur = np.isin(lab_n, k) & pinkish
-    nose_fur = ndi.binary_closing(nose_fur, iterations=2) & (el == FUR)
+    nose_fur, a_thr = pink_nose_fur(a, him, el, dn, plain, NOSE_FUR_PX)
     el[nose_fur] = NOSE_FUR
     measured["pink_fur_around_his_nose"] = dict(
         pinker_than_a=round(a_thr, 2), rule=f"a* (lightly smoothed) above the {NOSE_FUR_PCT}th percentile of his head "
@@ -538,20 +605,137 @@ ROUND_PX = 1000                     # the round maps of his top and underneath, 
 ROUND_MIN_SHARE = 0.25              # a photo gets a round map of a pole when it sees at least this share of its cap
 
 
-def photo_elements(m, fur_C99):
-    """Another photo's elements, by colour only for now: his fur; flagged where darker, brighter or more colourful
-    than the fur around it; his edge. (Its eyes, nose, mouth, whiskers are not marked yet: they show as flags.)"""
+# Where to look in each other photo, chosen by looking at full-resolution crops (like EYE_BOXES; the measured rules
+# decide inside them). Boxes are (x0, y0, x1, y1) in the photo's pixels; points (x, y). Owner, 2026-12-08: "this
+# entire thing needs to operate on an entirely case by case basis". Not listed: what a photo does not show (03 and 07
+# see his nose only edge-on at their outline; 09's ears and 05's show their backs; 04, 05 and 06 show no peets).
+PHOTO_FEATURES = {
+    "17": dict(eyes=[(290, 220, 375, 345), (685, 160, 810, 315)], nose=(440, 265, 620, 375),
+               mouth=(430, 330, 640, 515), philtrum_bottom=(530, 440), mouth_corners=[(460, 500), (595, 480)]),
+    "08": dict(eyes=[(535, 340, 655, 500)], nose=(335, 625, 445, 710), mouth=(335, 680, 445, 805),
+               philtrum_bottom=(393, 737), mouth_corners=[(378, 748), (418, 755)], ears=[(595, 145, 705, 325)],
+               peets=[(245, 975, 425, 1105), (535, 1055, 705, 1150)]),
+    "03": dict(eyes=[(735, 385, 905, 545)], ears=[(485, 135, 675, 345)],
+               peets=[(630, 1035, 790, 1125), (755, 995, 860, 1065)]),
+    "07": dict(eyes=[(285, 335, 455, 495)], ears=[(555, 165, 745, 405)], peets=[(295, 975, 425, 1075)]),
+    "09": dict(eyes=[(295, 925, 405, 1085), (625, 935, 745, 1085)], nose=(465, 1160, 550, 1255),
+               mouth=(490, 1160, 522, 1250), philtrum_bottom=(505, 1225)),       # from above: the top of his cleft
+    "10": dict(nose=(515, 215, 655, 300), mouth=(505, 285, 665, 365), philtrum_bottom=(582, 327),
+               mouth_corners=[(530, 362), (634, 356)],
+               peets=[(295, 555, 485, 765), (615, 555, 825, 765), (265, 855, 485, 1065), (645, 855, 845, 1065)]),
+    "04": dict(eyes=[(725, 305, 855, 425)], ears=[(465, 185, 625, 335)]),
+    "06": dict(ears=[(285, 185, 405, 325), (475, 175, 645, 305)]),
+    "05": dict(ears=[(365, 105, 545, 305), (605, 115, 785, 305)]),
+}
+
+
+def box_mask(H, W, box):
+    m = np.zeros((H, W), bool)
+    x0, y0, x1, y1 = box
+    m[y0:y1, x0:x1] = True
+    return m
+
+
+def photo_elements(key, m, fur_C99, his_px_anchor):
+    """Another photo's own elements, case by case: the anchor's rules inside the places PHOTO_FEATURES names.
+    Differences from the anchor, because these photos have no approved landmarks or part outlines: a peet's mark is
+    measured inside its box; his eye, its ring and lashes are one element (in the anchor their split came from
+    approved outlines; darkness alone does not reproduce it: tested on the anchor, overlap 0.3-0.8, his glossy eyes
+    reflect the room), its shine inside it (tested: no rule on darkness alone told his glints from pale gaps
+    between his lashes; eye shine is for his finer details, owner 2026-12-08); the mouth is joined along the
+    philtrum and each lip line to its corner. Returns the element map and what was measured."""
     rgb, mask, inner = m["rgb"], m["mask"], m["inner"]
+    H, W = mask.shape
+    f = PHOTO_FEATURES.get(key, {})
     Lab = lab(rgb)
-    L = Lab[..., 0]
+    L, a = Lab[..., 0], Lab[..., 1]
     Lm = local_median(L, mask)
     C = np.hypot(Lab[..., 1], Lab[..., 2])
     el = np.where(mask, FUR, 0).astype(np.uint8)
+    grow = lambda x, n=EYE_GROW_PX: ndi.binary_dilation(x, iterations=n) & mask   # noqa: E731
+    measured = {}
+
+    # flags: anything darker, brighter or more colourful than the fur around it (shown, not decided silently)
+    flag_dark = mask & (L < Lm - FLAG_DARK_L)
     el[mask & (C > fur_C99 + FLAG_C)] = FLAG_COLOUR
     el[mask & (L > Lm + FLAG_BRIGHT_L)] = FLAG_BRIGHT
-    el[mask & (L < Lm - FLAG_DARK_L)] = FLAG_DARK
+    el[flag_dark] = FLAG_DARK
+
+    # his peets' dark marks (not touched), each peet's box on its own
+    marks = []
+    for b in f.get("peets", []):
+        bm = box_mask(H, W, b) & mask
+        hock, found = dark_marks(L, Lm, bm)
+        el[grow(hock) & bm] = HOCK
+        marks += [{k: d[k] for k in ("at_px", "core_px", "core_L", "px_before_growing")} for d in found]
+    if "peets" in f:
+        measured["hock_marks"] = marks
+
+    # ear insides: skin showing (not touched); the furry bits of his ears stay fur
+    if "ears" in f:
+        a_s = smooth_inside(a, mask, 3.0)
+        measured["ear_insides"] = []
+        for b in f["ears"]:
+            skin, d = ear_skin(a_s, L, box_mask(H, W, b) & mask, inner)
+            el[skin] = EAR_INSIDE
+            measured["ear_insides"].append(dict(box=list(b), **d))
+
+    # nose: the anchor's rule, the parts reaching the middle half of its box
+    nose = np.zeros((H, W), bool)
+    if "nose" in f:
+        x0, y0, x1, y1 = b = f["nose"]
+        pink = box_mask(H, W, b) & mask & nose_pixels(a, L, Lm)
+        mid = box_mask(H, W, (x0 + (x1 - x0) // 4, y0 + (y1 - y0) // 4, x1 - (x1 - x0) // 4, y1 - (y1 - y0) // 4))
+        lab_p, _ = ndi.label(pink)
+        k = np.unique(lab_p[pink & mid]); k = k[k > 0]
+        nose = np.isin(lab_p, k)
+        el[grow(nose)] = NOSE
+        measured["nose"] = dict(px_before_growing=int(nose.sum()))
+
+    # mouth: the anchor's rule, joined along his philtrum and lip lines
+    if "mouth" in f and nose.any():
+        nc = np.array([float(v.mean()) for v in np.nonzero(nose)][::-1]) + 0.5
+        seed = philtrum_seed(H, W, nc, f["philtrum_bottom"], f.get("mouth_corners", ()))
+        mouth, core, level = mouth_rule(L, Lm, box_mask(H, W, f["mouth"]) & mask, seed)
+        el[grow(mouth) & ~(el == NOSE)] = MOUTH
+        measured["mouth"] = dict(core_px=int(core.sum()), core_L=None if level is None else round(level, 1),
+                                 px_before_growing=int(mouth.sum()))
+
+    # eye, ring and lashes (the precision-protocol rule: darker than RING_DARK, joined to a core darker than
+    # RING_CORE; dark hairs within LASH_PX are lashes), with the shine inside it
+    grey = rgb.astype(float).mean(2)
+    for b in f.get("eyes", []):
+        bm = box_mask(H, W, b) & mask
+        d = bm & (grey < RING_DARK)
+        lab_r, _ = ndi.label(d, structure=np.ones((3, 3), int))
+        k = np.unique(lab_r[(grey < RING_CORE) & d]); k = k[k > 0]
+        mark = np.isin(lab_r, k)
+        filled = ndi.binary_fill_holes(mark)                         # its shine: the bright holes inside it (a glint
+        #                                                              open to the fur outside stays a flag: 17's right eye)
+        lashes = flag_dark & bm & (ndi.distance_transform_edt(~filled) <= LASH_PX)
+        el[grow(filled | lashes) & bm] = EYE_AND_RING
+        measured.setdefault("eyes", []).append(dict(box=list(b), dark_px=int(mark.sum()),
+                                                    holes_inside_px=int((filled & ~mark).sum()),
+                                                    lashes_px=int((lashes & ~filled).sum())))
+
+    # the pink fur around his nose: this photo's own measure of his plain fur's pink (its light and camera)
+    if nose.any():
+        scale = float(np.sqrt(mask.sum() / his_px_anchor))           # rough: by his size in the photo
+        yy, xx = np.mgrid[0:H, 0:W] + 0.5
+        nc = [float(v.mean()) + 0.5 for v in np.nonzero(nose)]
+        dn = np.hypot(xx - nc[1], yy - nc[0])
+        far = NOSE_FUR_FAR_PX * scale
+        elsewhere = np.zeros((H, W), bool)
+        for b in f.get("ears", []) + f.get("peets", []):
+            elsewhere |= box_mask(H, W, b)
+        plain = (el == FUR) & (dn > far) & (inner > 20) & ~elsewhere
+        nose_fur, a_thr = pink_nose_fur(a, mask, el, dn, plain, far)
+        el[nose_fur] = NOSE_FUR
+        measured["pink_fur_around_his_nose"] = dict(pinker_than_a=round(a_thr, 2), within_px=round(far),
+                                                    px=int(nose_fur.sum()))
+
     el[mask & (inner <= EDGE_PX)] = EDGE
-    return el
+    return el, measured
 
 
 def photo_points(key, box, centre, moves):
@@ -745,7 +929,7 @@ def photo_map_sheet(key, m, pix, rgb, el, cos, path):
     panels = [map_panel(a, rows, cols, R, C, lab_) for a, lab_ in (
         (colour, f"{key}: its own flat map, its own pixels only (grey checks: this photo does not see it)"),
         (elements, f"{key}: elements" + (" (the anchor element map)" if key == "anchor" else
-                                         " (by colour only for now: flags show what to look at)")),
+                                         " (its own element map, case by case; flags show what to look at)")),
         (head_on, f"{key}: how head-on this photo saw each cell (red: edge-on, stretched; green: head-on)"))]
     keys_present = [k_ for k_ in NAMES if (el[seen] == k_).any()]
     w = max(max(p.width for p in panels), pim.width)
@@ -753,6 +937,65 @@ def photo_map_sheet(key, m, pix, rgb, el, cos, path):
     ImageDraw.Draw(head).text((4, 4), f"{key}: {path}  (in context: the photo, only him, reduced to fit)", fill=(0, 0, 0))
     head.paste(pim, (0, 24))
     stack(head, *panels[:2], legend(w, keys_present), panels[2]).save(IMG / f"l0_map_{key}.png")
+
+
+OUTLINE = {EYE_AND_RING: (95, 65, 255), SHINE: (0, 210, 255), NOSE: (255, 0, 140), MOUTH: (255, 140, 0),
+           EAR_INSIDE: (255, 0, 255), HOCK: (0, 170, 170), NOSE_FUR: (0, 190, 0)}
+
+
+def photo_features_picture(key, m, el):
+    """Each place looked at in this photo, at full resolution and up: the photo (only him) | each element's outline
+    over it. The precision-protocol check, for the owner."""
+    f = PHOTO_FEATURES.get(key, {})
+    if not f:
+        return
+    rgb = np.where(m["mask"][..., None], m["rgb"], 255).astype(np.uint8)        # never the room behind him
+    H, W = el.shape
+    places = [(f"eye {i + 1}", b) for i, b in enumerate(f.get("eyes", []))]
+    if "nose" in f:
+        bs = [f["nose"]] + ([f["mouth"]] if "mouth" in f else [])
+        places.append(("nose and mouth", (min(b[0] for b in bs) - 25, min(b[1] for b in bs) - 25,
+                                          max(b[2] for b in bs) + 25, max(b[3] for b in bs) + 25)))
+    places += [(f"ear {i + 1}", b) for i, b in enumerate(f.get("ears", []))]
+    places += [(f"peet {i + 1}", b) for i, b in enumerate(f.get("peets", []))]
+    panels = []
+    for name, (x0, y0, x1, y1) in places:
+        x0, y0, x1, y1 = max(x0 - 10, 0), max(y0 - 10, 0), min(x1 + 10, W), min(y1 + 10, H)
+        sc = 3 if max(x1 - x0, y1 - y0) <= 230 else 2
+        ph = np.kron(rgb[y0:y1, x0:x1], np.ones((sc, sc, 1), np.uint8))
+        over = ph.copy()
+        for code, col in OUTLINE.items():
+            mk = np.kron((el[y0:y1, x0:x1] == code).astype(np.uint8), np.ones((sc, sc), np.uint8)).astype(bool)
+            over[mk & ~ndi.binary_erosion(mk)] = col
+        both = np.concatenate([ph, np.full((ph.shape[0], 6, 3), 255, np.uint8), over], 1)
+        im = Image.new("RGB", (both.shape[1], both.shape[0] + 18), "white")
+        im.paste(Image.fromarray(both), (0, 18))
+        ImageDraw.Draw(im).text((2, 3), f"{key} {name}: x {x0}-{x1}, y {y0}-{y1}, shown x{sc} (photo | outlines)",
+                                fill=(0, 0, 0))
+        panels.append(im)
+    rows, row, w = [], [], 0
+    for im in panels:                                                  # rows no wider than about 2000 px
+        if row and w + im.width > 2000:
+            rows.append(row); row, w = [], 0
+        row.append(im); w += im.width + 10
+    rows.append(row)
+    keys = [k for k in OUTLINE if (el == k).any()]
+    width = max(sum(i.width + 10 for i in r) for r in rows)
+    leg = Image.new("RGB", (width, 20 * len(keys) + 26), "white")
+    d = ImageDraw.Draw(leg)
+    import pixel_models as px
+    d.text((4, 4), f"{key}: {px.PHOTOS[key]['path']}  outlines, each element's own colour:", fill=(0, 0, 0))
+    for i, k in enumerate(keys):
+        d.rectangle([6, 24 + 20 * i, 26, 38 + 20 * i], outline=OUTLINE[k], width=3)
+        d.text((34, 25 + 20 * i), NAMES[k], fill=(0, 0, 0))
+    ims = [leg]
+    for r in rows:
+        im = Image.new("RGB", (sum(i.width + 10 for i in r), max(i.height for i in r) + 8), "white")
+        x = 0
+        for i in r:
+            im.paste(i, (x, 0)); x += i.width + 10
+        ims.append(im)
+    stack(*ims).save(IMG / f"l0_features_{key}.png")
 
 
 def flat_maps(A):
@@ -764,16 +1007,20 @@ def flat_maps(A):
     moves = json.loads((CACHE / "stage_a_moves.json").read_text())["moves"] \
         if (CACHE / "stage_a_moves.json").exists() else {}
     fur_C99 = np.percentile(np.hypot(A["Lab"][..., 1], A["Lab"][..., 2])[A["him"] & (A["reg"] != 0)], 99)
+    his_px_anchor = int(A["him"].sum())
     report = dict(cell_deg=MAP_DEG, rows="straight up (row 0) to straight down",
                   columns="from behind him (-180), his right (-90), his front (0), his left (+90), to behind (+180)",
                   centre_cm=[round(float(v), 3) for v in centre], photos={})
     for key in px.PHOTOS:
         m, pix, rep, (X, pid, r) = photo_map(key, box, centre, moves)
         el_px = np.zeros(m["mask"].shape, np.uint8)
+        measured = None
         if key == "anchor":
             el_px[A["him"]] = A["el"][A["him"]]
         else:
-            el_px = photo_elements(m, fur_C99)
+            el_px, measured = photo_elements(key, m, fur_C99, his_px_anchor)
+            np.savez_compressed(CACHE / f"l0_elements_{key}.npz", el=el_px)
+            photo_features_picture(key, m, el_px)
         rgb, el, cos = map_layers(m, pix, el_px)
         R, C = pix.shape
         area = map_area(R) * np.ones((1, C))
@@ -799,7 +1046,9 @@ def flat_maps(A):
             of_that_seen_head_on_percent=round(float(100 * area[seen & (cos > MAP_HEAD_ON)].sum()
                                                      / max(area[seen].sum(), 1e-9)), 1),
             his_pixels_shown=int(len(np.unique(pix[seen]))), pole_caps_seen=rounds,
-            elements={NAMES[k]: int((el[seen] == k).sum()) for k in NAMES if (el[seen] == k).any()}, **rep)
+            elements_in_the_photo=counts(el_px, m["mask"]),
+            elements_on_its_map={NAMES[k]: int((el[seen] == k).sum()) for k in NAMES if (el[seen] == k).any()},
+            **({} if measured is None else dict(where_looked=PHOTO_FEATURES.get(key, {}), measured=measured)), **rep)
         print(f"  {key}: {report['photos'][key]['share_of_all_directions_percent']}% of directions, "
               f"{report['photos'][key]['of_that_seen_head_on_percent']}% of that head-on", flush=True)
     return report
@@ -845,18 +1094,12 @@ def most_lit_white(rgb, fur, sigma_px):
                 pixels=int(use.sum()), layers_as_photographed=layers), use
 
 
-def photo_fur(key, fur_C99):
-    """Another photo's normal fur, by colour only for now (its own element map is for later): his pixels away
-    from his edge, not much darker, brighter or more colourful than the fur around them."""
+def photo_fur(key):
+    """Another photo's normal fur: its own element map's plain fur (written by flat_maps), away from his edge."""
     import pixel_models as px
     m = px.load(key)
-    rgb, mask, inner = m["rgb"], m["mask"], m["inner"]
-    Lab = lab(rgb)
-    L = Lab[..., 0]
-    Lm = local_median(L, mask)
-    C = np.hypot(Lab[..., 1], Lab[..., 2])
-    fur = mask & (inner > EDGE_PX + 2) & (L > Lm - FLAG_DARK_L) & (L < Lm + FLAG_BRIGHT_L) & (C < fur_C99 + FLAG_C)
-    return m, fur
+    el = np.load(CACHE / f"l0_elements_{key}.npz")["el"]
+    return m, (el == FUR) & (m["inner"] > EDGE_PX + 2)
 
 
 def his_white(A):
@@ -866,12 +1109,11 @@ def his_white(A):
     import pixel_models as px
     fur = (A["el"] == FUR) & (A["inner"] > 20)
     W, use = most_lit_white(A["rgb"], fur, WHITE_SIGMA_CM * ANCHOR_PX_PER_CM)
-    fur_C99 = np.percentile(np.hypot(A["Lab"][..., 1], A["Lab"][..., 2])[A["him"] & (A["reg"] != 0)], 99)
     W["where"] = {REGION_NAMES.get(int(r), "other"): int((use & (A["reg"] == r)).sum())
                   for r in np.unique(A["reg"][use])}
     per = {}
     for k in [k for k in px.PHOTOS if k != "anchor"]:
-        m, f = photo_fur(k, fur_C99)
+        m, f = photo_fur(k)
         scale = ANCHOR_PX_PER_CM * np.sqrt(m["mask"].sum() / A["him"].sum())   # rough: by his size in the photo
         w, u = most_lit_white(m["rgb"], f, WHITE_SIGMA_CM * scale)
         per[k] = dict(photo=px.PHOTOS[k]["path"], srgb=w["srgb"], lab=w["lab"], pixels=w["pixels"])

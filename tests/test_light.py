@@ -1,9 +1,11 @@
-"""The light step's L0 (tools/light.py): the seam rule, the pixel convention, his white, the round maps and the
-per-photo flat maps' crack filling. Synthetic checks only: fast, no photos needed."""
+"""The light step's L0 (tools/light.py): the seam rule, the pixel convention, his white, the round maps, the
+per-photo flat maps' crack filling, and the rules that mark his ear skin and mouth in the other photos. Synthetic
+checks, fast (the only photo use: reading each photo's size, to check every place looked at lies inside it)."""
 import sys
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -100,6 +102,52 @@ def test_cracks_are_filled_but_what_a_photo_does_not_see_stays_empty():
 def test_owner_protected_parts():
     """Owner, 2026-12-08: his peets' dark marks (probably his hocks) are not touched; the pink fur around his nose is
     fur (the light comes out) but its own element, so its pink is never pulled toward his white."""
-    assert light.HOCK in light.NOT_TOUCHED
+    assert light.HOCK in light.NOT_TOUCHED and light.EYE_AND_RING in light.NOT_TOUCHED
     assert light.NOSE_FUR not in light.NOT_TOUCHED and light.NOSE_FUR != light.FUR
     assert len(set(light.TINT.values()) - {None}) == len(light.TINT) - 1     # every element its own colour
+
+
+def test_ear_skin_is_its_pink_core_to_half_way_and_the_hairs_over_it_stay_fur():
+    """Owner, 2026-12-08: "The actual furry bits of his ears are still furs"."""
+    H, W = 60, 80
+    a_s = np.full((H, W), 4.0)                                          # ear fur
+    a_s[20:40, 30:50] = 14.0                                            # skin showing: pink
+    a_s[20:40, 50:53] = 8.0                                             # a little pinkish, below half way (9.0)
+    L = np.full((H, W), 72.0)
+    L[20:40, 30:50] = 50.0
+    L[30, 30:50] = 75.0                                                 # one white hair across the skin
+    region = np.ones((H, W), bool)
+    inner = np.full((H, W), 50.0)
+    skin, d = light.ear_skin(a_s, L, region, inner)
+    assert skin[20:40, 30:50].sum() == 20 * 20 - 20                     # the skin, less the hair over it
+    assert not skin[30, 30:50].any() and not skin[:, 50:].any()
+    assert d["hairs_over_it_left_as_fur_px"] == 20
+    nothing, d0 = light.ear_skin(np.full((H, W), 8.9), L, region, inner)    # the backs in 05 reach 8.9: no skin
+    assert not nothing.any() and d0["skin_px"] == 0
+
+
+def test_the_mouth_is_joined_along_the_philtrum_and_each_lip_line():
+    H, W = 80, 100
+    L = np.full((H, W), 70.0)
+    Lm = np.full((H, W), 70.0)
+    L[10:40, 49:51] = 30.0                                              # the philtrum
+    L[40:42, 30:70] = 30.0                                              # the lips' line, joined to it
+    L[60:63, 10:14] = 30.0                                              # a dark bit of fur nearby, not joined
+    zone = np.ones((H, W), bool)
+    seed = light.philtrum_seed(H, W, (50, 5), (50, 40), [(30, 41), (69, 41)])
+    mouth, core, level = light.mouth_rule(L, Lm, zone, seed)
+    assert mouth[10:40, 49:51].all() and mouth[40:42, 30:70].all()
+    assert not mouth[60:63, 10:14].any() and level == 30.0
+
+
+def test_every_place_looked_at_is_inside_its_photo():
+    import pixel_models as px
+    for key, f in light.PHOTO_FEATURES.items():
+        assert key in px.PHOTOS and key != "anchor"
+        H, W = np.asarray(Image.open(ROOT / px.PHOTOS[key]["path"])).shape[:2]
+        boxes = f.get("eyes", []) + f.get("ears", []) + f.get("peets", []) + \
+            [f[k] for k in ("nose", "mouth") if k in f]
+        for x0, y0, x1, y1 in boxes:
+            assert 0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H, (key, (x0, y0, x1, y1))
+        if "mouth" in f:
+            assert "nose" in f and "philtrum_bottom" in f

@@ -91,6 +91,10 @@
     "px_before_growing": 135
    }
   ],
+  "ear_insides": {
+   "skin_px": 0,
+   "pinkest_a": 4.39
+  },
   "mouth": {
    "core_px": 323,
    "core_L": 15.9,
@@ -395,7 +399,22 @@
      "top": 0.252,
      "underneath": 0.262
     },
-    "elements": {
+    "elements_in_the_photo": {
+     "his fur": 537454,
+     "eye (not touched)": 4572,
+     "eye shine (not touched)": 569,
+     "eye ring and lashes (not touched)": 4181,
+     "nose (not touched)": 3767,
+     "mouth (not touched)": 958,
+     "whisker or wisp (weight 0, added last)": 27503,
+     "edge: part background (left out until the edge step)": 12166,
+     "his form: the neck seam and fold, where measured darker (kept, not light)": 20238,
+     "flagged: darker than the fur around it": 428,
+     "flagged: brighter than the fur around it": 637,
+     "dark marks on his peets, probably his hocks (not touched)": 1836,
+     "pink fur around his nose (fur: light out, its pink always kept)": 23188
+    },
+    "elements_on_its_map": {
      "his fur": 1186205,
      "eye (not touched)": 11557,
      "eye shine (not touched)": 1740,
@@ -423,11 +442,105 @@
      "top": 0.021,
      "underneath": 0.322
     },
-    "elements": {
-     "his fur": 743930,
-     "flagged: darker than the fur around it": 3444,
-     "flagged: brighter than the fur around it": 1652,
-     "flagged: colour unlike his fur": 3
+    "elements_in_the_photo": {
+     "his fur": 992972,
+     "nose (not touched)": 6403,
+     "mouth (not touched)": 3870,
+     "edge: part background (left out until the edge step)": 16474,
+     "flagged: darker than the fur around it": 892,
+     "flagged: brighter than the fur around it": 1402,
+     "pink fur around his nose (fur: light out, its pink always kept)": 11518,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 4805
+    },
+    "elements_on_its_map": {
+     "his fur": 735843,
+     "nose (not touched)": 1548,
+     "mouth (not touched)": 401,
+     "flagged: darker than the fur around it": 1009,
+     "flagged: brighter than the fur around it": 1232,
+     "pink fur around his nose (fur: light out, its pink always kept)": 2440,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 6556
+    },
+    "where_looked": {
+     "eyes": [
+      [
+       290,
+       220,
+       375,
+       345
+      ],
+      [
+       685,
+       160,
+       810,
+       315
+      ]
+     ],
+     "nose": [
+      440,
+      265,
+      620,
+      375
+     ],
+     "mouth": [
+      430,
+      330,
+      640,
+      515
+     ],
+     "philtrum_bottom": [
+      530,
+      440
+     ],
+     "mouth_corners": [
+      [
+       460,
+       500
+      ],
+      [
+       595,
+       480
+      ]
+     ]
+    },
+    "measured": {
+     "nose": {
+      "px_before_growing": 5386
+     },
+     "mouth": {
+      "core_px": 807,
+      "core_L": 13.2,
+      "px_before_growing": 2938
+     },
+     "eyes": [
+      {
+       "box": [
+        290,
+        220,
+        375,
+        345
+       ],
+       "dark_px": 607,
+       "holes_inside_px": 15,
+       "lashes_px": 102
+      },
+      {
+       "box": [
+        685,
+        160,
+        810,
+        315
+       ],
+       "dark_px": 3061,
+       "holes_inside_px": 14,
+       "lashes_px": 0
+      }
+     ],
+     "pink_fur_around_his_nose": {
+      "pinker_than_a": 6.79,
+      "within_px": 191,
+      "px": 11518
+     }
     },
     "cells_a_pixel_landed_in": 729117,
     "cracks_filled": 19912
@@ -442,10 +555,196 @@
      "top": 0.103,
      "underneath": 0.097
     },
-    "elements": {
-     "his fur": 867440,
-     "flagged: darker than the fur around it": 4576,
-     "flagged: brighter than the fur around it": 799
+    "elements_in_the_photo": {
+     "his fur": 498765,
+     "nose (not touched)": 3194,
+     "mouth (not touched)": 1023,
+     "ear inside (not touched)": 2199,
+     "edge: part background (left out until the edge step)": 12013,
+     "flagged: darker than the fur around it": 1370,
+     "flagged: brighter than the fur around it": 159,
+     "dark marks on his peets, probably his hocks (not touched)": 1682,
+     "pink fur around his nose (fur: light out, its pink always kept)": 16254,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 8933
+    },
+    "elements_on_its_map": {
+     "his fur": 844228,
+     "nose (not touched)": 1086,
+     "mouth (not touched)": 619,
+     "ear inside (not touched)": 2520,
+     "flagged: darker than the fur around it": 3133,
+     "flagged: brighter than the fur around it": 114,
+     "dark marks on his peets, probably his hocks (not touched)": 1238,
+     "pink fur around his nose (fur: light out, its pink always kept)": 6147,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 13730
+    },
+    "where_looked": {
+     "eyes": [
+      [
+       535,
+       340,
+       655,
+       500
+      ]
+     ],
+     "nose": [
+      335,
+      625,
+      445,
+      710
+     ],
+     "mouth": [
+      335,
+      680,
+      445,
+      805
+     ],
+     "philtrum_bottom": [
+      393,
+      737
+     ],
+     "mouth_corners": [
+      [
+       378,
+       748
+      ],
+      [
+       418,
+       755
+      ]
+     ],
+     "ears": [
+      [
+       595,
+       145,
+       705,
+       325
+      ]
+     ],
+     "peets": [
+      [
+       245,
+       975,
+       425,
+       1105
+      ],
+      [
+       535,
+       1055,
+       705,
+       1150
+      ]
+     ]
+    },
+    "measured": {
+     "hock_marks": [
+      {
+       "at_px": [
+        285.9,
+        991.7
+       ],
+       "core_px": 44,
+       "core_L": 45.5,
+       "px_before_growing": 364
+      },
+      {
+       "at_px": [
+        388.3,
+        1056.5
+       ],
+       "core_px": 18,
+       "core_L": 36.4,
+       "px_before_growing": 455
+      },
+      {
+       "at_px": [
+        381.3,
+        1057.3
+       ],
+       "core_px": 32,
+       "core_L": 27.7,
+       "px_before_growing": 85
+      },
+      {
+       "at_px": [
+        392.5,
+        1057.1
+       ],
+       "core_px": 10,
+       "core_L": 26.6,
+       "px_before_growing": 33
+      },
+      {
+       "at_px": [
+        605.3,
+        1103.1
+       ],
+       "core_px": 15,
+       "core_L": 39.6,
+       "px_before_growing": 93
+      },
+      {
+       "at_px": [
+        666.2,
+        1108.7
+       ],
+       "core_px": 151,
+       "core_L": 29.4,
+       "px_before_growing": 170
+      },
+      {
+       "at_px": [
+        652.8,
+        1109.6
+       ],
+       "core_px": 31,
+       "core_L": 39.0,
+       "px_before_growing": 62
+      }
+     ],
+     "ear_insides": [
+      {
+       "box": [
+        595,
+        145,
+        705,
+        325
+       ],
+       "core_px": 120,
+       "core_a": 10.25,
+       "ear_fur_a": 3.27,
+       "core_L": 53.8,
+       "ear_fur_L": 71.3,
+       "hairs_over_it_left_as_fur_px": 167,
+       "skin_px": 2199
+      }
+     ],
+     "nose": {
+      "px_before_growing": 2305
+     },
+     "mouth": {
+      "core_px": 565,
+      "core_L": 15.6,
+      "px_before_growing": 812
+     },
+     "eyes": [
+      {
+       "box": [
+        535,
+        340,
+        655,
+        500
+       ],
+       "dark_px": 7946,
+       "holes_inside_px": 38,
+       "lashes_px": 3
+      }
+     ],
+     "pink_fur_around_his_nose": {
+      "pinker_than_a": 4.63,
+      "within_px": 139,
+      "px": 16254
+     }
     },
     "cells_a_pixel_landed_in": 808311,
     "cracks_filled": 64504
@@ -460,10 +759,106 @@
      "top": 0.198,
      "underneath": 0.066
     },
-    "elements": {
-     "his fur": 958984,
-     "flagged: darker than the fur around it": 1672,
-     "flagged: brighter than the fur around it": 1417
+    "elements_in_the_photo": {
+     "his fur": 570082,
+     "ear inside (not touched)": 7687,
+     "edge: part background (left out until the edge step)": 12044,
+     "flagged: darker than the fur around it": 964,
+     "flagged: brighter than the fur around it": 689,
+     "dark marks on his peets, probably his hocks (not touched)": 546,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 12953
+    },
+    "elements_on_its_map": {
+     "his fur": 941442,
+     "ear inside (not touched)": 4259,
+     "flagged: darker than the fur around it": 947,
+     "flagged: brighter than the fur around it": 1028,
+     "dark marks on his peets, probably his hocks (not touched)": 358,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 14039
+    },
+    "where_looked": {
+     "eyes": [
+      [
+       735,
+       385,
+       905,
+       545
+      ]
+     ],
+     "ears": [
+      [
+       485,
+       135,
+       675,
+       345
+      ]
+     ],
+     "peets": [
+      [
+       630,
+       1035,
+       790,
+       1125
+      ],
+      [
+       755,
+       995,
+       860,
+       1065
+      ]
+     ]
+    },
+    "measured": {
+     "hock_marks": [
+      {
+       "at_px": [
+        695.9,
+        1089.2
+       ],
+       "core_px": 51,
+       "core_L": 36.0,
+       "px_before_growing": 335
+      },
+      {
+       "at_px": [
+        773.9,
+        1027.2
+       ],
+       "core_px": 13,
+       "core_L": 19.0,
+       "px_before_growing": 74
+      }
+     ],
+     "ear_insides": [
+      {
+       "box": [
+        485,
+        135,
+        675,
+        345
+       ],
+       "core_px": 6660,
+       "core_a": 13.67,
+       "ear_fur_a": 4.08,
+       "core_L": 53.4,
+       "ear_fur_L": 71.4,
+       "hairs_over_it_left_as_fur_px": 382,
+       "skin_px": 7687
+      }
+     ],
+     "eyes": [
+      {
+       "box": [
+        735,
+        385,
+        905,
+        545
+       ],
+       "dark_px": 11720,
+       "holes_inside_px": 61,
+       "lashes_px": 6
+      }
+     ]
     },
     "cells_a_pixel_landed_in": 922337,
     "cracks_filled": 39736
@@ -478,10 +873,79 @@
      "top": 0.164,
      "underneath": 0.074
     },
-    "elements": {
-     "his fur": 914936,
-     "flagged: darker than the fur around it": 1820,
-     "flagged: brighter than the fur around it": 594
+    "elements_in_the_photo": {
+     "his fur": 531669,
+     "ear inside (not touched)": 5593,
+     "edge: part background (left out until the edge step)": 11697,
+     "flagged: darker than the fur around it": 982,
+     "flagged: brighter than the fur around it": 228,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9823
+    },
+    "elements_on_its_map": {
+     "his fur": 903039,
+     "ear inside (not touched)": 3783,
+     "flagged: darker than the fur around it": 1130,
+     "flagged: brighter than the fur around it": 358,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9040
+    },
+    "where_looked": {
+     "eyes": [
+      [
+       285,
+       335,
+       455,
+       495
+      ]
+     ],
+     "ears": [
+      [
+       555,
+       165,
+       745,
+       405
+      ]
+     ],
+     "peets": [
+      [
+       295,
+       975,
+       425,
+       1075
+      ]
+     ]
+    },
+    "measured": {
+     "hock_marks": [],
+     "ear_insides": [
+      {
+       "box": [
+        555,
+        165,
+        745,
+        405
+       ],
+       "core_px": 5002,
+       "core_a": 12.65,
+       "ear_fur_a": 4.58,
+       "core_L": 47.4,
+       "ear_fur_L": 65.8,
+       "hairs_over_it_left_as_fur_px": 602,
+       "skin_px": 5593
+      }
+     ],
+     "eyes": [
+      {
+       "box": [
+        285,
+        335,
+        455,
+        495
+       ],
+       "dark_px": 8949,
+       "holes_inside_px": 54,
+       "lashes_px": 25
+      }
+     ]
     },
     "cells_a_pixel_landed_in": 869477,
     "cracks_filled": 47873
@@ -496,10 +960,95 @@
      "top": 0.959,
      "underneath": 0.0
     },
-    "elements": {
-     "his fur": 1537136,
-     "flagged: darker than the fur around it": 8391,
-     "flagged: brighter than the fur around it": 212
+    "elements_in_the_photo": {
+     "his fur": 657313,
+     "nose (not touched)": 109,
+     "mouth (not touched)": 241,
+     "edge: part background (left out until the edge step)": 12203,
+     "flagged: darker than the fur around it": 2820,
+     "flagged: brighter than the fur around it": 26,
+     "pink fur around his nose (fur: light out, its pink always kept)": 854,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 8078
+    },
+    "elements_on_its_map": {
+     "his fur": 1531309,
+     "nose (not touched)": 46,
+     "mouth (not touched)": 137,
+     "flagged: darker than the fur around it": 6426,
+     "flagged: brighter than the fur around it": 32,
+     "pink fur around his nose (fur: light out, its pink always kept)": 370,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 7419
+    },
+    "where_looked": {
+     "eyes": [
+      [
+       295,
+       925,
+       405,
+       1085
+      ],
+      [
+       625,
+       935,
+       745,
+       1085
+      ]
+     ],
+     "nose": [
+      465,
+      1160,
+      550,
+      1255
+     ],
+     "mouth": [
+      490,
+      1160,
+      522,
+      1250
+     ],
+     "philtrum_bottom": [
+      505,
+      1225
+     ]
+    },
+    "measured": {
+     "nose": {
+      "px_before_growing": 25
+     },
+     "mouth": {
+      "core_px": 231,
+      "core_L": 42.4,
+      "px_before_growing": 266
+     },
+     "eyes": [
+      {
+       "box": [
+        295,
+        925,
+        405,
+        1085
+       ],
+       "dark_px": 1996,
+       "holes_inside_px": 20,
+       "lashes_px": 64
+      },
+      {
+       "box": [
+        625,
+        935,
+        745,
+        1085
+       ],
+       "dark_px": 4645,
+       "holes_inside_px": 35,
+       "lashes_px": 0
+      }
+     ],
+     "pink_fur_around_his_nose": {
+      "pinker_than_a": 5.17,
+      "within_px": 155,
+      "px": 854
+     }
     },
     "cells_a_pixel_landed_in": 1358835,
     "cracks_filled": 186904
@@ -514,10 +1063,464 @@
      "top": 0.0,
      "underneath": 0.893
     },
-    "elements": {
-     "his fur": 1398334,
-     "flagged: darker than the fur around it": 5493,
-     "flagged: brighter than the fur around it": 120
+    "elements_in_the_photo": {
+     "his fur": 639366,
+     "nose (not touched)": 1885,
+     "mouth (not touched)": 2130,
+     "edge: part background (left out until the edge step)": 12255,
+     "flagged: darker than the fur around it": 2700,
+     "flagged: brighter than the fur around it": 71,
+     "dark marks on his peets, probably his hocks (not touched)": 6819,
+     "pink fur around his nose (fur: light out, its pink always kept)": 4259
+    },
+    "elements_on_its_map": {
+     "his fur": 1384445,
+     "nose (not touched)": 1906,
+     "mouth (not touched)": 536,
+     "flagged: darker than the fur around it": 4100,
+     "flagged: brighter than the fur around it": 97,
+     "dark marks on his peets, probably his hocks (not touched)": 9103,
+     "pink fur around his nose (fur: light out, its pink always kept)": 3760
+    },
+    "where_looked": {
+     "nose": [
+      515,
+      215,
+      655,
+      300
+     ],
+     "mouth": [
+      505,
+      285,
+      665,
+      365
+     ],
+     "philtrum_bottom": [
+      582,
+      327
+     ],
+     "mouth_corners": [
+      [
+       530,
+       362
+      ],
+      [
+       634,
+       356
+      ]
+     ],
+     "peets": [
+      [
+       295,
+       555,
+       485,
+       765
+      ],
+      [
+       615,
+       555,
+       825,
+       765
+      ],
+      [
+       265,
+       855,
+       485,
+       1065
+      ],
+      [
+       645,
+       855,
+       845,
+       1065
+      ]
+     ]
+    },
+    "measured": {
+     "hock_marks": [
+      {
+       "at_px": [
+        420.6,
+        607.1
+       ],
+       "core_px": 12,
+       "core_L": 59.2,
+       "px_before_growing": 70
+      },
+      {
+       "at_px": [
+        453.6,
+        613.4
+       ],
+       "core_px": 129,
+       "core_L": 45.6,
+       "px_before_growing": 219
+      },
+      {
+       "at_px": [
+        366.8,
+        624.6
+       ],
+       "core_px": 13,
+       "core_L": 63.0,
+       "px_before_growing": 30
+      },
+      {
+       "at_px": [
+        471.0,
+        634.6
+       ],
+       "core_px": 24,
+       "core_L": 44.0,
+       "px_before_growing": 108
+      },
+      {
+       "at_px": [
+        470.8,
+        634.0
+       ],
+       "core_px": 28,
+       "core_L": 42.3,
+       "px_before_growing": 90
+      },
+      {
+       "at_px": [
+        343.9,
+        659.3
+       ],
+       "core_px": 10,
+       "core_L": 60.1,
+       "px_before_growing": 35
+      },
+      {
+       "at_px": [
+        419.1,
+        692.2
+       ],
+       "core_px": 10,
+       "core_L": 42.8,
+       "px_before_growing": 144
+      },
+      {
+       "at_px": [
+        422.5,
+        692.5
+       ],
+       "core_px": 58,
+       "core_L": 37.1,
+       "px_before_growing": 63
+      },
+      {
+       "at_px": [
+        445.2,
+        693.4
+       ],
+       "core_px": 36,
+       "core_L": 42.0,
+       "px_before_growing": 62
+      },
+      {
+       "at_px": [
+        420.5,
+        692.1
+       ],
+       "core_px": 13,
+       "core_L": 45.9,
+       "px_before_growing": 217
+      },
+      {
+       "at_px": [
+        388.1,
+        694.3
+       ],
+       "core_px": 15,
+       "core_L": 53.8,
+       "px_before_growing": 143
+      },
+      {
+       "at_px": [
+        421.2,
+        719.1
+       ],
+       "core_px": 12,
+       "core_L": 45.9,
+       "px_before_growing": 58
+      },
+      {
+       "at_px": [
+        420.5,
+        720.2
+       ],
+       "core_px": 26,
+       "core_L": 49.2,
+       "px_before_growing": 108
+      },
+      {
+       "at_px": [
+        412.5,
+        729.5
+       ],
+       "core_px": 10,
+       "core_L": 51.3,
+       "px_before_growing": 11
+      },
+      {
+       "at_px": [
+        428.3,
+        734.4
+       ],
+       "core_px": 20,
+       "core_L": 53.9,
+       "px_before_growing": 132
+      },
+      {
+       "at_px": [
+        463.4,
+        755.1
+       ],
+       "core_px": 11,
+       "core_L": 51.5,
+       "px_before_growing": 92
+      },
+      {
+       "at_px": [
+        712.5,
+        598.3
+       ],
+       "core_px": 13,
+       "core_L": 64.7,
+       "px_before_growing": 56
+      },
+      {
+       "at_px": [
+        712.5,
+        598.5
+       ],
+       "core_px": 13,
+       "core_L": 63.0,
+       "px_before_growing": 51
+      },
+      {
+       "at_px": [
+        717.3,
+        612.8
+       ],
+       "core_px": 10,
+       "core_L": 61.1,
+       "px_before_growing": 49
+      },
+      {
+       "at_px": [
+        770.6,
+        625.2
+       ],
+       "core_px": 94,
+       "core_L": 45.6,
+       "px_before_growing": 120
+      },
+      {
+       "at_px": [
+        787.8,
+        633.4
+       ],
+       "core_px": 31,
+       "core_L": 44.3,
+       "px_before_growing": 51
+      },
+      {
+       "at_px": [
+        687.5,
+        639.3
+       ],
+       "core_px": 19,
+       "core_L": 64.0,
+       "px_before_growing": 119
+      },
+      {
+       "at_px": [
+        789.5,
+        653.2
+       ],
+       "core_px": 14,
+       "core_L": 42.3,
+       "px_before_growing": 52
+      },
+      {
+       "at_px": [
+        812.7,
+        683.3
+       ],
+       "core_px": 14,
+       "core_L": 39.7,
+       "px_before_growing": 73
+      },
+      {
+       "at_px": [
+        721.6,
+        706.7
+       ],
+       "core_px": 87,
+       "core_L": 40.7,
+       "px_before_growing": 103
+      },
+      {
+       "at_px": [
+        759.4,
+        705.1
+       ],
+       "core_px": 79,
+       "core_L": 39.7,
+       "px_before_growing": 119
+      },
+      {
+       "at_px": [
+        723.4,
+        707.0
+       ],
+       "core_px": 15,
+       "core_L": 44.0,
+       "px_before_growing": 158
+      },
+      {
+       "at_px": [
+        694.4,
+        750.8
+       ],
+       "core_px": 16,
+       "core_L": 53.7,
+       "px_before_growing": 37
+      },
+      {
+       "at_px": [
+        437.5,
+        915.5
+       ],
+       "core_px": 97,
+       "core_L": 44.6,
+       "px_before_growing": 302
+      },
+      {
+       "at_px": [
+        349.6,
+        922.5
+       ],
+       "core_px": 36,
+       "core_L": 62.0,
+       "px_before_growing": 74
+      },
+      {
+       "at_px": [
+        455.5,
+        930.8
+       ],
+       "core_px": 16,
+       "core_L": 44.1,
+       "px_before_growing": 89
+      },
+      {
+       "at_px": [
+        408.8,
+        980.7
+       ],
+       "core_px": 28,
+       "core_L": 33.2,
+       "px_before_growing": 99
+      },
+      {
+       "at_px": [
+        379.2,
+        977.6
+       ],
+       "core_px": 12,
+       "core_L": 47.5,
+       "px_before_growing": 246
+      },
+      {
+       "at_px": [
+        776.5,
+        888.2
+       ],
+       "core_px": 12,
+       "core_L": 62.4,
+       "px_before_growing": 117
+      },
+      {
+       "at_px": [
+        776.5,
+        888.3
+       ],
+       "core_px": 36,
+       "core_L": 59.5,
+       "px_before_growing": 90
+      },
+      {
+       "at_px": [
+        823.8,
+        889.5
+       ],
+       "core_px": 14,
+       "core_L": 54.2,
+       "px_before_growing": 44
+      },
+      {
+       "at_px": [
+        764.7,
+        911.7
+       ],
+       "core_px": 15,
+       "core_L": 57.0,
+       "px_before_growing": 26
+      },
+      {
+       "at_px": [
+        825.8,
+        923.3
+       ],
+       "core_px": 53,
+       "core_L": 42.1,
+       "px_before_growing": 211
+      },
+      {
+       "at_px": [
+        737.6,
+        926.3
+       ],
+       "core_px": 74,
+       "core_L": 58.5,
+       "px_before_growing": 161
+      },
+      {
+       "at_px": [
+        826.0,
+        922.8
+       ],
+       "core_px": 25,
+       "core_L": 40.3,
+       "px_before_growing": 163
+      },
+      {
+       "at_px": [
+        758.9,
+        1041.8
+       ],
+       "core_px": 16,
+       "core_L": 46.6,
+       "px_before_growing": 38
+      }
+     ],
+     "nose": {
+      "px_before_growing": 1307
+     },
+     "mouth": {
+      "core_px": 1073,
+      "core_L": 34.5,
+      "px_before_growing": 1537
+     },
+     "pink_fur_around_his_nose": {
+      "pinker_than_a": 4.92,
+      "within_px": 154,
+      "px": 4259
+     }
     },
     "cells_a_pixel_landed_in": 1234238,
     "cracks_filled": 169709
@@ -532,10 +1535,70 @@
      "top": 0.066,
      "underneath": 0.06
     },
-    "elements": {
-     "his fur": 776113,
-     "flagged: darker than the fur around it": 1824,
-     "flagged: brighter than the fur around it": 1562
+    "elements_in_the_photo": {
+     "his fur": 578672,
+     "ear inside (not touched)": 6009,
+     "edge: part background (left out until the edge step)": 11905,
+     "flagged: darker than the fur around it": 954,
+     "flagged: brighter than the fur around it": 527,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 5321
+    },
+    "elements_on_its_map": {
+     "his fur": 746779,
+     "ear inside (not touched)": 26526,
+     "flagged: darker than the fur around it": 1424,
+     "flagged: brighter than the fur around it": 1220,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 3550
+    },
+    "where_looked": {
+     "eyes": [
+      [
+       725,
+       305,
+       855,
+       425
+      ]
+     ],
+     "ears": [
+      [
+       465,
+       185,
+       625,
+       335
+      ]
+     ]
+    },
+    "measured": {
+     "ear_insides": [
+      {
+       "box": [
+        465,
+        185,
+        625,
+        335
+       ],
+       "core_px": 3452,
+       "core_a": 11.19,
+       "ear_fur_a": 4.6,
+       "core_L": 44.6,
+       "ear_fur_L": 73.9,
+       "hairs_over_it_left_as_fur_px": 28,
+       "skin_px": 6009
+      }
+     ],
+     "eyes": [
+      {
+       "box": [
+        725,
+        305,
+        855,
+        425
+       ],
+       "dark_px": 4747,
+       "holes_inside_px": 20,
+       "lashes_px": 0
+      }
+     ]
     },
     "cells_a_pixel_landed_in": 721119,
     "cracks_filled": 58380
@@ -550,10 +1613,63 @@
      "top": 0.135,
      "underneath": 0.035
     },
-    "elements": {
-     "his fur": 819751,
-     "flagged: darker than the fur around it": 2532,
+    "elements_in_the_photo": {
+     "his fur": 561207,
+     "ear inside (not touched)": 301,
+     "edge: part background (left out until the edge step)": 11481,
+     "flagged: darker than the fur around it": 1804,
+     "flagged: brighter than the fur around it": 682
+    },
+    "elements_on_its_map": {
+     "his fur": 819120,
+     "ear inside (not touched)": 681,
+     "flagged: darker than the fur around it": 2482,
      "flagged: brighter than the fur around it": 1253
+    },
+    "where_looked": {
+     "ears": [
+      [
+       285,
+       185,
+       405,
+       325
+      ],
+      [
+       475,
+       175,
+       645,
+       305
+      ]
+     ]
+    },
+    "measured": {
+     "ear_insides": [
+      {
+       "box": [
+        285,
+        185,
+        405,
+        325
+       ],
+       "core_px": 27,
+       "core_a": 10.84,
+       "ear_fur_a": 4.62,
+       "core_L": 43.6,
+       "ear_fur_L": 70.3,
+       "hairs_over_it_left_as_fur_px": 79,
+       "skin_px": 301
+      },
+      {
+       "box": [
+        475,
+        175,
+        645,
+        305
+       ],
+       "skin_px": 0,
+       "pinkest_a": 6.62
+      }
+     ]
     },
     "cells_a_pixel_landed_in": 765430,
     "cracks_filled": 58106
@@ -568,10 +1684,56 @@
      "top": 0.152,
      "underneath": 0.015
     },
-    "elements": {
+    "elements_in_the_photo": {
+     "his fur": 602068,
+     "edge: part background (left out until the edge step)": 12159,
+     "flagged: darker than the fur around it": 1319,
+     "flagged: brighter than the fur around it": 63
+    },
+    "elements_on_its_map": {
      "his fur": 704930,
      "flagged: darker than the fur around it": 700,
      "flagged: brighter than the fur around it": 50
+    },
+    "where_looked": {
+     "ears": [
+      [
+       365,
+       105,
+       545,
+       305
+      ],
+      [
+       605,
+       115,
+       785,
+       305
+      ]
+     ]
+    },
+    "measured": {
+     "ear_insides": [
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "skin_px": 0,
+       "pinkest_a": 8.88
+      },
+      {
+       "box": [
+        605,
+        115,
+        785,
+        305
+       ],
+       "skin_px": 0,
+       "pinkest_a": 6.92
+      }
+     ]
     },
     "cells_a_pixel_landed_in": 649856,
     "cracks_filled": 55824
@@ -625,57 +1787,57 @@
     "photo": "data/photos/by_angle/11_front_low/17_from_below_da_boss.webp",
     "srgb": [
      216,
-     201,
-     190
+     202,
+     191
     ],
     "lab": [
-     81.9,
+     82.1,
      3.2,
-     7.6
+     7.3
     ],
-    "pixels": 40406
+    "pixels": 39748
    },
    "08": {
     "photo": "data/photos/by_angle/08_front_3q_his_left/08_front_3q_left.webp",
     "srgb": [
      223,
-     213,
+     214,
      206
     ],
     "lab": [
-     85.9,
+     86.1,
      2.0,
-     4.9
+     5.1
     ],
-    "pixels": 21269
+    "pixels": 20004
    },
    "03": {
     "photo": "data/photos/by_angle/03_side_his_right/03_right_profile.webp",
     "srgb": [
      226,
      215,
-     208
+     209
     ],
     "lab": [
      86.7,
      2.5,
      4.5
     ],
-    "pixels": 24080
+    "pixels": 23291
    },
    "07": {
     "photo": "data/photos/by_angle/07_side_his_left/07_left_profile.webp",
     "srgb": [
-     216,
-     203,
-     195
+     218,
+     204,
+     196
     ],
     "lab": [
-     82.5,
-     3.1,
-     5.6
+     83.1,
+     3.3,
+     6.2
     ],
-    "pixels": 21883
+    "pixels": 21165
    },
    "09": {
     "photo": "data/photos/by_angle/09_top/09_top_down.webp",
@@ -689,7 +1851,7 @@
      1.4,
      4.1
     ],
-    "pixels": 26694
+    "pixels": 26413
    },
    "10": {
     "photo": "data/photos/by_angle/10_underneath/10_bottom_up.webp",
@@ -703,7 +1865,7 @@
      2.1,
      5.2
     ],
-    "pixels": 26220
+    "pixels": 25684
    },
    "04": {
     "photo": "data/photos/by_angle/04_back_3q_his_right/04_back_3q_right.webp",
@@ -717,7 +1879,7 @@
      2.7,
      6.7
     ],
-    "pixels": 23604
+    "pixels": 23274
    },
    "06": {
     "photo": "data/photos/by_angle/06_back_3q_his_left/06_back_3q_left.webp",
@@ -731,7 +1893,7 @@
      2.7,
      5.3
     ],
-    "pixels": 22607
+    "pixels": 22602
    },
    "05": {
     "photo": "data/photos/by_angle/05_back/05_back.webp",
