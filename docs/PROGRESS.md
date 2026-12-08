@@ -1438,3 +1438,12 @@ check.py output (if applicable), and the next step.
   fur and white background (how much of the pixel is fur), so from the front it is still exactly the PNG and from
   the side it is a thin, soft edge; (c) the stretched sides: fine detail from the side photos, held so that from the
   front each strip still averages to exactly the master's pixel; (d) the agreed relighting step.
+
+## 2026-12-08 — Session 7 (cont.): the light plan written, FOR OWNER REVIEW
+- Owner's idea, the "Fullbright Bnuy": his true colour with no light in it (the master included), each photo's
+  light kept separately; under the anchor's light, from its camera, the model must be the PNG pixel for pixel, and
+  that match must also test how right the light is. Lighting comes before the holes, the rim and the stretched
+  sides (consistent texture first). Recorded in DECISIONS; my line "the master itself is never relit" withdrawn.
+- Plan: `docs/LIGHT_PLAN.md`. Checked for it: all ten photos are sRGB, none is clipped (his brightest fur is below
+  pure white in every photo).
+- Next: the owner reviews the plan (two decisions in it), then L1-L6.

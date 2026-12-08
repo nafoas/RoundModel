@@ -767,6 +767,10 @@ excuse and was withdrawn.)
     spot should agree on it; what is left over is where the light model is wrong, measured, not judged by eye;
   - his eyes keep their catchlights (reflections, not colour); marks, nose, ear insides and peets are left out of
     working out the light but get their true colour too.
+  Owner, 2026-12-08: "the master still needs to come out pixel-by-pixel identical, due to him still being
+  illuminated by the same lighting conditions as the photo ... it allows you to directly check how right you got
+  the lighting conditions, and it provides a direct point of reference. Also, I think lighting should come before
+  those other steps, since it provides a consistent texture." Plan for review: docs/LIGHT_PLAN.md.
   Withdrawn (my mistake, 2026-12-08): "The master itself is never relit." I took the anchor's light as the target
   and so left the master as it is, mixing up "looks right under the anchor's light" with "has no light in it".
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
