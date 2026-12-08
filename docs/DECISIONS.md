@@ -858,3 +858,14 @@ excuse and was withdrawn.)
   the same grid (same centre, same directions) so the maps can be laid side by side and compared; nothing is merged.
   The map built from the combined model, and its sections, are withdrawn. His top and underneath, as round maps,
   are drawn from each photo's own points too.
+- **L0 reviewed: the owner's answers** (2026-12-08):
+  - the neck seam: "should follow the actual color, since that is what we're measuring" -> kept as measured (the dark
+    valley across the approved lines, lesson 43), not extended along the line where it is not darker;
+  - ears: "The actual furry bits of his ears are still furs" -> fur; only their insides (skin) are not touched;
+  - the dark marks on his peets: "I believe the little dark marks on his peets are probably his hocks? Err on the
+    side of caution. Don't mess with them, show me how it looks afterwards" -> not touched (kept exactly as in the
+    photo), found as compact dark spots well inside his peets;
+  - his white, sRGB (220, 211, 203): "that white seems right to me" -> approved;
+  - the pale pink inside the V of his nose: "fine as long as it doesn't get pulled to his average fur color. It needs
+    to maintain its' pinkish nose identity" -> fur (the light is taken out) but its own element: never pulled toward
+    his white, never blended or smoothed into the fur around it; checked in L5.

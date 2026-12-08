@@ -95,3 +95,11 @@ def test_cracks_are_filled_but_what_a_photo_does_not_see_stays_empty():
     assert pix[15, 15] == 1 and n >= 1
     assert (pix[30:, 30:] == -1).all()                                  # far outside: never invented
     assert (pix[4, 5:25] == -1).all() and (pix[5:25, 25] == -1).all()   # its outline is not grown
+
+
+def test_owner_protected_parts():
+    """Owner, 2026-12-08: his peets' dark marks (probably his hocks) are not touched; the pink fur around his nose is
+    fur (the light comes out) but its own element, so its pink is never pulled toward his white."""
+    assert light.HOCK in light.NOT_TOUCHED
+    assert light.NOSE_FUR not in light.NOT_TOUCHED and light.NOSE_FUR != light.FUR
+    assert len(set(light.TINT.values()) - {None}) == len(light.TINT) - 1     # every element its own colour

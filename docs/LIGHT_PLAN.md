@@ -89,7 +89,11 @@ in all ten (checked), so the light can be read everywhere.
 Owner, 2026-12-08: "for his little eye rings, nose, mouth, and ear insides, just don't touch those, as those
 wouldn't change nearly as much as his white fur, due to them being so dark. Change the fur around his eyes and
 mouth, but not his eye rings or the inside of his mouth"; his peets: "that is still fur"; eye shine: "as that isn't
-a physical thing, treat anything like that as something not to change".
+a physical thing, treat anything like that as something not to change". And, reviewing L0 (2026-12-08): the
+neck seam "should follow the actual color, since that is what we're measuring"; "The actual furry bits of his ears
+are still furs"; "the little dark marks on his peets are probably his hocks? Err on the side of caution. Don't mess
+with them"; the pale pink inside the V of his nose "is fine as long as it doesn't get pulled to his average fur
+color. It needs to maintain its' pinkish nose identity".
 
 "Not touched" means kept exactly as in the photo: no light taken out, never whitened, never treated as fur.
 
@@ -100,12 +104,14 @@ a physical thing, treat anything like that as something not to change".
 | His dark eye rings | the precision-protocol rule: every pixel darker than 130 joined to the eye's dark core, plus a margin | not touched (the fur around them IS fur) |
 | Nose, nostrils | nose and nostril landmarks, plus pink near them | not touched |
 | Mouth: its inside, the dark line of his lips, philtrum | lip and mouth corner and philtrum landmarks | not touched (the fur around it IS fur) |
-| Ear insides (pink skin, thin fur) | the ear parts, plus pink near the ears | not touched |
+| Ear insides (pink skin, thin fur) | the ear parts, plus pink near the ears (none shows from the front; 03 and 07 show them from the side) | not touched (the furry parts of his ears ARE fur) |
+| Dark marks on his peets (probably his hocks) | compact dark spots at least 12 px inside a peet (darker bits at a peet's edge are shade); each edge half way to the fur around it | not touched (owner: "Err on the side of caution. Don't mess with them") |
 | Whiskers, eyebrow whiskers, wisps | the traced whiskers and wisps | left out entirely: weight 0, added last, never painted over |
 | Background showing at his edge | the outer 4 px of his outline | left out (the pale rim, fixed in the edge step) |
-| His body's own shading: the neck seam, creases, folds | the approved head line and fold line, then case by case | part of him: kept in his true colour, never taken out as light |
+| His body's own shading: the neck seam, creases, folds | measured, following the actual colour: the dark valley across the approved head line and fold line, edges at half its depth, kept where deeper than plain fur gives by chance | part of him: kept in his true colour, never taken out as light |
+| The pink fur around his nose (inside the V and around it) | pinker than his head fur ever is away from his nose (a* above its 99.9th percentile, 4.8), joined to his nose | fur: the light is taken out, but its pink is his: never pulled toward his white, never blended, never smoothed into the fur around it |
 
-**His peets are fur,** treated like his coat. They sit mostly under him, in his own shade and near the floor's
+**His peets are fur,** treated like his coat, except the dark marks on them (above: not touched). They sit mostly under him, in his own shade and near the floor's
 bounce, so they are not used to fit the light, but they get their true colour like the rest of his coat.
 
 **Colour tests, on top of the named parts:**
@@ -181,7 +187,8 @@ lesson 42).
 
 ### L2. Each photo's light, fitted on his white fur only
 - **Pixels used:** his white fur only. Left out:
-  - everything not touched (eye rings, eyes, eye shine, nose, mouth, ear insides) and his body's own shading;
+  - everything not touched (eye rings, eyes, eye shine, nose, mouth, ear insides, his peets' dark marks), his
+    body's own shading, and the pink fur around his nose (it is not his white);
   - his peets (fur, but in his shade and near the floor's bounce);
   - anything sticking out of his outline;
   - the outer 4 px (part background);
@@ -211,6 +218,8 @@ lesson 42).
 ### L4. One true colour for the model
 - The master-per-point rule picks which photo's true colour each part of him takes, as now.
 - Stage B's colour blend works on true colours, so it no longer fights the light.
+- Stage B never blends his protected parts: everything not touched, and the pink fur around his nose. They keep
+  their own photo's true colour (owner: the pink "needs to maintain its' pinkish nose identity").
 - The current pipeline order becomes:
   - placement
   - stage A (shape only)
@@ -243,6 +252,9 @@ lesson 42).
      albedo too, and so pixel-identical under the anchor's light (part of check 3).
    - Pixel-grid views of his eyes and marks, in true colour and under the anchor's light, are shown to the owner.
    - Eye shine and other shine spots are unchanged in the true colour too, never tinted.
+   - His peets' dark marks are exactly the photo too, and shown to the owner close up.
+   - The pink fur around his nose stays pink: in its true colour, its pinkness above his white's (a*) is at least
+     what the photo shows. It never moves toward his white.
 8. **His layers survive:** the variety of his fur's colour (its greys and lavender) is measured before and after
    taking the light out. A one-colour coat is a failure.
 

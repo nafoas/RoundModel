@@ -4,7 +4,7 @@
  "photo": "data/photos/anchor_front.webp",
  "his_pixels": 637497,
  "elements": {
-  "his fur": 562359,
+  "his fur": 537454,
   "eye (not touched)": 4572,
   "eye shine (not touched)": 569,
   "eye ring and lashes (not touched)": 4181,
@@ -13,10 +13,84 @@
   "whisker or wisp (weight 0, added last)": 27503,
   "edge: part background (left out until the edge step)": 12166,
   "his form: the neck seam and fold, where measured darker (kept, not light)": 20238,
-  "flagged: darker than the fur around it": 540,
-  "flagged: brighter than the fur around it": 644
+  "flagged: darker than the fur around it": 428,
+  "flagged: brighter than the fur around it": 637,
+  "dark marks on his peets, probably his hocks (not touched)": 1836,
+  "pink fur around his nose (fur: light out, its pink always kept)": 23188
  },
  "measured": {
+  "hock_marks": [
+   {
+    "at_px": [
+     434.8,
+     1186.1
+    ],
+    "peet": "cream peet (his right)",
+    "core_px": 12,
+    "core_L": 27.9,
+    "px_before_growing": 72
+   },
+   {
+    "at_px": [
+     445.5,
+     1207.8
+    ],
+    "peet": "cream peet (his right)",
+    "core_px": 11,
+    "core_L": 16.6,
+    "px_before_growing": 256
+   },
+   {
+    "at_px": [
+     311.8,
+     1211.5
+    ],
+    "peet": "cream peet (his right)",
+    "core_px": 17,
+    "core_L": 51.5,
+    "px_before_growing": 158
+   },
+   {
+    "at_px": [
+     682.7,
+     1219.0
+    ],
+    "peet": "grey peet (his left)",
+    "core_px": 115,
+    "core_L": 27.0,
+    "px_before_growing": 167
+   },
+   {
+    "at_px": [
+     408.1,
+     1219.8
+    ],
+    "peet": "cream peet (his right)",
+    "core_px": 16,
+    "core_L": 30.2,
+    "px_before_growing": 98
+   },
+   {
+    "at_px": [
+     591.7,
+     1223.8
+    ],
+    "peet": "grey peet (his left)",
+    "core_px": 19,
+    "core_L": 16.1,
+    "px_before_growing": 166
+   },
+   {
+    "at_px": [
+     768.8,
+     1221.7
+    ],
+    "peet": "grey peet (his left)",
+    "core_px": 43,
+    "core_L": 25.2,
+    "px_before_growing": 135
+   }
+  ],
   "mouth": {
    "core_px": 323,
    "core_L": 15.9,
@@ -25,13 +99,13 @@
   },
   "form": {
    "chance_valley_depth_L": {
-    "profiles": 2718,
+    "profiles": 2706,
     "median": 0.04,
     "p90": 2.73,
-    "p95": 4.14,
-    "p99": 8.25
+    "p95": 4.13,
+    "p99": 8.16
    },
-   "counts_when_deeper_than_L": 4.14,
+   "counts_when_deeper_than_L": 4.13,
    "head_line": {
     "length_px": 974,
     "kept_share": 0.508,
@@ -236,11 +310,17 @@
      }
     ]
    }
+  },
+  "pink_fur_around_his_nose": {
+   "pinker_than_a": 4.78,
+   "rule": "a* (lightly smoothed) above the 99.9th percentile of his head fur more than 150 px from his nose, joined to his nose, within 150 px",
+   "px": 23352,
+   "a_median": 6.43
   }
  },
  "elements_by_part": {
   "head": {
-   "his fur": 284087,
+   "his fur": 260899,
    "eye (not touched)": 4572,
    "eye shine (not touched)": 569,
    "eye ring and lashes (not touched)": 4181,
@@ -250,7 +330,8 @@
    "edge: part background (left out until the edge step)": 3174,
    "his form: the neck seam and fold, where measured darker (kept, not light)": 17028,
    "flagged: darker than the fur around it": 121,
-   "flagged: brighter than the fur around it": 155
+   "flagged: brighter than the fur around it": 155,
+   "pink fur around his nose (fur: light out, its pink always kept)": 23188
   },
   "intermediate bnuy": {
    "his fur": 130566,
@@ -274,10 +355,11 @@
    "flagged: brighter than the fur around it": 2
   },
   "cream peet (his right)": {
-   "his fur": 17673,
+   "his fur": 16657,
    "edge: part background (left out until the edge step)": 1064,
    "flagged: darker than the fur around it": 69,
-   "flagged: brighter than the fur around it": 20
+   "flagged: brighter than the fur around it": 13,
+   "dark marks on his peets, probably his hocks (not touched)": 1023
   },
   "underfluff tuft": {
    "his fur": 4367,
@@ -286,10 +368,11 @@
    "flagged: brighter than the fur around it": 82
   },
   "grey peet (his left)": {
-   "his fur": 15736,
+   "his fur": 15035,
    "edge: part background (left out until the edge step)": 1027,
-   "flagged: darker than the fur around it": 130,
-   "flagged: brighter than the fur around it": 24
+   "flagged: darker than the fur around it": 18,
+   "flagged: brighter than the fur around it": 24,
+   "dark marks on his peets, probably his hocks (not touched)": 813
   }
  },
  "flat_maps": {
@@ -313,7 +396,7 @@
      "underneath": 0.262
     },
     "elements": {
-     "his fur": 1200467,
+     "his fur": 1186205,
      "eye (not touched)": 11557,
      "eye shine (not touched)": 1740,
      "eye ring and lashes (not touched)": 13907,
@@ -322,8 +405,10 @@
      "whisker or wisp (weight 0, added last)": 59547,
      "edge: part background (left out until the edge step)": 17497,
      "his form: the neck seam and fold, where measured darker (kept, not light)": 37578,
-     "flagged: darker than the fur around it": 2279,
-     "flagged: brighter than the fur around it": 2503
+     "flagged: darker than the fur around it": 2204,
+     "flagged: brighter than the fur around it": 2479,
+     "dark marks on his peets, probably his hocks (not touched)": 2119,
+     "pink fur around his nose (fur: light out, its pink always kept)": 12242
     },
     "cells_a_pixel_landed_in": 1237773,
     "cracks_filled": 112250
@@ -497,32 +582,32 @@
   "rule": "his most directly lit normal fur in the anchor: the brightest 5% of his fur by its lightness over 0.5 cm, then the mean in linear light between the 10% and 90% by lightness",
   "his_white": {
    "srgb": [
-    220,
+    221,
     211,
     203
    ],
-   "hex": "#dcd3cb",
+   "hex": "#ddd3cb",
    "lab": [
-    85.0,
+    85.1,
     1.9,
     5.0
    ],
    "linear": [
-    0.7175,
-    0.6501,
-    0.598
+    0.7197,
+    0.6518,
+    0.5989
    ],
-   "pixels": 20686,
+   "pixels": 19708,
    "layers_as_photographed": {
     "bluer / more lavender (10% by b*)": [
-     215,
+     216,
      208,
      205
     ],
     "middle": [
      221,
      211,
-     202
+     203
     ],
     "warmer (90% by b*)": [
      223,
@@ -531,8 +616,8 @@
     ]
    },
    "where": {
-    "head": 18354,
-    "ears": 2332
+    "head": 17396,
+    "ears": 2312
    }
   },
   "same_measurement_in_the_other_photos": {

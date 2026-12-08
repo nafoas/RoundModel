@@ -1482,3 +1482,23 @@ check.py output (if applicable), and the next step.
   03 and 07 show his ear insides from the side).
 - **Next:** the owner reviews L0 (the seam on his flanks, ear insides from the side, the pink inside his nose's V,
   his left peet's marks, his white). Then L1.
+
+## 2026-12-08 — Session 7 (cont.): L0 after the owner's answers, FIRST PASS
+- Owner's answers recorded (DECISIONS, LIGHT_PLAN): the neck seam follows the actual colour (kept as measured); the
+  furry parts of his ears are fur; his white (220, 211, 203) approved; the dark marks on his peets (probably his
+  hocks): "Err on the side of caution. Don't mess with them"; the pale pink at his nose must keep "its' pinkish nose
+  identity".
+- **Peet marks, not touched:** compact dark spots at least 12 px inside a peet, each edge half way to the fur
+  around it: 7 found (1,836 px with their soft edge). The two landmarked marks on his left peet (682, 1219) and
+  (769, 1222); a faint one on his right peet (312, 1212); and four in the inner corners where each peet tucks
+  under the underfluff (his right peet (435, 1186), (446, 1208), (408, 1220); his left (592, 1224)), which look like
+  shade in the crevice. All kept untouched for now (caution); the owner decides on those four.
+  `docs/images/light/l0_anchor_peets.png`, `l0_hock_marks.png` (one square per pixel).
+- **The pink fur around his nose:** its own element (fur: light out; its pink kept, never blended or smoothed into
+  his white; LIGHT_PLAN L4, L5 check 7): a* above 4.78 (99.9% of his head fur away from his nose), joined to his
+  nose: 23,188 px, median a* 6.4; from the pale pink bridge above his nose, through the V, down to his mouth.
+  `docs/images/light/l0_anchor_pink_nose_fur.png`.
+- Other photos: their peets' marks and nose pink get the same treatment when their own element maps are built.
+- Tests: 93 passed (10 in tests/test_light.py). check.py: does not exist.
+- **Next:** the owner looks at the peets; then the other photos' element maps (eyes, nose, ear insides from the
+  side, peet marks), then L1.

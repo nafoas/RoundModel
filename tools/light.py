@@ -36,18 +36,22 @@ CACHE = ROOT / ".cache"
 ANCHOR = ROOT / "data/photos/anchor_front.webp"
 
 # ---------------------------------------------------------------------------------------------- his elements
-FUR, EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, STRAND, EDGE, FORM, FLAG_DARK, FLAG_BRIGHT, FLAG_COLOUR = range(1, 14)
+FUR, EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, STRAND, EDGE, FORM, FLAG_DARK, FLAG_BRIGHT, FLAG_COLOUR, HOCK, \
+    NOSE_FUR = range(1, 16)
 NAMES = {FUR: "his fur", EYE: "eye (not touched)", SHINE: "eye shine (not touched)",
          RING: "eye ring and lashes (not touched)", NOSE: "nose (not touched)", MOUTH: "mouth (not touched)",
          EAR_INSIDE: "ear inside (not touched)", STRAND: "whisker or wisp (weight 0, added last)",
          EDGE: "edge: part background (left out until the edge step)",
          FORM: "his form: the neck seam and fold, where measured darker (kept, not light)",
          FLAG_DARK: "flagged: darker than the fur around it", FLAG_BRIGHT: "flagged: brighter than the fur around it",
-         FLAG_COLOUR: "flagged: colour unlike his fur"}
-NOT_TOUCHED = (EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE)
+         FLAG_COLOUR: "flagged: colour unlike his fur",
+         HOCK: "dark marks on his peets, probably his hocks (not touched)",
+         NOSE_FUR: "pink fur around his nose (fur: light out, its pink always kept)"}
+NOT_TOUCHED = (EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, HOCK)
 TINT = {FUR: None, EYE: (40, 90, 255), SHINE: (0, 230, 255), RING: (150, 40, 220), NOSE: (255, 60, 160),
         MOUTH: (255, 140, 0), EAR_INSIDE: (255, 0, 255), STRAND: (0, 200, 60), EDGE: (120, 120, 120),
-        FORM: (240, 210, 0), FLAG_DARK: (220, 0, 0), FLAG_BRIGHT: (0, 0, 0), FLAG_COLOUR: (130, 70, 0)}
+        FORM: (240, 210, 0), FLAG_DARK: (220, 0, 0), FLAG_BRIGHT: (0, 0, 0), FLAG_COLOUR: (130, 70, 0),
+        HOCK: (0, 150, 150), NOSE_FUR: (255, 175, 205)}
 
 EDGE_PX = vd.EDGE_INSET_PX          # his outermost 4 px blend into the removed background
 EYE_GROW_PX = 2                     # each named part grown by this much (its soft, anti-aliased edge)
@@ -72,6 +76,13 @@ FORM_CHANCE_PCT = 95                # a seam counts where deeper than this perce
 LOCAL_PX = 31                       # "the fur around it": a median over this window
 FLAG_DARK_L, FLAG_BRIGHT_L = 14.0, 12.0   # flagged when this much darker / brighter than the fur around it
 FLAG_C = 9.0                        # flagged when this much more colourful (C*) than his fur anywhere
+HOCK_DARK = 10.0                    # a mark on his peets: its core this much darker (L*) than the fur around it,
+HOCK_INSIDE_PX = 12                 # at least this far inside the peet (darker bits at a peet's edge are shade
+HOCK_MIN_PX = 10                    # where it meets his body or the underfluff), and at least this big
+HOCK_REACH_PX = 20                  # its soft edge (half way to the fur around it) within this of its core
+NOSE_FUR_FAR_PX = 150               # "his fur's usual pink": head fur at least this far from his nose
+NOSE_FUR_PCT = 99.9                 # pinker than this percentile of it (a*, measured 4.8) is his nose's pink fur
+NOSE_FUR_PX = NOSE_FUR_FAR_PX      # within this of the middle of his nose (where "far" starts: no cut inside)
 
 
 def lab(rgb):
@@ -312,6 +323,32 @@ def anchor_elements(rgb=None):
     el[flag_bright] = FLAG_BRIGHT
     el[flag_dark] = FLAG_DARK
 
+    # his hock marks (owner, 2026-12-08: "I believe the little dark marks on his peets are probably his hocks? Err
+    # on the side of caution. Don't mess with them"): compact dark spots well inside his peets; each one's edge half
+    # way between its core and the fur around it
+    peets = np.isin(reg, (6, 8))
+    in_peet = ndi.distance_transform_edt(peets)
+    core_k = peets & (L < Lm - HOCK_DARK) & (in_peet >= HOCK_INSIDE_PX)
+    lab_k, n_k = ndi.label(core_k, structure=np.ones((3, 3), int))
+    size_k = ndi.sum(core_k, lab_k, range(1, n_k + 1))
+    hock = np.zeros((H, W), bool)
+    marks = []
+    for i in np.nonzero(size_k >= HOCK_MIN_PX)[0] + 1:
+        c = lab_k == i
+        level = float(np.median(L[c]))
+        near = ndi.distance_transform_edt(~c) <= HOCK_REACH_PX
+        half = peets & near & ((L < (level + Lm) / 2) | c)
+        lab_h, _ = ndi.label(half, structure=np.ones((3, 3), int))
+        k = np.unique(lab_h[c]); k = k[k > 0]
+        mk = np.isin(lab_h, k)
+        hock |= mk
+        ys_, xs_ = np.nonzero(mk)
+        marks.append(dict(at_px=[round(float(xs_.mean()) + 0.5, 1), round(float(ys_.mean()) + 0.5, 1)],
+                          peet=REGION_NAMES[int(np.bincount(reg[mk]).argmax())], core_px=int(c.sum()),
+                          core_L=round(level, 1), px_before_growing=int(mk.sum())))
+    el[grow(hock) & peets] = HOCK
+    measured["hock_marks"] = marks
+
     # ear insides: skin showing inside his ears (pink)
     ear_in = (reg == 5) & (a > EAR_A)
     el[grow(ear_in, 1) & (reg == 5)] = EAR_INSIDE
@@ -377,6 +414,24 @@ def anchor_elements(rgb=None):
     lines = json.loads((ROOT / "data/lines/body_parts_lines.json").read_text())
     form, measured["form"] = form_seams(L, ok, ok & (el == FUR) & (inner > 50), lines, np.isin(el, NOT_TOUCHED))
     el[form & np.isin(el, (FUR, FLAG_DARK))] = FORM
+
+    # the pink fur around his nose (owner, 2026-12-08: "the pale pink is fine as long as it doesn't get pulled to his
+    # average fur color. It needs to maintain its pinkish nose identity"): fur, but its own element, so its pink is
+    # kept: pinker than his head fur almost ever is (away from his nose), joined to his nose
+    dn = np.hypot(xx - nc[0], yy - nc[1])
+    plain = (reg == 1) & (el == FUR) & (dn > NOSE_FUR_FAR_PX)
+    a_thr = float(np.percentile(a[plain], NOSE_FUR_PCT))
+    a_s = smooth_inside(a, him & ~np.isin(el, NOT_TOUCHED), 3.0)
+    pinkish = him & (el == FUR) & (a_s > a_thr) & (dn < NOSE_FUR_PX)
+    lab_n, _ = ndi.label(pinkish | (el == NOSE), structure=np.ones((3, 3), int))
+    k = np.unique(lab_n[el == NOSE]); k = k[k > 0]
+    nose_fur = np.isin(lab_n, k) & pinkish
+    nose_fur = ndi.binary_closing(nose_fur, iterations=2) & (el == FUR)
+    el[nose_fur] = NOSE_FUR
+    measured["pink_fur_around_his_nose"] = dict(
+        pinker_than_a=round(a_thr, 2), rule=f"a* (lightly smoothed) above the {NOSE_FUR_PCT}th percentile of his head "
+        f"fur more than {NOSE_FUR_FAR_PX} px from his nose, joined to his nose, within {NOSE_FUR_PX} px",
+        px=int(nose_fur.sum()), a_median=round(float(np.median(a[nose_fur])), 2) if nose_fur.any() else None)
 
     # whiskers and wisps over him, then his edge (part background): last, they win
     el[strand_mask(H, W) & him] = STRAND
@@ -461,8 +516,10 @@ def l0_anchor_pictures(A):
     lm = json.loads((ROOT / "data/strands/landmarks.json").read_text())["landmarks"]
     grids = {"his_right_eye": lm["eye_his_right"]["at_px"], "his_left_eye": lm["eye_his_left"]["at_px"],
              "nose": lm["nose_y_centre"]["at_px"], "mouth": lm["philtrum_bottom"]["at_px"]}
+    for i, mk in enumerate(A["measured"].get("hock_marks", [])):
+        grids[f"hock_mark_{i + 1}"] = mk["at_px"]
     for name, (cx, cy) in grids.items():
-        r = 34 if "eye" in name else 30
+        r = 34 if "eye" in name else (22 if "hock" in name else 30)
         box = (int(cx - r), int(cy - r * 1.4), int(cx + r), int(cy + r * 1.4)) if "eye" in name else \
             (int(cx - r * 1.6), int(cy - r), int(cx + r * 1.6), int(cy + r))
         pixel_grid(rgb, el, box).save(IMG / f"l0_grid_{name}.png")
