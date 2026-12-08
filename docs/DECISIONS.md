@@ -771,7 +771,26 @@ excuse and was withdrawn.)
   illuminated by the same lighting conditions as the photo ... it allows you to directly check how right you got
   the lighting conditions, and it provides a direct point of reference. Also, I think lighting should come before
   those other steps, since it provides a consistent texture." Plan for review: docs/LIGHT_PLAN.md.
-  Withdrawn (my mistake, 2026-12-08): "The master itself is never relit." I took the anchor's light as the target
+  **His true white and what counts as his fur** (owner, 2026-12-08): "I think his true white would be best
+  determined by looking at the current parts of his photo that look the most directly illuminated, and trying to
+  work out what his "average" RGB is. He isn't, like, totally white. He is off white, and even a little greyish
+  with some lavender hues at places. So don't just go off of completely white and call it a day. He has layers to
+  his color. Also make sure to not let this apply to his nose, mouth, eye rings (his little dark eye rings, you
+  know), etc. Anything that isn't his normal white fur. If it seems way too dark, pink, or otherwise weird, then
+  that is probably not a pixel of his normal fur. Make sure to not mistake the shine in his eyes, or other white
+  spots that aren't fur, as something you need to tint, as well. Assume every edge case." Rules (LIGHT_PLAN,
+  "His true white" and "What counts as his normal fur"):
+  - his true white is MEASURED, never assumed: the average colour of his normal fur where the anchor's light falls
+    on it most directly (chosen by which way the fur faces the light, not by brightness, so shine cannot set it;
+    the brightest and darkest few percent dropped). Off-white, greyish, lavender in places: whatever it measures;
+  - his layers stay: each pixel's true colour keeps its own grey or lavender; only the light comes out;
+  - nothing that is not his normal fur is used to find the white or the light, or tinted toward his fur colour:
+    eyes, eye shine, eye rings and lashes, nose, nostrils, mouth, lips, philtrum, ear insides, peet pads and toes,
+    peet marks, whiskers, wisps, the background at his edge, and any white spot that is shine, not fur;
+  - way too dark (for the light that reaches there), pink, or otherwise unlike his fur: not normal fur. But warm
+    light on his right side makes fur look pinkish (the old pink-nose filter dropped it): the pink test applies
+    only near his nose, mouth and ears; shadowed fur is still fur;
+  - the fur map (every pixel: normal fur or not, and why) is shown to the owner before any light is fitted. I took the anchor's light as the target
   and so left the master as it is, mixing up "looks right under the anchor's light" with "has no light in it".
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
   blanket under him ("some of the blueness from underneath is from that"); "are you sure it needs two

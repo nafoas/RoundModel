@@ -45,7 +45,90 @@ All the light maths is done in linear light. The photos are sRGB (checked: every
 and they are converted back to sRGB only for drawing. No photo is clipped: his brightest fur is below pure white
 in all ten (checked), so the light can be read everywhere.
 
+## His true white (owner, 2026-12-08)
+> "I think his true white would be best determined by looking at the current parts of his photo that look the most
+> directly illuminated, and trying to work out what his "average" RGB is. He isn't, like, totally white. He is off
+> white, and even a little greyish with some lavender hues at places. So don't just go off of completely white and
+> call it a day. He has layers to his color."
+
+- **It is measured, never assumed.** It is the average colour of his normal fur in the anchor, taken where the
+  anchor's light falls on it most directly:
+  - "Most directly" comes from which way the fur faces the light, not from how bright it is. A shiny spot is bright
+    without being his colour, so brightness alone could pick shine.
+  - Before averaging, the brightest and darkest few percent are dropped, so stray shine or a shaded hair cannot pull
+    it.
+  - Whatever off-white it measures is his white: greyish, lavender, warm. It is never rounded to pure white.
+- **His layers stay.** His white is only the reference that fixes the light's scale. Each pixel's true colour keeps
+  its own grey or lavender; only the light comes out.
+  - Checked: the variety of his fur's colour, measured before and after taking the light out, must survive.
+  - A flattened, one-colour coat is a failure.
+- **His lavender against the blanket's blue.** The anchor's underside is bluish partly from the navy blanket (owner,
+  2026-11-16: "some of the blueness from underneath is from that"). Where a lavender patch belongs is decided by the
+  L3 test, never assumed either way:
+  - it shows at the same place on him in other photos: it is his colour;
+  - only in the anchor: it is the blanket.
+- **Cross-check:** the same average, taken from each other photo's best-lit normal fur after its own light is taken
+  out, should agree with the anchor's. The differences are reported.
+
+## What counts as his normal fur (owner, 2026-12-08)
+> "make sure to not let this apply to his nose, mouth, eye rings (his little dark eye rings, you know), etc.
+> Anything that isn't his normal white fur. If it seems way too dark, pink, or otherwise weird, then that is
+> probably not a pixel of his normal fur. Make sure to not mistake the shine in his eyes, or other white spots that
+> aren't fur, as something you need to tint, as well. Assume every edge case."
+
+**Not normal fur:**
+- never used to find his white;
+- never used to fit any light;
+- never tinted toward his fur colour.
+
+**How each part is handled:**
+
+| Not his normal fur | How it is found (anchor) | What happens to it |
+|---|---|---|
+| Eye shine (catchlights) | measured catchlight landmarks + the eye ovals | kept exactly as it is: it is a reflection of the room, not colour, and is never tinted or relit |
+| His eyes, the eye surface, lashes | fitted eye ovals, grown by a margin | own colour; light divided out (matte) or kept (shine) |
+| His dark eye rings | the precision-protocol rule: every pixel darker than 130 joined to the eye's dark core, plus a margin | own colour, light divided out; never lightened toward fur |
+| Nose, nostrils, wet shine on the nose | nose and nostril landmarks, plus pink and very bright spots near them | own colour; shine kept as it is |
+| Mouth, lips, the dark line of his mouth, philtrum | lip and mouth corner and philtrum landmarks | own colour, light divided out |
+| Ear insides (pink skin, thin fur) | the ear parts, plus pink near the ears | own colour |
+| Peet pads, toes, the peet marks | the peet parts and peet-mark landmarks | own colour |
+| Whiskers, eyebrow whiskers, wisps | the traced whiskers and wisps | left out entirely: weight 0, added last, never painted over |
+| Background showing at his edge | the outer 4 px of his outline | left out (the pale rim, fixed in the edge step) |
+| Any other white spot that is shine, not fur | much brighter than the light there can make his fur | kept as it is, never tinted |
+
+**Colour tests, on top of the named parts:**
+- **Way too dark:** darker than the light reaching that spot can explain for his fur.
+  - Shadowed fur is still fur. The test compares against the light there, not a fixed darkness.
+  - Deep creases too dark to read are left out of the fitting, but still get their true colour.
+- **Pink:**
+  - It only counts near his nose, mouth and ears.
+  - Elsewhere, warm light makes fur look pinkish; the old pink-nose filter once dropped his warm-lit right side
+    (DECISIONS, "The light in the anchor photo"). Warm-lit fur stays fur.
+- **Otherwise weird:** far from every colour his fur shows anywhere.
+  - His fur's normal range is measured first, including its greys and lavender, so lavender is never thrown out as
+    weird.
+  - What falls outside it is flagged and shown, not silently dropped.
+
+**More edge cases:**
+- **Fur sheen** (whiter streaks where light glints off hairs): it doesn't set his white (dropped by the trim). It
+  stays in the true colour as a known limit, because fur sheen is not modelled.
+- **Blur or compression smudges at feature edges:** the margins around named parts cover them.
+- **Ears and peets sticking out:** their fur gets its true colour, but it is not used to fit the light. Their
+  shape is less certain.
+- **The other photos have no landmarks:** their non-fur pixels are found by colour and by what sticks out of his
+  outline. Their fur maps are shown too.
+- **Never used for any of this:** the expression edits (only real photos measure him).
+- **Clipped pixels:** none now (checked), but any pure-white or pure-black pixel would be left out of fitting.
+
 ## Steps
+
+### L0. The fur map, for the owner (before any light is fitted)
+- **Every photo:** each pixel is marked as normal fur, or not normal fur with its reason, in colours on top of the
+  photo.
+- **Anchor crops at full size:** his eyes and eye rings, nose and mouth, ears, peets and edges.
+- **Pixel grid views:** his eyes, eye rings and nose, one square per pixel (precision protocol §5).
+- **His white:** the measured colour, its swatch, and the fur it was taken from.
+- **Then stop:** wait for the owner's OK before L1.
 
 ### L1. His shape, for light only
 - **Surface directions:** from the model's surface, smoothed over about 5 mm (fur is noisy; light varies
@@ -60,7 +143,8 @@ in all ten (checked), so the light can be read everywhere.
   - anything sticking out of his outline;
   - the outer 4 px (part background);
   - anything seen more than 80 deg edge-on.
-- **His fur colour:** he is white all over, so his white fur gets one true colour.
+- **His fur colour:** while the light is fitted, his normal fur is taken as one colour, his measured white
+  (see "His true white"). This is only for finding the light. His layers come back in L3.
 - **The fit:** robust, so stray hairs and the odd mark that got through cannot pull it.
 - **Overfitting test:**
   - The light is fitted on half of his fur (2 cm patches in a checkerboard) and tested on the other half.
@@ -114,6 +198,9 @@ in all ten (checked), so the light can be read everywhere.
 7. **Identity (precision protocol):**
    - His marks, eyes, nose, ear insides and peets under the anchor's light are pixel-identical (part of check 3).
    - Pixel-grid views of his eyes and marks, in true colour and under the anchor's light, are shown to the owner.
+   - Eye shine and other shine spots are unchanged in the true colour too, never tinted.
+8. **His layers survive:** the variety of his fur's colour (its greys and lavender) is measured before and after
+   taking the light out. A one-colour coat is a failure.
 
 ### L6. Pictures (rule 6: full size, crops of ears, peets, sides, eyes)
 - **Each photo:** the photo | its light alone (grey) | its true colour.
@@ -139,10 +226,8 @@ in all ten (checked), so the light can be read everywhere.
 - **The shape has holes** (1.76% of his surface): shading near them comes from the smoothly filled shape (inferred).
 - **This does not fix** the holes, the pale rim or the stretched sides. Those come next, on the consistent texture.
 
-## Owner decisions needed before starting
-1. **How white is "true white"?** True colour and light can be traded against each other (whiter fur in a dimmer
-   light looks the same).
-   - Proposal: his white fur's true colour is the colour his best-lit fur shows in the anchor.
-   - Under the anchor's light this changes nothing visible; it only sets the scale for other lights.
-2. **Broad leftovers that only the master sees:** proposal: shown to the owner one by one, defaulting to the light,
+## Owner decisions
+1. **How white is "true white":** decided (owner, 2026-12-08): measured from his most directly lit normal fur,
+   off-white with his greys and lavender. See "His true white".
+2. **Still open: broad leftovers that only the master sees:** proposal: shown to the owner one by one, defaulting to the light,
    so the texture stays clean.
