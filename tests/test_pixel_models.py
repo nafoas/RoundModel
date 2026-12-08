@@ -164,3 +164,123 @@ def test_stage_b_never_smears_a_mark_and_leaves_big_differences_alone():
     assert np.abs(dR[far_below]).max() < 0.05                                # the 20 mm difference is not blended
     above = (own == 1) & so.shifted_any(own == 0) & (el > 25) & (el < 35)
     assert np.allclose(dR[above], -0.2, atol=0.02)                           # the 2 mm one is
+
+
+# ---------------------------------------------------------------------------------------------- the master rule
+def test_conform_pulls_in_a_little_and_leaves_out_a_lot():
+    """Owner, 2026-12-07: a lower photo conforms to the one above it; it never changes it."""
+    limit = np.array([5.0, 5.0, 5.0, 5.0, 5.0])
+    r = np.array([4.0, 5.0, 5.0 + px.TOLERANCE_CM / 2, 5.0 + 2 * px.TOLERANCE_CM, np.nan])
+    out, pull, drop = px.conform(r, limit)
+    assert out[0] == 4.0 and out[1] == 5.0                     # inside: untouched
+    assert pull[2] and out[2] == 5.0                           # a little beyond: pulled in onto the limit
+    assert drop[3] and np.isnan(out[3])                        # far beyond (another pose): left out
+    assert np.isnan(out[4]) and not pull[4] and not drop[4]
+
+
+def test_nothing_floats():
+    """'any anatomy must connect to any other anatomy' (owner, 2026-12-07): a piece joined to the master's part of him
+    only through a jump bigger than JOIN_CM, or not at all, floats; one joined smoothly does not."""
+    R, C = 40, 80
+    own = np.full((R, C), -1); rr = np.full((R, C), np.nan)
+    own[10:30, 10:30] = 0; rr[10:30, 10:30] = 5.0              # the master's part
+    own[10:30, 30:40] = 1; rr[10:30, 30:40] = 5.5              # joined to it smoothly (5 mm step)
+    own[10:30, 40:45] = 1; rr[10:30, 40:45] = 5.5 + 2 * px.JOIN_CM   # beyond a big step: a flap in the air
+    own[2:5, 60:70] = 2; rr[2:5, 60:70] = 5.0                  # an island
+    fl = px.floating(own, rr)
+    assert not fl[:, :40].any()
+    assert fl[10:30, 40:45].all() and fl[2:5, 60:70].all()
+    own = np.full((R, C), -1); rr = np.full((R, C), np.nan)     # the grid wraps around him: column 79 meets 0
+    own[10:30, 0:5] = 0; rr[10:30, 0:5] = 5.0
+    own[10:30, 75:80] = 3; rr[10:30, 75:80] = 5.0               # touches the master only across the wrap
+    assert not px.floating(own, rr).any()
+
+
+def _pinhole(f=400.0, cx=200.0, cy=200.0):
+    def proj(X):
+        z = X[:, 2] - (-30.0)                                   # camera at z = -30 looking along +z
+        return cx + f * X[:, 0] / z, cy - f * X[:, 1] / z, z
+    return proj
+
+
+def test_from_the_masters_camera_the_model_is_the_photo():
+    """Its own pixels drawn from its own camera are the photo, every pixel; what lies behind his surface cannot be seen;
+    anything in front of it or outside his outline is caught."""
+    proj = _pinhole()
+    H = W = 400
+    yy, xx = np.mgrid[0:H, 0:W]
+    rad = 5.0
+    # the front of a sphere at the origin, one point per pixel on that pixel's own line of sight
+    d = np.stack([(xx + 0.5 - 200) / 400, -(yy + 0.5 - 200) / 400, np.ones((H, W))], -1)
+    o = np.array([0, 0, -30.0])
+    b = (d * o).sum(-1); a = (d * d).sum(-1); cc = (o * o).sum() - rad ** 2
+    disc = b * b - a * cc
+    mask = disc > 0
+    t = (-b - np.sqrt(np.clip(disc, 0, None))) / a
+    Xm = (o + d * t[..., None])[mask]
+    rgb = np.zeros((H, W, 3), np.uint8)
+    rgb[mask] = np.stack([150 + (xx[mask] % 50), 120 + (yy[mask] % 70), np.full(mask.sum(), 200)], -1)
+    anchor = dict(mask=mask, rgb=rgb, seen=mask)
+    u, v, _ = proj(Xm)
+    assert np.array_equal(np.floor(u).astype(int), xx[mask]) and np.array_equal(np.floor(v).astype(int), yy[mask])
+    back = np.array([[x, y, np.sqrt(rad ** 2 - x * x - y * y) * 0.99] for x in np.linspace(-3, 3, 30)
+                     for y in np.linspace(-3, 3, 30)])            # his back half (camera looks from -z): hidden
+    img, chk = px.master_check(anchor, proj, back, np.full((len(back), 3), 30.0), master_X=Xm)
+    assert chk["differing_pixels"] == 0 and chk["identical_pixels"] == chk["his_pixels"] == mask.sum()
+    assert chk["model_showing_outside_his_outline"] == 0 and chk["his_pixels_left_empty"] == 0
+    tie = Xm[:50]                                               # exactly on his surface: the master stays on top
+    _, chk = px.master_check(anchor, proj, tie, np.full((50, 3), 30.0), master_X=Xm)
+    assert chk["differing_pixels"] == 0
+    front = np.array([[0.0, 0.0, -rad - 0.5], [rad + 2.0, 0.0, 0.0]])   # in front of his face; beside his outline
+    _, chk = px.master_check(anchor, proj, front, np.full((2, 3), 30.0), master_X=Xm)
+    assert chk["differing_pixels"] == 1 and chk["model_showing_outside_his_outline"] == 1
+
+
+def test_a_lower_photo_stays_inside_every_higher_photos_outline():
+    """Seen from a higher photo's camera (with its own lens K), a lower photo's point must fall inside his outline
+    there or outside that picture altogether, and never below the floor."""
+    K = np.array([[100.0, 0, 50], [0, 100.0, 50], [0, 0, 1]])
+    mask = np.zeros((100, 100), bool); mask[30:70, 30:70] = True
+    model = dict(key="x", mask=mask, K=K)
+    placement = dict(M=np.eye(3), shift=np.array([0.0, 0.0, 0.0]))   # its camera frame = the room (y down there)
+    proj = px.camera_of(model, placement)
+    test = px.inside_test(model, proj, behind_surface=False)
+    X = np.array([[0.0, 0.0, 10.0],          # straight ahead: inside the outline
+                  [0.15, 0.0, 10.0],         # u = 51.5: inside
+                  [1.5, 0.0, 10.0],          # u = 65: inside
+                  [2.5, 0.0, 10.0],          # u = 75: in the picture, outside his outline: not allowed
+                  [9.0, 0.0, 10.0],          # u = 140: outside the picture: no say
+                  [0.0, -0.5, 10.0]])        # below the floor (y < 0)
+    assert test(X).tolist() == [True, True, True, False, True, False]
+
+
+def test_every_final_point_is_checked_exactly():
+    """The limits are traced in 0.5 mm steps; a point between two steps can still fail (first run: one pixel of 08
+    showed in front of the master). The exact check moves such a point in along its own line (up to 2 mm) or leaves
+    it out."""
+    d = px.cell_dirs()
+    keys = ["anchor", "08"]
+    own = np.full(d.shape[:2], -1)
+    front = d[..., 2] > 0.999                                  # a few cells straight ahead (+z)
+    own[front] = 1
+    rr = np.where(front, 5.0, np.nan)
+    i, j = np.argwhere(front)[0]
+    rr[i, j] = 8.0                                             # far out: cannot be fixed by 2 mm
+    tests = {"anchor": lambda X: X[:, 2] < 4.95}               # the master: nothing beyond z = 4.95 may show
+    out, rep = so.guard(keys, own, rr, tests, np.zeros(3))
+    ok = front.copy(); ok[i, j] = False
+    assert np.all((out[ok] * d[ok][:, 2]) < 4.95) and np.all(out[ok] > 4.9)   # moved in, only as far as needed
+    assert np.isnan(out[i, j])
+    assert rep["08"]["left_out"] == 1 and rep["08"]["moved_in"] == ok.sum()
+
+
+def test_nothing_floats_in_3d():
+    """A lower photo's piece that touches the master's (through anything) stays; a speck touching nothing goes."""
+    g = np.linspace(0, 5, 101)
+    xx, yy = np.meshgrid(g, g)
+    master = np.c_[xx.ravel(), yy.ravel(), np.zeros(xx.size)]            # a patch of the master, 0.5 mm spacing
+    touching = np.c_[xx.ravel() + 5.04, yy.ravel(), np.zeros(xx.size)]   # a lower photo, carrying on from it
+    beyond = touching + [5.04, 0, 0]                                      # ... and on from that one
+    speck = np.array([[2.5, 2.5, 1.0], [2.52, 2.5, 1.0]])                 # 1 cm off his surface
+    fl = px.floating_points(master, np.concatenate([touching, beyond, speck]))
+    assert not fl[:2 * len(touching)].any() and fl[-2:].all()

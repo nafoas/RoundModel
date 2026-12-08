@@ -732,11 +732,25 @@ excuse and was withdrawn.)
    below it; seen from its own camera, the model must look like it, pixel for pixel, where it is master. Lower
    photos conform: inside the higher photo's outline and behind its surface, as seen from its camera. Check: a
    render from the anchor's exact camera against the PNG, pixel by pixel (to become a test).
+   Owner, agreeing: "the master is simply *how he looks* from the front. And since this is pixel for pixel, then from
+   the right angle, it should be indistinguishable whether you are looking at the model or a PNG ... As for the ears
+   and peets, I say that you should simply treat them as an extension of this rule, and bake it in that any anatomy
+   must connect to any other anatomy, to avoid those weird floaty parts happening again". Built 2026-12-08 (MORE_PHOTOS
+   §0): the master check passes, all 637,497 of his pixels identical (test on a synthetic sphere too).
+41. **Checking a rule at sample points is not checking it** (2026-12-08). Two leaks found while building lesson 40:
+   (1) the limits were traced in 0.5 mm steps; between two steps a point can fall in a neighbouring pixel of the
+   master, of another depth: one point of 08 showed 0.5 mm in front of his surface (1 pixel of 637,497). -> every
+   final point is now tested exactly against every higher photo (33 points moved in, 2 mm at most). (2) "Nothing
+   floats" was tested on the grid, where neighbouring cells up to 13 mm apart in distance count as joined: 35 specks
+   (1-107 points) touched nothing in 3D, visible under him. -> the final test is in 3D (1 mm voxels). Same cause
+   both times: I tested a stand-in for the rule (samples, the grid) instead of the rule itself (the final points,
+   in the room).
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
-  fix this". Proposed (not yet agreed): he is white all over, so each photo's brightness is mostly its light;
-  measure how each photo's light falls on him by surface direction (his marks, eyes, nose, ear insides and peets
-  left out of the measuring), take it out, and put the anchor's light back on; then blend what is left at seams.
+  fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
+  white all over, so each photo's brightness is mostly its light; measure how each photo's light falls on him by
+  surface direction (his marks, eyes, nose, ear insides and peets left out of the measuring), take it out, and put
+  the anchor's light back on; then blend what is left at seams. The master itself is never relit.
 - **The light in the anchor photo** (owner, 2026-11-16): ceiling light and lamps in the room; a navy blue
   blanket under him ("some of the blueness from underneath is from that"); "are you sure it needs two
   lights? The light might just be at a very shallow angle on his right". Checked with no shape assumed: along

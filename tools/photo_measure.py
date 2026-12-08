@@ -121,8 +121,10 @@ def run_moge2(path, rerun=False):
         np.savez_compressed(f, points=o["points"].numpy().astype(np.float32), intrinsics=o["intrinsics"].numpy(),
                             mask=o["mask"].numpy().astype(bool), normal=o["normal"].numpy().astype(np.float32))
     z = np.load(f)
+    H, W = z["points"].shape[:2]
+    K = np.array(z["intrinsics"], float) * np.array([[W], [H], [1.0]])    # its lens in pixels (x right, y down)
     return dict(P=z["points"].astype(float) * 100.0, N=z["normal"].astype(float),
-                focal_px=float(z["intrinsics"][0, 0] * z["points"].shape[1]), valid=z["mask"])
+                focal_px=float(z["intrinsics"][0, 0] * W), K=K, valid=z["mask"])
 
 
 def footprint(P, N):

@@ -1392,3 +1392,49 @@ check.py output (if applicable), and the next step.
 - Tests: 77 passed. check.py: does not exist.
 - **Next (owner to choose):** ears and peets out of the body overlay, each as its own part (the agreed part order);
   a stricter "sees" limit (e.g. 60 deg); ties decided by area, not cell by cell; 02's side.
+
+## 2026-12-08 — Session 7: the master rule (owner, 2026-12-07) — FIRST PASS, NOT YET VERIFIED BY THE OWNER
+- Owner: "It should never change a photo that is higher in priority, only make the one next to it conform to it
+  ... the master is simply *how he looks* from the front ... from the right angle, it should be indistinguishable
+  whether you are looking at the model or a PNG"; ears and peets "an extension of this rule", and "bake it in that
+  any anatomy must connect to any other anatomy". Lesson 40 (cause), lesson 41 (two leaks found while building).
+- Photos used: the anchor (the master), 17_from_below_da_boss, 08_front_3q_left, 03_right_profile, 07_left_profile,
+  09_top_down, 10_bottom_up, 04_back_3q_right, 06_back_3q_left, 05_back. Held out: 02 (its side: owner to decide).
+- Fresh machine (the platform reclaimed the old one): MoGe-2 and its weights reinstalled, all ten depth caches
+  rebuilt. MoGe-2's lens (K) is now kept per photo; checked: every photo's own points land back on their own pixels
+  (within 0.0002 px), so a photo's camera can now judge the other photos.
+- **Built** (MORE_PHOTOS §0, "The master rule"): the master keeps every pixel of him (outer 4 px on their own lines
+  of sight); each lower photo conforms to every photo above it (inside his outline from that camera, behind the
+  master's surface, above the floor; 13 mm pulled in, more left out); every final point tested exactly (33 moved in,
+  2 mm at most); nothing floats (grid, then 3D at 1 mm: 314 specks removed). Tests: conform, floating (grid, wrap,
+  3D), the master check on a synthetic sphere (incl. ties and a point in front), a lower photo's outline, the exact
+  check.
+- **Master check** (render from the master's exact camera vs the PNG, every pixel): his pixels 637,497; identical
+  637,497; differing 0; largest difference 0; model showing outside his outline 0; his pixels left empty 0. Rule 6
+  crops at full size, each pixel 2x2 (`docs/images/overlay/master_check_{ears,peets,his_left_side,his_right_side}.png`:
+  photo | model | differences tinted on the photo): no differing pixel anywhere.
+- **Still different from the PNG:** outside his approved body outline the photo has his whiskers, wisps and furry
+  fringe (24,967 pixels within 60 px of the outline, 3.9% of his pixel count); the model's edge is the body outline,
+  so it looks cut out. These are the later parts (fluff tufts, wisps, whiskers), but the owner should know.
+- **Independent 3D re-check:** the whole model is one piece at 1 mm (1,236,851 points).
+- **Worse than before (to fix):**
+  1. Holes: 0.56% of his surface (rough placement) -> 1.76%; underneath 10.1% (was 3.3%), back 3.6% (was 0.3%).
+     Cause: a lower photo more than 13 mm past a higher one's limit is left out, and 10 (belly up, mid-roll; 21 mm
+     off after stage A) and 09 lose pieces nobody else sees.
+  2. From the side, the master's edge is a pale rim with a small lip where 08 takes over: its outermost pixels are
+     part fur, part white background (right from the front, a pale line from anywhere else).
+  3. The master now owns his sides up to 90 deg edge-on (45% of his surface): from the side and from below its
+     pixels are stretched into streaks (his chest from below, his cheeks from the side).
+- **Unchanged:** baked-in light (patchy; the agreed relighting step is next); two ear pieces seen from the side and
+  the master's ears seen from behind (ears are single surfaces: their own parts later); grazing streaks near the
+  floor.
+- Seam score after stage B: median 0.62 mm / dE 3.4 (was 3.3 / 5.5). Not an improvement to trust (rule 8):
+  conforming pulls lower photos onto the higher photo's limit by construction, and the rim in 2 is not measured.
+- Stage A (same as before, now against the full master): 17 13.0 -> 4.0 mm, 05 7.7 -> 1.6 mm (11.6 mm, 4.5 deg),
+  09 20.0 -> 18.3, 10 22.3 -> 21.1 (pose).
+- Tests: 83 passed. check.py: does not exist.
+- **Next (owner to choose):** (a) holes: pull his fur onto the limit however far, instead of leaving it out (ears
+  and peets that do not fit are still left out: their own parts); (b) the pale rim: separate each edge pixel into
+  fur and white background (how much of the pixel is fur), so from the front it is still exactly the PNG and from
+  the side it is a thin, soft edge; (c) the stretched sides: fine detail from the side photos, held so that from the
+  front each strip still averages to exactly the master's pixel; (d) the agreed relighting step.

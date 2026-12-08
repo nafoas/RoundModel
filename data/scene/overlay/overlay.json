@@ -61,7 +61,7 @@
     "all": 0.07306
    },
    "aim_off_picture_centre_deg": null,
-   "seen_pixels": 614547,
+   "seen_pixels": 637497,
    "his_pixels": 637497
   },
   "17": {
@@ -211,31 +211,31 @@
  },
  "ownership": {
   "anchor": {
-   "share_of_his_surface": 0.4137,
-   "sees": 0.4137
+   "share_of_his_surface": 0.4496,
+   "sees": 0.4496
   },
   "17": {
-   "share_of_his_surface": 0.0168,
+   "share_of_his_surface": 0.0156,
    "sees": 0.2123
   },
   "08": {
-   "share_of_his_surface": 0.0928,
+   "share_of_his_surface": 0.0797,
    "sees": 0.3075
   },
   "03": {
-   "share_of_his_surface": 0.1356,
+   "share_of_his_surface": 0.1215,
    "sees": 0.3195
   },
   "07": {
-   "share_of_his_surface": 0.0552,
+   "share_of_his_surface": 0.0537,
    "sees": 0.3148
   },
   "09": {
-   "share_of_his_surface": 0.1458,
+   "share_of_his_surface": 0.1402,
    "sees": 0.3734
   },
   "10": {
-   "share_of_his_surface": 0.0996,
+   "share_of_his_surface": 0.0994,
    "sees": 0.344
   },
   "04": {
@@ -252,22 +252,22 @@
   }
  },
  "gaps": {
-  "share_of_directions_nobody_sees": 0.0058
+  "share_of_directions_nobody_sees": 0.0056
  },
  "seams": {
   "same_master": {
-   "cells": 1834991,
+   "cells": 1817352,
    "median_mm": 0.069,
-   "mean_mm": 0.124,
+   "mean_mm": 0.123,
    "median_dE": 0.75,
-   "mean_dE": 1.17
+   "mean_dE": 1.19
   },
   "seam": {
-   "cells": 31843,
-   "median_mm": 10.887,
-   "mean_mm": 18.699,
-   "median_dE": 10.42,
-   "mean_dE": 15.02
+   "cells": 49588,
+   "median_mm": 9.71,
+   "mean_mm": 15.9,
+   "median_dE": 8.14,
+   "mean_dE": 12.28
   }
  }
 }

@@ -47,6 +47,22 @@ Replaces precise placement from landmarks (§3-§5 below are kept as history; §
   is a fur-only blend within 13 mm.
 - 02 is held out (label conflict).
 
+**The master rule (owner, 2026-12-07; built 2026-12-08, first pass):** "the master is simply *how he looks* from
+the front ... from the right angle, it should be indistinguishable whether you are looking at the model or a PNG";
+ears and peets "an extension of this rule"; "any anatomy must connect to any other anatomy".
+- **The master keeps every pixel of him.** Its outer 4 px stay on their own lines of sight, at the depth of the
+  nearest pixel 4 px inside.
+- **A lower photo conforms to every photo ranked above it.** Seen from that photo's camera, it must stay inside his
+  outline (and, for the master, behind his surface). Everything must also be above the floor. Photos of equal rank
+  do not limit each other.
+- **How conforming is done:**
+  - The limits are traced out from the box centre.
+  - A piece of the lower photo within 13 mm past a limit is pulled onto it; further past is left out.
+  - After the blend, every final point is tested exactly. A point that fails moves in, up to 2 mm.
+- **Nothing floats:** on the grid, and finally in 3D (1 mm voxels): a piece not touching the master's is left out.
+- **Check:** a render from the master's exact camera against the PNG, pixel by pixel
+  (`optimized.json` `master_check`; `docs/images/overlay/master_check*.png`).
+
 ## 1. Three layers of him
 | Layer | Between photos | What it is |
 |---|---|---|

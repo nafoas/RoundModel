@@ -125,7 +125,7 @@ def load(key):
     rgb = np.asarray(Image.open(ROOT / cfg["path"]).convert("RGB"))
     m = pm.run_moge2(cfg["path"])
     if key == "anchor":                                          # the approved anchor surface (its own distances)
-        P, _, _ = vd.surface_camera_frame("moge2")
+        P, lens, _ = vd.surface_camera_frame("moge2")
         mask = vd.him_mask(*P.shape[:2])
     else:
         P = m["P"]
@@ -135,9 +135,34 @@ def load(key):
     cos = np.abs((ray * N / np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-12)).sum(-1))
     sticking_out = mask & ~opening(mask, EARS_OFF * np.ptp(np.nonzero(mask)[1]))   # ears, peets out of his outline
     inner = ndi.distance_transform_edt(mask)
-    seen = (inner > EDGE_PX) & ~ndi.binary_dilation(depth_edges(np.nan_to_num(P)), iterations=EDGE_PX) \
+    measured = (inner > EDGE_PX) & ~ndi.binary_dilation(depth_edges(np.nan_to_num(P)), iterations=EDGE_PX) \
         & np.isfinite(P[..., 0]) & (cos > np.cos(np.radians(EDGE_ON_DEG)))
-    return dict(key=key, rgb=rgb, P=P, mask=mask, inner=inner, seen=seen, cos=cos, sticking_out=sticking_out)
+    if key == "anchor":
+        # The master keeps EVERY pixel of him (owner, 2026-12-07: from its own camera the model must look exactly like
+        # the photo). Its outermost pixels blend into the removed background, so their measured distance is not his:
+        # each stays on its own line of sight, at the depth of the nearest pixel 4 px or more inside his outline.
+        P = fill_edge(P, mask, (inner > EDGE_PX) & np.isfinite(P[..., 0]), lens)
+        seen = mask & np.isfinite(P[..., 0])
+    else:
+        seen = measured
+    return dict(key=key, rgb=rgb, P=P, mask=mask, inner=inner, seen=seen, measured=measured, cos=cos,
+                sticking_out=sticking_out, K=m.get("K"))
+
+
+def fill_edge(P, mask, core, lens):
+    """Pixels of him outside `core` (his outermost pixels, or with no distance): on their own line of sight, at the
+    camera depth of the nearest core pixel. Every pixel keeps its own ray, so seen from its camera nothing moves."""
+    H, W = mask.shape
+    todo = mask & ~core
+    if not todo.any():
+        return P
+    _, (iy, ix) = ndi.distance_transform_edt(~core, return_indices=True)
+    yy, xx = np.nonzero(todo)
+    z = P[iy[yy, xx], ix[yy, xx], 2]
+    d = lens.ray_camera(np.c_[xx + 0.5, yy + 0.5])
+    out = P.copy()
+    out[yy, xx] = d * (z / d[:, 2])[:, None]
+    return out
 
 
 def view_axes(yaw=0.0, pitch=0.0, up=None, **_):
@@ -290,7 +315,7 @@ def profile_ratio(key):
 def his_box():
     anchor = load("anchor")
     pl = anchor_placement(anchor)
-    X = room(anchor, pl)[anchor["seen"]]
+    X = room(anchor, pl)[anchor["measured"]]                    # as before the master kept every pixel
     ratios = {k: profile_ratio(k) for k in PROFILES}
     L = HEAD_TOP_CM * float(np.mean(list(ratios.values())))
     x_lo, x_hi = extent(X[:, 0])
@@ -443,6 +468,185 @@ def seams(own, rr, cc):
                            median_dE=round(float(np.median(de)), 2) if len(de) else None,
                            mean_dE=round(float(np.mean(de)), 2) if len(de) else None)
     return stats, pairs
+
+
+# ---------------------------------------------------------------------------------------------- the master rule
+# Owner, 2026-12-07: "the master is simply *how he looks* from the front ... from the right angle, it should be
+# indistinguishable whether you are looking at the model or a PNG"; "It should never change a photo that is higher
+# in priority, only make the one next to it conform to it"; ears and peets "an extension of this rule", and "any
+# anatomy must connect to any other anatomy". So, seen from a higher photo's camera, a lower photo must stay inside
+# his outline there (and, for the master, behind his surface): it may never show from there. And nothing floats.
+TOLERANCE_CM = 2 * float(np.sqrt(2) * 0.0807 * 5.765)    # twice the expected disagreement of two photos (13 mm)
+JOIN_CM = TOLERANCE_CM                                    # neighbours closer than this are joined (one surface)
+STEP_CM, REACH_CM = 0.05, 16.0                            # how finely and how far out the limits are traced
+
+
+def camera_of(model, placement, q=None, centre=None):
+    """Room points -> (u, v) in the photo's own picture (pixel (c, r) covers [c, c+1) x [r, r+1)) and depth along
+    its view, by undoing its placement (and the optimizer's move q about `centre`)."""
+    if model["key"] == "anchor":
+        from prince.space import Camera
+        meta = json.loads((ROOT / "data/scene/visible_depth_moge2.json").read_text())["placed_in_the_room"]
+        cam = Camera.from_dict(meta["camera"])
+
+        def proj(X):
+            q_ = cam.to_camera(X)
+            return cam.cx + cam.f * q_[:, 0] / q_[:, 2], cam.cy + cam.f * q_[:, 1] / q_[:, 2], q_[:, 2]
+        return proj
+    from scipy.spatial.transform import Rotation
+    Minv = np.linalg.inv(placement["M"])
+    K = model["K"]
+    R = Rotation.from_rotvec(q[:3]).as_matrix() if q is not None else np.eye(3)
+    s = np.exp(q[6]) if q is not None else 1.0
+    t = q[3:6] if q is not None else np.zeros(3)
+    c = np.zeros(3) if centre is None else np.asarray(centre)
+
+    def proj(X):
+        Y = c + ((X - c - t) @ R) / s                           # undo the move
+        P = (Y - placement["shift"]) @ Minv.T                   # undo the placement: its own camera frame
+        z = P[:, 2]
+        zz = np.where(z > 1e-9, z, np.nan)
+        return K[0, 0] * P[:, 0] / zz + K[0, 2], K[1, 1] * P[:, 1] / zz + K[1, 2], z
+    return proj
+
+
+def inside_test(model, proj, behind_surface):
+    """Room points -> True where a lower photo may be: on or above the floor and, seen from this photo's camera,
+    inside his outline (outside the picture: no say) and, if `behind_surface` (the master), not in front of his
+    surface. The master's outline is taken 1 px in, so nothing of a lower photo lands on his edge pixels."""
+    mask = model["mask"]
+    H, W = mask.shape
+    if behind_surface:
+        mask = ndi.binary_erosion(mask, iterations=1)
+        Z = np.where(model["seen"], model["P"][..., 2], np.nan)
+        scale = json.loads((ROOT / "data/scene/visible_depth_moge2.json").read_text())["placed_in_the_room"]["scale"]
+        Z = Z * scale                                           # cm along the master's view
+
+    def test(X):
+        u, v, z = proj(X)
+        ok = X[:, 1] >= 0.0
+        fin = np.isfinite(u) & np.isfinite(v) & (z > 0)
+        ui = np.floor(np.nan_to_num(u, nan=-1)).astype(int); vi = np.floor(np.nan_to_num(v, nan=-1)).astype(int)
+        inframe = fin & (ui >= 0) & (ui < W) & (vi >= 0) & (vi < H)
+        uc, vc = np.clip(ui, 0, W - 1), np.clip(vi, 0, H - 1)
+        if behind_surface:                                      # the master: everything of him is in its picture
+            ok &= inframe & mask[vc, uc] & (z >= np.nan_to_num(Z[vc, uc], nan=np.inf))
+        else:
+            ok &= ~inframe | mask[vc, uc]
+        return ok
+    return test
+
+
+def limit_grid(test, centre, chunk=8000):
+    """For every grid direction from the box centre: how far out a lower photo may reach (cm): the last point, going
+    out from the centre in 0.5 mm steps, before `test` first fails."""
+    D = cell_dirs().reshape(-1, 3)
+    ts = np.arange(STEP_CM, REACH_CM + STEP_CM / 2, STEP_CM)
+    out = np.empty(len(D))
+    for a in range(0, len(D), chunk):
+        d = D[a:a + chunk]
+        X = (np.asarray(centre)[None, None, :] + d[:, None, :] * ts[None, :, None]).reshape(-1, 3)
+        ok = test(X).reshape(len(d), len(ts))
+        first_bad = np.where((~ok).any(1), np.argmax(~ok, 1), len(ts))
+        out[a:a + chunk] = np.where(first_bad > 0, ts[np.maximum(first_bad - 1, 0)], 0.0)
+    return out.reshape(grid_shape())
+
+
+def conform(r, limit, tol=TOLERANCE_CM):
+    """A lower photo's distances conformed to the limit the photos above it set: a little beyond it (within the
+    tolerance) is pulled in onto it; further beyond is not him as the higher photo sees him (another pose, an ear
+    held differently): left out. Returns the new distances, and where it pulled and where it left out."""
+    over = r - limit
+    pull = np.isfinite(over) & (over > 0) & (over <= tol)
+    drop = np.isfinite(over) & (over > tol)
+    out = r.copy()
+    out[pull] = limit[pull]
+    out[drop] = np.nan
+    return out, pull, drop
+
+
+def floating(own, rr, join=JOIN_CM):
+    """Cells of him that float: not joined, neighbour to neighbour (no step bigger than `join`), to the master's
+    cells. Every part of him must connect to the rest (owner, 2026-12-07)."""
+    from scipy import sparse
+    from scipy.sparse.csgraph import connected_components
+    R, C = own.shape
+    have = (own >= 0) & np.isfinite(rr)
+    idx = np.arange(R * C).reshape(R, C)
+    rows, cols = [], []
+    for dy, dx in ((1, 0), (0, 1)):
+        a = (slice(0, R - dy), slice(None))
+        b = (slice(dy, None), slice(None))
+        ha, hb = have[a], np.roll(have, -dx, 1)[b]
+        ra, rb = rr[a], np.roll(rr, -dx, 1)[b]
+        e = ha & hb & (np.abs(ra - rb) <= join)
+        rows.append(idx[a][e]); cols.append(np.roll(idx, -dx, 1)[b][e])
+    rows, cols = np.concatenate(rows), np.concatenate(cols)
+    g = sparse.coo_matrix((np.ones(len(rows), bool), (rows, cols)), shape=(R * C, R * C))
+    _, lab = connected_components(g, directed=False)
+    lab = lab.reshape(R, C)
+    keep = np.unique(lab[have & (own == 0)])
+    return have & ~np.isin(lab, keep)
+
+
+def floating_points(X_master, X_lower, voxel_cm=0.1):
+    """The final test of "any anatomy must connect to any other anatomy" (owner, 2026-12-07), in 3D: every point in
+    1 mm voxels; voxels touching (26 neighbours) are one piece. A lower photo's point in a piece holding none of the
+    master's points floats. (The grid test joins neighbouring cells up to 13 mm apart in distance: the first run left
+    35 specks of 1-107 points that touched nothing.)"""
+    X = np.concatenate([X_master, X_lower])
+    lo = (np.floor(X.min(0) / voxel_cm) - 1) * voxel_cm         # voxels fixed in the room: the same answer every time
+    ijk = np.floor((X - lo) / voxel_cm + 1e-9).astype(int)
+    occ = np.zeros(ijk.max(0) + 2, bool)
+    occ[tuple(ijk.T)] = True
+    lab, _ = ndi.label(occ, structure=np.ones((3, 3, 3)))
+    pl = lab[tuple(ijk.T)]
+    keep = np.unique(pl[:len(X_master)])
+    return ~np.isin(pl[len(X_master):], keep)
+
+
+def master_check(anchor, cam_proj, lower_X, lower_rgb, master_X=None):
+    """The owner's check: the model seen from the master's own camera, every point drawn nearest-first, against the
+    master photo, pixel by pixel. Returns the picture, and where it differs inside / shows outside his outline."""
+    H, W = anchor["mask"].shape
+    master_X = room_points_of(anchor) if master_X is None else master_X
+    X = np.concatenate([lower_X.reshape(-1, 3), master_X])                       # the master last: on a tie, on top
+    col = np.concatenate([lower_rgb.reshape(-1, 3).astype(float), anchor["rgb"][anchor["seen"]].astype(float)])
+    img, hit = draw(cam_proj, H, W, X, col)
+    photo = anchor["rgb"].astype(float)
+    m = anchor["mask"]
+    diff = np.abs(img - photo).max(-1)
+    return img.astype(np.uint8), dict(
+        his_pixels=int(m.sum()),
+        identical_pixels=int(((diff == 0) & m & hit).sum()),
+        differing_pixels=int(((diff > 0) & m).sum()),
+        largest_difference=float(diff[m].max()),
+        model_showing_outside_his_outline=int((hit & ~m).sum()),
+        his_pixels_left_empty=int((m & ~hit).sum()))
+
+
+def draw(proj, H, W, X, col):
+    """Points drawn into a camera's picture, one pixel each, nearest drawn last (on top); at equal depth, the later
+    point in the list."""
+    u, v, z = proj(X)
+    ui = np.floor(np.nan_to_num(u, nan=-1)).astype(int); vi = np.floor(np.nan_to_num(v, nan=-1)).astype(int)
+    ok = (ui >= 0) & (ui < W) & (vi >= 0) & (vi < H) & (z > 0)
+    order = np.argsort(-z[ok], kind="stable")
+    img = np.zeros((H, W, 3)); hit = np.zeros((H, W), bool)
+    img[vi[ok][order], ui[ok][order]] = col[ok][order]
+    hit[vi[ok], ui[ok]] = True
+    return img.astype(np.uint8), hit
+
+
+_ROOM_POINTS = {}
+
+
+def room_points_of(anchor):
+    """The master's own pixels in the room (its approved placement), every pixel of him."""
+    key = id(anchor)
+    if key not in _ROOM_POINTS:
+        _ROOM_POINTS[key] = room(anchor, anchor_placement(anchor))[anchor["seen"]]
+    return _ROOM_POINTS[key]
 
 
 # ---------------------------------------------------------------------------------------------- run

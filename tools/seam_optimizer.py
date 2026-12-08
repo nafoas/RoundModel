@@ -361,6 +361,130 @@ def harmonic(free, fixed, values, region, wh):
 
 
 # ---------------------------------------------------------------------------------------------- run
+def conform_all(keys, models, placements, moves, grids, centre):
+    """Each lower photo conformed to every photo ranked above it (owner, 2026-12-07: "only make the one next to it
+    conform to it"): seen from each higher photo's camera it must stay inside his outline there, and for the master
+    also behind his surface; and above the floor. Photos of equal rank do not limit each other."""
+    ranks = {k: px.PHOTOS[k]["rank"] for k in keys}
+    limits, tests, report = {}, {}, {}
+    for j in keys:
+        if not any(ranks[k] > ranks[j] for k in keys):
+            continue
+        proj = px.camera_of(models[j], placements[j], None if j == "anchor" else moves[j], centre)
+        tests[j] = px.inside_test(models[j], proj, behind_surface=(j == "anchor"))
+        limits[j] = px.limit_grid(tests[j], centre)
+        print(f"  limit from {j}: median {np.median(limits[j]):.2f} cm", flush=True)
+    dy = px.cell_dirs()[..., 1]
+    floor = np.where(dy < -1e-9, centre[1] / np.maximum(-dy, 1e-9), px.REACH_CM)
+    out = dict(grids)
+    lim_of = {}
+    for k in keys:
+        if k == "anchor":
+            continue
+        lim = np.minimum.reduce([limits[j] for j in keys if ranks[j] < ranks[k]] + [floor])
+        lim_of[k] = lim
+        r, g, c, f = grids[k]
+        r2, pull, drop = px.conform(r, lim)
+        g2, c2, f2 = g.copy(), c.copy(), f.copy()
+        g2[drop] = np.nan; c2[drop] = np.nan; f2[drop] = np.nan
+        out[k] = (r2, g2, c2, f2)
+        seen = np.isfinite(r)
+        higher_sees = np.any([np.isfinite(grids[j][0]) for j in keys if ranks[j] < ranks[k]], axis=0)
+        report[k] = dict(cells_seen=int(seen.sum()), pulled_in=int(pull.sum()), left_out=int(drop.sum()),
+                         left_out_where_no_higher_photo_sees=int((drop & ~higher_sees).sum()),
+                         pulled_in_mm_median=round(float(np.median((r - lim)[pull])) * 10, 2) if pull.any() else 0)
+        print(f"  conform {k}: {report[k]}", flush=True)
+    return out, lim_of, tests, report
+
+
+def guard(keys, own, rr, tests, centre, step=0.01, reach=0.2):
+    """The exact check, point by point: the limits are traced in 0.5 mm steps, and between two steps a point can fall
+    in a neighbouring pixel of a higher photo, of another depth (first run: one point of 08 showed 0.5 mm in front of
+    the master's surface, one pixel). Each final point of a lower photo is tested against every photo ranked above
+    it and the floor; a point that fails moves in along its own line, 0.1 mm at a time, up to 2 mm; else left out."""
+    ranks = {k: px.PHOTOS[k]["rank"] for k in keys}
+    D = px.cell_dirs()
+    out = rr.copy()
+    report = {}
+    for i, k in enumerate(keys):
+        higher = [tests[j] for j in keys if ranks[j] < ranks[k] and j in tests]
+        m = (own == i) & np.isfinite(out)
+        if not higher or not m.any():
+            continue
+        idx = np.argwhere(m)
+        d = D[m]
+        r = out[m]
+        ok_all = lambda X: np.all([t(X) for t in higher], axis=0)      # noqa: E731
+        bad = ~ok_all(np.asarray(centre) + r[:, None] * d)
+        failed = int(bad.sum())
+        moved = np.zeros(len(r), bool)
+        for n in range(1, int(round(reach / step)) + 1):
+            if not bad.any():
+                break
+            rt = r[bad] - n * step
+            good = ok_all(np.asarray(centre) + rt[:, None] * d[bad])
+            b = np.flatnonzero(bad)[good]
+            r[b] = rt[good]; moved[b] = True; bad[b] = False
+        r[bad] = np.nan
+        out[idx[:, 0], idx[:, 1]] = r
+        report[k] = dict(points_failing_exact_check=failed, moved_in=int(moved.sum()), left_out=int(bad.sum()))
+    print(f"  exact check: {report}", flush=True)
+    return out, report
+
+
+def unfloat(keys, grids, rounds=3):
+    """Nothing may float (owner, 2026-12-07: "any anatomy must connect to any other anatomy"): a piece not joined to
+    the master's part of him is left out of the photo it came from, and the next photo that sees that spot gets it."""
+    grids = dict(grids)
+    report = {k: 0 for k in keys if k != "anchor"}
+    for _ in range(rounds):
+        rr_, _, _, own = ref_composite(keys, grids)
+        fl = px.floating(own, rr_)
+        if not fl.any():
+            break
+        for i, k in enumerate(keys):
+            m = fl & (own == i)
+            if k == "anchor" or not m.any():
+                continue
+            r, g, c, f = grids[k]
+            r, g, c, f = r.copy(), g.copy(), c.copy(), f.copy()
+            r[m] = np.nan; g[m] = np.nan; c[m] = np.nan; f[m] = np.nan
+            grids[k] = (r, g, c, f)
+            report[k] += int(m.sum())
+    report = dict(left_out_cells=report)
+    print(f"  nothing floats: {report}", flush=True)
+    return grids, report
+
+
+def shares(keys, own):
+    """How much of his surface each photo governs, and the gaps nobody covers: by area (a cell near straight up or
+    down covers less), as overlay.json counts it."""
+    area = np.cos(np.radians(90 - (np.arange(own.shape[0]) + 0.5) * px.CELL_DEG))[:, None] * np.ones(own.shape)
+    tot = area.sum()
+    out = {k: round(float(area[own == i].sum() / tot) * 100, 2) for i, k in enumerate(keys)}
+    out["gaps"] = round(float(area[own < 0].sum() / tot) * 100, 2)
+    return dict(percent_of_his_surface_by_direction=out)
+
+
+def clip_to_limits(keys, own, rr, limits):
+    out = rr.copy()
+    for i, k in enumerate(keys):
+        if k in limits:
+            m = (own == i) & (out > limits[k])
+            out[m] = limits[k][m]
+    return out
+
+
+def lower_points(own, rr, LL, centre):
+    """The cells the other photos govern, as room points with colours."""
+    from skimage import color
+    D = px.cell_dirs()
+    m = (own > 0) & np.isfinite(rr) & np.isfinite(LL[..., 0])
+    X = np.asarray(centre) + rr[m][:, None] * D[m]
+    rgb = np.clip(color.lab2rgb(LL[m]), 0, 1) * 255
+    return X, rgb
+
+
 def seam_score(own, rr, LL):
     from skimage import color
     cc = np.full(LL.shape, np.nan)
@@ -392,8 +516,32 @@ def main(argv) -> int:
         cache.write_text(json.dumps(dict(moves={k: v.tolist() for k, v in moves.items()}, report=rep_a)))
     ra = ref_composite(keys, grids)
     score_a = seam_score(ra[3], ra[0], ra[2])
+    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre)
+    grids, rep_f = unfloat(keys, grids)
+    rc = ref_composite(keys, grids)
+    score_c = seam_score(rc[3], rc[0], rc[2])
     own, rB, LB, dR, dL, rep_b = stage_b(keys, grids)
+    rB = clip_to_limits(keys, own, rB, limits)                    # the blend may not push past a limit either
+    rB, rep_g = guard(keys, own, rB, tests, centre)               # every final point checked exactly
+    own = np.where(np.isfinite(rB) | (own == 0), own, -1)
+    LB = np.where(np.isfinite(rB)[..., None] | (own == 0)[..., None], LB, np.nan)
+    left = px.floating(own, rB)                                   # and nothing may float afterwards
+    own = np.where(left, -1, own); rB = np.where(left, np.nan, rB); LB = np.where(left[..., None], np.nan, LB)
+    rep_f["after_blend_left_out_cells"] = int(left.sum())
     score_b = seam_score(own, rB, LB)
+    master = models["anchor"]
+    proj = px.camera_of(master, placements["anchor"])
+    X_low, _ = lower_points(own, rB, LB, centre)
+    fl3 = px.floating_points(px.room_points_of(master), X_low)    # and nothing floats in 3D either
+    cells = (own > 0) & np.isfinite(rB) & np.isfinite(LB[..., 0])
+    gone = np.zeros(own.shape, bool); gone[cells] = fl3
+    rep_f["floating_in_3d_left_out_points"] = {k: int((gone & (own == i)).sum()) for i, k in enumerate(keys)
+                                               if (gone & (own == i)).any()}
+    print(f"  nothing floats in 3D: {rep_f['floating_in_3d_left_out_points']}", flush=True)
+    own = np.where(gone, -1, own); rB = np.where(gone, np.nan, rB); LB = np.where(gone[..., None], np.nan, LB)
+    X_low, rgb_low = lower_points(own, rB, LB, centre)
+    master_img, check = px.master_check(master, proj, X_low, rgb_low)
+    print("  master check:", check, flush=True)
     doc = dict(
         about="The seam optimizer (owner's method step 4, 2026-12-04): stage A one small move per photo, stage B a "
               "gentle blend on the lower-ranked side of each seam. Deterministic.",
@@ -401,42 +549,88 @@ def main(argv) -> int:
         photos_used={k: px.PHOTOS[k]["path"] for k in keys}, held_out=px.HELD_OUT,
         settings=dict(sigma_distance_cm=round(SIGMA_R_CM, 3), sigma_colour_dE=SIGMA_DE, cost_of_one_unit=COST_AT,
                       near_seam_deg=NEAR_SEAM_DEG, fade_deg=FADE_DEG, identity=IDENTITY),
-        seams=dict(rough_placement=score0, after_stage_A=score_a, after_stage_B=score_b),
-        stage_A=rep_a, stage_B=rep_b)
+        master_check=dict(rule="the model seen from the master's own camera, every point drawn nearest-first, "
+                                "against the master photo, pixel by pixel (owner, 2026-12-07: indistinguishable "
+                                "from the PNG)", **check),
+        seams=dict(rough_placement=score0, after_stage_A=score_a, after_conforming=score_c, after_stage_B=score_b),
+        stage_A=rep_a, conforming=rep_c, exact_check=rep_g, nothing_floats=rep_f, stage_B=rep_b,
+        shares=shares(keys, own))
     (px.OUT / "optimized.json").write_text(json.dumps(doc, indent=1))
     np.savez_compressed(px.CACHE / "optimized.npz", keys=np.array(keys), own=own, r=rB, lab=LB, dR=dR, dL=dL,
                         r_rough=r0[0], lab_rough=r0[2], own_rough=r0[3], centre=centre)
-    pictures(keys, centre, r0, (own, rB, LB))
+    pictures(keys, centre, master, proj, own, rB, LB, master_img)
     seam_pictures()
     print(json.dumps(doc["seams"], indent=1))
     return 0
 
 
-def pictures(keys, centre, rough, final):
+def pictures(keys, centre, master, proj, own, rr, LL, master_img):
+    """The model now: from the master's own camera (front), then his left, back, his right, top and underneath; top
+    row in colour, bottom row by master photo. And the owner's check: the master photo with every pixel where the
+    model differs from it tinted red, and anything of the model outside his outline tinted blue."""
     from PIL import Image, ImageDraw
-    from skimage import color
-    D = px.cell_dirs()
+    X_low, rgb_low = lower_points(own, rr, LL, centre)
+    low_own = own[(own > 0) & np.isfinite(rr) & np.isfinite(LL[..., 0])]
+    X_m = px.room_points_of(master)
+    pal = np.array([px.COLOURS[k] for k in keys], np.uint8)
+    X = np.concatenate([X_m, X_low])
+    col = np.concatenate([master["rgb"][master["seen"]], rgb_low.astype(np.uint8)])
+    owc = np.concatenate([np.repeat(pal[:1], len(X_m), 0), pal[low_own]])
+    H, W = master["mask"].shape
+    ys, xs = np.nonzero(master["mask"])
+    y0, y1, x0, x1 = max(ys.min() - 40, 0), min(ys.max() + 40, H), max(xs.min() - 40, 0), min(xs.max() + 40, W)
+    side = max(y1 - y0, x1 - x0)
     rows = []
-    for name, (own, rr, LL) in (("rough placement", (rough[3], rough[0], rough[2])), ("optimized", final)):
-        have = (own >= 0) & np.isfinite(rr) & np.isfinite(LL[..., 0])
-        pts = centre + rr[have][:, None] * D[have]
-        col = (np.clip(color.lab2rgb(LL[have]), 0, 1) * 255).astype(np.uint8)
-        tiles = []
-        for vname, v in px.VIEWS.items():
-            im = Image.fromarray(px.view_render(pts, col, v, centre=centre)).resize((390, 390), Image.LANCZOS)
-            ImageDraw.Draw(im).text((6, 4), f"{vname} ({name})", fill=(0, 0, 0))
+    for colours in (col, owc):
+        img, _ = px.draw(proj, H, W, X, colours.astype(float))
+        img = np.where(img.any(-1, keepdims=True), img, 255).astype(np.uint8)
+        front = Image.new("RGB", (side, side), "white")
+        front.paste(Image.fromarray(img[y0:y1, x0:x1]), ((side - (x1 - x0)) // 2, (side - (y1 - y0)) // 2))
+        tiles = [front.resize((390, 390), Image.LANCZOS)]
+        ImageDraw.Draw(tiles[0]).text((6, 4), "front (master's own camera)", fill=(0, 0, 0))
+        for vname in ("his left", "back", "his right", "top", "underneath"):
+            full = px.view_render(X, colours, px.VIEWS[vname], px_per_cm=48, centre=centre)
+            if colours is col:                                    # rule 6: every side at full size (48 px per cm)
+                Image.fromarray(full).save(px.IMG / f"optimized_{vname.replace(' ', '_')}_full.png")
+            im = Image.fromarray(full).resize((390, 390), Image.LANCZOS)
+            ImageDraw.Draw(im).text((6, 4), vname, fill=(0, 0, 0))
             tiles.append(im)
         row = Image.new("RGB", (6 * 394, 394), "white")
         for i, t in enumerate(tiles):
             row.paste(t, (i * 394, 0))
         rows.append(row)
-        if name == "optimized":                                   # full size, for zoomed checks
-            for vname in ("front", "his left", "his right", "back"):
-                Image.fromarray(px.view_render(pts, col, px.VIEWS[vname], px_per_cm=48, centre=centre)).save(
-                    px.IMG / f"optimized_{vname.replace(' ', '_')}_full.png")
-    sheet = Image.new("RGB", (6 * 394, 2 * 394), "white")
-    sheet.paste(rows[0], (0, 0)); sheet.paste(rows[1], (0, 394))
-    sheet.save(px.IMG / "optimized_before_after.png")
+    legend = Image.new("RGB", (6 * 394, 26), "white"); dr = ImageDraw.Draw(legend)
+    for i, k in enumerate(keys):
+        dr.rectangle([8 + i * 150, 6, 22 + i * 150, 20], fill=px.COLOURS[k]); dr.text((28 + i * 150, 7), k, fill=(0, 0, 0))
+    sheet = Image.new("RGB", (6 * 394, 2 * 394 + 26), "white")
+    sheet.paste(rows[0], (0, 0)); sheet.paste(rows[1], (0, 394)); sheet.paste(legend, (0, 788))
+    sheet.save(px.IMG / "optimized_views.png")
+    # the owner's check, full size: photo | model from the master's camera | photo with differences tinted on top
+    photo = master["rgb"]
+    m = master["mask"]
+    shown = master_img.any(-1)
+    diff = (np.abs(master_img.astype(int) - photo.astype(int)).max(-1) > 0) & m
+    tint = photo.copy()
+    tint[diff] = (0.4 * tint[diff] + 0.6 * np.array([255, 0, 0])).astype(np.uint8)
+    out = shown & ~m
+    tint[out] = (0.4 * tint[out] + 0.6 * np.array([0, 90, 255])).astype(np.uint8)
+    model_view = np.where(shown[..., None], master_img, 255).astype(np.uint8)
+    panel = np.hstack([photo[y0:y1, x0:x1], model_view[y0:y1, x0:x1], tint[y0:y1, x0:x1]])
+    Image.fromarray(panel).save(px.IMG / "master_check.png")
+    Image.fromarray(model_view[y0:y1, x0:x1]).save(px.IMG / "optimized_front_full.png")
+    # rule 6: every edge region at full resolution (each pixel drawn 2 x 2): photo | model | differences tinted on it
+    ys, xs = np.nonzero(m)
+    t0, t1, l0, l1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    h, w = t1 - t0, l1 - l0
+    regions = dict(ears=(t0 - 20, t0 + int(0.32 * h), l0 + int(0.2 * w), l1 - int(0.2 * w)),
+                   peets=(t1 - int(0.25 * h), t1 + 20, l0 + int(0.1 * w), l1 - int(0.1 * w)),
+                   his_right_side=(t0 + int(0.3 * h), t1 - int(0.2 * h), l0 - 20, l0 + int(0.22 * w)),
+                   his_left_side=(t0 + int(0.3 * h), t1 - int(0.2 * h), l1 - int(0.22 * w), l1 + 20))
+    for name, (a, b, c, d) in regions.items():
+        a, b, c, d = max(a, 0), min(b, H), max(c, 0), min(d, W)
+        crop = np.hstack([photo[a:b, c:d], np.full((b - a, 6, 3), 255, np.uint8), model_view[a:b, c:d],
+                          np.full((b - a, 6, 3), 255, np.uint8), tint[a:b, c:d]])
+        Image.fromarray(crop.repeat(2, 0).repeat(2, 1)).save(px.IMG / f"master_check_{name}.png")
 
 
 def seam_pictures(path=None):
@@ -484,8 +678,11 @@ def seam_pictures(path=None):
 if __name__ == "__main__":
     if "--pictures" in sys.argv:                                  # redraw every picture from the saved result
         z = np.load(px.CACHE / "optimized.npz")
-        pictures(list(z["keys"]), z["centre"], (z["r_rough"], None, z["lab_rough"], z["own_rough"]),
-                 (z["own"], z["r"], z["lab"]))
+        master = px.load("anchor")
+        proj = px.camera_of(master, px.anchor_placement(master))
+        X_low, rgb_low = lower_points(z["own"], z["r"], z["lab"], z["centre"])
+        img, _ = px.master_check(master, proj, X_low, rgb_low)
+        pictures(list(z["keys"]), z["centre"], master, proj, z["own"], z["r"], z["lab"], img)
         seam_pictures()
         raise SystemExit(0)
     raise SystemExit(main(sys.argv[1:]))
