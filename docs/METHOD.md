@@ -328,7 +328,9 @@ until last, never removed or painted over.
 - **One review sheet per report** (owner, 2026-12-08: "so that I don't need to
   dig for it"). Every report that asks the owner anything comes with one
   picture: `docs/images/review/<date>_<step>.png`, built with
-  `tools/review_sheet.py`, sent first. On it: what is being asked, numbered
+  `tools/review_sheet.py`, sent first (split between items into pages,
+  `_1.png`, `_2.png`, ..., when taller than 7,900 px: the chat shrinks
+  anything taller than 8,000 px). On it: what is being asked, numbered
   exactly as in the message, with what each answer would do (and which one
   you'd suggest); for each place, where it is on him (a small picture of him,
   the place boxed), the close-up at full resolution outlined on the photo, and

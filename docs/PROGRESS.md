@@ -1543,10 +1543,11 @@ check.py output (if applicable), and the next step.
 
 ## 2026-12-08 — Session 7 (cont.): one review sheet for the owner; boxes that cut parts off (lesson 46), FIRST PASS
 - Owner: "Can you compile a sheet of everything you want me to look at more specifically, in the future, so that I
-  don't need to dig for it?" -> `docs/images/review/2026-12-08_L0_other_photos.png`, built by
+  don't need to dig for it?" -> `docs/images/review/2026-12-08_L0_other_photos_1.png` and `_2.png`, built by
   `python tools/light.py review` with the new `tools/review_sheet.py`. Seven numbered items, each with what each
   answer does; per place: where it is on him, the close-up outlined on the photo, and the same without lines. Now
-  standing practice (METHOD §8, DECISIONS).
+  standing practice (METHOD §8, DECISIONS). Split into two pages: the chat shrank the first, 10,488 px tall copy to
+  8,000 px, which loses the close-ups' detail.
 - Photos used: `by_angle` 17, 08, 03, 07, 09, 10, 04, 06, 05 (each on its own). Expression edits never used.
 - Checking the sheet at full size: 06's ear skin ran into its search box's edge. Every photo's rules run again with
   every box 40 px bigger found 9 boxes that cut a part in two (lesson 46). Fixed and made permanent:

@@ -20,6 +20,7 @@ from scipy import ndimage as ndi
 
 WIDTH = 1800
 PAD = 24
+PAGE_H = 7900                        # the chat shrinks any picture taller than 8000 px: longer sheets become pages
 CONTEXT_H = 240                      # the small picture of him
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
@@ -148,22 +149,38 @@ def _item_image(n, item, photos):
 
 
 def build(title, lines, items, path):
-    """The sheet: a heading (title, then each line: photos used, status), then each item, numbered from 1."""
+    """The sheet: a heading (title, then each line: photos used, status), then each item, numbered from 1. A sheet
+    taller than PAGE_H is split between items into pages (<path>_1.png, <path>_2.png, ...), each with the heading,
+    so every page reaches the owner at full size. Returns the paths written."""
     photos = {}
     cards = [_item_image(i + 1, it, photos) for i, it in enumerate(items)]
-    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    head_h = PAD + 50 + sum(_text(probe, (0, 0), ln, 21, WIDTH - 2 * PAD) + 6 for ln in lines) + PAD
-    head = Image.new("RGB", (WIDTH, head_h), (245, 245, 240))
-    d = ImageDraw.Draw(head)
-    d.text((PAD, PAD), title, font=font(36, True), fill=(0, 0, 0))
-    y = PAD + 54
-    for ln in lines:
-        y += _text(d, (PAD, y), ln, 21, WIDTH - 2 * PAD) + 6
-    out = Image.new("RGB", (WIDTH, head.height + sum(c.height + 16 for c in cards)), "white")
-    out.paste(head, (0, 0))
-    y = head.height + 8
+    pages, cur, h = [], [], 0
     for c in cards:
-        out.paste(c, (0, y)); y += c.height + 16
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    out.save(path)
-    return out.size
+        if cur and h + c.height + 16 > PAGE_H - 400:                  # 400: room for the heading
+            pages.append(cur); cur, h = [], 0
+        cur.append(c); h += c.height + 16
+    pages.append(cur)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for old in path.parent.glob(path.stem + "*.png"):                  # no stale pages from an earlier build
+        old.unlink()
+    out_paths = []
+    for n, page in enumerate(pages):
+        t = title if len(pages) == 1 else f"{title} (page {n + 1} of {len(pages)})"
+        probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+        head_h = PAD + 50 + sum(_text(probe, (0, 0), ln, 21, WIDTH - 2 * PAD) + 6 for ln in lines) + PAD
+        head = Image.new("RGB", (WIDTH, head_h), (245, 245, 240))
+        d = ImageDraw.Draw(head)
+        d.text((PAD, PAD), t, font=font(36, True), fill=(0, 0, 0))
+        y = PAD + 54
+        for ln in lines:
+            y += _text(d, (PAD, y), ln, 21, WIDTH - 2 * PAD) + 6
+        out = Image.new("RGB", (WIDTH, head.height + 8 + sum(c.height + 16 for c in page)), "white")
+        out.paste(head, (0, 0))
+        y = head.height + 8
+        for c in page:
+            out.paste(c, (0, y)); y += c.height + 16
+        q = path if len(pages) == 1 else path.with_name(f"{path.stem}_{n + 1}{path.suffix}")
+        out.save(q)
+        out_paths.append(str(q.relative_to(Path(__file__).resolve().parents[1])) if q.is_absolute() else str(q))
+    return out_paths
