@@ -788,6 +788,20 @@ excuse and was withdrawn.)
    (`BOX_CUTS_TO_DECIDE`); his nose and mouth are stopped by their boxes on purpose, as the anchor's nose is by its
    circle (past it his pink fur runs on down his philtrum). Also found by the same rule as before (lesson 41): checking
    a few places by eye is not checking all of them.
+47. **I explained his ears by the photo file** (owner, 2026-12-09: "I'm not sure why you're using terminology like
+   'store color in coarse blocks'. they're his little ears. The flesh is thinner, the fur is wispier"). I told the
+   owner the skin's edge in 03 could only be placed to "about one block" because of how the photo stores colour.
+   Cause: I explained what I saw by the file instead of by him; what the owner sees there is his anatomy: thin skin,
+   wispy fur over it, a gradual edge. -> explain in terms of him; the file's limits are mine to work around, and
+   never a reason given for how he looks.
+48. **The background showing through a gap in his fur, taken as a peet mark** (owner, 2026-12-09, of 08's spot: "a
+   result of it not being cut out entirely correctly, so you included a little bit of the navy blanket he is
+   standing on next to the peet itself"). Cause: his outline in the other photos (`his_pixels`, made for measuring)
+   counts anything lighter than L* 25 as possibly him and closes gaps up to about 12 px, so where the blanket shows
+   between two fur tufts the outline runs straight across it; my peet-mark rule then found a dark spot "well inside"
+   the peet. -> in his Sensitive Bnuy Areas a dark spot at his outline is checked for being the background before it
+   is called a mark; all photos re-checked (in the dark-background photos 08, 03, 04 and 05 have such spots), spot
+   by spot.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
@@ -905,3 +919,26 @@ excuse and was withdrawn.)
   comes with one picture, `docs/images/review/<date>_<step>.png` (built with `tools/review_sheet.py`), numbered as in
   the message; each place shown close up outlined on the photo, the same without lines, and where it is on him. See
   METHOD §8.
+- **The owner's answers to the L0 review sheet** (2026-12-09; "That is all the questions answered to the best of the
+  ability I can answer them with"):
+  - 1, his ears: "they're his little ears. The flesh is thinner, the fur is wispier, and that little brown spot is
+    probably just there for the same reason he has the little eye marks. I'd say treat his ears with extra special
+    care, and do everything on a case by case basis." -> his ears are a Sensitive Bnuy Area; the darker brown on his
+    ears (sheet item 5) is a marking, like his eye marks: not touched; the skin inside them decided case by case.
+  - 2: 08's spot: "a result of it not being cut out entirely correctly, so you included a little bit of the navy
+    blanket he is standing on next to the peet itself" -> background, left out (part background, like his edge),
+    not a mark (lesson 48). 03's: "Those are just actual hock marks/nails/maybe something like debris on the peets?
+    ... they definitely seem like actual things on the peets, not shadows" -> not touched.
+  - 3, 10's paw soles: "those paw soles definitely have hock marks and little toe/nail marks. Rabbits don't have big
+    fleshy paw pads, they have hocks with skin pulled over them, so although I am not sure quite the anatomy of those
+    little spots, they are part of his peets, don't smooth them out." -> all not touched, never smoothed.
+  - 4, the glint in 17's right eye: "brighter than the other side due to that one side being closer to the light,
+    which is the same reason it looks like it joins the fur. That's physics for you." -> his eye's shine: part of his
+    eye, not touched.
+  - 6 (his white) and 7 (where my boxes cut a part) were not answered one by one: his white stays (221, 211, 203) as
+    recorded above; item 7 is decided by me spot by spot under the Sensitive Bnuy Area laws (METHOD §3), each reason
+    written down and shown.
+  - "Sensitive Bnuy Areas": his eyes, ears and peets (and nose, mouth, whisker pads) "governed by more strict,
+    meticulous, crucial laws- such as you just going spot by spot individually, making sure to reason through every
+    single mark. Not practical to do that for the whole Bnuy, but for those areas it would be worth it." -> METHOD §3,
+    CLAUDE.md.

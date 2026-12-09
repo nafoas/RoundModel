@@ -142,6 +142,10 @@ bounce, so they are not used to fit the light, but they get their true colour li
   ends (lesson 46): every run does the rules again with each box 40 px bigger and records what carries on past each
   edge; his eyes, ears and peets must show none unless the owner has been asked (`BOX_CUTS_TO_DECIDE`); his nose and
   mouth are stopped by their boxes on purpose, as the anchor's nose is by its circle.
+- **Sensitive Bnuy Areas** (owner, 2026-12-09; METHOD §3): in his eyes, ears and peets every spot is catalogued and
+  decided one by one, with its reason, and shown on a review sheet; rules only find the candidates. His ears' brown
+  is a marking (not touched); his peets' marks, toes and nails are never smoothed; a dark spot at his outline is
+  checked for being the background showing through his fur.
 - **Never used for any of this:** the expression edits (only real photos measure him).
 - **Clipped pixels:** none now (checked), but any pure-white or pure-black pixel would be left out of fitting.
 

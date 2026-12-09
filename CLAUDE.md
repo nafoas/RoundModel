@@ -14,6 +14,9 @@ anything, and re-read it (plus the current plan file) at every milestone.
 black hotot eye marks, ears, peets, underfluff/pelvis (his stance), and later
 his mouth, nose and whisker pads. Tightest fit, identity features protected and
 checked pixel by pixel, owner-guided bridges, and stop if a fix makes it worse.
+His eyes, ears and peets (and nose, mouth, whisker pads) are the owner's
+**"Sensitive Bnuy Areas"**: go spot by spot, reasoning through every single
+mark, write each reason down, and when unsure leave it not touched.
 
 ## Non-negotiable rules
 

@@ -60,6 +60,9 @@ precise when it gets to his little sensitive, detailed areas." List so far:
 | **Mouth, nose, whisker pads** | Detailed, identity | Later steps |
 
 When working in a sensitive area, **use the precision protocol (§3)**, always.
+His eyes, ears and peets (and nose, mouth, whisker pads) are the owner's
+**Sensitive Bnuy Areas**: there, every single spot is reasoned through one by
+one (§3).
 
 **For later: each of these gets special care as a unit of its own** (owner,
 2026-11-07). The body outline only places them roughly within his silhouette.
@@ -74,6 +77,41 @@ pixel-perfect tweaks**, saved for when they're worked on individually.
 
 Use this for eyes, eye marks, ears, peets, underfluff/pelvis, mouth, nose,
 whisker pads, and anything the owner calls sensitive.
+
+### Sensitive Bnuy Areas: spot by spot (owner, 2026-12-09)
+Owner: "you could mark 'Sensitive Bnuy Areas', which means areas that are
+crucial to his identity and need way finer details (eyes, ears, peets), as
+being governed by more strict, meticulous, crucial laws- such as you just
+going spot by spot individually, making sure to reason through every single
+mark. Not practical to do that for the whole Bnuy, but for those areas it
+would be worth it." And for his ears: "treat his ears with extra special
+care, and do everything on a case by case basis."
+
+The Sensitive Bnuy Areas are his **eyes** (eye, shine, black hotot ring,
+lashes), his **ears** (skin, marks, fur, rims) and his **peets** (hocks, toes,
+nails, marks, soles), plus his nose, mouth and whisker pads. In them, on top
+of the rest of this protocol:
+
+- **Spot by spot.** Every spot, mark and patch in them is found, numbered and
+  written into a catalogue: where it is, its size, how dark, what colour, what
+  it joins. Each is looked at close up and in context, and decided on its own,
+  with the reason written down: what it most likely is (a hock mark, a nail, a
+  toe, debris, a marking like his eye marks, his ear's thin skin, his eye's
+  shine, background showing through his fur, shade in a fold) and what is done
+  with it. A rule only *finds* candidates; it never decides alone.
+- **His marks are real.** Never call a spot shade without evidence. Owner, of
+  03's peet: "they definitely seem like actual things on the peets, not
+  shadows"; of his paw soles: "they are part of his peets, don't smooth them
+  out"; of his ears' brown: "probably just there for the same reason he has
+  the little eye marks".
+- **When unsure: not touched** (kept exactly as photographed), never smoothed,
+  and shown to the owner.
+- **At his outline, check it is him.** A dark spot where his fur meets the
+  background may be the background showing through a gap in his fur (08's
+  peet, lesson 48), not a mark.
+- **Explain in terms of him** (his thin ear skin, his wispy fur), not of the
+  photo file (lesson 47).
+- His furry sides keep the gentle rules (§2): this is for these areas only.
 
 1. **Fit as tightly as possible.** Low blur, tight spline (currently 2.5 px blur,
    0.8 px RMS across the top of his head). Never the gentle-area settings.
