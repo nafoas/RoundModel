@@ -802,6 +802,21 @@ excuse and was withdrawn.)
    the peet. -> in his Sensitive Bnuy Areas a dark spot at his outline is checked for being the background before it
    is called a mark; all photos re-checked (in the dark-background photos 08, 03, 04 and 05 have such spots), spot
    by spot.
+49. **One spot's decision silently covered its neighbours', and the review sheet showed what I decided, not what
+   the map did** (found by me, 2026-12-09, checking the spots sheet at full size). On 07's peet, three spots along
+   his front fringe were decided "background" and the toe marks below them "not touched"; but each spot was "the
+   half-dark region joined to its core", so the toe marks' region reached up the dark fringe over the other three,
+   and "not touched wins" turned most of them teal while the sheet still listed them as background. Cause: spots
+   whose soft edges meet were allowed to claim the same pixels. -> each pixel now belongs to the spot whose core is
+   nearest (`dark_marks`; a test), so a decision covers only its own spot; every photo re-run (08 and 10 re-split,
+   all 08 decisions held; 07's fringe re-decided spot by spot). Also found: my reason "dark as the blanket" was not
+   true of the fringe (L* 30-50, the blanket beside him 6-14): reworded to what it is, his hair tips with the blanket
+   showing between them (part background). And one pixel in 07's pocket that I had called the blanket measures as
+   his own fur in shade: now not touched. **Measuring which it is:** a dark spot is either his fur in shade (his
+   colour, darker) or his hair tips over the blanket (mixed in linear light). Colour tells them apart only where it
+   is decisive: cooler than both (the navy blanket: 08's 417-423 and 573-579, 03's wedge) or warmer than both (a
+   mark: every "not touched" one), or very dark (mostly blanket, so its colour shows). For the lighter fringe the two
+   predict nearly the same colour, so there it is decided by looking (joined to the blanket, hairs over it).
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

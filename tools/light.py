@@ -14,8 +14,8 @@ fur around his eyes and mouth, but not his eye rings or the inside of his mouth"
 eye shine: "treat anything like that as something not to change"; the neck seam: "That isn't something to change,
 since it is a part of his body"; "this entire thing needs to operate on an entirely case by case basis".
 
-Usage: python tools/light.py l0  -> data/scene/light/l0.json, docs/images/light/l0_*.png and the review sheet
-       python tools/light.py review  -> only the review sheet (docs/images/review/), from the caches
+Usage: python tools/light.py l0  -> data/scene/light/l0.json, docs/images/light/l0_*.png
+       python tools/light.py spots  -> the spot-by-spot review sheet (docs/images/review/), from the caches
 """
 from __future__ import annotations
 
@@ -89,6 +89,11 @@ FLAG_C = 9.0                        # flagged when this much more colourful (C*)
 HOCK_DARK = 10.0                    # a mark on his peets: its core this much darker (L*) than the fur around it,
 HOCK_INSIDE_PX = 12                 # at least this far inside the peet (darker bits at a peet's edge are shade
 HOCK_MIN_PX = 10                    # where it meets his body or the underfluff), and at least this big
+GAP_BG_FROM_PX, GAP_BG_TO_PX = 10, 30   # the background next to him: this far outside his outline
+GAP_DARK_BG_L = 30.0                # only where that background is dark (its median L* below this) can it be told apart
+GAP_DEPTH_PX = 25                   # a gap in his fur the background shows through: within this of his outline
+GAP_MIN_PX = 15                     # smaller gaps on his furry sides are not listed one by one (on his eyes, ears
+#                                     and peets every gap is listed, whatever its size)
 HOCK_REACH_PX = 20                  # its soft edge (half way to the fur around it) within this of its core
 NOSE_FUR_FAR_PX = 150               # "his fur's usual pink": head fur at least this far from his nose
 NOSE_FUR_PCT = 99.9                 # pinker than this percentile of it (a*, measured 4.8) is his nose's pink fur
@@ -309,27 +314,37 @@ def form_seams(L, ok, plain, lines, cut):
 
 
 # ---------------------------------------------------------------------------------------------- shared rules
-def dark_marks(L, Lm, region):
+def dark_marks(L, Lm, region, inside_px=HOCK_INSIDE_PX):
     """His peets' dark marks (the hock rule): compact cores well inside the region, HOCK_DARK darker than the fur
     around them, each one's edge half way between its core and that fur. Returns the marks and one dict per mark."""
     inside = ndi.distance_transform_edt(region)
-    core_k = region & (L < Lm - HOCK_DARK) & (inside >= HOCK_INSIDE_PX)
+    core_k = region & (L < Lm - HOCK_DARK) & (inside >= inside_px)
     lab_k, n_k = ndi.label(core_k, structure=np.ones((3, 3), int))
     size_k = ndi.sum(core_k, lab_k, range(1, n_k + 1))
     marks = np.zeros(L.shape, bool)
-    found = []
+    found, cores, dist = [], [], []
     for i in np.nonzero(size_k >= HOCK_MIN_PX)[0] + 1:
         c = lab_k == i
         level = float(np.median(L[c]))
-        near = ndi.distance_transform_edt(~c) <= HOCK_REACH_PX
+        dc = ndi.distance_transform_edt(~c)
+        near = dc <= HOCK_REACH_PX
         half = region & near & ((L < (level + Lm) / 2) | c)
         lab_h, _ = ndi.label(half, structure=np.ones((3, 3), int))
         k = np.unique(lab_h[c]); k = k[k > 0]
         mk = np.isin(lab_h, k)
         marks |= mk
-        ys_, xs_ = np.nonzero(mk)
-        found.append(dict(at_px=[round(float(xs_.mean()) + 0.5, 1), round(float(ys_.mean()) + 0.5, 1)],
-                          core_px=int(c.sum()), core_L=round(level, 1), px_before_growing=int(mk.sum()), _mask=mk))
+        cores.append(c); dist.append(dc)
+        found.append(dict(core_px=int(c.sum()), core_L=round(level, 1), _mask=mk))
+    # where two marks' soft edges reach over each other (e.g. along a dark fringe), each pixel belongs to the mark
+    # whose core is nearest: a spot is only its own pixels, so no spot's decision silently covers another's
+    if len(found) > 1:
+        nearest = np.argmin(np.stack([np.where(d["_mask"], dc, np.inf) for d, dc in zip(found, dist)]), axis=0)
+        for j, d in enumerate(found):                                  # (among the marks that reach that pixel)
+            d["_mask"] = d["_mask"] & ((nearest == j) | cores[j])
+    for d in found:
+        ys_, xs_ = np.nonzero(d["_mask"])
+        d.update(at_px=[round(float(xs_.mean()) + 0.5, 1), round(float(ys_.mean()) + 0.5, 1)],
+                 px_before_growing=int(d["_mask"].sum()))
     return marks, found
 
 
@@ -611,23 +626,23 @@ ROUND_MIN_SHARE = 0.25              # a photo gets a round map of a pole when it
 # entire thing needs to operate on an entirely case by case basis". Not listed: what a photo does not show (03 and 07
 # see his nose only edge-on at their outline; 09's ears and 05's show their backs; 04, 05 and 06 show no peets).
 # Lesson 46: a box must not decide where a part ends. 08's first peet, 10's first peet and 04's ear were made bigger
-# (2026-12-08) where the rule found the same spot or skin carrying on past them; see also BOX_CUTS_TO_DECIDE.
+# (2026-12-08) where the rule found the same spot or skin carrying on past them; see also BOX_CUTS_NAMED.
 PHOTO_FEATURES = {
     "17": dict(eyes=[(290, 220, 375, 345), (685, 160, 810, 315)], nose=(440, 265, 620, 375),
                mouth=(430, 330, 640, 515), philtrum_bottom=(530, 440), mouth_corners=[(460, 500), (595, 480)]),
     "08": dict(eyes=[(535, 340, 655, 500)], nose=(335, 625, 445, 710), mouth=(335, 680, 445, 805),
                philtrum_bottom=(393, 737), mouth_corners=[(378, 748), (418, 755)], ears=[(595, 145, 705, 325)],
-               peets=[(245, 952, 425, 1105), (535, 1055, 705, 1150)]),
-    "03": dict(eyes=[(735, 385, 905, 545)], ears=[(485, 135, 675, 345)],
+               peets=[(228, 912, 435, 1105), (535, 1055, 705, 1150)]),
+    "03": dict(eyes=[(691, 385, 905, 545)], ears=[(485, 135, 675, 373)],
                peets=[(630, 1035, 790, 1125), (755, 995, 860, 1065)]),
-    "07": dict(eyes=[(285, 335, 455, 495)], ears=[(555, 165, 745, 405)], peets=[(295, 975, 425, 1075)]),
-    "09": dict(eyes=[(295, 925, 405, 1085), (625, 935, 745, 1085)], nose=(465, 1160, 550, 1255),
+    "07": dict(eyes=[(285, 335, 472, 495)], ears=[(555, 165, 745, 405)], peets=[(295, 925, 425, 1075)]),
+    "09": dict(eyes=[(295, 925, 405, 1085), (625, 910, 745, 1085)], nose=(465, 1160, 550, 1255),
                mouth=(490, 1160, 522, 1250), philtrum_bottom=(505, 1225)),       # from above: the top of his cleft
     "10": dict(nose=(515, 215, 655, 300), mouth=(505, 285, 665, 365), philtrum_bottom=(582, 327),
                mouth_corners=[(530, 362), (634, 356)],
                peets=[(295, 555, 485, 788), (615, 555, 825, 765), (265, 855, 485, 1065), (645, 855, 845, 1065)]),
     "04": dict(eyes=[(725, 305, 855, 425)], ears=[(465, 185, 655, 353)]),
-    "06": dict(ears=[(285, 185, 405, 325), (475, 175, 645, 305)]),
+    "06": dict(ears=[(285, 185, 442, 325), (475, 175, 645, 305)]),
     "05": dict(ears=[(365, 105, 545, 305), (605, 115, 785, 305)]),
 }
 
@@ -639,6 +654,45 @@ def box_mask(H, W, box):
     return m
 
 
+def outline_gaps(key, L, mask, inner, sensitive):
+    """The background showing through gaps in his fur where his outline runs across them (lesson 48: his outline in
+    these photos closes gaps up to about 12 px): inside the outline, deeper than his edge band, as dark as most of the
+    background next to him (its 90th percentile of L*), and joined to it. Only where that background is dark enough to
+    tell apart from him. Each spot on his eyes, ears and peets (sensitive: their boxes) is decided one by one in
+    tools/light_spots.py (kind "outline gap"); on his furry sides, the background. Returns the background pixels and
+    one dict per spot listed."""
+    import light_spots
+    out = ~mask
+    dout = ndi.distance_transform_edt(out)
+    bg = L[(dout > GAP_BG_FROM_PX) & (dout <= GAP_BG_TO_PX)]
+    if not bg.size or np.median(bg) >= GAP_DARK_BG_L:
+        return np.zeros(mask.shape, bool), []
+    thr = float(np.percentile(bg, 90))
+    dark = mask & (L <= thr) & (inner <= GAP_DEPTH_PX)
+    ring = out & (dout <= 1.5)
+    lab_, _ = ndi.label(dark | ring, structure=np.ones((3, 3), int))
+    k = np.unique(lab_[ring]); k = k[k > 0]
+    deep = np.isin(lab_, k) & dark & (inner > EDGE_PX)
+    pieces, n = ndi.label(deep, structure=np.ones((3, 3), int))
+    gap, spots = np.zeros(mask.shape, bool), []
+    for i in range(1, n + 1):
+        c = pieces == i
+        on_sensitive = bool((c & sensitive).any())
+        if c.sum() < GAP_MIN_PX and not on_sensitive:
+            gap |= c                                                   # a few pixels on his sides: the background
+            continue
+        ys, xs = np.nonzero(c)
+        decision, why, by = light_spots.decide(key, "outline gap", (xs.mean() + 0.5, ys.mean() + 0.5)) or \
+            ("background", "not yet looked at one by one" if on_sensitive else
+             "on his furry side: the background, by the rule", None)
+        if decision == "background":
+            gap |= c
+        spots.append(dict(at_px=[round(float(xs.mean()) + 0.5, 1), round(float(ys.mean()) + 0.5, 1)],
+                          px=int(c.sum()), deepest_px=round(float(inner[c].max()), 1), sensitive=on_sensitive,
+                          decision=decision, why=why, decided_by=by))
+    return gap, spots
+
+
 def photo_elements(key, m, fur_C99, his_px_anchor, features=None):
     """Another photo's own elements, case by case: the anchor's rules inside the places PHOTO_FEATURES names.
     Differences from the anchor, because these photos have no approved landmarks or part outlines: a peet's mark is
@@ -647,6 +701,7 @@ def photo_elements(key, m, fur_C99, his_px_anchor, features=None):
     reflect the room), its shine inside it (tested: no rule on darkness alone told his glints from pale gaps
     between his lashes; eye shine is for his finer details, owner 2026-12-08); the mouth is joined along the
     philtrum and each lip line to its corner. Returns the element map and what was measured."""
+    import light_spots
     rgb, mask, inner = m["rgb"], m["mask"], m["inner"]
     H, W = mask.shape
     f = PHOTO_FEATURES.get(key, {}) if features is None else features
@@ -660,17 +715,35 @@ def photo_elements(key, m, fur_C99, his_px_anchor, features=None):
 
     # flags: anything darker, brighter or more colourful than the fur around it (shown, not decided silently)
     flag_dark = mask & (L < Lm - FLAG_DARK_L)
+    flag_bright = mask & (L > Lm + FLAG_BRIGHT_L)
     el[mask & (C > fur_C99 + FLAG_C)] = FLAG_COLOUR
-    el[mask & (L > Lm + FLAG_BRIGHT_L)] = FLAG_BRIGHT
+    el[flag_bright] = FLAG_BRIGHT
     el[flag_dark] = FLAG_DARK
 
-    # his peets' dark marks (not touched), each peet's box on its own
+    # the background showing through gaps in his fur at his outline (lesson 48): left out like his edge, unless the
+    # spot catalogue says a spot is him
+    sensitive = np.zeros((H, W), bool)
+    for b in f.get("eyes", []) + f.get("ears", []) + f.get("peets", []):
+        sensitive |= box_mask(H, W, b)
+    gap, measured["outline_gaps"] = outline_gaps(key, L, mask, inner, sensitive)
+
+    # his peets (a Sensitive Bnuy Area): every dark spot on them, near their edges too (nails, toes), is a candidate,
+    # decided one by one in tools/light_spots.py (kind "peet spot"); undecided ones stay not touched (caution)
     marks = []
     for b in f.get("peets", []):
-        bm = box_mask(H, W, b) & mask
-        hock, found = dark_marks(L, Lm, bm)
-        el[grow(hock) & bm] = HOCK
-        marks += [{k: d[k] for k in ("at_px", "core_px", "core_L", "px_before_growing")} for d in found]
+        bm = box_mask(H, W, b) & mask & ~gap
+        _, found = dark_marks(L, Lm, bm & (inner > EDGE_PX), inside_px=1)
+        for d in found:
+            mk = d.pop("_mask")
+            ys, xs = np.nonzero(mk)
+            d["decision"], d["why"], d["decided_by"] = light_spots.decide(key, "peet spot", d["at_px"]) or \
+                ("not touched", "not yet looked at one by one", None)
+            if d["decision"] == "not touched":
+                el[grow(mk) & bm] = HOCK
+            elif d["decision"] == "background":
+                gap |= mk
+            marks.append({k: d[k] for k in ("at_px", "core_px", "core_L", "px_before_growing", "decision", "why",
+                                            "decided_by")})
     if "peets" in f:
         measured["hock_marks"] = marks
 
@@ -716,10 +789,31 @@ def photo_elements(key, m, fur_C99, his_px_anchor, features=None):
         filled = ndi.binary_fill_holes(mark)                         # its shine: the bright holes inside it (a glint
         #                                                              open to the fur outside stays a flag: 17's right eye)
         lashes = flag_dark & bm & (ndi.distance_transform_edt(~filled) <= LASH_PX)
+        # his eye's shine where it looks joined to the fur: the bright pixels inside his eye's own shape (owner,
+        # 2026-12-09, 17: "brighter than the other side due to that one side being closer to the light, which is the
+        # same reason it looks like it joins the fur")
+        yy_, xx_ = np.mgrid[-6:7, -6:7]
+        shape = ndi.binary_fill_holes(ndi.binary_closing(filled | lashes, structure=xx_ ** 2 + yy_ ** 2 <= 36))
+        # each bright piece inside its shape, decided one by one (kind "eye shine"): only real glints join his eye
+        cand = flag_bright & shape & bm & ~(filled | lashes)
+        pieces, n_p = ndi.label(cand, structure=np.ones((3, 3), int))
+        shine, shine_spots = np.zeros((H, W), bool), []
+        for j in range(1, n_p + 1):
+            pc = pieces == j
+            ys, xs = np.nonzero(pc)
+            dec, why, by = light_spots.decide(key, "eye shine", (xs.mean() + 0.5, ys.mean() + 0.5)) or \
+                ("not touched", "not yet looked at one by one", None)
+            if dec == "not touched":
+                shine |= pc
+            shine_spots.append(dict(at_px=[round(float(xs.mean()) + 0.5, 1), round(float(ys.mean()) + 0.5, 1)],
+                                    px=int(pc.sum()), decision=dec, why=why, decided_by=by))
         el[grow(filled | lashes) & bm] = EYE_AND_RING
+        el[shine] = EYE_AND_RING
         measured.setdefault("eyes", []).append(dict(box=list(b), dark_px=int(mark.sum()),
                                                     holes_inside_px=int((filled & ~mark).sum()),
-                                                    lashes_px=int((lashes & ~filled).sum())))
+                                                    lashes_px=int((lashes & ~filled).sum()),
+                                                    shine_joined_to_the_fur_px=int(shine.sum()),
+                                                    bright_pieces_inside_its_shape=shine_spots))
 
     # the pink fur around his nose: this photo's own measure of his plain fur's pink (its light and camera)
     if nose.any():
@@ -737,20 +831,29 @@ def photo_elements(key, m, fur_C99, his_px_anchor, features=None):
         measured["pink_fur_around_his_nose"] = dict(pinker_than_a=round(a_thr, 2), within_px=round(far),
                                                     px=int(nose_fur.sum()))
 
+    el[gap & ~np.isin(el, NOT_TOUCHED)] = EDGE                       # where they overlap, a mark wins (caution)
     el[mask & (inner <= EDGE_PX)] = EDGE
     return el, measured
 
 
-# Where a box stops its rule and it is not yet decided whether what lies past the box is the same part (lesson 46; the
-# owner decides: review 2026-12-08, item 7). (photo, kind, which box): the box the rule alone needs, and what lies past
-# the box. Until the owner decides, the box stays and cut_off_by_boxes names it in every run.
-BOX_CUTS_TO_DECIDE = {
-    ("06", "ears", 0): ((285, 185, 442, 325), "a dark brownish-pink slit where his ear's base meets his head"),
-    ("03", "ears", 0): ((485, 135, 675, 373), "a pinkish parting in the fur below the skin inside his ear"),
-    ("03", "eyes", 0): ((691, 385, 905, 545), "the soft grey fold in the fur in front of his eye"),
-    ("07", "eyes", 0): ((285, 335, 472, 495), "dark bits along the crease behind his eye"),
-    ("09", "eyes", 1): ((625, 910, 745, 1085), "a faint dark streak running up from his lashes"),
+# Where a box still changes what the rule finds (lesson 46), named so it is never silent: (photo, kind, which box): a
+# bigger box, and why. A test fails on any box that changes the result and is not named here.
+BOX_CUTS_NAMED = {
+    ("08", "ears", 0): ((555, 105, 745, 365), "the ear rule measures the fur around the skin over its whole box"),
+    ("07", "ears", 0): ((515, 125, 785, 445), "the ear rule measures the fur around the skin over its whole box"),
+    ("06", "ears", 0): ((245, 145, 482, 365), "the ear rule measures the fur around the skin over its whole box"),
+    ("03", "ears", 0): ((445, 95, 715, 413), "the ear rule measures the fur around the skin over its whole box"),
+    ("04", "ears", 0): ((425, 145, 695, 393), "the ear rule measures the fur around the skin over its whole box"),
+    ("08", "peets", 0): ((188, 872, 475, 1145), "above the box his outline runs up his side, not his peet: a bigger box "
+                         "finds more of the blanket between his hair tips there (looked at: (220, 877)); where his "
+                         "peet ends is chosen by looking"),
 }
+# Named 2026-12-09: a bigger box brings in whiter fur, moving the skin's edge (08: 413 px differ, 03: 411, 07: 416,
+# 04: 659, 06: 140): the box still decides. To fix in his ears' own spot-by-spot pass (next): the fur around the skin, not the box.
+# Decided 2026-12-09 under the Sensitive Bnuy Area laws (the owner left these to me: METHOD §3): in each I could not
+# tell, so caution: the box was made bigger, so the rule decides and the part stays not touched: 06's ear (a dark
+# brownish-pink slit at its base), 03's ear (a pinkish parting below the skin), the folds by 03's and 07's eyes (soft
+# grey; his ring may run on along them), the streak above 09's lashes (his lashes, seen from above).
 BOX_CHECK_PX = 40                   # cut_off_by_boxes runs each photo's rules again with every box this much bigger
 BOX_KINDS = {"eyes": ("eye", EYE_AND_RING), "ears": ("ear", EAR_INSIDE), "peets": ("peet", HOCK),
              "nose": ("nose", NOSE), "mouth": ("mouth", MOUTH)}
@@ -762,8 +865,10 @@ STOPPED_BY_ITS_BOX = ("nose", "mouth")   # on purpose: as the anchor's nose is s
 def cut_off_by_boxes(key, m, fur_C99, his_px_anchor, el):
     """Lesson 46: a search box must never be what decides where a part ends; the rule inside it must. Runs the
     photo's rules again with every box BOX_CHECK_PX bigger: a part found inside a box that then carries on past the
-    box's edge was cut off by it. Returns, per box, how many pixels carry on past its edge: his eyes, ears and peets
-    must be 0 (STOPPED_BY_ITS_BOX are stopped by their boxes on purpose)."""
+    box's edge was cut off by it; any pixel inside the box that comes out differently with the bigger box was hidden
+    or measured differently because of the box. Returns, per box, how many pixels carry on past its edge or differ
+    inside it: his eyes, ears and peets must be 0 unless named in BOX_CUTS_NAMED (STOPPED_BY_ITS_BOX are stopped by
+    their boxes on purpose)."""
     f = PHOTO_FEATURES.get(key, {})
     H, W = m["mask"].shape
     d = BOX_CHECK_PX
@@ -777,7 +882,9 @@ def cut_off_by_boxes(key, m, fur_C99, his_px_anchor, el):
             bm = box_mask(H, W, b)
             parts, _ = ndi.label(el_big == code, structure=np.ones((3, 3), int))
             k = np.unique(parts[(el == code) & bm]); k = k[k > 0]
-            out[box_name(kind, b)] = int((np.isin(parts, k) & ~bm).sum())
+            past = np.isin(parts, k) & ~bm                             # carries on past the box's edge
+            inside = bm & ((el == code) != (el_big == code))           # hidden by it, or measured differently
+            out[box_name(kind, b)] = int(past.sum() + inside.sum())
     return out
 
 
@@ -1209,125 +1316,115 @@ def white_picture(A, Wd, use):
 
 
 # ---------------------------------------------------------------------------------------------- the review sheet
-REVIEW_PATH = ROOT / "docs/images/review/2026-12-08_L0_other_photos.png"
 
 
-def l0_review(A=None):
-    """Everything the owner is asked to look at after L0's other-photo element maps, on one sheet, numbered as in
-    the message (tools/review_sheet.py). Built from this step's cached element maps and data/scene/light/l0.json
-    (and, for item 7, the rules run again with the boxes BOX_CUTS_TO_DECIDE names)."""
+SPOTS_REVIEW = ROOT / "docs/images/review/2026-12-09_spots_peets_eyes.png"
+
+
+def spots_review():
+    """The review sheet for his peets and eyes, spot by spot (Sensitive Bnuy Areas, METHOD §3): every decision in
+    tools/light_spots.py, numbered on the pictures as in the text. From the cached element maps and l0.json."""
     import review_sheet as rs
+    from light_spots import MATCH_PX
     import pixel_models as px
     el = {k: np.load(CACHE / f"l0_elements_{k}.npz")["el"] for k in PHOTO_FEATURES}
-    doc = json.loads((OUT / "l0.json").read_text())
-    PINK, TEAL, VIOLET, YELLOW, RED = (255, 0, 255), (0, 170, 170), (95, 65, 255), (255, 200, 0), (230, 0, 0)
+    meas = {k: v["measured"] for k, v in json.loads((OUT / "l0.json").read_text())["flat_maps"]["photos"].items()
+            if k in PHOTO_FEATURES}
+    TEAL, ORANGE, VIOLET, YELLOW = (0, 170, 170), (255, 120, 0), (95, 65, 255), (255, 200, 0)
 
-    def around(x, y, r):
-        return (int(x) - r, int(y) - r, int(x) + r, int(y) + r)
+    def peets(key, labels):
+        inner = px.load(key)["inner"]
+        bg = (el[key] == EDGE) & (inner > EDGE_PX)
+        spots = meas[key].get("hock_marks", []) + [g for g in meas[key].get("outline_gaps", []) if g["sensitive"]]
+        # one number per place: spots found by both rules (a gap in his outline and a mark on his peet), or pieces of
+        # one thing, within MATCH_PX of each other and decided the same, share a number and a line
+        groups = []
+        for d in sorted(spots, key=lambda d: (d["at_px"][1], d["at_px"][0])):
+            for g in groups:
+                if g[0]["decision"] == d["decision"] and any(
+                        np.hypot(d["at_px"][0] - e["at_px"][0], d["at_px"][1] - e["at_px"][1]) <= MATCH_PX for e in g):
+                    g.append(d); break
+            else:
+                groups.append([d])
+        lines, nums = [], []
+        for n, g in enumerate(groups, 1 + labels):
+            whys = [e["why"] for e in g if "deepest_px" not in e] + [e["why"] for e in g if "deepest_px" in e]
+            why = "; also ".join(dict.fromkeys(whys))                  # its mark's reason first, each reason once
+            lines.append(f"{n} ({int(g[0]['at_px'][0])}, {int(g[0]['at_px'][1])}): {g[0]['decision'].upper()}, {why}")
+            for b in PHOTO_FEATURES[key]["peets"]:
+                inb = [e["at_px"] for e in g if b[0] <= e["at_px"][0] < b[2] and b[1] <= e["at_px"][1] < b[3]]
+                if inb:                                                # at a point on the spot itself
+                    nums.append((float(inb[0][0]), float(inb[0][1]), n))
+        views = [rs.view(key, b, [(el[key] == HOCK, TEAL, "on his peet: not touched"),
+                                  (bg, ORANGE, "the background showing through his fur: left out, like his edge")],
+                         scale=3, label=f"{key}, peet {i + 1}:", context=(i == 0),
+                         numbers=[n for n in nums if b[0] <= n[0] < b[2] and b[1] <= n[1] < b[3]])
+                 for i, b in enumerate(PHOTO_FEATURES[key]["peets"])]
+        return views, lines
 
-    ears = [rs.view("03", PHOTO_FEATURES["03"]["ears"][0], [(el["03"] == EAR_INSIDE, PINK, "ear skin: not touched")],
-                    scale=3, label="03")]
-    ears += [rs.view(k, PHOTO_FEATURES[k]["ears"][0], [(el[k] == EAR_INSIDE, PINK, "ear skin: not touched")],
-                     scale=2, plain=False, label=f"the same rule in {k}:") for k in ("07", "04", "08")]
-    spots = [rs.view("08", around(286, 992, 40), [(el["08"] == HOCK, TEAL, "peet mark: not touched")], scale=5,
-                     label="08:"),
-             rs.view("03", around(774, 1027, 40), [(el["03"] == HOCK, TEAL, "peet mark: not touched")], scale=5,
-                     label="03:")]
-    paws = [rs.view("10", b, [(el["10"] == HOCK, TEAL, "peet mark: not touched")], scale=2, context=(i == 0),
-                    label=f"paw {i + 1}:") for i, b in enumerate(PHOTO_FEATURES["10"]["peets"])]
-
-    x0, y0, x1, y1 = PHOTO_FEATURES["17"]["eyes"][0]
-    eye17 = np.zeros(el["17"].shape, bool)
-    eye17[y0:y1, x0:x1] = el["17"][y0:y1, x0:x1] == EYE_AND_RING
-    yy_, xx_ = np.mgrid[-6:7, -6:7]
-    inside = ndi.binary_fill_holes(ndi.binary_closing(eye17, structure=xx_ ** 2 + yy_ ** 2 <= 36))   # its shape
-    glint17 = (el["17"] == FLAG_BRIGHT) & inside & ~eye17
-    eyes = [rs.view("17", PHOTO_FEATURES["17"]["eyes"][0],
-                    [(eye17, VIOLET, "his eye, its ring and lashes: not touched"),
-                     (glint17, YELLOW, "inside his eye's shape but left out of it: only flagged 'brighter than the "
-                                       "fur around it'")], scale=4, label="17, his right eye:")]
-    backs = [rs.view(k, PHOTO_FEATURES[k]["ears"][0], [(el[k] == FLAG_DARK, RED, "flagged: darker than the fur "
-                                                         "around it")], scale=2, context=(i == 0), label=f"{k}:")
-             for i, k in enumerate(("03", "04", "05", "06"))]
-    # 7: where a box, not the rule, decides where a part ends (lesson 46): now, and the rule alone
-    A = A if A is not None else anchor_elements()
-    fur_C99 = np.percentile(np.hypot(A["Lab"][..., 1], A["Lab"][..., 2])[A["him"] & (A["reg"] != 0)], 99)
-    GREEN, ORANGE = (0, 175, 0), (255, 120, 0)
-    cuts = []
-    for n, ((k, kind, i), (alt, what)) in enumerate(BOX_CUTS_TO_DECIDE.items()):
-        f = {kk: (list(v) if isinstance(v, list) else v) for kk, v in PHOTO_FEATURES[k].items()}
-        f[kind][i] = alt
-        el_alt, _ = photo_elements(k, px.load(k), fur_C99, int(A["him"].sum()), features=f)
-        code = BOX_KINDS[kind][1]
-        now, alone = el[k] == code, el_alt == code
-        ys, xs = np.nonzero(now ^ alone)
-        box = (xs.min() - 40, ys.min() - 40, xs.max() + 41, ys.max() + 41)
-        cuts.append(rs.view(k, box, [(alone, ORANGE, "the rule alone, with a bigger box"),
-                                     (now, GREEN, "now: where my box stops it (drawn over orange where they agree)")],
-                            scale=4 if max(box[2] - box[0], box[3] - box[1]) < 150 else 3,
-                            label=f"7{'abcde'[n]}) {k}, {what}:"))
-    w = doc["his_white"]["his_white"]
-    n10 = len(doc["flat_maps"]["photos"]["10"]["measured"]["hock_marks"])
+    v08, l08 = peets("08", 0)
+    v03, l03 = peets("03", 0)
+    v07, l07 = peets("07", len(l03))
+    eyes, elines = [], []
+    for key in ("17", "08", "03", "07", "09", "04"):
+        for i, b in enumerate(PHOTO_FEATURES[key]["eyes"]):
+            pieces = meas[key]["eyes"][i]["bright_pieces_inside_its_shape"]
+            if not pieces:
+                continue
+            x0, y0, x1, y1 = b
+            eye = np.zeros(el[key].shape, bool)
+            eye[y0:y1, x0:x1] = el[key][y0:y1, x0:x1] == EYE_AND_RING
+            yy_, xx_ = np.mgrid[-6:7, -6:7]
+            shape = ndi.binary_fill_holes(ndi.binary_closing(eye, structure=xx_ ** 2 + yy_ ** 2 <= 36))
+            pale = (el[key] == FLAG_BRIGHT) & shape & ~eye
+            eyes.append(rs.view(key, b, [(eye, VIOLET, "his eye, its shine, ring and lashes: not touched"),
+                                         (pale, YELLOW, "pale fur inside his eye's shape: left as fur")],
+                                scale=2 if key != "17" else 4, plain=(key == "17"), context=False,
+                                label=f"{key}, eye {i + 1}:"))
+            dec = {(p["decision"], p["why"]) for p in pieces}
+            elines += [f"{key}, eye {i + 1}: {d.upper()}, {w}" for d, w in sorted(dec)]
+    seven = [("06", (346, 221, 467, 365), EAR_INSIDE, "7a) 06's ear"), ("03", (497, 300, 665, 397), EAR_INSIDE,
+             "7b) 03's ear"), ("03", (666, 404, 775, 502), EYE_AND_RING, "7c) 03's eye"),
+             ("07", (415, 366, 511, 456), EYE_AND_RING, "7d) 07's eye"), ("09", (645, 885, 743, 975), EYE_AND_RING,
+             "7e) 09's eye")]
+    sev = [rs.view(k, b, [(el[k] == c, VIOLET if c == EYE_AND_RING else (255, 0, 255),
+                           "his eye, ring and lashes: not touched" if c == EYE_AND_RING else
+                           "his ear's skin: not touched")], scale=3,
+                   label=f"{t}:", context=False) for k, b, c, t in seven]
     items = [
-        dict(title="Ear skin in 03: keep the line as it is, or pull it tighter?", views=ears,
-             ask="I marked the pink skin inside his ear as not touched (pink line); the furry bits stay fur, as you "
-                 "said. This photo stores colour in blocks of 8-16 pixels, so the skin's edge can only be placed to "
-                 "about one block: near its edges, some fine hairs lying over the skin are inside the line.\n"
-                 "KEEP: it stays as it is.  TIGHTER: I pull the line in to only the pinkest middle, which leaves a "
-                 "little skin outside it.\nBelow: the same rule in the other ears, for comparison."),
-        dict(title="Two dark spots that look like shade: untouched, or fur?", views=spots,
-             ask="These two spots on his peets look like shade where a peet tucks against something, not like "
-                 "marks: in 08 where the peet on the left of the photo meets his body; in 03 at the top of the peet "
-                 "on the right of the photo, where it tucks in. On the anchor you kept spots like these (the four "
-                 "in the inner corners) untouched.\nUNTOUCHED: kept exactly as photographed.  FUR: the light step "
-                 "can lighten them like the rest of his peet."),
-        dict(title=f"The {n10} small marks on his paw soles (10): all untouched?", views=paws,
-             ask="Photo 10, from underneath: small brownish marks on his four paw soles, between his toes and in "
-                 "the middle of each sole. Like the anchor's peet marks, all are left untouched (teal lines).\n"
-                 "ALL UNTOUCHED: they stay exactly as photographed.  SOME ARE SHADE: tell me which (between which "
-                 "toes, or which paw), and those become fur the light step can lighten."),
-        dict(title="The shine in his right eye (17): part of his eye?", views=eyes,
-             ask=f"He is seen almost edge-on here. The shine and a pale strip beside it (yellow line, "
-                 f"{int(glint17.sum())} pixels) reach the fur outside his eye through a pale gap, so my rule left "
-                 "them out of his eye (violet line); they are only flagged as 'brighter than the fur around it'. In "
-                 "every other photo the shine is inside his eye.\nYES (what I'd suggest): it becomes part of his "
-                 "eye, not touched.  NO: it stays flagged."),
-        dict(title="The darker grey-brown fur on the backs of his ears: his colour, or shade?", views=backs,
-             ask="Along the backs and rims of his ears some fur is darker grey-brown (red lines: darker than the "
-                 "fur around it).\nHIS COLOUR: it stays darker, like his neck seam.  SHADE: the light step can "
-                 "lighten it like the rest of his fur."),
-        dict(title="His white moved one step: keep the new one?", views=[],
-             swatches=[rs.swatch((220, 211, 203), "approved:\n(220, 211, 203)"),
-                       rs.swatch(w["srgb"], f"now:\n{tuple(w['srgb'])}")],
-             ask="When the pink fur around his nose became its own part (your instruction), about 965 of its pixels "
-                 "stopped counting toward his white, and it moved one step in red. The difference is about 0.4 on "
-                 "the standard colour-difference scale (an eye notices from about 1 to 2). I should have told you at "
-                 "the time.\nNEW (what I'd suggest): his nose's pink never counts as his white.  APPROVED ONE: I "
-                 "keep (220, 211, 203)."),
-        dict(title="Five places where my search box, not the rule, decided where a part ends", views=cuts,
-             ask="While checking this sheet I found that some of the boxes I drew (where to look in each photo) cut a "
-                 "part in two: the rule found something that carries on past the box's edge, and the edge decided "
-                 "where it stopped. My mistake; every run now checks every box. Three were plainly the same thing "
-                 "carrying on, so those boxes are bigger now: the skin inside his ear in 04, and the spots in items 2 "
-                 "and 3, which now show them whole. These five I can't tell, so each stays as my box left it (green) "
-                 "until you say; orange is where the rule alone would put it.\n"
-                 "7a) 06: SKIN (not touched) or SHADE (fur)?   7b) 03: SKIN or FUR?\n"
-                 "7c) 03 and 7d) 07, the fold by his eye: FUR (what I'd suggest: shade in a fold; his black ring "
-                 "ends at his eye, and I'd also take the bits of fold already inside the box out of his eye) or EYE "
-                 "RING (not touched)?\n"
-                 "7e) 09, from above: LASHES (not touched) or FUR?"),
+        dict(title="08's peets: the blanket taken out, his marks kept", views=v08,
+             ask="Each numbered spot, with what I decided and why (the same number on the pictures). Orange: the "
+                 "blanket showing through his fur, now left out like his edge (your answer about the first one). "
+                 "Teal: on his peet, not touched.\n" + "\n".join(l08) + "\nYour spot (5) is kept as you said. For the "
+                 "record: measured, its darkest bit has the colour of his own fur in deep shade rather than the "
+                 "blanket's; that dark, right beside his fur, colour cannot settle it, so your call stands. If you "
+                 "look again and see a shadowed fold of him there, tell me.\nTell me any number you see differently."),
+        dict(title="03's and 07's peets", views=v03 + v07,
+             ask="The same, for 03 (from his right) and 07 (from his left). 07's peet had no marks before: the rule "
+                 "only looked well inside a peet, assuming darker bits at its edge were shade; it now looks near the "
+                 "edges too (nails, toes).\n" + "\n".join(l03 + l07) + "\nTell me any number you see differently."),
+        dict(title="His eyes: the shine in 17, and pale bits left as fur", views=eyes,
+             ask="17's right eye: its shine is now part of his eye (your answer). Elsewhere the same rule also found "
+                 "pale bits inside his eyes' shapes; I looked at each: they are pale fur between his lashes and "
+                 "along his rims, not glints, so they stay fur (yellow).\n" + "\n".join(elines)),
+        dict(title="Item 7, decided with caution", views=sev,
+             ask="You left these to me. In each I could not tell, so by the new law (when unsure, not touched) each "
+                 "box was made bigger and the part stays not touched: 7a) the slit at 06's ear base, 7b) the parting "
+                 "below 03's ear skin, 7c) and 7d) the folds by 03's and 07's eyes, 7e) the streak above 09's "
+                 "lashes. Tell me if any should be fur."),
     ]
-    return rs.build("Please look at these: L0, his features in the other photos", [
+    return rs.build("Please look at these: his peets and eyes, spot by spot", [
         "First pass, not yet verified by you. check.py does not exist, so nothing here is claimed to match.",
-        "Photos used, each on its own: by_angle 17, 08, 03, 07, 09, 10, 04, 06, 05 (the expression edits are never "
-        "used). Numbers match my message. In each close-up: outlined on the photo | the same without lines; the "
-        "small picture of him shows where it is (red box).",
-        "Everything else, photo by photo: docs/images/light/l0_features_<photo>.png"], items, REVIEW_PATH)
+        "Photos used, each on its own: by_angle 08, 03, 07 (peets), 17, 08, 03, 07, 09, 04 (eyes), 06, 03, 07, 09 "
+        "(item 7). Every decision is in tools/light_spots.py with its reason. 10's 45 paw marks are all kept, as you "
+        "said. His ears are next, with the same care.",
+        "In each close-up: outlined on the photo | the same without lines; the small picture of him shows where it "
+        "is (red box)."], items, SPOTS_REVIEW)
 
 
 def main(argv) -> int:
-    if argv and argv[0] == "review":                                   # only the review sheet, from the caches
-        print(l0_review())
+    if argv and argv[0] == "spots":                                    # only the spot sheet, from the caches
+        print(spots_review())
         return 0
     if not argv or argv[0] != "l0":
         print(__doc__)
@@ -1345,7 +1442,6 @@ def main(argv) -> int:
     white_picture(A, Wd, use)
     doc["his_white"] = Wd
     (OUT / "l0.json").write_text(json.dumps(doc, indent=1))
-    l0_review(A)
     print(json.dumps(doc["elements"], indent=1))
     return 0
 

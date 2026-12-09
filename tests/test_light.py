@@ -155,11 +155,11 @@ def test_every_place_looked_at_is_inside_its_photo():
 
 def test_no_box_cuts_his_eye_ear_or_peet_off_unnoticed():
     """Lesson 46: in the latest run (data/scene/light/l0.json), wherever a box, not the rule, decides where his eye,
-    ear skin or a peet mark ends, it is named for the owner (BOX_CUTS_TO_DECIDE); every other such box cuts nothing
+    ear skin or a peet mark ends, it is named for the owner (BOX_CUTS_NAMED); every other such box cuts nothing
     off. His nose and mouth are stopped by their boxes on purpose."""
     import json
     doc = json.loads((ROOT / "data/scene/light/l0.json").read_text())
-    named = {(k, light.box_name(kind, light.PHOTO_FEATURES[k][kind][i])) for k, kind, i in light.BOX_CUTS_TO_DECIDE}
+    named = {(k, light.box_name(kind, light.PHOTO_FEATURES[k][kind][i])) for k, kind, i in light.BOX_CUTS_NAMED}
     checked = 0
     for key, p in doc["flat_maps"]["photos"].items():
         if key == "anchor":
@@ -173,7 +173,7 @@ def test_no_box_cuts_his_eye_ear_or_peet_off_unnoticed():
             checked += 1
             assert n == 0 or "on purpose" in name or (key, name) in named, (key, name, n)
     assert checked > 20
-    for (k, kind, i), (alt, what) in light.BOX_CUTS_TO_DECIDE.items():
+    for (k, kind, i), (alt, what) in light.BOX_CUTS_NAMED.items():
         x0, y0, x1, y1 = light.PHOTO_FEATURES[k][kind][i]
         assert alt[0] <= x0 and alt[1] <= y0 and alt[2] >= x1 and alt[3] >= y1 and what   # a bigger box
 
@@ -193,3 +193,66 @@ def test_a_box_that_cuts_a_part_in_two_is_caught():
         skin_big, _ = light.ear_skin(a, L, light.box_mask(H, W, bigger) & mask, inner)
         past = skin_big & ~light.box_mask(H, W, box)
         assert past.any() == carries_on
+
+
+def _sensitive_spots(measured):
+    """Every spot listed on his eyes and peets in one photo's measurements (l0.json)."""
+    out = [("peet spot", d) for d in measured.get("hock_marks", [])]
+    out += [("outline gap", d) for d in measured.get("outline_gaps", []) if d["sensitive"]]
+    out += [("eye shine", d) for e in measured.get("eyes", []) for d in e.get("bright_pieces_inside_its_shape", [])]
+    return out
+
+
+def test_every_spot_on_his_eyes_and_peets_is_decided_one_by_one():
+    """Sensitive Bnuy Areas (owner, 2026-12-09; METHOD §3): in the latest run every spot the rules find on his eyes
+    and peets in the other photos has a decision made for it in tools/light_spots.py, with its reason; and every
+    decision there still matches a spot (none left behind when a rule changes)."""
+    import json
+    import light_spots
+    doc = json.loads((ROOT / "data/scene/light/l0.json").read_text())
+    used, n = set(), 0
+    for key, p in doc["flat_maps"]["photos"].items():
+        if key == "anchor":
+            continue
+        for kind, d in _sensitive_spots(p["measured"]):
+            n += 1
+            assert d["decided_by"] is not None and "not yet looked at" not in d["why"], (key, kind, d["at_px"])
+            assert d["decision"] in ("not touched", "background", "fur")
+            used.add((key, kind, d["decided_by"] if d["decided_by"] == "all" else tuple(d["decided_by"])))
+    assert n > 50
+    assert set(light_spots.SPOTS) <= used, set(light_spots.SPOTS) - used
+
+
+def test_a_spot_takes_the_nearest_decision_made_for_it_else_the_photos_own():
+    import light_spots
+    keep = dict(light_spots.SPOTS)
+    try:
+        light_spots.SPOTS.clear()
+        light_spots.SPOTS.update({("x", "peet spot", (99, 101)): ("background", "a"),
+                                  ("x", "peet spot", (102.5, 100.5)): ("not touched", "b"),
+                                  ("x", "peet spot", "all"): ("fur", "c")})
+        assert light_spots.decide("x", "peet spot", (101.6, 100.5))[:2] == ("not touched", "b")   # the nearer
+        assert light_spots.decide("x", "peet spot", (99.5, 100.5))[:2] == ("background", "a")
+        assert light_spots.decide("x", "peet spot", (150, 150))[:2] == ("fur", "c")              # none near
+        assert light_spots.decide("y", "peet spot", (100, 100)) is None
+    finally:
+        light_spots.SPOTS.clear()
+        light_spots.SPOTS.update(keep)
+
+
+def test_two_marks_whose_soft_edges_meet_never_share_a_pixel():
+    """Lesson 49: along a dark fringe one mark's soft edge reached over its neighbours, so a 'not touched' decision
+    silently covered spots decided 'background'. Each pixel now belongs to the mark whose core is nearest; together
+    they still cover exactly what they covered before."""
+    L = np.full((40, 60), 70.0)
+    L[18:23, 10:15] = 55.0                      # two faint cores (half way: 62.5, below the fur's 70)...
+    L[18:23, 40:45] = 55.0
+    L[19:22, 15:40] = 61.0                      # ...joined by a fringe darker than half way, too faint to be a core
+    Lm = np.full_like(L, 70.0)
+    region = np.ones(L.shape, bool)
+    marks, found = light.dark_marks(L, Lm, region, inside_px=1)
+    assert len(found) == 2
+    a, b = found[0]["_mask"], found[1]["_mask"]
+    assert not (a & b).any()
+    assert ((a | b) == marks).all()
+    assert a[20, 12] and b[20, 42] and a[20, 20] and b[20, 35]      # each keeps its own core and its own side

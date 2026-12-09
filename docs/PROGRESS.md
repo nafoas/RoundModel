@@ -1564,3 +1564,48 @@ check.py output (if applicable), and the next step.
 - His white still sRGB (221, 211, 203) (sheet item 6 asks to keep it).
 - Tests: see the commit (tests/test_light.py: 15, 2 new). check.py: does not exist.
 - **Next:** the owner answers the sheet's seven items; apply them; then L1 (each photo's own surface directions).
+
+## 2026-12-09 — Session 7 (cont.): the owner's answers applied; his peets and eyes spot by spot (Sensitive Bnuy Areas), FIRST PASS, NOT YET VERIFIED BY THE OWNER
+- The owner answered the L0 sheet and named his eyes, ears and peets (and nose, mouth, whisker pads) "Sensitive Bnuy
+  Areas": spot by spot, every mark reasoned through, when unsure not touched. Recorded first (commit f2f584a):
+  CLAUDE.md, METHOD §3, DECISIONS (answers; lessons 47, 48), LIGHT_PLAN.
+- Photos used, each on its own: `by_angle` 08, 03, 07, 10 (peets), 17, 08, 03, 07, 09, 04 (eyes), 06, 03, 07, 09
+  (item 7). Expression edits never used.
+- **Every spot decided one by one** in the new `tools/light_spots.py` (decision + reason per spot; the rules in
+  `tools/light.py` only find candidates; a spot takes the entry nearest its centre within 8 px):
+  - Gaps in his outline where the blanket shows through (lesson 48, `outline_gaps`): only where the background
+    beside him is dark; on his eyes, ears and peets each listed and decided, elsewhere the background by rule.
+  - Peets: 08 21 spots (9 not touched: toe crease, brownish patch, dark dot, lighter patch, faint spot, toe
+    parting; the rest his hair tips with the blanket between them, part background, including the owner's spot);
+    03 3 (2 not touched, the owner's real things; the black wedge where his peet tucks in is the blanket);
+    07 8 (4 not touched: two toe/nail spots beside a shaded pocket, two toe partings; the rest his fringe
+    with the blanket between; one pixel of the pocket, found as an outline gap, not touched too); 10: all 45 paw
+    marks not touched (owner). Outline gaps on these parts: 08 5 (all the blanket, including the owner's spot), 03 3
+    (the owner's real thing not touched, the wedge the blanket), 07 1. 07's peet now looks near its edges too.
+  - Eyes: 17's right-eye glint (52 px) now part of his eye (owner: "That's physics for you"). The same rule found
+    pale bits inside other eyes' shapes (17's other eye, 08, 03, 07, 09, 04): looked at each, pale fur between
+    lashes and along rims, not glints: they stay fur. Only 17's right eye changed.
+  - Item 7 (left to me): by "when unsure, not touched" the five boxes grew and the parts stay not touched (06's ear
+    slit, 03's ear parting, the folds by 03's and 07's eyes, the streak above 09's lashes).
+- **Strict box check:** each photo's rules re-run with every box 40 px bigger; any pixel that carries on past a box
+  or changes inside it counts. Eyes, ears and peets must be 0 unless named: the ears (the ear rule measures "the
+  fur around it" over its whole box; to fix in the ears' pass) and 08's left peet (22 px: his outline runs up his
+  side there; where his peet ends was chosen by looking). 07's peet, named at first, cuts nothing since the fix below.
+- **Found while checking the sheet at full size (lesson 49):** on 07's peet the toe marks' region reached up his
+  dark front fringe and covered three spots decided background; the sheet listed them as background while the map
+  had them not touched. Fixed at the cause: each pixel belongs to the mark whose core is nearest (`dark_marks`, a
+  test); all photos re-run (08 and 10 re-split, every 08 decision held, the anchor unchanged; 07 re-decided). Also
+  corrected: my reason "dark as the blanket" (the fringe is L* 30-50, the blanket 6-14); one pixel of 07's pocket I
+  had called the blanket measures as his fur in shade, now not touched. A colour test (his fur in shade vs his hair
+  tips over the blanket, mixed in linear light) confirms the navy pieces and the warm marks; for the lighter fringe
+  it cannot tell, so those stay decided by looking.
+- For the owner: the darkest bit of the 08 spot they called the blanket measures like his own fur in deep shade
+  (b* +2.9; his fur that dark +2.7; hair tips over the blanket +0.7). At that darkness, beside his fur, colour cannot
+  settle it; their decision is kept.
+- His white stays sRGB (221, 211, 203) (item 6 unanswered).
+- Review sheet: `docs/images/review/2026-12-09_spots_peets_eyes.png` (numbered spots, one number per place, labels
+  never overlapping, a dot on each spot). `tools/review_sheet.py`: number labels placed clear of each other.
+- Tests: 101 passed (tests/test_light.py: 18; new: every spot decided, nearest decision wins, marks never share a pixel). check.py: does not exist.
+- **Next:** the ears' pass (a Sensitive Bnuy Area): the ear rule to measure the fur around the skin, not its box; the
+  brown on his ears as a marking, not touched (the owner's answer, my reading of "that little brown spot"); the skin
+  decided case by case. Then L1.

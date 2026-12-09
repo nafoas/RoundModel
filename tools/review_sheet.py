@@ -32,11 +32,12 @@ def font(size, bold=False):
         return ImageFont.load_default(size=size)
 
 
-def view(photo, box, marks=(), scale=3, label="", plain=True, context=True):
+def view(photo, box, marks=(), scale=3, label="", plain=True, context=True, numbers=()):
     """One place on him: photo key (pixel_models), box (x0, y0, x1, y1) in its pixels, marks: (mask, rgb, name) drawn
-    as outlines on the photo. plain: also show the close-up without lines. context: the small picture of him."""
+    as outlines on the photo. plain: also show the close-up without lines. context: the small picture of him.
+    numbers: (x, y, text) written beside a spot on the outlined close-up (photo pixels), to match the text."""
     return dict(photo=photo, box=tuple(int(v) for v in box), marks=list(marks), scale=scale, label=label, plain=plain,
-                context=context)
+                context=context, numbers=list(numbers))
 
 
 def swatch(rgb, label):
@@ -77,7 +78,25 @@ def _view_image(v, photos):
     sc = v["scale"]
     crop = rgb[y0:y1, x0:x1]
     marks = [(m[y0:y1, x0:x1], col, name) for m, col, name in v["marks"]]
-    over = _outlined(crop, marks, sc)
+    over = Image.fromarray(_outlined(crop, marks, sc))
+    dn = ImageDraw.Draw(over)
+    placed = []                                                        # labels never cover each other
+    for x, y, t in v.get("numbers", []):
+        sx, sy = (x - x0) * sc, (y - y0) * sc
+        bw, bh = 9 * len(str(t)) + 8, 20
+        for dx, dy in [(6, -22), (6, 4), (-bw - 6, -22), (-bw - 6, 4), (6, -48), (6, 30), (-bw - 6, -48),
+                       (-bw - 6, 30), (32, -22), (32, 4), (-bw - 32, -22), (-bw - 32, 4), (6, -74), (6, 56)]:
+            px_ = min(max(sx + dx, 0), over.width - bw - 1); py_ = min(max(sy + dy, 0), over.height - bh - 1)
+            r = (px_ - 2, py_ - 2, px_ + bw + 2, py_ + bh + 2)
+            if not any(r[0] < q[2] and q[0] < r[2] and r[1] < q[3] and q[1] < r[3] for q in placed):
+                break
+        placed.append(r)
+        cx, cy = min(max(sx, px_), px_ + bw), min(max(sy, py_), py_ + bh)   # nearest point of the label to its spot
+        if abs(cx - sx) + abs(cy - sy) > 10:                           # moved away: a line to show which spot
+            dn.line([sx, sy, cx, cy], fill=(0, 0, 0), width=1)
+        dn.ellipse([sx - 3, sy - 3, sx + 3, sy + 3], fill=(0, 0, 0), outline=(255, 255, 255))   # the spot itself
+        dn.rectangle([px_, py_, px_ + bw, py_ + bh], fill=(255, 255, 255), outline=(0, 0, 0))
+        dn.text((px_ + 4, py_ + 1), str(t), font=font(15, True), fill=(0, 0, 0))
     # where it is on him
     ys, xs = np.nonzero((rgb < 255).any(2))
     cy0, cy1, cx0, cx1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
@@ -87,7 +106,7 @@ def _view_image(v, photos):
     d = ImageDraw.Draw(ctx)
     d.rectangle([(x0 - cx0) * s - 2, (y0 - cy0) * s - 2, (x1 - cx0) * s + 2, (y1 - cy0) * s + 2],
                 outline=(230, 0, 0), width=3)
-    parts = ([ctx] if v["context"] else []) + [Image.fromarray(over)] + ([Image.fromarray(np.kron(crop, np.ones((sc, sc, 1), np.uint8)))]
+    parts = ([ctx] if v["context"] else []) + [over] + ([Image.fromarray(np.kron(crop, np.ones((sc, sc, 1), np.uint8)))]
                                             if v["plain"] else [])
     w = sum(p.width for p in parts) + 12 * (len(parts) - 1)
     cap = f"{v['label']}  photo {v['photo']}, x {x0}-{x1}, y {y0}-{y1}, close-up x{sc}: outlined | without lines" \

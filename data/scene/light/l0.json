@@ -448,18 +448,18 @@
      "mouth (not touched)": 3870,
      "edge: part background (left out until the edge step)": 16474,
      "flagged: darker than the fur around it": 892,
-     "flagged: brighter than the fur around it": 1402,
+     "flagged: brighter than the fur around it": 1353,
      "pink fur around his nose (fur: light out, its pink always kept)": 11518,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 4805
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 4854
     },
     "elements_on_its_map": {
      "his fur": 735843,
      "nose (not touched)": 1548,
      "mouth (not touched)": 401,
      "flagged: darker than the fur around it": 1009,
-     "flagged: brighter than the fur around it": 1232,
+     "flagged: brighter than the fur around it": 1027,
      "pink fur around his nose (fur: light out, its pink always kept)": 2440,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 6556
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 6761
     },
     "where_looked": {
      "eyes": [
@@ -504,6 +504,7 @@
      ]
     },
     "measured": {
+     "outline_gaps": [],
      "nose": {
       "px_before_growing": 5386
      },
@@ -522,7 +523,23 @@
        ],
        "dark_px": 607,
        "holes_inside_px": 15,
-       "lashes_px": 102
+       "lashes_px": 102,
+       "shine_joined_to_the_fur_px": 52,
+       "bright_pieces_inside_its_shape": [
+        {
+         "at_px": [
+          335.6,
+          270.4
+         ],
+         "px": 52,
+         "decision": "not touched",
+         "why": "the shine in his right eye, joined to the fur only because that side is nearer the light (owner, 2026-12-09: 'That's physics for you')",
+         "decided_by": [
+          336,
+          270
+         ]
+        }
+       ]
       },
       {
        "box": [
@@ -533,7 +550,40 @@
        ],
        "dark_px": 3061,
        "holes_inside_px": 14,
-       "lashes_px": 0
+       "lashes_px": 0,
+       "shine_joined_to_the_fur_px": 0,
+       "bright_pieces_inside_its_shape": [
+        {
+         "at_px": [
+          751.4,
+          199.8
+         ],
+         "px": 7,
+         "decision": "fur",
+         "why": "pale strands and pale fur at the rim of his other eye, not a glint (its glint is already inside his eye); stays flagged 'brighter'",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          760.6,
+          207.9
+         ],
+         "px": 7,
+         "decision": "fur",
+         "why": "pale strands and pale fur at the rim of his other eye, not a glint (its glint is already inside his eye); stays flagged 'brighter'",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          762.6,
+          226.7
+         ],
+         "px": 47,
+         "decision": "fur",
+         "why": "pale strands and pale fur at the rim of his other eye, not a glint (its glint is already inside his eye); stays flagged 'brighter'",
+         "decided_by": "all"
+        }
+       ]
       }
      ],
      "pink_fur_around_his_nose": {
@@ -544,8 +594,8 @@
      "cut_off_by_its_box_px": {
       "eye [290, 220, 375, 345]": 0,
       "eye [685, 160, 810, 315]": 0,
-      "nose [440, 265, 620, 375] (stopped by its box on purpose)": 1719,
-      "mouth [430, 330, 640, 515] (stopped by its box on purpose)": 0
+      "nose [440, 265, 620, 375] (stopped by its box on purpose)": 2115,
+      "mouth [430, 330, 640, 515] (stopped by its box on purpose)": 457
      }
     },
     "cells_a_pixel_landed_in": 729117,
@@ -562,25 +612,26 @@
      "underneath": 0.097
     },
     "elements_in_the_photo": {
-     "his fur": 498715,
+     "his fur": 498231,
      "nose (not touched)": 3194,
      "mouth (not touched)": 1023,
      "ear inside (not touched)": 2199,
-     "edge: part background (left out until the edge step)": 12013,
-     "flagged: darker than the fur around it": 1351,
+     "edge: part background (left out until the edge step)": 12800,
+     "flagged: darker than the fur around it": 1206,
      "flagged: brighter than the fur around it": 159,
-     "dark marks on his peets, probably his hocks (not touched)": 1753,
+     "dark marks on his peets, probably his hocks (not touched)": 1595,
      "pink fur around his nose (fur: light out, its pink always kept)": 16252,
      "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 8933
     },
     "elements_on_its_map": {
-     "his fur": 844136,
+     "his fur": 843279,
      "nose (not touched)": 1086,
      "mouth (not touched)": 619,
      "ear inside (not touched)": 2520,
-     "flagged: darker than the fur around it": 3086,
+     "edge: part background (left out until the edge step)": 1985,
+     "flagged: darker than the fur around it": 2692,
      "flagged: brighter than the fur around it": 114,
-     "dark marks on his peets, probably his hocks (not touched)": 1377,
+     "dark marks on his peets, probably his hocks (not touched)": 643,
      "pink fur around his nose (fur: light out, its pink always kept)": 6147,
      "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 13730
     },
@@ -629,9 +680,9 @@
      ],
      "peets": [
       [
-       245,
-       952,
-       425,
+       228,
+       912,
+       435,
        1105
       ],
       [
@@ -643,24 +694,248 @@
      ]
     },
     "measured": {
-     "hock_marks": [
+     "outline_gaps": [
       {
        "at_px": [
-        285.7,
-        990.6
+        265.9,
+        966.3
        ],
-       "core_px": 52,
-       "core_L": 47.7,
-       "px_before_growing": 409
+       "px": 5,
+       "deepest_px": 5.8,
+       "sensitive": true,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        266,
+        966
+       ]
       },
       {
        "at_px": [
-        388.3,
-        1056.5
+        276.5,
+        973.5
+       ],
+       "px": 1,
+       "deepest_px": 4.5,
+       "sensitive": true,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        276,
+        973
+       ]
+      },
+      {
+       "at_px": [
+        289.5,
+        995.1
+       ],
+       "px": 41,
+       "deepest_px": 11.4,
+       "sensitive": true,
+       "decision": "background",
+       "why": "the navy blanket showing through a gap between the fur tufts where his left-of-photo peet meets his body (owner, 2026-12-09: 'you included a little bit of the navy blanket he is standing on next to the peet itself')",
+       "decided_by": [
+        288,
+        994
+       ]
+      },
+      {
+       "at_px": [
+        555.5,
+        1060.8
+       ],
+       "px": 7,
+       "deepest_px": 6.3,
+       "sensitive": true,
+       "decision": "background",
+       "why": "the navy blanket seen through his wispy fur under his peet (navy-blue like the blanket, his white hairs crossing over it)",
+       "decided_by": [
+        555,
+        1061
+       ]
+      },
+      {
+       "at_px": [
+        579.5,
+        1078.5
+       ],
+       "px": 1,
+       "deepest_px": 4.2,
+       "sensitive": true,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        579,
+        1078
+       ]
+      }
+     ],
+     "hock_marks": [
+      {
+       "at_px": [
+        237.5,
+        923.5
+       ],
+       "core_px": 19,
+       "core_L": 35.1,
+       "px_before_growing": 26,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        238,
+        924
+       ]
+      },
+      {
+       "at_px": [
+        242.7,
+        930.8
+       ],
+       "core_px": 21,
+       "core_L": 35.9,
+       "px_before_growing": 31,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        243,
+        931
+       ]
+      },
+      {
+       "at_px": [
+        260.1,
+        957.2
+       ],
+       "core_px": 13,
+       "core_L": 31.0,
+       "px_before_growing": 25,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        260,
+        957
+       ]
+      },
+      {
+       "at_px": [
+        266.9,
+        966.1
+       ],
+       "core_px": 11,
+       "core_L": 29.8,
+       "px_before_growing": 30,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        267,
+        966
+       ]
+      },
+      {
+       "at_px": [
+        273.7,
+        968.4
+       ],
+       "core_px": 55,
+       "core_L": 38.9,
+       "px_before_growing": 133,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        274,
+        968
+       ]
+      },
+      {
+       "at_px": [
+        290.7,
+        991.2
+       ],
+       "core_px": 109,
+       "core_L": 40.8,
+       "px_before_growing": 143,
+       "decision": "background",
+       "why": "the rest of the blanket spot the owner pointed out",
+       "decided_by": [
+        291,
+        991
+       ]
+      },
+      {
+       "at_px": [
+        282.2,
+        1021.5
+       ],
+       "core_px": 96,
+       "core_L": 50.1,
+       "px_before_growing": 117,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        282,
+        1021
+       ]
+      },
+      {
+       "at_px": [
+        417.7,
+        1038.4
+       ],
+       "core_px": 22,
+       "core_L": 32.4,
+       "px_before_growing": 51,
+       "decision": "background",
+       "why": "the navy blanket seen through his wispy fur under his peet (navy-blue like the blanket, his white hairs crossing over it)",
+       "decided_by": [
+        418,
+        1038
+       ]
+      },
+      {
+       "at_px": [
+        309.3,
+        1040.6
+       ],
+       "core_px": 23,
+       "core_L": 57.9,
+       "px_before_growing": 77,
+       "decision": "not touched",
+       "why": "a faint darker crease on his pale peet, well inside it, shaped like the crease between two toes",
+       "decided_by": [
+        309,
+        1041
+       ]
+      },
+      {
+       "at_px": [
+        423.4,
+        1040.0
+       ],
+       "core_px": 10,
+       "core_L": 28.7,
+       "px_before_growing": 18,
+       "decision": "background",
+       "why": "the navy blanket seen through his wispy fur under his peet (navy-blue like the blanket, his white hairs crossing over it)",
+       "decided_by": [
+        423,
+        1040
+       ]
+      },
+      {
+       "at_px": [
+        389.9,
+        1055.9
        ],
        "core_px": 18,
        "core_L": 36.4,
-       "px_before_growing": 455
+       "px_before_growing": 325,
+       "decision": "not touched",
+       "why": "a warm brownish patch on the bottom of his left-of-photo peet, white hairs over it: a mark on his peet, not the blanket (brown, not navy)",
+       "decided_by": [
+        388,
+        1056
+       ]
       },
       {
        "at_px": [
@@ -669,7 +944,13 @@
        ],
        "core_px": 32,
        "core_L": 27.7,
-       "px_before_growing": 85
+       "px_before_growing": 85,
+       "decision": "not touched",
+       "why": "a warm brownish patch on the bottom of his left-of-photo peet, white hairs over it: a mark on his peet, not the blanket (brown, not navy)",
+       "decided_by": [
+        388,
+        1056
+       ]
       },
       {
        "at_px": [
@@ -678,7 +959,43 @@
        ],
        "core_px": 10,
        "core_L": 26.6,
-       "px_before_growing": 33
+       "px_before_growing": 33,
+       "decision": "not touched",
+       "why": "part of the brownish patch at (388, 1056)",
+       "decided_by": [
+        393,
+        1057
+       ]
+      },
+      {
+       "at_px": [
+        576.2,
+        1057.7
+       ],
+       "core_px": 12,
+       "core_L": 19.9,
+       "px_before_growing": 18,
+       "decision": "background",
+       "why": "the navy blanket seen through his wispy fur under his peet (navy-blue like the blanket, his white hairs crossing over it)",
+       "decided_by": [
+        575,
+        1061
+       ]
+      },
+      {
+       "at_px": [
+        573.3,
+        1065.1
+       ],
+       "core_px": 11,
+       "core_L": 21.1,
+       "px_before_growing": 49,
+       "decision": "background",
+       "why": "the navy blanket seen through his wispy fur under his peet (navy-blue like the blanket, his white hairs crossing over it)",
+       "decided_by": [
+        575,
+        1061
+       ]
       },
       {
        "at_px": [
@@ -687,7 +1004,13 @@
        ],
        "core_px": 15,
        "core_L": 39.6,
-       "px_before_growing": 93
+       "px_before_growing": 93,
+       "decision": "not touched",
+       "why": "a faint warm grey-brown spot on his right-of-photo peet: caution",
+       "decided_by": [
+        605,
+        1103
+       ]
       },
       {
        "at_px": [
@@ -696,7 +1019,13 @@
        ],
        "core_px": 151,
        "core_L": 29.4,
-       "px_before_growing": 170
+       "px_before_growing": 170,
+       "decision": "not touched",
+       "why": "a distinct very dark dot (perhaps a nail) on his right-of-photo peet",
+       "decided_by": [
+        666,
+        1109
+       ]
       },
       {
        "at_px": [
@@ -705,7 +1034,58 @@
        ],
        "core_px": 31,
        "core_L": 39.0,
-       "px_before_growing": 62
+       "px_before_growing": 62,
+       "decision": "not touched",
+       "why": "the lighter brown patch beside the dark dot at (666, 1109)",
+       "decided_by": [
+        653,
+        1110
+       ]
+      },
+      {
+       "at_px": [
+        699.8,
+        1121.4
+       ],
+       "core_px": 22,
+       "core_L": 32.3,
+       "px_before_growing": 47,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        700,
+        1121
+       ]
+      },
+      {
+       "at_px": [
+        642.4,
+        1130.1
+       ],
+       "core_px": 12,
+       "core_L": 35.1,
+       "px_before_growing": 34,
+       "decision": "not touched",
+       "why": "a warm brownish crease or parting between his toes at the bottom of his peet (not navy like the blanket); caution, and the owner's 'little toe/nail marks'",
+       "decided_by": [
+        638,
+        1131
+       ]
+      },
+      {
+       "at_px": [
+        631.5,
+        1131.1
+       ],
+       "core_px": 12,
+       "core_L": 34.0,
+       "px_before_growing": 28,
+       "decision": "not touched",
+       "why": "a warm brownish crease or parting between his toes at the bottom of his peet (not navy like the blanket); caution, and the owner's 'little toe/nail marks'",
+       "decided_by": [
+        638,
+        1131
+       ]
       }
      ],
      "ear_insides": [
@@ -743,7 +1123,80 @@
        ],
        "dark_px": 7946,
        "holes_inside_px": 38,
-       "lashes_px": 3
+       "lashes_px": 3,
+       "shine_joined_to_the_fur_px": 0,
+       "bright_pieces_inside_its_shape": [
+        {
+         "at_px": [
+          609.5,
+          386.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur between his lashes along his eye's rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          609.0,
+          390.0
+         ],
+         "px": 8,
+         "decision": "fur",
+         "why": "pale fur between his lashes along his eye's rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          611.5,
+          396.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur between his lashes along his eye's rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          620.8,
+          446.5
+         ],
+         "px": 13,
+         "decision": "fur",
+         "why": "pale fur between his lashes along his eye's rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          623.5,
+          452.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur between his lashes along his eye's rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          623.5,
+          456.0
+         ],
+         "px": 2,
+         "decision": "fur",
+         "why": "pale fur between his lashes along his eye's rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          571.0,
+          471.5
+         ],
+         "px": 2,
+         "decision": "fur",
+         "why": "pale fur between his lashes along his eye's rim, not a glint",
+         "decided_by": "all"
+        }
+       ]
       }
      ],
      "pink_fur_around_his_nose": {
@@ -753,11 +1206,11 @@
      },
      "cut_off_by_its_box_px": {
       "eye [535, 340, 655, 500]": 0,
-      "ear [595, 145, 705, 325]": 0,
-      "peet [245, 952, 425, 1105]": 0,
+      "ear [595, 145, 705, 325]": 413,
+      "peet [228, 912, 435, 1105]": 22,
       "peet [535, 1055, 705, 1150]": 0,
-      "nose [335, 625, 445, 710] (stopped by its box on purpose)": 336,
-      "mouth [335, 680, 445, 805] (stopped by its box on purpose)": 0
+      "nose [335, 625, 445, 710] (stopped by its box on purpose)": 422,
+      "mouth [335, 680, 445, 805] (stopped by its box on purpose)": 147
      }
     },
     "cells_a_pixel_landed_in": 808311,
@@ -774,26 +1227,27 @@
      "underneath": 0.066
     },
     "elements_in_the_photo": {
-     "his fur": 570082,
-     "ear inside (not touched)": 7687,
-     "edge: part background (left out until the edge step)": 12044,
-     "flagged: darker than the fur around it": 964,
+     "his fur": 569834,
+     "ear inside (not touched)": 7881,
+     "edge: part background (left out until the edge step)": 12241,
+     "flagged: darker than the fur around it": 856,
      "flagged: brighter than the fur around it": 689,
-     "dark marks on his peets, probably his hocks (not touched)": 546,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 12953
+     "dark marks on his peets, probably his hocks (not touched)": 377,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 13087
     },
     "elements_on_its_map": {
-     "his fur": 941442,
-     "ear inside (not touched)": 4259,
-     "flagged: darker than the fur around it": 947,
+     "his fur": 940753,
+     "ear inside (not touched)": 4552,
+     "edge: part background (left out until the edge step)": 626,
+     "flagged: darker than the fur around it": 688,
      "flagged: brighter than the fur around it": 1028,
-     "dark marks on his peets, probably his hocks (not touched)": 358,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 14039
+     "dark marks on his peets, probably his hocks (not touched)": 298,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 14128
     },
     "where_looked": {
      "eyes": [
       [
-       735,
+       691,
        385,
        905,
        545
@@ -804,7 +1258,7 @@
        485,
        135,
        675,
-       345
+       373
       ]
      ],
      "peets": [
@@ -823,24 +1277,122 @@
      ]
     },
     "measured": {
-     "hock_marks": [
+     "outline_gaps": [
       {
        "at_px": [
-        695.9,
-        1089.2
+        772.5,
+        1026.6
        ],
-       "core_px": 51,
-       "core_L": 36.0,
-       "px_before_growing": 335
+       "px": 61,
+       "deepest_px": 16.3,
+       "sensitive": true,
+       "decision": "not touched",
+       "why": "a real thing on his peet where it tucks in, not the background and not shade (owner, 2026-12-09: 'they definitely seem like actual things on the peets, not shadows')",
+       "decided_by": [
+        772,
+        1025
+       ]
       },
       {
        "at_px": [
-        773.9,
-        1027.2
+        539.4,
+        1040.8
        ],
-       "core_px": 13,
-       "core_L": 19.0,
-       "px_before_growing": 74
+       "px": 20,
+       "deepest_px": 14.3,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        736.5,
+        1043.3
+       ],
+       "px": 33,
+       "deepest_px": 10.8,
+       "sensitive": true,
+       "decision": "background",
+       "why": "a black wedge where his peet tucks in, the blanket showing through it with his white hairs crossing over it (bluish like the blanket, not warm like him)",
+       "decided_by": [
+        736,
+        1043
+       ]
+      },
+      {
+       "at_px": [
+        736.5,
+        1049.5
+       ],
+       "px": 1,
+       "deepest_px": 4.1,
+       "sensitive": true,
+       "decision": "background",
+       "why": "a black wedge where his peet tucks in, the blanket showing through it with his white hairs crossing over it (bluish like the blanket, not warm like him)",
+       "decided_by": [
+        736,
+        1050
+       ]
+      },
+      {
+       "at_px": [
+        583.9,
+        1061.3
+       ],
+       "px": 18,
+       "deepest_px": 7.3,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      }
+     ],
+     "hock_marks": [
+      {
+       "at_px": [
+        739.7,
+        1039.8
+       ],
+       "core_px": 48,
+       "core_L": 32.4,
+       "px_before_growing": 119,
+       "decision": "background",
+       "why": "a black wedge where his peet tucks in, the blanket showing through it with his white hairs crossing over it (bluish like the blanket, not warm like him)",
+       "decided_by": [
+        740,
+        1040
+       ]
+      },
+      {
+       "at_px": [
+        698.1,
+        1085.7
+       ],
+       "core_px": 75,
+       "core_L": 33.0,
+       "px_before_growing": 135,
+       "decision": "not touched",
+       "why": "a smudge on the sole of his peet: a real thing on it (owner, 2026-12-09: 'actual hock marks/nails/maybe something like debris')",
+       "decided_by": [
+        698,
+        1086
+       ]
+      },
+      {
+       "at_px": [
+        772.0,
+        1026.2
+       ],
+       "core_px": 32,
+       "core_L": 17.7,
+       "px_before_growing": 51,
+       "decision": "not touched",
+       "why": "a real thing on his peet where it tucks in, not the background and not shade (owner, 2026-12-09: 'they definitely seem like actual things on the peets, not shadows')",
+       "decided_by": [
+        772,
+        1026
+       ]
       }
      ],
      "ear_insides": [
@@ -849,33 +1401,196 @@
         485,
         135,
         675,
-        345
+        373
        ],
-       "core_px": 6660,
-       "core_a": 13.67,
-       "ear_fur_a": 4.08,
+       "core_px": 6680,
+       "core_a": 13.66,
+       "ear_fur_a": 3.87,
        "core_L": 53.4,
-       "ear_fur_L": 71.4,
-       "hairs_over_it_left_as_fur_px": 382,
-       "skin_px": 7687
+       "ear_fur_L": 72.0,
+       "hairs_over_it_left_as_fur_px": 418,
+       "skin_px": 7881
       }
      ],
      "eyes": [
       {
        "box": [
-        735,
+        691,
         385,
         905,
         545
        ],
        "dark_px": 11720,
        "holes_inside_px": 61,
-       "lashes_px": 6
+       "lashes_px": 26,
+       "shine_joined_to_the_fur_px": 0,
+       "bright_pieces_inside_its_shape": [
+        {
+         "at_px": [
+          754.8,
+          446.9
+         ],
+         "px": 14,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          750.9,
+          449.5
+         ],
+         "px": 12,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          747.5,
+          453.0
+         ],
+         "px": 2,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          750.5,
+          453.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          754.2,
+          456.2
+         ],
+         "px": 4,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          877.5,
+          470.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          872.8,
+          495.8
+         ],
+         "px": 4,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          871.0,
+          498.0
+         ],
+         "px": 4,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          805.8,
+          515.8
+         ],
+         "px": 4,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          864.5,
+          515.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          810.9,
+          516.9
+         ],
+         "px": 10,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          840.8,
+          522.3
+         ],
+         "px": 6,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          843.5,
+          521.0
+         ],
+         "px": 2,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          830.5,
+          521.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          836.5,
+          522.5
+         ],
+         "px": 3,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          848.5,
+          521.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur in his eye's front corner and between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        }
+       ]
       }
      ],
      "cut_off_by_its_box_px": {
-      "eye [735, 385, 905, 545]": 18,
-      "ear [485, 135, 675, 345]": 70,
+      "eye [691, 385, 905, 545]": 0,
+      "ear [485, 135, 675, 373]": 411,
       "peet [630, 1035, 790, 1125]": 0,
       "peet [755, 995, 860, 1065]": 0
      }
@@ -894,26 +1609,29 @@
      "underneath": 0.074
     },
     "elements_in_the_photo": {
-     "his fur": 531669,
+     "his fur": 530960,
      "ear inside (not touched)": 5593,
-     "edge: part background (left out until the edge step)": 11697,
-     "flagged: darker than the fur around it": 982,
+     "edge: part background (left out until the edge step)": 11874,
+     "flagged: darker than the fur around it": 800,
      "flagged: brighter than the fur around it": 228,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9823
+     "dark marks on his peets, probably his hocks (not touched)": 657,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9880
     },
     "elements_on_its_map": {
-     "his fur": 903039,
+     "his fur": 902460,
      "ear inside (not touched)": 3783,
-     "flagged: darker than the fur around it": 1130,
+     "edge: part background (left out until the edge step)": 89,
+     "flagged: darker than the fur around it": 970,
      "flagged: brighter than the fur around it": 358,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9040
+     "dark marks on his peets, probably his hocks (not touched)": 644,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9046
     },
     "where_looked": {
      "eyes": [
       [
        285,
        335,
-       455,
+       472,
        495
       ]
      ],
@@ -928,14 +1646,152 @@
      "peets": [
       [
        295,
-       975,
+       925,
        425,
        1075
       ]
      ]
     },
     "measured": {
-     "hock_marks": [],
+     "outline_gaps": [
+      {
+       "at_px": [
+        322.5,
+        981.5
+       ],
+       "px": 1,
+       "deepest_px": 5.0,
+       "sensitive": true,
+       "decision": "not touched",
+       "why": "one pixel of the shaded pocket where his toes are, not the blanket: measured, its colour is his fur's in that shade (b* +3.8; his fur that dark +3.8, his hair tips over the blanket +1.5); first decided background by eye",
+       "decided_by": [
+        322,
+        981
+       ]
+      }
+     ],
+     "hock_marks": [
+      {
+       "at_px": [
+        305.6,
+        930.5
+       ],
+       "core_px": 43,
+       "core_L": 37.9,
+       "px_before_growing": 49,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        306,
+        930
+       ]
+      },
+      {
+       "at_px": [
+        310.2,
+        942.5
+       ],
+       "core_px": 69,
+       "core_L": 43.7,
+       "px_before_growing": 89,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        310,
+        944
+       ]
+      },
+      {
+       "at_px": [
+        315.0,
+        960.8
+       ],
+       "core_px": 20,
+       "core_L": 41.5,
+       "px_before_growing": 43,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        315,
+        961
+       ]
+      },
+      {
+       "at_px": [
+        318.6,
+        970.0
+       ],
+       "core_px": 27,
+       "core_L": 39.4,
+       "px_before_growing": 54,
+       "decision": "background",
+       "why": "his hair tips with the navy blanket showing between them along his outline: part background, like the spot you showed me (joined to the blanket; L* 30-50, between his fur and the blanket)",
+       "decided_by": [
+        318,
+        968
+       ]
+      },
+      {
+       "at_px": [
+        324.8,
+        978.0
+       ],
+       "core_px": 86,
+       "core_L": 43.8,
+       "px_before_growing": 107,
+       "decision": "not touched",
+       "why": "two distinct brownish spots just inside the front edge of his peet, where his toes are: toe or nail marks, beside a shaded pocket (the pocket's darkest pixel measures as his fur in shade, not the blanket)",
+       "decided_by": [
+        325,
+        982
+       ]
+      },
+      {
+       "at_px": [
+        324.1,
+        983.9
+       ],
+       "core_px": 29,
+       "core_L": 49.4,
+       "px_before_growing": 64,
+       "decision": "not touched",
+       "why": "two distinct brownish spots just inside the front edge of his peet, where his toes are: toe or nail marks, beside a shaded pocket (the pocket's darkest pixel measures as his fur in shade, not the blanket)",
+       "decided_by": [
+        325,
+        982
+       ]
+      },
+      {
+       "at_px": [
+        322.3,
+        1026.3
+       ],
+       "core_px": 17,
+       "core_L": 50.8,
+       "px_before_growing": 47,
+       "decision": "not touched",
+       "why": "a warm brownish crease or parting between his toes at the bottom of his peet (not navy like the blanket); caution, and the owner's 'little toe/nail marks'",
+       "decided_by": [
+        322,
+        1026
+       ]
+      },
+      {
+       "at_px": [
+        351.7,
+        1038.8
+       ],
+       "core_px": 21,
+       "core_L": 56.3,
+       "px_before_growing": 120,
+       "decision": "not touched",
+       "why": "a warm brownish crease or parting between his toes at the bottom of his peet (not navy like the blanket); caution, and the owner's 'little toe/nail marks'",
+       "decided_by": [
+        352,
+        1039
+       ]
+      }
+     ],
      "ear_insides": [
       {
        "box": [
@@ -958,18 +1814,51 @@
        "box": [
         285,
         335,
-        455,
+        472,
         495
        ],
        "dark_px": 8949,
        "holes_inside_px": 54,
-       "lashes_px": 25
+       "lashes_px": 35,
+       "shine_joined_to_the_fur_px": 0,
+       "bright_pieces_inside_its_shape": [
+        {
+         "at_px": [
+          335.5,
+          456.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          339.0,
+          457.5
+         ],
+         "px": 2,
+         "decision": "fur",
+         "why": "pale fur between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          374.5,
+          459.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale fur between his lashes along the lower rim, not a glint",
+         "decided_by": "all"
+        }
+       ]
       }
      ],
      "cut_off_by_its_box_px": {
-      "eye [285, 335, 455, 495]": 6,
-      "ear [555, 165, 745, 405]": 0,
-      "peet [295, 975, 425, 1075]": 0
+      "eye [285, 335, 472, 495]": 0,
+      "ear [555, 165, 745, 405]": 416,
+      "peet [295, 925, 425, 1075]": 0
      }
     },
     "cells_a_pixel_landed_in": 869477,
@@ -986,23 +1875,23 @@
      "underneath": 0.0
     },
     "elements_in_the_photo": {
-     "his fur": 657313,
+     "his fur": 657212,
      "nose (not touched)": 109,
      "mouth (not touched)": 241,
      "edge: part background (left out until the edge step)": 12203,
      "flagged: darker than the fur around it": 2820,
      "flagged: brighter than the fur around it": 26,
      "pink fur around his nose (fur: light out, its pink always kept)": 854,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 8078
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 8179
     },
     "elements_on_its_map": {
-     "his fur": 1531309,
+     "his fur": 1531111,
      "nose (not touched)": 46,
      "mouth (not touched)": 137,
      "flagged: darker than the fur around it": 6426,
      "flagged: brighter than the fur around it": 32,
      "pink fur around his nose (fur: light out, its pink always kept)": 370,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 7419
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 7617
     },
     "where_looked": {
      "eyes": [
@@ -1014,7 +1903,7 @@
       ],
       [
        625,
-       935,
+       910,
        745,
        1085
       ]
@@ -1037,6 +1926,7 @@
      ]
     },
     "measured": {
+     "outline_gaps": [],
      "nose": {
       "px_before_growing": 25
      },
@@ -1055,18 +1945,74 @@
        ],
        "dark_px": 1996,
        "holes_inside_px": 20,
-       "lashes_px": 64
+       "lashes_px": 64,
+       "shine_joined_to_the_fur_px": 0,
+       "bright_pieces_inside_its_shape": [
+        {
+         "at_px": [
+          363.5,
+          990.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale gaps between his lashes and along the rim (seen from above), not a glint (his glints are inside his eyes)",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          365.5,
+          998.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale gaps between his lashes and along the rim (seen from above), not a glint (his glints are inside his eyes)",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          365.5,
+          1022.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale gaps between his lashes and along the rim (seen from above), not a glint (his glints are inside his eyes)",
+         "decided_by": "all"
+        },
+        {
+         "at_px": [
+          352.0,
+          1030.1
+         ],
+         "px": 33,
+         "decision": "fur",
+         "why": "pale gaps between his lashes and along the rim (seen from above), not a glint (his glints are inside his eyes)",
+         "decided_by": "all"
+        }
+       ]
       },
       {
        "box": [
         625,
-        935,
+        910,
         745,
         1085
        ],
-       "dark_px": 4645,
-       "holes_inside_px": 35,
-       "lashes_px": 0
+       "dark_px": 4685,
+       "holes_inside_px": 38,
+       "lashes_px": 0,
+       "shine_joined_to_the_fur_px": 0,
+       "bright_pieces_inside_its_shape": [
+        {
+         "at_px": [
+          650.5,
+          1028.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "pale gaps between his lashes and along the rim (seen from above), not a glint (his glints are inside his eyes)",
+         "decided_by": "all"
+        }
+       ]
       }
      ],
      "pink_fur_around_his_nose": {
@@ -1076,9 +2022,9 @@
      },
      "cut_off_by_its_box_px": {
       "eye [295, 925, 405, 1085]": 0,
-      "eye [625, 935, 745, 1085]": 101,
+      "eye [625, 910, 745, 1085]": 0,
       "nose [465, 1160, 550, 1255] (stopped by its box on purpose)": 0,
-      "mouth [490, 1160, 522, 1250] (stopped by its box on purpose)": 43
+      "mouth [490, 1160, 522, 1250] (stopped by its box on purpose)": 64
      }
     },
     "cells_a_pixel_landed_in": 1358835,
@@ -1095,20 +2041,21 @@
      "underneath": 0.893
     },
     "elements_in_the_photo": {
-     "his fur": 638755,
+     "his fur": 638756,
      "nose (not touched)": 1885,
      "mouth (not touched)": 2130,
-     "edge: part background (left out until the edge step)": 12255,
-     "flagged: darker than the fur around it": 2682,
+     "edge: part background (left out until the edge step)": 12258,
+     "flagged: darker than the fur around it": 2679,
      "flagged: brighter than the fur around it": 71,
-     "dark marks on his peets, probably his hocks (not touched)": 7452,
+     "dark marks on his peets, probably his hocks (not touched)": 7451,
      "pink fur around his nose (fur: light out, its pink always kept)": 4255
     },
     "elements_on_its_map": {
      "his fur": 1383278,
      "nose (not touched)": 1906,
      "mouth (not touched)": 536,
-     "flagged: darker than the fur around it": 4069,
+     "edge: part background (left out until the edge step)": 6,
+     "flagged: darker than the fur around it": 4063,
      "flagged: brighter than the fur around it": 97,
      "dark marks on his peets, probably his hocks (not touched)": 10307,
      "pink fur around his nose (fur: light out, its pink always kept)": 3754
@@ -1168,6 +2115,7 @@
      ]
     },
     "measured": {
+     "outline_gaps": [],
      "hock_marks": [
       {
        "at_px": [
@@ -1176,7 +2124,10 @@
        ],
        "core_px": 12,
        "core_L": 59.2,
-       "px_before_growing": 70
+       "px_before_growing": 70,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1185,7 +2136,10 @@
        ],
        "core_px": 129,
        "core_L": 45.6,
-       "px_before_growing": 219
+       "px_before_growing": 219,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1194,25 +2148,34 @@
        ],
        "core_px": 13,
        "core_L": 63.0,
-       "px_before_growing": 30
+       "px_before_growing": 30,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        471.0,
-        634.6
+        472.4,
+        633.0
        ],
-       "core_px": 24,
-       "core_L": 44.0,
-       "px_before_growing": 108
+       "core_px": 37,
+       "core_L": 44.6,
+       "px_before_growing": 72,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        470.8,
-        634.0
+        468.4,
+        637.7
        ],
        "core_px": 28,
        "core_L": 42.3,
-       "px_before_growing": 90
+       "px_before_growing": 40,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1221,16 +2184,22 @@
        ],
        "core_px": 10,
        "core_L": 60.1,
-       "px_before_growing": 35
+       "px_before_growing": 35,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        419.1,
-        692.2
+        417.8,
+        688.1
        ],
        "core_px": 10,
        "core_L": 42.8,
-       "px_before_growing": 144
+       "px_before_growing": 39,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1239,7 +2208,10 @@
        ],
        "core_px": 58,
        "core_L": 37.1,
-       "px_before_growing": 63
+       "px_before_growing": 63,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1248,16 +2220,22 @@
        ],
        "core_px": 36,
        "core_L": 42.0,
-       "px_before_growing": 62
+       "px_before_growing": 62,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        420.5,
-        692.1
+        420.3,
+        693.2
        ],
        "core_px": 13,
        "core_L": 45.9,
-       "px_before_growing": 217
+       "px_before_growing": 115,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1266,25 +2244,34 @@
        ],
        "core_px": 15,
        "core_L": 53.8,
-       "px_before_growing": 143
+       "px_before_growing": 143,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        421.2,
-        719.1
+        417.9,
+        712.9
        ],
        "core_px": 12,
        "core_L": 45.9,
-       "px_before_growing": 58
+       "px_before_growing": 19,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        420.5,
-        720.2
+        421.1,
+        721.7
        ],
        "core_px": 26,
        "core_L": 49.2,
-       "px_before_growing": 108
+       "px_before_growing": 89,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1293,34 +2280,46 @@
        ],
        "core_px": 10,
        "core_L": 51.3,
-       "px_before_growing": 11
+       "px_before_growing": 11,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        428.3,
-        734.4
+        430.1,
+        739.1
        ],
        "core_px": 20,
        "core_L": 53.9,
-       "px_before_growing": 132
+       "px_before_growing": 90,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        463.4,
-        755.1
+        464.5,
+        752.1
        ],
        "core_px": 13,
        "core_L": 51.5,
-       "px_before_growing": 92
+       "px_before_growing": 48,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        463.3,
-        754.9
+        462.2,
+        757.7
        ],
        "core_px": 23,
        "core_L": 51.9,
-       "px_before_growing": 97
+       "px_before_growing": 49,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1329,7 +2328,10 @@
        ],
        "core_px": 14,
        "core_L": 59.3,
-       "px_before_growing": 91
+       "px_before_growing": 91,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1338,34 +2340,46 @@
        ],
        "core_px": 23,
        "core_L": 52.0,
-       "px_before_growing": 118
+       "px_before_growing": 118,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        439.8,
-        762.9
+        436.2,
+        764.5
        ],
        "core_px": 16,
        "core_L": 55.5,
-       "px_before_growing": 153
+       "px_before_growing": 83,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        712.5,
-        598.3
+        710.9,
+        595.8
        ],
        "core_px": 13,
        "core_L": 64.7,
-       "px_before_growing": 56
+       "px_before_growing": 32,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        712.5,
-        598.5
+        714.5,
+        601.7
        ],
        "core_px": 13,
        "core_L": 63.0,
-       "px_before_growing": 51
+       "px_before_growing": 24,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1374,7 +2388,10 @@
        ],
        "core_px": 10,
        "core_L": 61.1,
-       "px_before_growing": 49
+       "px_before_growing": 49,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1383,7 +2400,10 @@
        ],
        "core_px": 94,
        "core_L": 45.6,
-       "px_before_growing": 120
+       "px_before_growing": 120,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1392,7 +2412,10 @@
        ],
        "core_px": 31,
        "core_L": 44.3,
-       "px_before_growing": 51
+       "px_before_growing": 51,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1401,7 +2424,10 @@
        ],
        "core_px": 19,
        "core_L": 64.0,
-       "px_before_growing": 119
+       "px_before_growing": 119,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1410,16 +2436,22 @@
        ],
        "core_px": 14,
        "core_L": 42.3,
-       "px_before_growing": 52
+       "px_before_growing": 52,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
         812.7,
-        683.3
+        683.2
        ],
-       "core_px": 14,
-       "core_L": 39.7,
-       "px_before_growing": 73
+       "core_px": 15,
+       "core_L": 39.5,
+       "px_before_growing": 70,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1428,7 +2460,10 @@
        ],
        "core_px": 87,
        "core_L": 40.7,
-       "px_before_growing": 103
+       "px_before_growing": 103,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1437,16 +2472,22 @@
        ],
        "core_px": 79,
        "core_L": 39.7,
-       "px_before_growing": 119
+       "px_before_growing": 119,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        723.4,
-        707.0
+        726.8,
+        707.5
        ],
        "core_px": 15,
        "core_L": 44.0,
-       "px_before_growing": 158
+       "px_before_growing": 55,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1455,7 +2496,10 @@
        ],
        "core_px": 16,
        "core_L": 53.7,
-       "px_before_growing": 37
+       "px_before_growing": 37,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1464,7 +2508,10 @@
        ],
        "core_px": 97,
        "core_L": 44.6,
-       "px_before_growing": 302
+       "px_before_growing": 302,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1473,7 +2520,10 @@
        ],
        "core_px": 36,
        "core_L": 62.0,
-       "px_before_growing": 74
+       "px_before_growing": 74,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1482,7 +2532,10 @@
        ],
        "core_px": 16,
        "core_L": 44.1,
-       "px_before_growing": 89
+       "px_before_growing": 89,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1491,7 +2544,10 @@
        ],
        "core_px": 28,
        "core_L": 33.2,
-       "px_before_growing": 99
+       "px_before_growing": 99,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1500,25 +2556,34 @@
        ],
        "core_px": 12,
        "core_L": 47.5,
-       "px_before_growing": 246
+       "px_before_growing": 246,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        776.5,
-        888.2
+        776.4,
+        884.9
        ],
        "core_px": 12,
        "core_L": 62.4,
-       "px_before_growing": 117
+       "px_before_growing": 50,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
         776.5,
-        888.3
+        890.7
        ],
        "core_px": 36,
        "core_L": 59.5,
-       "px_before_growing": 90
+       "px_before_growing": 67,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1527,7 +2592,10 @@
        ],
        "core_px": 14,
        "core_L": 54.2,
-       "px_before_growing": 44
+       "px_before_growing": 44,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1536,16 +2604,22 @@
        ],
        "core_px": 15,
        "core_L": 57.0,
-       "px_before_growing": 26
+       "px_before_growing": 26,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        825.8,
-        923.3
+        824.8,
+        921.6
        ],
        "core_px": 53,
        "core_L": 42.1,
-       "px_before_growing": 211
+       "px_before_growing": 149,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1554,16 +2628,22 @@
        ],
        "core_px": 74,
        "core_L": 58.5,
-       "px_before_growing": 161
+       "px_before_growing": 161,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
-        826.0,
-        922.8
+        828.3,
+        927.3
        ],
        "core_px": 25,
        "core_L": 40.3,
-       "px_before_growing": 163
+       "px_before_growing": 62,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       },
       {
        "at_px": [
@@ -1572,7 +2652,10 @@
        ],
        "core_px": 16,
        "core_L": 46.6,
-       "px_before_growing": 38
+       "px_before_growing": 38,
+       "decision": "not touched",
+       "why": "hock, toe and nail marks on his paw soles (owner, 2026-12-09: 'they are part of his peets, don't smooth them out')",
+       "decided_by": "all"
       }
      ],
      "nose": {
@@ -1593,8 +2676,8 @@
       "peet [615, 555, 825, 765]": 0,
       "peet [265, 855, 485, 1065]": 0,
       "peet [645, 855, 845, 1065]": 0,
-      "nose [515, 215, 655, 300] (stopped by its box on purpose)": 156,
-      "mouth [505, 285, 665, 365] (stopped by its box on purpose)": 10
+      "nose [515, 215, 655, 300] (stopped by its box on purpose)": 201,
+      "mouth [505, 285, 665, 365] (stopped by its box on purpose)": 352
      }
     },
     "cells_a_pixel_landed_in": 1234238,
@@ -1611,17 +2694,18 @@
      "underneath": 0.06
     },
     "elements_in_the_photo": {
-     "his fur": 578240,
+     "his fur": 575111,
      "ear inside (not touched)": 6502,
-     "edge: part background (left out until the edge step)": 11905,
-     "flagged: darker than the fur around it": 894,
+     "edge: part background (left out until the edge step)": 15103,
+     "flagged: darker than the fur around it": 825,
      "flagged: brighter than the fur around it": 526,
      "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 5321
     },
     "elements_on_its_map": {
-     "his fur": 745046,
+     "his fur": 740581,
      "ear inside (not touched)": 28562,
-     "flagged: darker than the fur around it": 1125,
+     "edge: part background (left out until the edge step)": 4620,
+     "flagged: darker than the fur around it": 970,
      "flagged: brighter than the fur around it": 1216,
      "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 3550
     },
@@ -1644,6 +2728,440 @@
      ]
     },
     "measured": {
+     "outline_gaps": [
+      {
+       "at_px": [
+        870.1,
+        1021.5
+       ],
+       "px": 15,
+       "deepest_px": 7.3,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        848.1,
+        1040.9
+       ],
+       "px": 53,
+       "deepest_px": 12.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        830.9,
+        1049.8
+       ],
+       "px": 205,
+       "deepest_px": 20.1,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        807.7,
+        1058.4
+       ],
+       "px": 334,
+       "deepest_px": 24.1,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        789.1,
+        1066.9
+       ],
+       "px": 93,
+       "deepest_px": 16.8,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        751.8,
+        1072.7
+       ],
+       "px": 123,
+       "deepest_px": 25.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        770.9,
+        1068.7
+       ],
+       "px": 58,
+       "deepest_px": 14.8,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        296.5,
+        1072.9
+       ],
+       "px": 21,
+       "deepest_px": 9.8,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        275.7,
+        1072.3
+       ],
+       "px": 15,
+       "deepest_px": 8.5,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        662.8,
+        1086.4
+       ],
+       "px": 69,
+       "deepest_px": 15.2,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        519.0,
+        1092.6
+       ],
+       "px": 101,
+       "deepest_px": 25.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        729.0,
+        1095.7
+       ],
+       "px": 79,
+       "deepest_px": 24.5,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        708.8,
+        1099.0
+       ],
+       "px": 402,
+       "deepest_px": 25.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        597.2,
+        1098.1
+       ],
+       "px": 202,
+       "deepest_px": 25.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        742.9,
+        1091.3
+       ],
+       "px": 57,
+       "deepest_px": 10.3,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        654.7,
+        1093.5
+       ],
+       "px": 18,
+       "deepest_px": 9.9,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        422.1,
+        1096.5
+       ],
+       "px": 23,
+       "deepest_px": 15.6,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        526.3,
+        1097.9
+       ],
+       "px": 28,
+       "deepest_px": 15.8,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        584.3,
+        1103.6
+       ],
+       "px": 98,
+       "deepest_px": 14.8,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        676.7,
+        1095.1
+       ],
+       "px": 25,
+       "deepest_px": 5.8,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        434.6,
+        1105.5
+       ],
+       "px": 49,
+       "deepest_px": 25.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        553.4,
+        1099.8
+       ],
+       "px": 49,
+       "deepest_px": 12.1,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        377.1,
+        1102.5
+       ],
+       "px": 65,
+       "deepest_px": 13.6,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        425.8,
+        1101.2
+       ],
+       "px": 38,
+       "deepest_px": 13.5,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        459.6,
+        1102.9
+       ],
+       "px": 33,
+       "deepest_px": 19.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        622.2,
+        1109.6
+       ],
+       "px": 258,
+       "deepest_px": 24.5,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        686.3,
+        1100.8
+       ],
+       "px": 54,
+       "deepest_px": 9.2,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        638.3,
+        1109.3
+       ],
+       "px": 168,
+       "deepest_px": 24.6,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        577.2,
+        1100.4
+       ],
+       "px": 15,
+       "deepest_px": 7.8,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        439.9,
+        1107.4
+       ],
+       "px": 41,
+       "deepest_px": 19.2,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        495.0,
+        1112.9
+       ],
+       "px": 47,
+       "deepest_px": 15.6,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        503.1,
+        1111.4
+       ],
+       "px": 17,
+       "deepest_px": 10.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        472.9,
+        1112.3
+       ],
+       "px": 33,
+       "deepest_px": 12.5,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        546.8,
+        1115.7
+       ],
+       "px": 39,
+       "deepest_px": 8.1,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        484.5,
+        1113.9
+       ],
+       "px": 27,
+       "deepest_px": 10.2,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        537.5,
+        1117.2
+       ],
+       "px": 63,
+       "deepest_px": 9.9,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      }
+     ],
      "ear_insides": [
       {
        "box": [
@@ -1671,12 +3189,25 @@
        ],
        "dark_px": 4747,
        "holes_inside_px": 20,
-       "lashes_px": 0
+       "lashes_px": 0,
+       "shine_joined_to_the_fur_px": 0,
+       "bright_pieces_inside_its_shape": [
+        {
+         "at_px": [
+          827.5,
+          377.5
+         ],
+         "px": 1,
+         "decision": "fur",
+         "why": "one pale pixel at his eye's rim, not a glint",
+         "decided_by": "all"
+        }
+       ]
       }
      ],
      "cut_off_by_its_box_px": {
       "eye [725, 305, 855, 425]": 0,
-      "ear [465, 185, 655, 353]": 0
+      "ear [465, 185, 655, 353]": 659
      }
     },
     "cells_a_pixel_landed_in": 721119,
@@ -1693,16 +3224,17 @@
      "underneath": 0.035
     },
     "elements_in_the_photo": {
-     "his fur": 561207,
-     "ear inside (not touched)": 301,
-     "edge: part background (left out until the edge step)": 11481,
-     "flagged: darker than the fur around it": 1804,
+     "his fur": 560977,
+     "ear inside (not touched)": 619,
+     "edge: part background (left out until the edge step)": 11512,
+     "flagged: darker than the fur around it": 1685,
      "flagged: brighter than the fur around it": 682
     },
     "elements_on_its_map": {
-     "his fur": 819120,
-     "ear inside (not touched)": 681,
-     "flagged: darker than the fur around it": 2482,
+     "his fur": 818278,
+     "ear inside (not touched)": 1657,
+     "edge: part background (left out until the edge step)": 45,
+     "flagged: darker than the fur around it": 2303,
      "flagged: brighter than the fur around it": 1253
     },
     "where_looked": {
@@ -1710,7 +3242,7 @@
       [
        285,
        185,
-       405,
+       442,
        325
       ],
       [
@@ -1722,21 +3254,22 @@
      ]
     },
     "measured": {
+     "outline_gaps": [],
      "ear_insides": [
       {
        "box": [
         285,
         185,
-        405,
+        442,
         325
        ],
-       "core_px": 27,
-       "core_a": 10.84,
-       "ear_fur_a": 4.62,
-       "core_L": 43.6,
-       "ear_fur_L": 70.3,
-       "hairs_over_it_left_as_fur_px": 79,
-       "skin_px": 301
+       "core_px": 207,
+       "core_a": 10.63,
+       "ear_fur_a": 4.51,
+       "core_L": 33.6,
+       "ear_fur_L": 68.4,
+       "hairs_over_it_left_as_fur_px": 316,
+       "skin_px": 619
       },
       {
        "box": [
@@ -1750,7 +3283,7 @@
       }
      ],
      "cut_off_by_its_box_px": {
-      "ear [285, 185, 405, 325]": 494,
+      "ear [285, 185, 442, 325]": 140,
       "ear [475, 175, 645, 305]": 0
      }
     },
@@ -1768,13 +3301,14 @@
      "underneath": 0.015
     },
     "elements_in_the_photo": {
-     "his fur": 602068,
-     "edge: part background (left out until the edge step)": 12159,
-     "flagged: darker than the fur around it": 1319,
+     "his fur": 601648,
+     "edge: part background (left out until the edge step)": 12589,
+     "flagged: darker than the fur around it": 1309,
      "flagged: brighter than the fur around it": 63
     },
     "elements_on_its_map": {
-     "his fur": 704930,
+     "his fur": 704338,
+     "edge: part background (left out until the edge step)": 592,
      "flagged: darker than the fur around it": 700,
      "flagged: brighter than the fur around it": 50
     },
@@ -1795,6 +3329,116 @@
      ]
     },
     "measured": {
+     "outline_gaps": [
+      {
+       "at_px": [
+        450.8,
+        1099.6
+       ],
+       "px": 57,
+       "deepest_px": 15.5,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        421.1,
+        1101.1
+       ],
+       "px": 17,
+       "deepest_px": 13.3,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        528.0,
+        1112.1
+       ],
+       "px": 57,
+       "deepest_px": 15.0,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        689.3,
+        1113.8
+       ],
+       "px": 84,
+       "deepest_px": 12.4,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        580.6,
+        1110.4
+       ],
+       "px": 15,
+       "deepest_px": 9.1,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        700.7,
+        1113.7
+       ],
+       "px": 19,
+       "deepest_px": 12.4,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        606.7,
+        1121.5
+       ],
+       "px": 32,
+       "deepest_px": 11.7,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        545.6,
+        1118.0
+       ],
+       "px": 18,
+       "deepest_px": 8.2,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      },
+      {
+       "at_px": [
+        723.8,
+        1118.6
+       ],
+       "px": 43,
+       "deepest_px": 10.8,
+       "sensitive": false,
+       "decision": "background",
+       "why": "on his furry side: the background, by the rule",
+       "decided_by": null
+      }
+     ],
      "ear_insides": [
       {
        "box": [
@@ -1896,7 +3540,7 @@
      2.0,
      5.1
     ],
-    "pixels": 20002
+    "pixels": 19992
    },
    "03": {
     "photo": "data/photos/by_angle/03_side_his_right/03_right_profile.webp",
@@ -1910,7 +3554,7 @@
      2.5,
      4.5
     ],
-    "pixels": 23291
+    "pixels": 23282
    },
    "07": {
     "photo": "data/photos/by_angle/07_side_his_left/07_left_profile.webp",
@@ -1924,7 +3568,7 @@
      3.3,
      6.2
     ],
-    "pixels": 21165
+    "pixels": 21130
    },
    "09": {
     "photo": "data/photos/by_angle/09_top/09_top_down.webp",
@@ -1938,7 +3582,7 @@
      1.4,
      4.1
     ],
-    "pixels": 26413
+    "pixels": 26409
    },
    "10": {
     "photo": "data/photos/by_angle/10_underneath/10_bottom_up.webp",
@@ -1966,7 +3610,7 @@
      2.7,
      6.7
     ],
-    "pixels": 23259
+    "pixels": 23179
    },
    "06": {
     "photo": "data/photos/by_angle/06_back_3q_his_left/06_back_3q_left.webp",
@@ -1980,7 +3624,7 @@
      2.7,
      5.3
     ],
-    "pixels": 22602
+    "pixels": 22594
    },
    "05": {
     "photo": "data/photos/by_angle/05_back/05_back.webp",
@@ -1994,7 +3638,7 @@
      3.3,
      6.7
     ],
-    "pixels": 23892
+    "pixels": 23883
    }
   }
  }
