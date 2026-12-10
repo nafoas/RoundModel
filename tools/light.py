@@ -16,6 +16,7 @@ since it is a part of his body"; "this entire thing needs to operate on an entir
 
 Usage: python tools/light.py l0  -> data/scene/light/l0.json, docs/images/light/l0_*.png
        python tools/light.py spots  -> the spot-by-spot review sheet (docs/images/review/), from the caches
+       python tools/light.py ears   -> his ears' spot-by-spot review sheet (docs/images/review/), from the caches
 """
 from __future__ import annotations
 
@@ -38,7 +39,7 @@ ANCHOR = ROOT / "data/photos/anchor_front.webp"
 
 # ---------------------------------------------------------------------------------------------- his elements
 FUR, EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, STRAND, EDGE, FORM, FLAG_DARK, FLAG_BRIGHT, FLAG_COLOUR, HOCK, \
-    NOSE_FUR, EYE_AND_RING = range(1, 17)
+    NOSE_FUR, EYE_AND_RING, EAR_MARK = range(1, 18)
 NAMES = {FUR: "his fur", EYE: "eye (not touched)", SHINE: "eye shine (not touched)",
          RING: "eye ring and lashes (not touched)", NOSE: "nose (not touched)", MOUTH: "mouth (not touched)",
          EAR_INSIDE: "ear inside (not touched)", STRAND: "whisker or wisp (weight 0, added last)",
@@ -48,12 +49,13 @@ NAMES = {FUR: "his fur", EYE: "eye (not touched)", SHINE: "eye shine (not touche
          FLAG_COLOUR: "flagged: colour unlike his fur",
          HOCK: "dark marks on his peets, probably his hocks (not touched)",
          NOSE_FUR: "pink fur around his nose (fur: light out, its pink always kept)",
-         EYE_AND_RING: "eye with its shine, eye ring and lashes together (not touched; not split in this photo)"}
-NOT_TOUCHED = (EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, HOCK, EYE_AND_RING)
+         EYE_AND_RING: "eye with its shine, eye ring and lashes together (not touched; not split in this photo)",
+         EAR_MARK: "his ears' darker grey-brown marking (not touched; like his eye marks)"}
+NOT_TOUCHED = (EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, HOCK, EYE_AND_RING, EAR_MARK)
 TINT = {FUR: None, EYE: (40, 90, 255), SHINE: (0, 230, 255), RING: (150, 40, 220), NOSE: (255, 60, 160),
         MOUTH: (255, 140, 0), EAR_INSIDE: (255, 0, 255), STRAND: (0, 200, 60), EDGE: (120, 120, 120),
         FORM: (240, 210, 0), FLAG_DARK: (220, 0, 0), FLAG_BRIGHT: (0, 0, 0), FLAG_COLOUR: (130, 70, 0),
-        HOCK: (0, 150, 150), NOSE_FUR: (255, 175, 205), EYE_AND_RING: (95, 65, 255)}
+        HOCK: (0, 150, 150), NOSE_FUR: (255, 175, 205), EYE_AND_RING: (95, 65, 255), EAR_MARK: (170, 85, 0)}
 
 EDGE_PX = vd.EDGE_INSET_PX          # his outermost 4 px blend into the removed background
 EYE_GROW_PX = 2                     # each named part grown by this much (its soft, anti-aliased edge)
@@ -71,10 +73,15 @@ EAR_CORE_A = 10.0                   # skin showing inside an ear: its core pinke
 #                                   every ear showing skin is (03 16.2, 07 15.3, 04 13.0, 06 11.8, 08 10.8). Its edge is
 #                                   half way to the ear fur around it; hairs over it, brighter than half way between
 #                                   the skin's and the fur's lightness, stay fur ("the actual furry bits of his ears
-#                                   are still furs"). Colour in these photos is stored in 8-16 px blocks, so the
-#                                   skin's edge is known only to about one block.
-EAR_FUR_AWAY_PX = 20                # "the ear fur around it": at least this far from its core
+#                                   are still furs"). His ear's skin is thin and his fur there wispy (owner,
+#                                   2026-12-09), so near its edges fine hairs and skin mix.
+EAR_FUR_AWAY_PX = 20                # "the ear fur around it": a ring from this far from its core...
+EAR_FUR_RING_PX = 20                # ...this wide (lesson 46: measured around the skin, never over a search box)
+EAR_REACH_PX = 40                   # its soft edge (half way to that fur) within this of its core
 EAR_CORE_MIN_PX = 10                # a core smaller than this is not skin showing
+EAR_SKIN_MIN_PX = 15                # a piece of skin this big is decided on its own (tools/light_spots.py)
+EAR_MARK_SMOOTH_PX = 1.5            # his ears' darker zones: looked for in lightness smoothed this much, so a zone
+#                                   of darker hairs counts as one; then the peets' half-way rule (dark_marks)
 STRAND_MIN_RADIUS_PX = 1.0          # a traced whisker or wisp, at least this half-width
 FORM_LINES = {"head_line": (-90, 40), "fold_line": (-40, 40)}   # how far across each approved line to look for
 #                                   its darker seam (px; minus is up, toward his head and mouth)
@@ -348,23 +355,39 @@ def dark_marks(L, Lm, region, inside_px=HOCK_INSIDE_PX):
     return marks, found
 
 
-def ear_skin(a_s, L, region, inner):
-    """Skin showing inside an ear (see EAR_CORE_A): the pinkest core, its edge half way to the ear fur around it,
-    the brighter hairs over it left as fur. Returns the skin and what was measured."""
-    core = region & (a_s >= EAR_CORE_A)
+def ear_skin(a_s, L, region, inner, him, white_a=None):
+    """Skin showing inside an ear (see EAR_CORE_A): the pinkest core (whole, wherever it found in region reaches),
+    its edge half way to the ear fur around it (a ring around the core, not the search box: lesson 46), within
+    EAR_REACH_PX of the core; the brighter hairs over it left as fur. That ear fur is itself a little pink where his
+    thin skin glows through it, so given his white fur's a* (white_a), the faint pink beside the skin (at least half
+    way from his white fur to the skin, joined to the skin) is returned too, as candidates to decide one by one.
+    Returns the skin, the faint pink beside it, and what was measured (with "_hairs": the hairs over it, a mask, to
+    pop before saving)."""
+    pinkest = him & (a_s >= EAR_CORE_A)
+    lab_c, _ = ndi.label(pinkest, structure=np.ones((3, 3), int))
+    k = np.unique(lab_c[region & pinkest]); k = k[k > 0]
+    core = np.isin(lab_c, k)
     if core.sum() < EAR_CORE_MIN_PX:
-        return np.zeros(L.shape, bool), dict(skin_px=0, pinkest_a=round(float(a_s[region].max()), 2)
-                                             if region.any() else None)
-    away = region & (ndi.distance_transform_edt(~core) > EAR_FUR_AWAY_PX) & (inner > EDGE_PX + 2)
+        return np.zeros(L.shape, bool), np.zeros(L.shape, bool), dict(
+            skin_px=0, pinkest_a=round(float(a_s[region].max()), 2) if region.any() else None)
+    dc = ndi.distance_transform_edt(~core)
+    away = him & (dc > EAR_FUR_AWAY_PX) & (dc <= EAR_FUR_AWAY_PX + EAR_FUR_RING_PX) & (inner > EDGE_PX + 2)
     level, fur = float(np.median(a_s[core])), float(np.median(a_s[away]))
-    lab_h, _ = ndi.label(region & (a_s >= (level + fur) / 2), structure=np.ones((3, 3), int))
+    lab_h, _ = ndi.label(him & (dc <= EAR_REACH_PX) & (a_s >= (level + fur) / 2), structure=np.ones((3, 3), int))
     k = np.unique(lab_h[core]); k = k[k > 0]
     pink = np.isin(lab_h, k)
     Lc, Lf = float(np.median(L[core])), float(np.median(L[away]))
     hair = pink & (L > (Lc + Lf) / 2) if Lf > Lc else np.zeros_like(pink)
     skin = pink & ~hair
-    return skin, dict(core_px=int(core.sum()), core_a=round(level, 2), ear_fur_a=round(fur, 2), core_L=round(Lc, 1),
-                      ear_fur_L=round(Lf, 1), hairs_over_it_left_as_fur_px=int(hair.sum()), skin_px=int(skin.sum()))
+    faint = np.zeros_like(skin)
+    if white_a is not None and white_a < fur:
+        lab_f, _ = ndi.label(him & (dc <= EAR_REACH_PX) & (a_s >= (level + white_a) / 2), structure=np.ones((3, 3), int))
+        k = np.unique(lab_f[skin]); k = k[k > 0]
+        faint = np.isin(lab_f, k) & ~pink & ~(L > (Lc + Lf) / 2 if Lf > Lc else np.zeros_like(pink))
+    return skin, faint, dict(core_px=int(core.sum()), core_a=round(level, 2), ear_fur_a=round(fur, 2),
+                             his_white_fur_a=None if white_a is None else round(float(white_a), 2),
+                             core_L=round(Lc, 1), ear_fur_L=round(Lf, 1),
+                             hairs_over_it_left_as_fur_px=int(hair.sum()), skin_px=int(skin.sum()), _hairs=hair)
 
 
 def nose_pixels(a, L, Lm):
@@ -451,8 +474,21 @@ def anchor_elements(rgb=None):
 
     # ear insides: skin showing inside his ears (pink; none shows in the anchor: its ears' pinkest is a* 4.4)
     inner = ndi.distance_transform_edt(him)
-    ear_in, measured["ear_insides"] = ear_skin(smooth_inside(a, him, 3.0), L, reg == 5, inner)
+    ear_in, _, measured["ear_insides"] = ear_skin(smooth_inside(a, him, 3.0), L, reg == 5, inner, him)
+    measured["ear_insides"].pop("_hairs", None)
     el[ear_in] = EAR_INSIDE
+    # his ears' darker zones: the other photos' rule (none here: the darkest is 8 L* below the fur around it)
+    import light_spots
+    Ls = smooth_inside(L, him, EAR_MARK_SMOOTH_PX)
+    _, found = dark_marks(Ls, local_median(Ls, him), (reg == 5) & him & (inner > EDGE_PX) & ~ear_in, inside_px=1)
+    measured["ear_marks"] = []
+    for d in found:
+        mk = d.pop("_mask")
+        d["decision"], d["why"], d["decided_by"] = light_spots.decide("anchor", "ear mark", d["at_px"]) or \
+            ("not touched", "not yet looked at one by one", None)
+        if d["decision"] == "not touched":
+            el[grow(mk) & ~ear_in] = EAR_MARK
+        measured["ear_marks"].append(d)
 
     # nose: the pink Y and its dark lines, around the middle of the Y
     nc = np.array(lm["nose_y_centre"]["at_px"])
@@ -633,16 +669,16 @@ PHOTO_FEATURES = {
     "08": dict(eyes=[(535, 340, 655, 500)], nose=(335, 625, 445, 710), mouth=(335, 680, 445, 805),
                philtrum_bottom=(393, 737), mouth_corners=[(378, 748), (418, 755)], ears=[(595, 145, 705, 325)],
                peets=[(228, 912, 435, 1105), (535, 1055, 705, 1150)]),
-    "03": dict(eyes=[(691, 385, 905, 545)], ears=[(485, 135, 675, 373)],
+    "03": dict(eyes=[(691, 385, 905, 545)], ears=[(485, 135, 675, 385)],
                peets=[(630, 1035, 790, 1125), (755, 995, 860, 1065)]),
-    "07": dict(eyes=[(285, 335, 472, 495)], ears=[(555, 165, 745, 405)], peets=[(295, 925, 425, 1075)]),
+    "07": dict(eyes=[(285, 335, 472, 495)], ears=[(545, 165, 745, 417)], peets=[(295, 925, 425, 1075)]),
     "09": dict(eyes=[(295, 925, 405, 1085), (625, 910, 745, 1085)], nose=(465, 1160, 550, 1255),
                mouth=(490, 1160, 522, 1250), philtrum_bottom=(505, 1225)),       # from above: the top of his cleft
     "10": dict(nose=(515, 215, 655, 300), mouth=(505, 285, 665, 365), philtrum_bottom=(582, 327),
                mouth_corners=[(530, 362), (634, 356)],
                peets=[(295, 555, 485, 788), (615, 555, 825, 765), (265, 855, 485, 1065), (645, 855, 845, 1065)]),
     "04": dict(eyes=[(725, 305, 855, 425)], ears=[(465, 185, 655, 353)]),
-    "06": dict(ears=[(285, 185, 442, 325), (475, 175, 645, 305)]),
+    "06": dict(ears=[(285, 185, 442, 352), (475, 175, 645, 332)]),
     "05": dict(ears=[(365, 105, 545, 305), (605, 115, 785, 305)]),
 }
 
@@ -747,14 +783,52 @@ def photo_elements(key, m, fur_C99, his_px_anchor, features=None):
     if "peets" in f:
         measured["hock_marks"] = marks
 
-    # ear insides: skin showing (not touched); the furry bits of his ears stay fur
+    # his ears (a Sensitive Bnuy Area; owner, 2026-12-09: "treat his ears with extra special care, and do everything
+    # on a case by case basis"). The skin showing inside them: each piece decided one by one (kind "ear skin"); the
+    # furry bits of his ears stay fur. Their darker grey-brown zones ("that little brown spot is probably just there
+    # for the same reason he has the little eye marks"): found by the peets' half-way rule on lightly smoothed
+    # lightness, each decided one by one (kind "ear mark"); undecided ones stay not touched (caution).
     if "ears" in f:
         a_s = smooth_inside(a, mask, 3.0)
-        measured["ear_insides"] = []
+        Ls = smooth_inside(L, mask, EAR_MARK_SMOOTH_PX)
+        Lms = local_median(Ls, mask)
+        # his white fur's pink (a*) in this photo: the middle of all of him well inside his outline (no box takes
+        # part, lesson 46; his eyes, ears, nose and peets are too small a share of him to move it)
+        white_a = float(np.median(a_s[mask & (inner > 20)]))
+        measured["ear_insides"], measured["ear_marks"] = [], []
         for b in f["ears"]:
-            skin, d = ear_skin(a_s, L, box_mask(H, W, b) & mask, inner)
-            el[skin] = EAR_INSIDE
+            skin, faint, d = ear_skin(a_s, L, box_mask(H, W, b) & mask, inner, mask, white_a)
+            d.pop("_hairs", None)
+            for kind, cand, name in (("ear skin", skin, "pieces"), ("ear faint pink", faint, "faint_pink_beside_it")):
+                pieces, n_p = ndi.label(cand, structure=np.ones((3, 3), int))
+                d[name] = []
+                for j in range(1, n_p + 1):
+                    pc = pieces == j
+                    ys, xs = np.nonzero(pc)
+                    at = [round(float(xs.mean()) + 0.5, 1), round(float(ys.mean()) + 0.5, 1)]
+                    big = int(pc.sum()) >= EAR_SKIN_MIN_PX
+                    dec, why, by = light_spots.decide(key, kind, at) or \
+                        ("not touched", "not yet looked at one by one", None)
+                    if dec == "not touched":
+                        el[pc] = EAR_INSIDE
+                    if big:
+                        d[name].append(dict(at_px=at, px=int(pc.sum()), decision=dec, why=why, decided_by=by))
+                    else:                                              # bits between the hairs: counted, by decision
+                        sm = d.setdefault(f"small_{name}", {})
+                        sm[dec] = sm.get(dec, 0) + 1
             measured["ear_insides"].append(dict(box=list(b), **d))
+            bm = box_mask(H, W, b) & mask & ~gap & (el != EAR_INSIDE)
+            _, found = dark_marks(Ls, Lms, bm & (inner > EDGE_PX), inside_px=1)
+            for d in found:
+                mk = d.pop("_mask")
+                d["decision"], d["why"], d["decided_by"] = light_spots.decide(key, "ear mark", d["at_px"]) or \
+                    ("not touched", "not yet looked at one by one", None)
+                if d["decision"] == "not touched":
+                    el[grow(mk) & ~(el == EAR_INSIDE)] = EAR_MARK
+                elif d["decision"] == "background":
+                    gap |= mk
+                measured["ear_marks"].append(dict(box=list(b), **{k: d[k] for k in (
+                    "at_px", "core_px", "core_L", "px_before_growing", "decision", "why", "decided_by")}))
 
     # nose: the anchor's rule, the parts reaching the middle half of its box
     nose = np.zeros((H, W), bool)
@@ -839,24 +913,22 @@ def photo_elements(key, m, fur_C99, his_px_anchor, features=None):
 # Where a box still changes what the rule finds (lesson 46), named so it is never silent: (photo, kind, which box): a
 # bigger box, and why. A test fails on any box that changes the result and is not named here.
 BOX_CUTS_NAMED = {
-    ("08", "ears", 0): ((555, 105, 745, 365), "the ear rule measures the fur around the skin over its whole box"),
-    ("07", "ears", 0): ((515, 125, 785, 445), "the ear rule measures the fur around the skin over its whole box"),
-    ("06", "ears", 0): ((245, 145, 482, 365), "the ear rule measures the fur around the skin over its whole box"),
-    ("03", "ears", 0): ((445, 95, 715, 413), "the ear rule measures the fur around the skin over its whole box"),
-    ("04", "ears", 0): ((425, 145, 695, 393), "the ear rule measures the fur around the skin over its whole box"),
     ("08", "peets", 0): ((188, 872, 475, 1145), "above the box his outline runs up his side, not his peet: a bigger box "
                          "finds more of the blanket between his hair tips there (looked at: (220, 877)); where his "
                          "peet ends is chosen by looking"),
 }
-# Named 2026-12-09: a bigger box brings in whiter fur, moving the skin's edge (08: 413 px differ, 03: 411, 07: 416,
-# 04: 659, 06: 140): the box still decides. To fix in his ears' own spot-by-spot pass (next): the fur around the skin, not the box.
+# His ears (2026-12-10, his ears' pass; lesson 50): the skin's edge is measured against the ear fur in a ring around it,
+# so no ear box decides it any more. His ears' darker zones at the bottom of the boxes ran on past them (03: the crease
+# and dark hairs at his ear's base, 5-6 px; 07: the darker zone at his ear's base and the dark where his ear opens;
+# 06: the pink spot at his ear's base, joined to its skin by bits between the hairs, and the grey at the base of his
+# far ear): the same things, so those boxes were made taller (07's 10 px wider) and each zone is decided whole.
 # Decided 2026-12-09 under the Sensitive Bnuy Area laws (the owner left these to me: METHOD §3): in each I could not
 # tell, so caution: the box was made bigger, so the rule decides and the part stays not touched: 06's ear (a dark
 # brownish-pink slit at its base), 03's ear (a pinkish parting below the skin), the folds by 03's and 07's eyes (soft
 # grey; his ring may run on along them), the streak above 09's lashes (his lashes, seen from above).
 BOX_CHECK_PX = 40                   # cut_off_by_boxes runs each photo's rules again with every box this much bigger
-BOX_KINDS = {"eyes": ("eye", EYE_AND_RING), "ears": ("ear", EAR_INSIDE), "peets": ("peet", HOCK),
-             "nose": ("nose", NOSE), "mouth": ("mouth", MOUTH)}
+BOX_KINDS = {"eyes": ("eye", (EYE_AND_RING,)), "ears": ("ear", (EAR_INSIDE, EAR_MARK)), "peets": ("peet", (HOCK,)),
+             "nose": ("nose", (NOSE,)), "mouth": ("mouth", (MOUTH,))}
 STOPPED_BY_ITS_BOX = ("nose", "mouth")   # on purpose: as the anchor's nose is stopped by its circle (NOSE_RADIUS_PX:
 #                                          past it his pink fur runs on down his philtrum); 09's mouth box is narrow
 #                                          to keep it off his outline
@@ -877,14 +949,17 @@ def cut_off_by_boxes(key, m, fur_C99, his_px_anchor, el):
          for k, v in f.items()}
     el_big, _ = photo_elements(key, m, fur_C99, his_px_anchor, features=g)
     out = {}
-    for kind, (_, code) in BOX_KINDS.items():
+    for kind, (_, codes) in BOX_KINDS.items():
         for b in (f.get(kind, []) if kind in ("eyes", "ears", "peets") else [f[kind]] if kind in f else []):
             bm = box_mask(H, W, b)
-            parts, _ = ndi.label(el_big == code, structure=np.ones((3, 3), int))
-            k = np.unique(parts[(el == code) & bm]); k = k[k > 0]
-            past = np.isin(parts, k) & ~bm                             # carries on past the box's edge
-            inside = bm & ((el == code) != (el_big == code))           # hidden by it, or measured differently
-            out[box_name(kind, b)] = int(past.sum() + inside.sum())
+            n = 0
+            for code in codes:
+                parts, _ = ndi.label(el_big == code, structure=np.ones((3, 3), int))
+                k = np.unique(parts[(el == code) & bm]); k = k[k > 0]
+                past = np.isin(parts, k) & ~bm                         # carries on past the box's edge
+                inside = bm & ((el == code) != (el_big == code))       # hidden by it, or measured differently
+                n += int(past.sum() + inside.sum())
+            out[box_name(kind, b)] = n
     return out
 
 
@@ -1422,9 +1497,171 @@ def spots_review():
         "is (red box)."], items, SPOTS_REVIEW)
 
 
+EARS_REVIEW = ROOT / "docs/images/review/2026-12-10_ears.png"
+
+
+def ears_review():
+    """The review sheet for his ears, spot by spot (Sensitive Bnuy Areas, METHOD §3): his ear skin with the faint
+    pink at its edge, and his ears' darker zones, each decision in tools/light_spots.py numbered on the pictures as in
+    the text; then the question of his ears' fur colour. From the cached element maps and l0.json."""
+    import review_sheet as rs
+    from light_spots import MATCH_PX
+    import pixel_models as px
+    keys = ("08", "03", "07", "04", "06", "05")
+    el = {k: np.load(CACHE / f"l0_elements_{k}.npz")["el"] for k in keys}
+    meas = {k: v["measured"] for k, v in json.loads((OUT / "l0.json").read_text())["flat_maps"]["photos"].items()
+            if k in keys}
+    MAGENTA, BLUE, BROWN, GREY, YELLOW = (255, 0, 255), (0, 150, 255), (170, 85, 0), (90, 90, 90), (255, 200, 0)
+    skin_views, skin_lines, mark_views, mark_lines, n = [], [], [], [], 0
+    fur_rows, pending = [], []
+
+    def numbered(entries):
+        """Lines for (number, label, size, decision, why): numbers sharing a decision and reason on one line."""
+        out, seen = [], {}
+        for num, label, size, dec, why in entries:
+            seen.setdefault((dec, why), []).append((num, label, size))
+        for (dec, why), v in seen.items():
+            nums = ", ".join(str(q) for q, _, _ in v)
+            if len({lb for _, lb, _ in v}) == 1:
+                sizes = [sz for _, _, sz in v if sz]
+                labels = v[0][1] + (": " + ", ".join(sizes) if sizes else "")
+            else:
+                labels = "; ".join(lb + (f", {sz}" if sz else "") for _, lb, sz in v)
+            out.append(f"{nums} ({labels}): {dec.upper()}, {why}")
+        return out
+    for key in keys:
+        m = px.load(key)
+        mask, inner = m["mask"], m["inner"]
+        H, W = mask.shape
+        Lab = lab(m["rgb"])
+        a_s = smooth_inside(Lab[..., 1], mask, 3.0)
+        white_a = float(np.median(a_s[mask & (inner > 20)]))
+        bg = (el[key] == EDGE) & (inner > EDGE_PX)
+        two = len(PHOTO_FEATURES[key]["ears"]) > 1
+        for i, b in enumerate(PHOTO_FEATURES[key]["ears"]):
+            name_ = f"{key}, ear {i + 1}" if two else key
+            skin, faint, dd = ear_skin(a_s, Lab[..., 0], box_mask(H, W, b) & mask, inner, mask, white_a)
+            kept = el[key] == EAR_INSIDE
+            hairs = dd.get("_hairs", np.zeros_like(skin)) & (el[key] == FUR)
+            d = meas[key]["ear_insides"][i]
+            if skin.any():
+                nums, entries = [], []
+                for kind, name in (("skin", "pieces"), ("faint pink", "faint_pink_beside_it")):
+                    for e in d.get(name, []):
+                        n += 1
+                        nums.append((e["at_px"][0], e["at_px"][1], n))
+                        entries.append((n, f"{name_}, {kind}", f"{e['px']} px", e["decision"], e["why"]))
+                skin_lines += numbered(entries)
+                small = {**{f"skin: {k}": v for k, v in d.get("small_pieces", {}).items()},
+                         **{f"faint pink: {k}": v for k, v in d.get("small_faint_pink_beside_it", {}).items()}}
+                if small:
+                    skin_lines.append(f"   {name_}, bits under 15 px between the hairs: " + ", ".join(
+                        f"{v} {k}" for k, v in small.items()))
+                skin_views.append(rs.view(key, b, [(kept & skin, MAGENTA, "his ear's pink skin: not touched"),
+                                                   (kept & faint, BLUE, "the faint pink at its soft edge: not "
+                                                                        "touched"),
+                                                   (hairs, YELLOW, "brighter hairs over his skin: fur (your rule: "
+                                                                   "'the actual furry bits of his ears are still "
+                                                                   "furs')")],
+                                          scale=3, label=f"{name_}:", context=True, numbers=nums))
+            # his ears' darker zones: one number per place (marks near each other decided the same share it),
+            # numbered after all the skin
+            marks = [e for e in meas[key]["ear_marks"] if e["box"] == list(b)]
+            groups = []
+            for e in sorted(marks, key=lambda e: (e["at_px"][1], e["at_px"][0])):
+                for g in groups:
+                    if g[0]["decision"] == e["decision"] and g[0]["why"] == e["why"] and any(
+                            np.hypot(e["at_px"][0] - q["at_px"][0], e["at_px"][1] - q["at_px"][1]) <= 2 * MATCH_PX
+                            for q in g):
+                        g.append(e); break
+                else:
+                    groups.append([e])
+            if groups:
+                pending.append((key, b, name_, groups, kept, bg))
+            # his ear's fur against the head fur right beside it, in about the same light (the question in item 3)
+            ear_fur = box_mask(H, W, b) & (el[key] == FUR) & (inner > EDGE_PX + 2)
+            any_ear = np.zeros((H, W), bool)
+            for bb in PHOTO_FEATURES[key]["ears"]:
+                any_ear |= box_mask(H, W, bb)
+            far = ndi.distance_transform_edt(~box_mask(H, W, b))
+            beside = (el[key] == FUR) & (inner > 20) & ~any_ear & (far > 10) & (far <= 60)
+            if ear_fur.sum() > 200 and beside.sum() > 200:
+                fur_rows.append((name_, [round(float(np.median(Lab[..., c][ear_fur])), 1) for c in range(3)],
+                                 [round(float(np.median(Lab[..., c][beside])), 1) for c in range(3)],
+                                 np.median(m["rgb"][ear_fur], 0), np.median(m["rgb"][beside], 0)))
+    for key, b, name_, groups, kept, bg in pending:
+        nums, entries = [], []
+        for g in groups:
+            n += 1
+            entries.append((n, name_, "", g[0]["decision"], g[0]["why"]))
+            nums.append((g[0]["at_px"][0], g[0]["at_px"][1], n))
+        mark_lines += numbered(entries)
+        mark_views.append(rs.view(key, b, [(el[key] == EAR_MARK, BROWN, "his ears' darker marking: not touched"),
+                                           (kept, MAGENTA, "his ear's pink skin: not touched"),
+                                           (bg, GREY, "the background showing between his hair tips: left out, "
+                                                      "like his edge")],
+                                  scale=3, label=f"{name_}:", context=True, numbers=nums))
+    fur_text = "; ".join(f"{nm}: L* {e[0]:.0f} against {w[0]:.0f}, a* {e[1]:+.1f} against {w[1]:+.1f}"
+                         for nm, e, w, _, _ in fur_rows)
+    sw = []
+    for nm, _, _, ce, cw in [r for r in fur_rows if r[0] in ("03", "05, ear 1")]:
+        sw += [rs.swatch(ce, f"{nm}: his ear's fur (middle)"), rs.swatch(cw, f"{nm}: the head fur beside it")]
+    items = [
+        dict(title="His ears' pink skin, now measured against the fur right around it", views=skin_views,
+             ask="Your words: 'The flesh is thinner, the fur is wispier.' The edge of his ear skin was set half way "
+                 "between the skin's pink and the fur in its search box; a bigger box took in whiter head fur and "
+                 "moved the edge, so the box was deciding (lesson 46). It is now measured against the ear fur in a "
+                 "ring around the skin, which is itself a little pink: his thin skin glows through his wispy ear fur. "
+                 "That made the skin's edge a little tighter, so the paler pink at its soft edge (blue) is now found "
+                 "too, and I looked at each piece of it: all of it is his skin seen through the hairs, kept like the "
+                 "skin.\nOne thing moved the other way, and you should know: the line between his skin and a "
+                 "brighter hair over it (half way between their lightness) is now measured against that same ear "
+                 "fur, which is greyer than the box's fur was, so it came down a little. 331 pixels that were kept "
+                 "as skin are now hairs over it, so fur (08: 150, 03: 149, 04: 32; on average 0.6 L* brighter "
+                 "than the line; yellow, with every other hair over his skin). If you would rather the "
+                 "hairs right at that line stay with the skin, tell me.\n" + "\n".join(skin_lines) +
+                 "\nTell me any number you see differently."),
+        dict(title="His ears' darker grey-brown marking, spot by spot", views=mark_views,
+             ask="Your words: 'that little brown spot is probably just there for the same reason he has the little "
+                 "eye marks.' The peets' rule (a core clearly darker than the fur around it, its edge half way) now "
+                 "looks over each ear, outside the skin. Every darker zone it found is listed, one number per place, "
+                 "with what I decided and why. All of it is kept as photographed (brown), except where the dark "
+                 "brown background shows between his white hair tips at his outline (grey: left out, like his edge; "
+                 "I looked at each up close). Some of the darker zones inside his ear's fold (06) may be partly "
+                 "shade rather than marking; when unsure, not touched. At the bottom of four ears the darker zones "
+                 "ran on past their search boxes (03, 07, both of 06's), so those boxes were made taller and each "
+                 "zone decided whole. That brought in the dark pinkish-brown spot at the base of 06's near ear, "
+                 "which was only flagged 'darker' before: it is as pink as his ear skin and joined to it by bits "
+                 "between the hairs, so it is now his ear skin (likely where his ear opens), not touched.\n" +
+                 "\n".join(mark_lines) +
+                 "\nIn the front photo the same rule finds nothing on his ears (the darkest zone is 8 L* darker than "
+                 "the fur around it, short of the 10 it needs).\nTell me any number you see differently."),
+        dict(title="Question: should his ears' fur keep its own colour?", swatches=sw,
+             ask="His ears' fur (outside the skin and the marking) is darker (except in 08) and a little pinker than "
+                 "the head fur right beside it, which is in about the same light (" + fur_text + "). Darker could be partly "
+                 "shade on his ear; pinker is not something shade does (his thin skin glowing through, or the fur's "
+                 "own colour). As things stand the light step would treat it as his white fur: the darkness taken "
+                 "out as shade, the pink pulled toward his white. Two ways:\n"
+                 "a) Like the pink fur around his nose: his ears' fur becomes its own part; the light comes out of "
+                 "it, its own colour is kept. My recommendation: your 'little brown spot' answer suggests his ears' "
+                 "colour is his own, not the light's.\n"
+                 "b) Leave it as his white fur: the light step decides how much of its darkness is shade.\n"
+                 "Nothing is lost either way before the light step (L1) runs."),
+    ]
+    return rs.build("Please look at these: his ears, spot by spot", [
+        "First pass, not yet verified by you. check.py does not exist, so nothing here is claimed to match.",
+        "Photos used, each on its own: by_angle 08, 03, 07, 04, 06 (his ear skin), 03, 07, 04, 06, 05 (his ears' "
+        "darker zones), and the front photo's ears. Every decision is in tools/light_spots.py with its reason.",
+        "In each close-up: outlined on the photo | the same without lines; the small picture of him shows where it "
+        "is (red box)."], items, EARS_REVIEW)
+
+
 def main(argv) -> int:
     if argv and argv[0] == "spots":                                    # only the spot sheet, from the caches
         print(spots_review())
+        return 0
+    if argv and argv[0] == "ears":                                     # only the ears' sheet, from the caches
+        print(ears_review())
         return 0
     if not argv or argv[0] != "l0":
         print(__doc__)

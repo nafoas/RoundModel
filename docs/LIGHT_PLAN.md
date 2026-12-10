@@ -105,6 +105,7 @@ color. It needs to maintain its' pinkish nose identity".
 | Nose, nostrils | nose and nostril landmarks, plus pink near them | not touched |
 | Mouth: its inside, the dark line of his lips, philtrum | lip and mouth corner and philtrum landmarks | not touched (the fur around it IS fur) |
 | Ear insides (pink skin, thin fur) | the ear parts, plus pink near the ears (none shows from the front; 03 and 07 show them from the side) | not touched (the furry parts of his ears ARE fur) |
+| His ears' darker grey-brown marking ("that little brown spot") | the peets' half-way rule on each ear, outside its skin (none from the front; 03, 07, 04, 06, 05), each zone decided one by one | not touched (owner: "the same reason he has the little eye marks") |
 | Dark marks on his peets (probably his hocks) | compact dark spots at least 12 px inside a peet (darker bits at a peet's edge are shade); each edge half way to the fur around it | not touched (owner: "Err on the side of caution. Don't mess with them") |
 | Whiskers, eyebrow whiskers, wisps | the traced whiskers and wisps | left out entirely: weight 0, added last, never painted over |
 | Background showing at his edge | the outer 4 px of his outline | left out (the pale rim, fixed in the edge step) |
@@ -140,12 +141,17 @@ bounce, so they are not used to fit the light, but they get their true colour li
   bottom and lip corners) are chosen by looking at full-resolution crops; the anchor's measured rules decide inside
   them (`PHOTO_FEATURES` in `tools/light.py`). Their fur maps are shown too. A box must never decide where a part
   ends (lesson 46): every run does the rules again with each box 40 px bigger and records what carries on past each
-  edge; his eyes, ears and peets must show none unless the owner has been asked (`BOX_CUTS_TO_DECIDE`); his nose and
+  edge; his eyes, ears and peets must show none unless named for the owner (`BOX_CUTS_NAMED`); his nose and
   mouth are stopped by their boxes on purpose, as the anchor's nose is by its circle.
 - **Sensitive Bnuy Areas** (owner, 2026-12-09; METHOD §3): in his eyes, ears and peets every spot is catalogued and
   decided one by one, with its reason, and shown on a review sheet; rules only find the candidates. His ears' brown
   is a marking (not touched); his peets' marks, toes and nails are never smoothed; a dark spot at his outline is
   checked for being the background showing through his fur.
+- **His ears** (the ears' pass, 2026-12-10): his ear skin's edge is half way to the ear fur in a ring around it
+  (never the box: lesson 50); the paler pink at its soft edge (his skin seen through the wispy hairs) is found too;
+  his ears' darker grey-brown zones are found by the peets' half-way rule outside the skin (`EAR_MARK`, not
+  touched). Each piece and zone is decided in `tools/light_spots.py`; where his outline lets the background show
+  between his hair tips, it is left out like his edge.
 - **Never used for any of this:** the expression edits (only real photos measure him).
 - **Clipped pixels:** none now (checked), but any pure-white or pure-black pixel would be left out of fitting.
 

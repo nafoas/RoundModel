@@ -1609,3 +1609,35 @@ check.py output (if applicable), and the next step.
 - **Next:** the ears' pass (a Sensitive Bnuy Area): the ear rule to measure the fur around the skin, not its box; the
   brown on his ears as a marking, not touched (the owner's answer, my reading of "that little brown spot"); the skin
   decided case by case. Then L1.
+
+## 2026-12-10 — Session 8: his ears spot by spot (Sensitive Bnuy Area), FIRST PASS, NOT YET VERIFIED BY THE OWNER
+- The owner: "You did good. Proceed" -> the ears' pass named last time.
+- Photos used, each on its own: `by_angle` 08, 03, 07, 04, 06 (his ear skin), 03, 07, 04, 06, 05 (his ears' darker
+  zones), and the anchor's ears (nothing found there). Expression edits never used.
+- **His ear skin no longer depends on its box (lesson 50).** Its edge is half way to the ear fur in a ring 20-40 px
+  around the skin's core (was: the fur over the whole box); the core is whole wherever it runs. His white fur's pink
+  is measured over all of him (was: away from the boxes). That ear fur is a little pink itself (a* 4.1-4.9, his
+  body's 2.3-2.9: his thin skin glowing through), so the skin's edge came in a little (08: 2199 -> 1538 px) and the
+  paler pink at its soft edge is now found too ("ear faint pink"), each piece decided: all his skin seen through
+  the hairs, not touched. Honest note, on the sheet: the hair-over-skin line moved with the ear fur's lightness, so
+  331 px kept before are now hairs over the skin (fur, the owner's rule; 08: 150, 03: 149, 04: 32; 0.6 L* past
+  the line on average). I first wrote "nothing kept is now fur" before checking; checked, it was wrong, corrected.
+- **His ears' darker grey-brown marking** (the owner's "little brown spot"): new element `EAR_MARK` (not touched),
+  found on each ear by the peets' half-way rule outside the skin, every zone decided in `tools/light_spots.py`:
+  36 zones kept (the cupping fur and tip spot in 03, the rim band in 05, the brownish fold inside 06's near ear,
+  creases and dark hairs at the ear bases, the grey back of his other ear in 04, ...); his white hair tips over the
+  dark brown background at his outline left out like his edge (03: 4 pieces; 06: 2 places), each seen up close.
+  Anchor: none (darkest zone 8 L* below the fur around it, the rule needs 10).
+- **Strict box check:** every ear box now changes nothing (the five ear entries in `BOX_CUTS_NAMED` removed; only
+  08's left peet stays named). To get there, darker zones that ran on past the bottom of four ear boxes were looked
+  at up close and found to be the same things, so those boxes grew: 03 (bottom 373 -> 385), 07 (405 -> 417, left
+  555 -> 545), 06 near ear (325 -> 352: brings in the pink spot at its base, joined to its skin by bits between the
+  hairs, only flagged "darker" before, now his ear skin), 06 far ear (305 -> 332: grey at the base of its back).
+- Catalogue: 45 -> 119 entries (74 for his ears); `ear skin`, `ear faint pink`, `ear mark` kinds; the test that every spot is decided
+  now covers his ears (and the small bits, decided per photo). New test: ear skin is the same whatever its box.
+- Review sheet (2 pages): `docs/images/review/2026-12-10_ears_1.png`, `_2.png`: 1) his ear skin, faint pink and the
+  hairs over it, numbered; 2) his ears' darker zones, numbered; 3) a question: should his ears' fur keep its own
+  colour (darker in most photos and a little pinker than the head fur right beside it, a* +3.4 to +5.0 against +2.1
+  to +3.4), like his nose's pink fur? My recommendation: yes. `python tools/light.py ears` rebuilds it.
+- Tests: 102 passed. check.py: does not exist.
+- **Next:** the owner's answers on the ears sheet; then L1 (each photo's own surface directions).

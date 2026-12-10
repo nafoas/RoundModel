@@ -95,6 +95,7 @@
    "skin_px": 0,
    "pinkest_a": 4.39
   },
+  "ear_marks": [],
   "mouth": {
    "core_px": 323,
    "core_L": 15.9,
@@ -612,10 +613,10 @@
      "underneath": 0.097
     },
     "elements_in_the_photo": {
-     "his fur": 498231,
+     "his fur": 498073,
      "nose (not touched)": 3194,
      "mouth (not touched)": 1023,
-     "ear inside (not touched)": 2199,
+     "ear inside (not touched)": 2357,
      "edge: part background (left out until the edge step)": 12800,
      "flagged: darker than the fur around it": 1206,
      "flagged: brighter than the fur around it": 159,
@@ -624,10 +625,10 @@
      "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 8933
     },
     "elements_on_its_map": {
-     "his fur": 843279,
+     "his fur": 843152,
      "nose (not touched)": 1086,
      "mouth (not touched)": 619,
-     "ear inside (not touched)": 2520,
+     "ear inside (not touched)": 2647,
      "edge: part background (left out until the edge step)": 1985,
      "flagged: darker than the fur around it": 2692,
      "flagged: brighter than the fur around it": 114,
@@ -1098,13 +1099,113 @@
        ],
        "core_px": 120,
        "core_a": 10.25,
-       "ear_fur_a": 3.27,
+       "ear_fur_a": 4.08,
+       "his_white_fur_a": 2.31,
        "core_L": 53.8,
-       "ear_fur_L": 71.3,
-       "hairs_over_it_left_as_fur_px": 167,
-       "skin_px": 2199
+       "ear_fur_L": 69.2,
+       "hairs_over_it_left_as_fur_px": 144,
+       "skin_px": 1538,
+       "pieces": [
+        {
+         "at_px": [
+          652.7,
+          240.8
+         ],
+         "px": 1538,
+         "decision": "not touched",
+         "why": "his ear's thin pink skin, seen between the wispy hairs over it (owner, 2026-12-09: 'The flesh is thinner, the fur is wispier')",
+         "decided_by": [
+          652.7,
+          240.8
+         ]
+        }
+       ],
+       "faint_pink_beside_it": [
+        {
+         "at_px": [
+          652.2,
+          201.2
+         ],
+         "px": 61,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          652.2,
+          201.1
+         ]
+        },
+        {
+         "at_px": [
+          668.3,
+          232.5
+         ],
+         "px": 209,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          668.3,
+          232.4
+         ]
+        },
+        {
+         "at_px": [
+          637.1,
+          252.8
+         ],
+         "px": 16,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          637.1,
+          252.8
+         ]
+        },
+        {
+         "at_px": [
+          666.9,
+          276.8
+         ],
+         "px": 472,
+         "decision": "not touched",
+         "why": "the faint pinkish-brown below and beside his ear's skin, the same thin skin seen through more of the wispy hairs",
+         "decided_by": [
+          667.1,
+          276.7
+         ]
+        },
+        {
+         "at_px": [
+          643.5,
+          263.0
+         ],
+         "px": 17,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          643.5,
+          263.0
+         ]
+        },
+        {
+         "at_px": [
+          646.8,
+          274.4
+         ],
+         "px": 20,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          646.8,
+          274.4
+         ]
+        }
+       ],
+       "small_faint_pink_beside_it": {
+        "not touched": 8
+       }
       }
      ],
+     "ear_marks": [],
      "nose": {
       "px_before_growing": 2305
      },
@@ -1206,7 +1307,7 @@
      },
      "cut_off_by_its_box_px": {
       "eye [535, 340, 655, 500]": 0,
-      "ear [595, 145, 705, 325]": 413,
+      "ear [595, 145, 705, 325]": 0,
       "peet [228, 912, 435, 1105]": 22,
       "peet [535, 1055, 705, 1150]": 0,
       "nose [335, 625, 445, 710] (stopped by its box on purpose)": 422,
@@ -1227,22 +1328,24 @@
      "underneath": 0.066
     },
     "elements_in_the_photo": {
-     "his fur": 569834,
-     "ear inside (not touched)": 7881,
-     "edge: part background (left out until the edge step)": 12241,
-     "flagged: darker than the fur around it": 856,
-     "flagged: brighter than the fur around it": 689,
+     "his fur": 568107,
+     "ear inside (not touched)": 8148,
+     "edge: part background (left out until the edge step)": 12460,
+     "flagged: darker than the fur around it": 516,
+     "flagged: brighter than the fur around it": 688,
      "dark marks on his peets, probably his hocks (not touched)": 377,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 13087
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 13087,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 1582
     },
     "elements_on_its_map": {
-     "his fur": 940753,
-     "ear inside (not touched)": 4552,
-     "edge: part background (left out until the edge step)": 626,
-     "flagged: darker than the fur around it": 688,
+     "his fur": 939411,
+     "ear inside (not touched)": 4680,
+     "edge: part background (left out until the edge step)": 1041,
+     "flagged: darker than the fur around it": 342,
      "flagged: brighter than the fur around it": 1028,
      "dark marks on his peets, probably his hocks (not touched)": 298,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 14128
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 14128,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 1145
     },
     "where_looked": {
      "eyes": [
@@ -1258,7 +1361,7 @@
        485,
        135,
        675,
-       373
+       385
       ]
      ],
      "peets": [
@@ -1401,15 +1504,290 @@
         485,
         135,
         675,
-        373
+        385
        ],
        "core_px": 6680,
        "core_a": 13.66,
-       "ear_fur_a": 3.87,
+       "ear_fur_a": 4.37,
+       "his_white_fur_a": 2.89,
        "core_L": 53.4,
-       "ear_fur_L": 72.0,
-       "hairs_over_it_left_as_fur_px": 418,
-       "skin_px": 7881
+       "ear_fur_L": 69.2,
+       "hairs_over_it_left_as_fur_px": 487,
+       "skin_px": 7456,
+       "pieces": [
+        {
+         "at_px": [
+          582.6,
+          272.3
+         ],
+         "px": 7443,
+         "decision": "not touched",
+         "why": "his ear's thin pink skin, seen between the wispy hairs over it (owner, 2026-12-09: 'The flesh is thinner, the fur is wispier')",
+         "decided_by": [
+          582.6,
+          272.3
+         ]
+        }
+       ],
+       "small_pieces": {
+        "not touched": 3
+       },
+       "faint_pink_beside_it": [
+        {
+         "at_px": [
+          545.2,
+          238.7
+         ],
+         "px": 378,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          545.1,
+          238.7
+         ]
+        },
+        {
+         "at_px": [
+          608.9,
+          240.9
+         ],
+         "px": 167,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          608.6,
+          240.7
+         ]
+        },
+        {
+         "at_px": [
+          602.7,
+          355.1
+         ],
+         "px": 34,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          602.7,
+          355.1
+         ]
+        }
+       ],
+       "small_faint_pink_beside_it": {
+        "not touched": 25
+       }
+      }
+     ],
+     "ear_marks": [
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        544.5,
+        203.1
+       ],
+       "core_px": 12,
+       "core_L": 54.8,
+       "px_before_growing": 171,
+       "decision": "not touched",
+       "why": "the darker fur cupping the top of his ear's skin: his ears' darker grey-brown marking",
+       "decided_by": [
+        544.4,
+        203.1
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        534.6,
+        216.1
+       ],
+       "core_px": 21,
+       "core_L": 47.6,
+       "px_before_growing": 145,
+       "decision": "not touched",
+       "why": "more of the darker fur cupping the top of his ear's skin",
+       "decided_by": [
+        534.6,
+        216.1
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        607.3,
+        218.8
+       ],
+       "core_px": 88,
+       "core_L": 33.7,
+       "px_before_growing": 233,
+       "decision": "not touched",
+       "why": "the dark grey-brown spot near his ear's tip, well inside his outline: 'that little brown spot' (owner, 2026-12-09), a marking like his eye marks",
+       "decided_by": [
+        607.3,
+        218.8
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        625.3,
+        234.6
+       ],
+       "core_px": 90,
+       "core_L": 33.8,
+       "px_before_growing": 272,
+       "decision": "not touched",
+       "why": "the dark grey-brown spot near his ear's tip, well inside his outline: 'that little brown spot' (owner, 2026-12-09), a marking like his eye marks",
+       "decided_by": [
+        625.3,
+        234.6
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        501.7,
+        280.0
+       ],
+       "core_px": 10,
+       "core_L": 64.9,
+       "px_before_growing": 33,
+       "decision": "background",
+       "why": "his white hair tips at his outline with the dark brown background showing between them (seen up close: the dark is the background's warm brown, joined to it): part background, like his edge",
+       "decided_by": [
+        501.7,
+        280.0
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        500.3,
+        285.8
+       ],
+       "core_px": 31,
+       "core_L": 59.6,
+       "px_before_growing": 68,
+       "decision": "background",
+       "why": "his white hair tips at his outline with the dark brown background showing between them (seen up close: the dark is the background's warm brown, joined to it): part background, like his edge",
+       "decided_by": [
+        500.3,
+        285.8
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        499.7,
+        298.0
+       ],
+       "core_px": 17,
+       "core_L": 58.9,
+       "px_before_growing": 31,
+       "decision": "background",
+       "why": "his white hair tips at his outline with the dark brown background showing between them (seen up close: the dark is the background's warm brown, joined to it): part background, like his edge",
+       "decided_by": [
+        499.7,
+        298.0
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        503.4,
+        299.4
+       ],
+       "core_px": 12,
+       "core_L": 64.3,
+       "px_before_growing": 87,
+       "decision": "background",
+       "why": "his white hair tips at his outline with the dark brown background showing between them (seen up close: the dark is the background's warm brown, joined to it): part background, like his edge",
+       "decided_by": [
+        503.4,
+        299.4
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        611.7,
+        365.4
+       ],
+       "core_px": 65,
+       "core_L": 55.6,
+       "px_before_growing": 96,
+       "decision": "not touched",
+       "why": "the crease at the lower end of his ear's skin, where his ear folds: a real fold of his ear, kept",
+       "decided_by": [
+        611.7,
+        365.4
+       ]
+      },
+      {
+       "box": [
+        485,
+        135,
+        675,
+        385
+       ],
+       "at_px": [
+        579.4,
+        365.4
+       ],
+       "core_px": 10,
+       "core_L": 55.7,
+       "px_before_growing": 93,
+       "decision": "not touched",
+       "why": "darker hairs at his ear's base: his ears' darker marking; caution",
+       "decided_by": [
+        579.4,
+        365.4
+       ]
       }
      ],
      "eyes": [
@@ -1590,7 +1968,7 @@
      ],
      "cut_off_by_its_box_px": {
       "eye [691, 385, 905, 545]": 0,
-      "ear [485, 135, 675, 373]": 411,
+      "ear [485, 135, 675, 385]": 0,
       "peet [630, 1035, 790, 1125]": 0,
       "peet [755, 995, 860, 1065]": 0
      }
@@ -1609,22 +1987,24 @@
      "underneath": 0.074
     },
     "elements_in_the_photo": {
-     "his fur": 530960,
-     "ear inside (not touched)": 5593,
+     "his fur": 529517,
+     "ear inside (not touched)": 6292,
      "edge: part background (left out until the edge step)": 11874,
-     "flagged: darker than the fur around it": 800,
-     "flagged: brighter than the fur around it": 228,
+     "flagged: darker than the fur around it": 641,
+     "flagged: brighter than the fur around it": 227,
      "dark marks on his peets, probably his hocks (not touched)": 657,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9880
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9880,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 904
     },
     "elements_on_its_map": {
-     "his fur": 902460,
-     "ear inside (not touched)": 3783,
+     "his fur": 900874,
+     "ear inside (not touched)": 4435,
      "edge: part background (left out until the edge step)": 89,
-     "flagged: darker than the fur around it": 970,
+     "flagged: darker than the fur around it": 788,
      "flagged: brighter than the fur around it": 358,
      "dark marks on his peets, probably his hocks (not touched)": 644,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9046
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 9046,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 1116
     },
     "where_looked": {
      "eyes": [
@@ -1637,10 +2017,10 @@
      ],
      "ears": [
       [
-       555,
+       545,
        165,
        745,
-       405
+       417
       ]
      ],
      "peets": [
@@ -1795,18 +2175,146 @@
      "ear_insides": [
       {
        "box": [
-        555,
+        545,
         165,
         745,
-        405
+        417
        ],
        "core_px": 5002,
        "core_a": 12.65,
-       "ear_fur_a": 4.58,
+       "ear_fur_a": 4.34,
+       "his_white_fur_a": 2.66,
        "core_L": 47.4,
-       "ear_fur_L": 65.8,
-       "hairs_over_it_left_as_fur_px": 602,
-       "skin_px": 5593
+       "ear_fur_L": 70.7,
+       "hairs_over_it_left_as_fur_px": 422,
+       "skin_px": 5872,
+       "pieces": [
+        {
+         "at_px": [
+          613.7,
+          295.4
+         ],
+         "px": 5869,
+         "decision": "not touched",
+         "why": "his ear's thin pink skin, seen between the wispy hairs over it (owner, 2026-12-09: 'The flesh is thinner, the fur is wispier')",
+         "decided_by": [
+          613.7,
+          295.4
+         ]
+        }
+       ],
+       "small_pieces": {
+        "not touched": 2
+       },
+       "faint_pink_beside_it": [
+        {
+         "at_px": [
+          618.9,
+          254.6
+         ],
+         "px": 243,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          619.3,
+          254.4
+         ]
+        },
+        {
+         "at_px": [
+          673.2,
+          246.4
+         ],
+         "px": 37,
+         "decision": "not touched",
+         "why": "the narrow top end of his ear's skin, under darker fur",
+         "decided_by": [
+          673.2,
+          246.4
+         ]
+        },
+        {
+         "at_px": [
+          568.3,
+          365.1
+         ],
+         "px": 38,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          568.4,
+          365.1
+         ]
+        }
+       ],
+       "small_faint_pink_beside_it": {
+        "not touched": 24
+       }
+      }
+     ],
+     "ear_marks": [
+      {
+       "box": [
+        545,
+        165,
+        745,
+        417
+       ],
+       "at_px": [
+        562.7,
+        369.9
+       ],
+       "core_px": 98,
+       "core_L": 54.6,
+       "px_before_growing": 118,
+       "decision": "not touched",
+       "why": "dark at the base end of his ear's skin, where his ear opens: a real part of his ear, kept",
+       "decided_by": [
+        562.6,
+        369.9
+       ]
+      },
+      {
+       "box": [
+        545,
+        165,
+        745,
+        417
+       ],
+       "at_px": [
+        589.4,
+        382.7
+       ],
+       "core_px": 61,
+       "core_L": 58.5,
+       "px_before_growing": 147,
+       "decision": "not touched",
+       "why": "darker hairs at his ear's base: his ears' darker marking; caution",
+       "decided_by": [
+        589.4,
+        382.7
+       ]
+      },
+      {
+       "box": [
+        545,
+        165,
+        745,
+        417
+       ],
+       "at_px": [
+        615.8,
+        402.3
+       ],
+       "core_px": 37,
+       "core_L": 56.0,
+       "px_before_growing": 272,
+       "decision": "not touched",
+       "why": "darker hairs at his ear's base: his ears' darker marking; caution",
+       "decided_by": [
+        618.0,
+        401.3
+       ]
       }
      ],
      "eyes": [
@@ -1857,7 +2365,7 @@
      ],
      "cut_off_by_its_box_px": {
       "eye [285, 335, 472, 495]": 0,
-      "ear [555, 165, 745, 405]": 416,
+      "ear [545, 165, 745, 417]": 0,
       "peet [295, 925, 425, 1075]": 0
      }
     },
@@ -2694,20 +3202,22 @@
      "underneath": 0.06
     },
     "elements_in_the_photo": {
-     "his fur": 575111,
-     "ear inside (not touched)": 6502,
+     "his fur": 572998,
+     "ear inside (not touched)": 7198,
      "edge: part background (left out until the edge step)": 15103,
-     "flagged: darker than the fur around it": 825,
-     "flagged: brighter than the fur around it": 526,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 5321
+     "flagged: darker than the fur around it": 675,
+     "flagged: brighter than the fur around it": 527,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 5321,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 1566
     },
     "elements_on_its_map": {
-     "his fur": 740581,
-     "ear inside (not touched)": 28562,
+     "his fur": 733493,
+     "ear inside (not touched)": 31039,
      "edge: part background (left out until the edge step)": 4620,
-     "flagged: darker than the fur around it": 970,
-     "flagged: brighter than the fur around it": 1216,
-     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 3550
+     "flagged: darker than the fur around it": 355,
+     "flagged: brighter than the fur around it": 1220,
+     "eye with its shine, eye ring and lashes together (not touched; not split in this photo)": 3550,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 5222
     },
     "where_looked": {
      "eyes": [
@@ -3172,11 +3682,199 @@
        ],
        "core_px": 3567,
        "core_a": 11.18,
-       "ear_fur_a": 4.23,
+       "ear_fur_a": 4.37,
+       "his_white_fur_a": 2.93,
        "core_L": 44.6,
-       "ear_fur_L": 77.4,
-       "hairs_over_it_left_as_fur_px": 55,
-       "skin_px": 6502
+       "ear_fur_L": 74.1,
+       "hairs_over_it_left_as_fur_px": 78,
+       "skin_px": 6389,
+       "pieces": [
+        {
+         "at_px": [
+          575.8,
+          282.4
+         ],
+         "px": 6389,
+         "decision": "not touched",
+         "why": "his ear's thin pink skin, seen between the wispy hairs over it (owner, 2026-12-09: 'The flesh is thinner, the fur is wispier')",
+         "decided_by": [
+          575.8,
+          282.4
+         ]
+        }
+       ],
+       "faint_pink_beside_it": [
+        {
+         "at_px": [
+          561.1,
+          251.5
+         ],
+         "px": 461,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          561.1,
+          251.3
+         ]
+        },
+        {
+         "at_px": [
+          541.7,
+          305.3
+         ],
+         "px": 125,
+         "decision": "not touched",
+         "why": "grey-pink where his ear's skin meets the darker grey fur inside his ear: skin and marking mixed, both kept",
+         "decided_by": [
+          541.7,
+          305.3
+         ]
+        },
+        {
+         "at_px": [
+          567.9,
+          306.5
+         ],
+         "px": 188,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          568.0,
+          306.6
+         ]
+        }
+       ],
+       "small_faint_pink_beside_it": {
+        "not touched": 12
+       }
+      }
+     ],
+     "ear_marks": [
+      {
+       "box": [
+        465,
+        185,
+        655,
+        353
+       ],
+       "at_px": [
+        489.7,
+        241.5
+       ],
+       "core_px": 63,
+       "core_L": 57.5,
+       "px_before_growing": 193,
+       "decision": "not touched",
+       "why": "the grey back of his other ear behind this one (seen up close: grey like his ear, not the brown background)",
+       "decided_by": [
+        489.7,
+        241.5
+       ]
+      },
+      {
+       "box": [
+        465,
+        185,
+        655,
+        353
+       ],
+       "at_px": [
+        585.8,
+        238.9
+       ],
+       "core_px": 89,
+       "core_L": 33.8,
+       "px_before_growing": 171,
+       "decision": "not touched",
+       "why": "dark grey under his ear's upper rim: his ears' darker marking",
+       "decided_by": [
+        585.7,
+        238.9
+       ]
+      },
+      {
+       "box": [
+        465,
+        185,
+        655,
+        353
+       ],
+       "at_px": [
+        519.7,
+        246.5
+       ],
+       "core_px": 66,
+       "core_L": 44.7,
+       "px_before_growing": 211,
+       "decision": "not touched",
+       "why": "his ears' darker grey-brown fur: a marking, like his eye marks (owner, 2026-12-09: 'that little brown spot is probably just there for the same reason he has the little eye marks')",
+       "decided_by": [
+        519.6,
+        246.7
+       ]
+      },
+      {
+       "box": [
+        465,
+        185,
+        655,
+        353
+       ],
+       "at_px": [
+        472.8,
+        297.3
+       ],
+       "core_px": 30,
+       "core_L": 61.8,
+       "px_before_growing": 120,
+       "decision": "not touched",
+       "why": "the grey back of his other ear behind this one (seen up close: grey like his ear, not the brown background)",
+       "decided_by": [
+        472.8,
+        297.3
+       ]
+      },
+      {
+       "box": [
+        465,
+        185,
+        655,
+        353
+       ],
+       "at_px": [
+        524.1,
+        304.2
+       ],
+       "core_px": 11,
+       "core_L": 55.8,
+       "px_before_growing": 130,
+       "decision": "not touched",
+       "why": "his ears' darker grey-brown fur: a marking, like his eye marks (owner, 2026-12-09: 'that little brown spot is probably just there for the same reason he has the little eye marks')",
+       "decided_by": [
+        524.1,
+        304.2
+       ]
+      },
+      {
+       "box": [
+        465,
+        185,
+        655,
+        353
+       ],
+       "at_px": [
+        579.8,
+        319.3
+       ],
+       "core_px": 12,
+       "core_L": 50.6,
+       "px_before_growing": 115,
+       "decision": "not touched",
+       "why": "the crease at the lower end of his ear's skin, where his ear folds: a real fold of his ear, kept",
+       "decided_by": [
+        579.7,
+        319.3
+       ]
       }
      ],
      "eyes": [
@@ -3207,7 +3905,7 @@
      ],
      "cut_off_by_its_box_px": {
       "eye [725, 305, 855, 425]": 0,
-      "ear [465, 185, 655, 353]": 659
+      "ear [465, 185, 655, 353]": 0
      }
     },
     "cells_a_pixel_landed_in": 721119,
@@ -3224,18 +3922,20 @@
      "underneath": 0.035
     },
     "elements_in_the_photo": {
-     "his fur": 560977,
-     "ear inside (not touched)": 619,
-     "edge: part background (left out until the edge step)": 11512,
-     "flagged: darker than the fur around it": 1685,
-     "flagged: brighter than the fur around it": 682
+     "his fur": 557713,
+     "ear inside (not touched)": 930,
+     "edge: part background (left out until the edge step)": 11597,
+     "flagged: darker than the fur around it": 1157,
+     "flagged: brighter than the fur around it": 681,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 3397
     },
     "elements_on_its_map": {
-     "his fur": 818278,
-     "ear inside (not touched)": 1657,
-     "edge: part background (left out until the edge step)": 45,
-     "flagged: darker than the fur around it": 2303,
-     "flagged: brighter than the fur around it": 1253
+     "his fur": 813567,
+     "ear inside (not touched)": 2261,
+     "edge: part background (left out until the edge step)": 122,
+     "flagged: darker than the fur around it": 1252,
+     "flagged: brighter than the fur around it": 1253,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 5081
     },
     "where_looked": {
      "ears": [
@@ -3243,13 +3943,13 @@
        285,
        185,
        442,
-       325
+       352
       ],
       [
        475,
        175,
        645,
-       305
+       332
       ]
      ]
     },
@@ -3261,30 +3961,383 @@
         285,
         185,
         442,
-        325
+        352
        ],
-       "core_px": 207,
-       "core_a": 10.63,
-       "ear_fur_a": 4.51,
+       "core_px": 208,
+       "core_a": 10.62,
+       "ear_fur_a": 4.41,
+       "his_white_fur_a": 2.85,
        "core_L": 33.6,
-       "ear_fur_L": 68.4,
-       "hairs_over_it_left_as_fur_px": 316,
-       "skin_px": 619
+       "ear_fur_L": 70.8,
+       "hairs_over_it_left_as_fur_px": 464,
+       "skin_px": 783,
+       "pieces": [
+        {
+         "at_px": [
+          413.8,
+          283.3
+         ],
+         "px": 563,
+         "decision": "not touched",
+         "why": "his ear's thin pink skin, seen between the wispy hairs over it (owner, 2026-12-09: 'The flesh is thinner, the fur is wispier')",
+         "decided_by": [
+          413.5,
+          283.8
+         ]
+        },
+        {
+         "at_px": [
+          396.9,
+          312.3
+         ],
+         "px": 64,
+         "decision": "not touched",
+         "why": "more pink bits of his ear's skin between the hairs, running down towards his ear's base",
+         "decided_by": [
+          396.9,
+          312.3
+         ]
+        },
+        {
+         "at_px": [
+          390.5,
+          320.1
+         ],
+         "px": 42,
+         "decision": "not touched",
+         "why": "pink bits of his ear's skin between the hairs, running down towards his ear's base",
+         "decided_by": [
+          390.8,
+          322.0
+         ]
+        },
+        {
+         "at_px": [
+          379.9,
+          338.4
+         ],
+         "px": 108,
+         "decision": "not touched",
+         "why": "the dark pinkish-brown spot at his ear's base (likely where his ear opens): as pink as his ear's skin and joined to it by the bits between the hairs; it was below the ear's box and only flagged 'darker' until the box was made taller",
+         "decided_by": [
+          379.9,
+          338.4
+         ]
+        }
+       ],
+       "small_pieces": {
+        "not touched": 2
+       },
+       "faint_pink_beside_it": [
+        {
+         "at_px": [
+          417.7,
+          268.0
+         ],
+         "px": 128,
+         "decision": "not touched",
+         "why": "the soft edge of his ear's pink skin, where its fine hairs and the skin mix: paler pink than the skin, pinker than the ear fur around it; part of his ear, so kept",
+         "decided_by": [
+          417.4,
+          267.9
+         ]
+        }
+       ],
+       "small_faint_pink_beside_it": {
+        "not touched": 9
+       }
       },
       {
        "box": [
         475,
         175,
         645,
-        305
+        332
        ],
        "skin_px": 0,
-       "pinkest_a": 6.62
+       "pinkest_a": 6.62,
+       "pieces": [],
+       "faint_pink_beside_it": []
+      }
+     ],
+     "ear_marks": [
+      {
+       "box": [
+        285,
+        185,
+        442,
+        352
+       ],
+       "at_px": [
+        375.5,
+        229.1
+       ],
+       "core_px": 21,
+       "core_L": 55.4,
+       "px_before_growing": 227,
+       "decision": "not touched",
+       "why": "the brownish inside of his ear where it folds, beside its pale rim: a marking or its own shade, and when unsure, not touched",
+       "decided_by": [
+        375.5,
+        229.1
+       ]
+      },
+      {
+       "box": [
+        285,
+        185,
+        442,
+        352
+       ],
+       "at_px": [
+        388.0,
+        236.6
+       ],
+       "core_px": 251,
+       "core_L": 38.3,
+       "px_before_growing": 295,
+       "decision": "not touched",
+       "why": "the brownish inside of his ear where it folds, beside its pale rim: a marking or its own shade, and when unsure, not touched",
+       "decided_by": [
+        388.0,
+        236.6
+       ]
+      },
+      {
+       "box": [
+        285,
+        185,
+        442,
+        352
+       ],
+       "at_px": [
+        414.7,
+        255.4
+       ],
+       "core_px": 30,
+       "core_L": 34.1,
+       "px_before_growing": 176,
+       "decision": "not touched",
+       "why": "the darker grey-brown above his ear's skin: his ears' marking",
+       "decided_by": [
+        414.7,
+        255.3
+       ]
+      },
+      {
+       "box": [
+        285,
+        185,
+        442,
+        352
+       ],
+       "at_px": [
+        371.7,
+        263.9
+       ],
+       "core_px": 29,
+       "core_L": 49.6,
+       "px_before_growing": 179,
+       "decision": "not touched",
+       "why": "the brownish inside of his ear where it folds, beside its pale rim: a marking or its own shade, and when unsure, not touched",
+       "decided_by": [
+        371.7,
+        263.9
+       ]
+      },
+      {
+       "box": [
+        285,
+        185,
+        442,
+        352
+       ],
+       "at_px": [
+        376.3,
+        269.9
+       ],
+       "core_px": 135,
+       "core_L": 44.4,
+       "px_before_growing": 389,
+       "decision": "not touched",
+       "why": "the brownish inside of his ear where it folds, beside its pale rim: a marking or its own shade, and when unsure, not touched",
+       "decided_by": [
+        376.3,
+        269.9
+       ]
+      },
+      {
+       "box": [
+        285,
+        185,
+        442,
+        352
+       ],
+       "at_px": [
+        301.9,
+        323.1
+       ],
+       "core_px": 36,
+       "core_L": 61.1,
+       "px_before_growing": 47,
+       "decision": "background",
+       "why": "a white tuft on his head at his outline with the dark brown background showing between its hairs (seen up close): part background, like his edge",
+       "decided_by": [
+        301.2,
+        322.3
+       ]
+      },
+      {
+       "box": [
+        285,
+        185,
+        442,
+        352
+       ],
+       "at_px": [
+        373.3,
+        340.1
+       ],
+       "core_px": 14,
+       "core_L": 55.6,
+       "px_before_growing": 199,
+       "decision": "not touched",
+       "why": "the darker rim around the pink spot at his ear's base: part of his ear there, kept",
+       "decided_by": [
+        373.3,
+        340.1
+       ]
+      },
+      {
+       "box": [
+        285,
+        185,
+        442,
+        352
+       ],
+       "at_px": [
+        300.6,
+        347.6
+       ],
+       "core_px": 35,
+       "core_L": 62.6,
+       "px_before_growing": 38,
+       "decision": "background",
+       "why": "more of the same tuft at his outline, the dark brown background between its hairs (seen up close)",
+       "decided_by": [
+        300.6,
+        347.6
+       ]
+      },
+      {
+       "box": [
+        475,
+        175,
+        645,
+        332
+       ],
+       "at_px": [
+        567.8,
+        218.9
+       ],
+       "core_px": 98,
+       "core_L": 44.6,
+       "px_before_growing": 148,
+       "decision": "not touched",
+       "why": "the dark grey-brown spot near his ear's tip, well inside his outline: 'that little brown spot' (owner, 2026-12-09), a marking like his eye marks",
+       "decided_by": [
+        567.8,
+        218.9
+       ]
+      },
+      {
+       "box": [
+        475,
+        175,
+        645,
+        332
+       ],
+       "at_px": [
+        552.8,
+        265.6
+       ],
+       "core_px": 57,
+       "core_L": 40.8,
+       "px_before_growing": 156,
+       "decision": "not touched",
+       "why": "his ears' darker grey-brown fur: a marking, like his eye marks (owner, 2026-12-09: 'that little brown spot is probably just there for the same reason he has the little eye marks')",
+       "decided_by": [
+        552.8,
+        265.6
+       ]
+      },
+      {
+       "box": [
+        475,
+        175,
+        645,
+        332
+       ],
+       "at_px": [
+        574.1,
+        265.5
+       ],
+       "core_px": 13,
+       "core_L": 35.3,
+       "px_before_growing": 195,
+       "decision": "not touched",
+       "why": "his darker grey rim on the back of his ear, a lighter rim between it and the background: him, his marking",
+       "decided_by": [
+        574.1,
+        265.5
+       ]
+      },
+      {
+       "box": [
+        475,
+        175,
+        645,
+        332
+       ],
+       "at_px": [
+        548.6,
+        290.0
+       ],
+       "core_px": 52,
+       "core_L": 42.0,
+       "px_before_growing": 113,
+       "decision": "not touched",
+       "why": "his ears' darker grey-brown fur: a marking, like his eye marks (owner, 2026-12-09: 'that little brown spot is probably just there for the same reason he has the little eye marks')",
+       "decided_by": [
+        548.6,
+        290.0
+       ]
+      },
+      {
+       "box": [
+        475,
+        175,
+        645,
+        332
+       ],
+       "at_px": [
+        587.7,
+        315.9
+       ],
+       "core_px": 73,
+       "core_L": 46.7,
+       "px_before_growing": 176,
+       "decision": "not touched",
+       "why": "darker grey at the base of the back of his ear, well inside his outline, a lighter band between it and the background (seen up close): his ears' marking",
+       "decided_by": [
+        587.7,
+        315.9
+       ]
       }
      ],
      "cut_off_by_its_box_px": {
-      "ear [285, 185, 442, 325]": 140,
-      "ear [475, 175, 645, 305]": 0
+      "ear [285, 185, 442, 352]": 0,
+      "ear [475, 175, 645, 332]": 0
      }
     },
     "cells_a_pixel_landed_in": 765430,
@@ -3301,16 +4354,18 @@
      "underneath": 0.015
     },
     "elements_in_the_photo": {
-     "his fur": 601648,
+     "his fur": 599473,
      "edge: part background (left out until the edge step)": 12589,
-     "flagged: darker than the fur around it": 1309,
-     "flagged: brighter than the fur around it": 63
+     "flagged: darker than the fur around it": 851,
+     "flagged: brighter than the fur around it": 63,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 2633
     },
     "elements_on_its_map": {
-     "his fur": 704338,
+     "his fur": 701998,
      "edge: part background (left out until the edge step)": 592,
-     "flagged: darker than the fur around it": 700,
-     "flagged: brighter than the fur around it": 50
+     "flagged: darker than the fur around it": 336,
+     "flagged: brighter than the fur around it": 50,
+     "his ears' darker grey-brown marking (not touched; like his eye marks)": 2704
     },
     "where_looked": {
      "ears": [
@@ -3448,7 +4503,9 @@
         305
        ],
        "skin_px": 0,
-       "pinkest_a": 8.88
+       "pinkest_a": 8.88,
+       "pieces": [],
+       "faint_pink_beside_it": []
       },
       {
        "box": [
@@ -3458,7 +4515,221 @@
         305
        ],
        "skin_px": 0,
-       "pinkest_a": 6.92
+       "pinkest_a": 6.92,
+       "pieces": [],
+       "faint_pink_beside_it": []
+      }
+     ],
+     "ear_marks": [
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "at_px": [
+        443.0,
+        173.0
+       ],
+       "core_px": 66,
+       "core_L": 58.5,
+       "px_before_growing": 445,
+       "decision": "not touched",
+       "why": "the dark band along his ear's rim: his ears' darker grey-brown marking",
+       "decided_by": [
+        443.0,
+        173.0
+       ]
+      },
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "at_px": [
+        442.7,
+        196.4
+       ],
+       "core_px": 154,
+       "core_L": 38.8,
+       "px_before_growing": 205,
+       "decision": "not touched",
+       "why": "the dark band along his ear's rim: his ears' darker grey-brown marking",
+       "decided_by": [
+        442.7,
+        196.4
+       ]
+      },
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "at_px": [
+        437.7,
+        209.5
+       ],
+       "core_px": 115,
+       "core_L": 45.7,
+       "px_before_growing": 231,
+       "decision": "not touched",
+       "why": "the dark band along his ear's rim: his ears' darker grey-brown marking",
+       "decided_by": [
+        437.7,
+        209.5
+       ]
+      },
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "at_px": [
+        456.2,
+        230.3
+       ],
+       "core_px": 41,
+       "core_L": 52.5,
+       "px_before_growing": 92,
+       "decision": "not touched",
+       "why": "the dark band along his ear's rim: his ears' darker grey-brown marking",
+       "decided_by": [
+        456.2,
+        230.3
+       ]
+      },
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "at_px": [
+        445.1,
+        249.2
+       ],
+       "core_px": 60,
+       "core_L": 51.4,
+       "px_before_growing": 121,
+       "decision": "not touched",
+       "why": "the dark band along his ear's rim: his ears' darker grey-brown marking",
+       "decided_by": [
+        445.1,
+        249.2
+       ]
+      },
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "at_px": [
+        436.6,
+        269.2
+       ],
+       "core_px": 28,
+       "core_L": 50.5,
+       "px_before_growing": 137,
+       "decision": "not touched",
+       "why": "the dark band along his ear's rim: his ears' darker grey-brown marking",
+       "decided_by": [
+        436.6,
+        269.2
+       ]
+      },
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "at_px": [
+        423.9,
+        286.2
+       ],
+       "core_px": 58,
+       "core_L": 52.2,
+       "px_before_growing": 152,
+       "decision": "not touched",
+       "why": "the dark band along his ear's rim: his ears' darker grey-brown marking",
+       "decided_by": [
+        423.9,
+        286.2
+       ]
+      },
+      {
+       "box": [
+        365,
+        105,
+        545,
+        305
+       ],
+       "at_px": [
+        420.8,
+        287.0
+       ],
+       "core_px": 10,
+       "core_L": 59.7,
+       "px_before_growing": 192,
+       "decision": "not touched",
+       "why": "the dark band along his ear's rim: his ears' darker grey-brown marking",
+       "decided_by": [
+        420.8,
+        287.0
+       ]
+      },
+      {
+       "box": [
+        605,
+        115,
+        785,
+        305
+       ],
+       "at_px": [
+        655.8,
+        200.6
+       ],
+       "core_px": 15,
+       "core_L": 58.8,
+       "px_before_growing": 58,
+       "decision": "not touched",
+       "why": "his ears' darker grey-brown fur: a marking, like his eye marks (owner, 2026-12-09: 'that little brown spot is probably just there for the same reason he has the little eye marks')",
+       "decided_by": [
+        655.8,
+        200.6
+       ]
+      },
+      {
+       "box": [
+        605,
+        115,
+        785,
+        305
+       ],
+       "at_px": [
+        661.1,
+        246.9
+       ],
+       "core_px": 16,
+       "core_L": 48.2,
+       "px_before_growing": 94,
+       "decision": "not touched",
+       "why": "his ears' darker grey-brown fur: a marking, like his eye marks (owner, 2026-12-09: 'that little brown spot is probably just there for the same reason he has the little eye marks')",
+       "decided_by": [
+        661.1,
+        246.9
+       ]
       }
      ],
      "cut_off_by_its_box_px": {
@@ -3540,7 +4811,7 @@
      2.0,
      5.1
     ],
-    "pixels": 19992
+    "pixels": 19987
    },
    "03": {
     "photo": "data/photos/by_angle/03_side_his_right/03_right_profile.webp",
@@ -3554,7 +4825,7 @@
      2.5,
      4.5
     ],
-    "pixels": 23282
+    "pixels": 23208
    },
    "07": {
     "photo": "data/photos/by_angle/07_side_his_left/07_left_profile.webp",
@@ -3568,7 +4839,7 @@
      3.3,
      6.2
     ],
-    "pixels": 21130
+    "pixels": 21077
    },
    "09": {
     "photo": "data/photos/by_angle/09_top/09_top_down.webp",
@@ -3610,7 +4881,7 @@
      2.7,
      6.7
     ],
-    "pixels": 23179
+    "pixels": 23114
    },
    "06": {
     "photo": "data/photos/by_angle/06_back_3q_his_left/06_back_3q_left.webp",
@@ -3624,7 +4895,7 @@
      2.7,
      5.3
     ],
-    "pixels": 22594
+    "pixels": 22501
    },
    "05": {
     "photo": "data/photos/by_angle/05_back/05_back.webp",
@@ -3634,11 +4905,11 @@
      196
     ],
     "lab": [
-     83.7,
+     83.8,
      3.3,
-     6.7
+     6.8
     ],
-    "pixels": 23883
+    "pixels": 24044
    }
   }
  }

@@ -116,14 +116,35 @@ def test_ear_skin_is_its_pink_core_to_half_way_and_the_hairs_over_it_stay_fur():
     L = np.full((H, W), 72.0)
     L[20:40, 30:50] = 50.0
     L[30, 30:50] = 75.0                                                 # one white hair across the skin
+    L[20:40, 50:53] = 58.0                                              # the pinkish strip: skin seen through hairs
     region = np.ones((H, W), bool)
     inner = np.full((H, W), 50.0)
-    skin, d = light.ear_skin(a_s, L, region, inner)
+    skin, faint, d = light.ear_skin(a_s, L, region, inner, region)
     assert skin[20:40, 30:50].sum() == 20 * 20 - 20                     # the skin, less the hair over it
     assert not skin[30, 30:50].any() and not skin[:, 50:].any()
-    assert d["hairs_over_it_left_as_fur_px"] == 20
-    nothing, d0 = light.ear_skin(np.full((H, W), 8.9), L, region, inner)    # the backs in 05 reach 8.9: no skin
+    assert d["hairs_over_it_left_as_fur_px"] == 20 and not faint.any()  # no white fur given: no faint pink looked for
+    _, faint, d = light.ear_skin(a_s, L, region, inner, region, white_a=2.0)
+    assert faint[20:40, 50:53].all() and faint.sum() == 20 * 3         # pinker than half way from his white (8.0)
+    nothing, _, d0 = light.ear_skin(np.full((H, W), 8.9), L, region, inner, region)   # the backs in 05: no skin
     assert not nothing.any() and d0["skin_px"] == 0
+
+
+def test_ear_skin_does_not_depend_on_its_box():
+    """Lesson 46, fixed in his ears' pass (2026-12-10): the ear fur its edge is measured against is a ring around the
+    skin, so a box that is too small, or big enough to take in whiter head fur, gives the same skin."""
+    H, W = 200, 300
+    yy, xx = np.mgrid[0:H, 0:W]
+    a = np.where((abs(yy - 100) < 20) & (xx > 60) & (xx < 220), 14.0, 4.5)  # pink skin in pinkish ear fur
+    a = np.where(yy > 170, 1.5, a)                                          # his whiter head fur, far below
+    a = np.where((abs(yy - 100) == 20) & (xx > 60) & (xx < 220), 9.0, a)    # the skin's soft edge
+    L = np.full((H, W), 60.0)
+    mask = np.ones((H, W), bool)
+    inner = np.full((H, W), 50.0)
+    got = [light.ear_skin(a, L, light.box_mask(H, W, box) & mask, inner, mask, 1.5)[:2]
+           for box in ((40, 40, 150, 160), (40, 40, 260, 160), (0, 0, 300, 200))]
+    for skin, faint in got[1:]:
+        assert (skin == got[0][0]).all() and (faint == got[0][1]).all()
+    assert got[0][0][100, 61:220].all()                                     # the whole strip, past the small box
 
 
 def test_the_mouth_is_joined_along_the_philtrum_and_each_lip_line():
@@ -188,25 +209,36 @@ def test_a_box_that_cuts_a_part_in_two_is_caught():
     inner = np.full((H, W), 50.0)
     cut_box, whole_box = (40, 40, 150, 160), (40, 40, 260, 160)
     for box, carries_on in ((cut_box, True), (whole_box, False)):
-        skin, _ = light.ear_skin(a, L, light.box_mask(H, W, box) & mask, inner)
         bigger = (box[0] - 40, box[1] - 40, box[2] + 40, box[3] + 40)
-        skin_big, _ = light.ear_skin(a, L, light.box_mask(H, W, bigger) & mask, inner)
+        skin_big, _, _ = light.ear_skin(a, L, light.box_mask(H, W, bigger) & mask, inner, mask)
         past = skin_big & ~light.box_mask(H, W, box)
         assert past.any() == carries_on
 
 
 def _sensitive_spots(measured):
-    """Every spot listed on his eyes and peets in one photo's measurements (l0.json)."""
+    """Every spot listed on his eyes, ears and peets in one photo's measurements (l0.json)."""
     out = [("peet spot", d) for d in measured.get("hock_marks", [])]
     out += [("outline gap", d) for d in measured.get("outline_gaps", []) if d["sensitive"]]
     out += [("eye shine", d) for e in measured.get("eyes", []) for d in e.get("bright_pieces_inside_its_shape", [])]
+    out += [("ear skin", d) for e in measured.get("ear_insides", []) for d in e.get("pieces", [])]
+    out += [("ear faint pink", d) for e in measured.get("ear_insides", []) for d in e.get("faint_pink_beside_it", [])]
+    out += [("ear mark", d) for d in measured.get("ear_marks", [])]
     return out
 
 
-def test_every_spot_on_his_eyes_and_peets_is_decided_one_by_one():
-    """Sensitive Bnuy Areas (owner, 2026-12-09; METHOD §3): in the latest run every spot the rules find on his eyes
-    and peets in the other photos has a decision made for it in tools/light_spots.py, with its reason; and every
-    decision there still matches a spot (none left behind when a rule changes)."""
+def _small_ear_bits(measured):
+    """The bits of skin and faint pink too small to list one by one, counted by decision."""
+    for e in measured.get("ear_insides", []):
+        for kind, name in (("ear skin", "small_pieces"), ("ear faint pink", "small_faint_pink_beside_it")):
+            if e.get(name):
+                yield kind, e[name]
+
+
+def test_every_spot_on_his_eyes_ears_and_peets_is_decided_one_by_one():
+    """Sensitive Bnuy Areas (owner, 2026-12-09; METHOD §3): in the latest run every spot the rules find on his eyes,
+    ears and peets in the other photos has a decision made for it in tools/light_spots.py, with its reason; and every
+    decision there still matches a spot (none left behind when a rule changes). The bits of ear skin too small to list
+    are decided for their photo as a whole ("all")."""
     import json
     import light_spots
     doc = json.loads((ROOT / "data/scene/light/l0.json").read_text())
@@ -219,7 +251,11 @@ def test_every_spot_on_his_eyes_and_peets_is_decided_one_by_one():
             assert d["decided_by"] is not None and "not yet looked at" not in d["why"], (key, kind, d["at_px"])
             assert d["decision"] in ("not touched", "background", "fur")
             used.add((key, kind, d["decided_by"] if d["decided_by"] == "all" else tuple(d["decided_by"])))
-    assert n > 50
+        for kind, counts in _small_ear_bits(p["measured"]):
+            assert set(counts) <= {"not touched", "background", "fur"}, (key, kind, counts)
+            assert light_spots.decide(key, kind, (-999, -999)) is not None, (key, kind)
+            used.add((key, kind, "all"))
+    assert n > 100
     assert set(light_spots.SPOTS) <= used, set(light_spots.SPOTS) - used
 
 

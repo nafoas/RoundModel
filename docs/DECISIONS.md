@@ -817,6 +817,23 @@ excuse and was withdrawn.)
    is decisive: cooler than both (the navy blanket: 08's 417-423 and 573-579, 03's wedge) or warmer than both (a
    mark: every "not touched" one), or very dark (mostly blanket, so its colour shows). For the lighter fringe the two
    predict nearly the same colour, so there it is decided by looking (joined to the blanket, hairs over it).
+50. **His ear skin's edge was measured against whatever fur its search box took in** (fixed 2026-12-10, his ears'
+   pass; named in lesson 46). The skin's edge is half way between its pink and "the fur around it"; that fur was the
+   middle of everything in the ear's box, so a bigger box, taking in whiter head fur, moved the edge (08: 413 px
+   differed, 04: 659). Cause: "the fur around it" was taken as wherever the box happened to reach. -> the ear fur in
+   a ring 20-40 px around the skin's core, and the core whole wherever it runs: no box takes part. That ear fur is
+   itself a little pink (a* 4.1-4.9; his body's fur 2.3-2.9): his thin skin glows through his wispy ear fur. So the
+   skin's edge came in a little (08: 2199 -> 1538 px), and the paler pink between it and his white fur (at least half
+   way from his white fur's pink to the skin's, joined to the skin) is now found too, as "ear faint pink", and decided
+   piece by piece: all of it his skin seen through the hairs, not touched. His white fur's pink is measured over all
+   of him, not "away from the boxes" (that was a box too). **Checked pixel by pixel against the run before, and it
+   was not all one way:** the line between his skin and a brighter hair over it is half way between their lightness,
+   and the ear fur's lightness is now measured around the skin too (greyer than the box's), so that line came down a
+   little and 331 pixels kept as skin are now hairs over it (fur, the owner's rule; 08: 150, 03: 149, 04: 32), on
+   average 0.6 L* past the line; shown to the owner. I had first written on the sheet that nothing kept had become fur, before checking:
+   checked, it was wrong, corrected before sending. The strict box check then found his ears' darker zones running on
+   past the bottom of four boxes (03, 07, both of 06's): the same things, so the boxes were made taller; that brought
+   in a pink spot at 06's ear base (only flagged "darker" before), now his ear skin.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
