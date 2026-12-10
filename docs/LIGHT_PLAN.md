@@ -105,6 +105,7 @@ color. It needs to maintain its' pinkish nose identity".
 | Nose, nostrils | nose and nostril landmarks, plus pink near them | not touched |
 | Mouth: its inside, the dark line of his lips, philtrum | lip and mouth corner and philtrum landmarks | not touched (the fur around it IS fur) |
 | Ear insides (pink skin, thin fur) | the ear parts, plus pink near the ears (none shows from the front; 03 and 07 show them from the side) | not touched (the furry parts of his ears ARE fur) |
+| His ears' fur (owner, 2026-12-10: "the ear fur should be answered differently") | to do: his ears' fur outside the skin and marking, up to a line at each ear's base drawn by looking and shown to the owner | fur: the light is taken out, its own colour kept (like the pink fur around his nose) |
 | His ears' darker grey-brown marking ("that little brown spot") | the peets' half-way rule on each ear, outside its skin (none from the front; 03, 07, 04, 06, 05), each zone decided one by one | not touched (owner: "the same reason he has the little eye marks") |
 | Dark marks on his peets (probably his hocks) | compact dark spots at least 12 px inside a peet (darker bits at a peet's edge are shade); each edge half way to the fur around it | not touched (owner: "Err on the side of caution. Don't mess with them") |
 | Whiskers, eyebrow whiskers, wisps | the traced whiskers and wisps | left out entirely: weight 0, added last, never painted over |

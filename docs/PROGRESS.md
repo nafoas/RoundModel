@@ -1640,4 +1640,7 @@ check.py output (if applicable), and the next step.
   colour (darker in most photos and a little pinker than the head fur right beside it, a* +3.4 to +5.0 against +2.1
   to +3.4), like his nose's pink fur? My recommendation: yes. `python tools/light.py ears` rebuilds it.
 - Tests: 102 passed. check.py: does not exist.
-- **Next:** the owner's answers on the ears sheet; then L1 (each photo's own surface directions).
+- **Owner's answer (same day):** item 3, "Yes, I think the ear fur should be answered differently": his ears' fur
+  becomes its own part, light out, its own colour kept (like the pink fur around his nose). Items 1 and 2 stand.
+- **Next:** his ears' fur as its own part: first a line at each ear's base (where his ear fur ends), drawn by looking
+  and shown to the owner before it is used; then L1 (each photo's own surface directions).

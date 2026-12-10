@@ -974,3 +974,10 @@ excuse and was withdrawn.)
     meticulous, crucial laws- such as you just going spot by spot individually, making sure to reason through every
     single mark. Not practical to do that for the whole Bnuy, but for those areas it would be worth it." -> METHOD §3,
     CLAUDE.md.
+- **The owner's answer to the ears sheet** (2026-12-10, `docs/images/review/2026-12-10_ears_*.png`): to item 3,
+  "should his ears' fur keep its own colour?": "Yes, I think the ear fur should be answered differently." -> read as
+  option a (my recommendation): his ears' fur becomes its own part, like the pink fur around his nose: fur, so the
+  light is taken out of it, but its own colour (darker in most photos and a little pinker than the head fur beside
+  it) is kept, never pulled toward his white. No number in items 1 and 2 was questioned, so every ear decision
+  stands, and the 331 pixels of hairs over his skin stay fur. Still to do: where his ear fur ends at the base of
+  each ear is a judgment call (a box must never decide it, lesson 46); drawn by looking and shown to the owner first.
