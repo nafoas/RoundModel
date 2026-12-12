@@ -1644,3 +1644,27 @@ check.py output (if applicable), and the next step.
   becomes its own part, light out, its own colour kept (like the pink fur around his nose). Items 1 and 2 stand.
 - **Next:** his ears' fur as its own part: first a line at each ear's base (where his ear fur ends), drawn by looking
   and shown to the owner before it is used; then L1 (each photo's own surface directions).
+
+## 2026-12-12 — Session 9: where his ears end (one line at each ear's base), FIRST PASS, NOT YET VERIFIED BY THE OWNER
+- The owner: "alright" -> the Next step named last time: a line at each ear's base, drawn by looking, shown first.
+- Photos used: `by_angle` 08, 03, 07, 04, 06, 05, 09 (every photo that shows an ear; 17 and 10 show none), and the
+  anchor's approved ear part for comparison. Expression edits never used.
+- New `tools/ear_lines.py`: smooth curves (sub-pixel, Catmull-Rom) drawn by looking at full-resolution close-ups with
+  the lightness contrast-stretched, following the owner's rule for the front photo ("cut it off right as you get to
+  the flat part", "down to where the outline turns into the head's side"). Each ear is the part of him the curves cut
+  off, found from a point on it; a curve that does not close is caught (an ear would be over 12% of him). 12 ears in
+  7 photos: 08 (both; the one on the left of the photo was never searched), 03, 07, 04 (both), 06 (both), 05 (both),
+  09 (both, lying back inside his outline: closed loops). STATUS inferred; used for nothing until approved.
+- Checked on every photo at 3-4x, outlined on the photo and with contrast. Caught before showing (lesson 51): 06's
+  near ear and 09's ear on the right of the photo first took in head fur; moved to the notch in his outline and to
+  where the shading and the fur's flow change. The others re-checked for the same cause: no change.
+- Review sheet (2 pages): `docs/images/review/2026-12-12_ear_bases_1.png`, `_2.png` (`python tools/ear_lines.py`):
+  1) from the front and sides (08, 03, 07, with the approved front-photo ears); 2) from behind (04, 06, 05); 3) from
+  above (09); 4) 07's lobe behind his ear: part of this ear (counted so), his other ear's tip, or his head?
+  5) 05, between his ears: two ear backs meeting at a crease (counted so), or the back of his head?
+- New tests/test_ear_lines.py (5): a curve cuts off just its cap; a curve that does not close is caught; every
+  photo's ears hold their points, only him, never share a pixel, every open curve ends off him or across another.
+- Tests: 107 passed. check.py: does not exist.
+- **Next:** the owner's answers to the sheet (lines to move, 07's lobe, the middle of 05). Then, with the lines
+  approved: his ears' fur as its own part (light out, its own colour kept), and the spot-by-spot pass for the ears
+  never searched (08's right ear, 04's far ear outside its old box, both ears in 09). Then L1.

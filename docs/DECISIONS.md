@@ -834,6 +834,13 @@ excuse and was withdrawn.)
    checked, it was wrong, corrected before sending. The strict box check then found his ears' darker zones running on
    past the bottom of four boxes (03, 07, both of 06's): the same things, so the boxes were made taller; that brought
    in a pink spot at 06's ear base (only flagged "darker" before), now his ear skin.
+51. **Two ear-base lines drawn from a 2x overview took in head fur** (caught 2026-12-12 at 4x, before showing the
+   owner). 06's near ear: its inner edge ran 15-25 px into the flat top of his head, right of the notch in his
+   outline where the ear meets it; 09's ear on the right of the photo: its inner side took in 20-30 px of the fur
+   flowing out of the parting between his ears. Cause: a soft fur edge cannot be placed at 2x; the evidence was the
+   notch in his outline and where the shading and the fur's flow change, seen only up close. -> each line moved to
+   that evidence; every other ear re-checked at 3-4x for the same cause (08, 03, 04, 07: no change; 03's flare after
+   its notch stays, like the front photo's approved "shaded flare below its hook").
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
