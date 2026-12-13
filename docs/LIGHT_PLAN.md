@@ -64,7 +64,11 @@ in all ten (checked), so the light can be read everywhere.
 - **His layers stay.** His white is only the reference that fixes the light's scale. Each pixel's true colour keeps
   its own grey or lavender; only the light comes out.
   - Checked: the variety of his fur's colour, measured before and after taking the light out, must survive.
-  - A flattened, one-colour coat is a failure.
+  - A flattened, one-colour coat is a failure (it happened once, 2026-12-13, lesson 55: the check now runs every time).
+- **His white for the true colour** (owner, 2026-12-13: "how he really looks, minus the shadow"): his head's white
+  fur as it looks in the anchor, sRGB [179,175,178]. The most directly lit white above still fixes the light's scale
+  while fitting; his true colour is then rescaled to this one (the light takes the opposite scale, so he relights the
+  same).
 - **His lavender against the blanket's blue.** The anchor's underside is bluish partly from the navy blanket (owner,
   2026-11-16: "some of the blueness from underneath is from that"). Where a lavender patch belongs is decided by the
   L3 test, never assumed either way:
@@ -256,9 +260,30 @@ lesson 42).
     chin in the surface, and his peets near the blanket);
   - what is kept exactly as the photo still carries the photo's light, so against his brightened fur it looks darker:
     his mouth, eye rings, peet marks, whiskers and wisps, and the 4 px edge (a grey rim). For the owner, later.
-- **Next:** the navy blanket as what it is: a large dark-blue surface under him, its glow on each spot by how much of
-  the blanket that spot faces and how close it is (not one fill "from below", the same at every height). Then the
-  true colour and the light test again.
+- **Next (owner, 2026-12-13: "Pin that navy step somewhere. First comes fixing the Fullbright bnuy"):** fix the true
+  colour first (areas that look weird, jagged or unaffected; his unnatural luminous brightness), without changing
+  that he relights pixel-identical. The navy step is pinned below.
+- **The Fullbright Bnuy fixed, first pass (2026-12-13; `python tools/light_fit.py fullbright`,
+  `data/scene/light/l3_first_look.json`, `docs/images/light/l3_first_look_anchor*.png`):**
+  - **One smooth light over all of him:** the fitted light read off his fur's surface directions only, carried over
+    everything else (holes in his surface, his form, his ears, and every part that is not fur), then smoothed over 1
+    cm. No edge can appear in his true colour that the photo does not have.
+  - **The same light out of every pixel of him** (owner: "Yes, all of them"): nothing is left looking unaffected.
+  - **His white: his head's fur as it looks** (owner: "how he really looks, minus the shadow"): sRGB [179,175,178].
+  - **No blanket correction** (lesson 55): only the light's shadow comes out; his broad colour stays.
+  - Anchor: relit, 637,497 of 637,497 pixels identical; none of his fur past full white. His colour's variety
+    (check 8), photo -> true colour: a* layers 0.78 -> 0.82, b* 6.0 -> 3.7, single hairs kept (L* 2.4 -> 2.8); L*
+    layers 13.4 -> 4.5 (the shadow out).
+  - Still showing: some of the navy's lavender-blue on his lower chest (the pinned step); a faint warm spot by the fold
+    on his left side; his right side 1-3 L* darker than his left (the light model takes out a little more than the
+    lamp gave).
+
+## Pinned: the navy blanket step (owner, 2026-12-13; after the Fullbright Bnuy is fixed)
+- The navy blanket as what it is: a large dark-blue surface under him. Its glow on each spot depends on how much of
+  the blanket that spot faces and how close it is, not one fill "from below", the same at every height.
+- Why: the darker, bluer fur low on his chest and around his peets is the blanket he stands on (owner, 2026-12-13),
+  so it belongs in the light, never in his texture.
+- Then the true colour and the light test again.
 
 ### L3. His true colour from each photo
 - **True colour = the photo ÷ that photo's light,** pixel by pixel.
@@ -306,8 +331,10 @@ lesson 42).
    bright belly should be gone.
 6. **Same spot, two photos:** colour difference across every seam, raw against true colour.
 7. **Identity (precision protocol):**
-   - The parts not touched (eye rings, eyes, eye shine, nose, mouth, ear insides) are exactly the photo in the
-     albedo too, and so pixel-identical under the anchor's light (part of check 3).
+   - The parts not touched (eye rings, eyes, eye shine, nose, mouth, ear insides) are never recoloured, measured as
+     fur or blended. In the true colour they are the photo divided by the same smooth light as the fur around them
+     (owner, 2026-12-13: "Yes, all of them"; it was "exactly the photo in the albedo too"), so their look against
+     that fur is the photo's, and under the anchor's light they are pixel-identical (part of check 3).
    - Pixel-grid views of his eyes and marks, in true colour and under the anchor's light, are shown to the owner.
    - Eye shine and other shine spots are unchanged in the true colour too, never tinted.
    - His peets' dark marks are exactly the photo too, and shown to the owner close up.
@@ -357,8 +384,10 @@ we move on to his finer details"):
    as matte, so a little of that stays in his true colour for now.
 2. **The shine in his eyes:** kept exactly as in the photo now. A real eye reflects the room, so its shine should
    move with the light and the view. It comes back with his eyes.
-3. **The master's pale rim:** its outermost pixels are part fur, part white background. They are left out of all
-   light work until the edge step separates the two.
+3. **The master's pale rim:** its outermost pixels are part fur, part white background. They are left out of
+   fitting the light until the edge step separates the two. (Since 2026-12-13 the same smooth light comes out of
+   them in the true colour, like every part of him, owner: "Yes, all of them"; their background mix stays for the
+   edge step.)
 
 ## Owner decisions
 1. **How white is "true white":** decided (owner, 2026-12-08): measured from his most directly lit normal fur,

@@ -1773,3 +1773,41 @@ check.py output (if applicable), and the next step.
 - **Next** (replaces the one above, which went against the owner's 2026-12-08 decision): the navy blanket as a
   surface under him, its glow on each spot by how much of it the spot faces and how close it is; then the true colour
   and the light test again.
+
+## 2026-12-13 — Session 11 (cont. 2): fixing the Fullbright Bnuy (owner first), FIRST PASS, NOT YET VERIFIED
+- The owner: "Pin that navy step somewhere. First comes fixing the Fullbright bnuy ... tons of areas look weird,
+  jagged, or unaffected ... he has some weird unnatural luminous quality ... way brighter than he should be ...
+  without changing the pixel identical effects of relighting him." Navy step pinned (LIGHT_PLAN, "Pinned").
+- Photos used: the anchor.
+- What was wrong, measured:
+  - Unaffected: 71,221 of his pixels kept as the photo (whiskers and wisps 27,503; fur with no surface direction
+    15,669, my bug; the 4 px rim 12,166; eyes, rings, nose, mouth, peet marks). Each meets brightened fur with a hard
+    edge: the jagged look.
+  - Luminous: his true colour sat at his most directly lit white everywhere (L* 85 against the photo's 63), plus hot
+    spots where the light was too dark (52,656 px far brighter than his white, 19,951 blown out).
+  - Re-measuring his white where the fitted light falls most directly (a plan step I had skipped) moved it only 3%:
+    [217,207,199] against [220,210,203]. Not the cause.
+- Tried and rejected: taking every broad leftover out as light (per channel, 1 cm). It removed the hot spots but
+  flattened his coat (owner: "all three look really flat ... Not just monochrome"; a* variety 0.78 -> 0.20). Lesson 55.
+- Owner's answers (sheets: kept parts, three whites): "Yes, all of them" (the same smooth light out of every part of
+  him); his true colour "how he really looks, minus the shadow". DECISIONS updated.
+- Now (`python tools/light_fit.py fullbright`):
+  - one smooth light over all of him, read off his fur's surface directions only, carried over everything else (holes,
+    his form, his ears, the parts that are not fur), smoothed over 1 cm;
+  - the same light out of every pixel of him;
+  - his white: his head's fur as it looks in the anchor (approved head region), sRGB [179,175,178];
+  - no blanket correction.
+- Results (anchor): relit 637,497 of 637,497 pixels identical; none of his fur past full white; variety (check 8)
+  photo -> true colour: a* layers 0.78 -> 0.82, b* 6.0 -> 3.7, L* 13.4 -> 4.5 (the shadow out), single hairs kept.
+  Viewed at full resolution: face, both sides, top and ears, peets (`docs/images/light/l3_first_look_anchor_crops.png`).
+  - His neck seam under his mouth: had come out bright yellow with a jagged edge (its light came from the dip in the
+    surface); now a soft darker greyish band, as in the photo.
+  - His ears (Sensitive Bnuy Area): his right ear looks greyer than in the photo because his whole right side was
+    the most lit; traced down through it, ear and head keep the photo's relation (L* 86 vs 84-85 in the photo, 72.6
+    vs 72-73 in his true colour). His ears take the light of his head around them (careful choice; no measurable
+    difference).
+  - Still showing: some of the navy's lavender-blue on his lower chest (pinned step); a faint warm spot by the fold on
+    his left side; his right side 1-3 L* darker than his left.
+- Tests: 9 in `tests/test_light_fit.py` (new: a flattened coat is caught; the smooth fill). Full suite 116 passed.
+  check.py: does not exist.
+- **Next:** the owner's look at the fixed Fullbright Bnuy. Then the pinned navy step.

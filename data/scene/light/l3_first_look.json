@@ -1,0 +1,47 @@
+{
+ "about": "A first look at L3 on the anchor (tools/light_fit.py fullbright): his true colour, the photo divided by one smooth light, every pixel of him; relit, the photo again.",
+ "status": "first pass, not yet verified by the owner",
+ "anchor": {
+  "pixels_light_taken_out": 637497,
+  "pixels_of_him": 637497,
+  "relit_identical_to_the_photo": 637497,
+  "his_white_srgb": [
+   179,
+   175,
+   178
+  ],
+  "true_colour_fur_srgb_median": [
+   179,
+   174,
+   178
+  ],
+  "fur_far_brighter_than_his_white": 30253,
+  "fur_past_full_white": 0,
+  "correction_range": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "his_white_as_he_looks_linear": [
+   0.4527,
+   0.4269,
+   0.4463
+  ],
+  "variety_photo": {
+   "L* layers": 13.37,
+   "L* single hairs": 2.42,
+   "a* layers": 0.78,
+   "a* single hairs": 0.51,
+   "b* layers": 6.01,
+   "b* single hairs": 0.74
+  },
+  "variety_true_colour": {
+   "L* layers": 4.45,
+   "L* single hairs": 2.83,
+   "a* layers": 0.82,
+   "a* single hairs": 0.59,
+   "b* layers": 3.73,
+   "b* single hairs": 0.84
+  }
+ }
+}

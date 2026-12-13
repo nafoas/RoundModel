@@ -216,6 +216,27 @@ excuse and was withdrawn.)
   - The darker, bluer fur low on his chest and around his peets is the navy blanket he stands on: environment, so it
     goes into the light, not his texture.
   - From now on the true colour (and it relit) is shown first; the light test supports it.
+- **Fix the Fullbright Bnuy first; the navy step is pinned** (owner, 2026-12-13): "Pin that navy step somewhere.
+  First comes fixing the Fullbright bnuy. First of all, tons of areas look weird, jagged, or unaffected. Second of
+  all, he has some weird unnatural luminous quality. He isn't his own white color, he's way brighter than he should
+  be. We should nail these things down first, without changing the pixel identical effects of relighting him."
+  The navy step is pinned in LIGHT_PLAN ("Pinned: the navy blanket step").
+- **The same smooth light comes out of every part of him** (owner, 2026-12-13, asked with a side-by-side sheet:
+  "Yes, all of them"): his eyes and their shine, eye rings and lashes, nose, mouth, peet marks, ear skin and
+  markings, whiskers and wisps, and the 4 px rim of his outline are divided by the same smooth light as the fur
+  around them. Their look against that fur stays exactly the photo's; relit he is still pixel-identical. This
+  replaces "kept exactly as the photo" for the true colour (LIGHT_PLAN L5 check 7). Nothing is recoloured, blended or
+  painted over: his whiskers stay where and what they are, only the light is out of them (CLAUDE.md's whisker rule is
+  kept: they are still never used to measure anything). The rim's background mix is still for the edge step.
+- **His true colour: how he really looks, minus the shadow** (owner, 2026-12-13, of three whites, A his most
+  directly lit fur, B his head's fur as it looks, C all his fur as it looks: "I still feel like all three look really
+  flat. They need to be how he really looks, minus the shadow. Not just monochrome. The new ones do look better than
+  the original bright one though."). So:
+  - Flat was my broad correction (lesson 55): gone. Only the light's shadow comes out; his broad colour stays.
+  - His white for the true colour: his head's white fur as it looks in the anchor (the approved head, averaged in
+    linear light between the 10% and 90% by lightness): sRGB [179,175,178]. The darker whites looked better to the
+    owner; B is "how he really looks". The most directly lit white (L0, [220,210,203]) still fixes the light's scale
+    while fitting; changing his white only rescales his true colour, and the light takes the opposite scale.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
@@ -902,6 +923,18 @@ excuse and was withdrawn.)
    any test of a part of it. Re-checked every cause and proposal in that report: own-body shade (withdrawn), warm
    floor bounce (wrong: the floor is the navy blanket; withdrawn), the crease by his neck seam (the surface's shape,
    next to his approved form: stands), his colour (possible: decided by L3's rule, as planned).
+55. **I flattened his coat to remove the bright spots** (owner, 2026-12-13: "all three look really flat ... Not just
+   monochrome"). To remove the bright spots the light model left, I took every broad difference between the photo
+   and the model out as light (per colour channel, over 1 cm). That also took out his real colour: his greys, the
+   cream of his peets, his ears' peach. Cause: I applied "broad leftovers default to the light" to all of him, though
+   the plan keeps that default for what only the master sees and leaves the rest to L3's rule across photos; and I
+   did not run the plan's own check that his layers survive (L5 check 8: "A flattened, one-colour coat is a
+   failure"). Measured afterwards: his colour's variety in a* fell from 0.78 to 0.20, in b* from 6.0 to 0.9. -> the
+   check now runs every time (`variety` in `tools/light_fit.py`); without the blanket correction a* stays 0.82, b*
+   3.7 (the rest of b* is the shadow's and the navy's blue). Also found on the way, same cause (a light with a sharp
+   change in it): over his neck seam the light came from the dip the surface makes there, so the seam came out
+   bright and yellow with a jagged edge, against the owner's 2026-12-08 decision that its darkness is his. Fixed by
+   one smooth light over all of him (nothing in it sharper than 1 cm): his form takes the light of the fur around it.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

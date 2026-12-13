@@ -61,3 +61,27 @@ def test_any_distant_light_reproduces_the_12_number_light():
     coef = F.fit_any_distant_light(N, I, white)
     err = np.abs(white * (F.sh2_basis(N) @ coef) - I)
     assert np.median(err) < 0.01
+
+
+def test_a_flattened_coat_is_caught():
+    """L5 check 8: smoothing his broad colour away shows as lost 'layers'; his single hairs are measured apart."""
+    rng = np.random.default_rng(3)
+    H = W = 200
+    yy, xx = np.mgrid[:H, :W]
+    base = np.stack([200 + 15 * np.sin(xx / 25), 195 + 0 * xx, 190 + 12 * np.cos(yy / 30)], -1)   # broad layers
+    hairs = rng.normal(0, 4, (H, W, 1))
+    coat = base + hairs
+    flat = base.mean((0, 1)) + hairs
+    fur = np.ones((H, W), bool)
+    v_coat, v_flat = F.variety(coat, fur, 0.05), F.variety(flat, fur, 0.05)
+    assert v_flat["b* layers"] < 0.3 * v_coat["b* layers"]
+    assert abs(v_flat["L* single hairs"] - v_coat["L* single hairs"]) < 0.3
+
+
+def test_the_smooth_fill_reaches_everywhere_and_keeps_what_is_known():
+    f = np.zeros((60, 60, 3)); f[:, :30] = 1.0
+    have = np.zeros((60, 60), bool); have[:, :30] = True
+    where = np.ones((60, 60), bool)
+    out = F.fill_smooth(f, have, where, 3)
+    assert np.isfinite(out).all() and np.allclose(out[:, :30], 1.0)
+    assert np.allclose(out[:, 30:], 1.0)                              # only ones known: ones carried over
