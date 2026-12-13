@@ -245,6 +245,20 @@ lesson 42).
     (`python tools/light_fit.py distant`), so they are not the 12-number light's fault.
   - Their cause is one of the light's effects that depend on where a spot is, not on which way it faces, or his
     shape, or his colour. Not yet told apart.
+  - **The owner's answer (2026-12-13):** the darker fur low on his chest is the navy blanket he stands on
+    (environment: into the light). And the goal restated: the true colour keeps every hair; only the environment
+    comes out, gently (DECISIONS, "The Fullbright Bnuy keeps every hair").
+- **First look at his true colour** (`python tools/light_fit.py fullbright`, `docs/images/light/l3_first_look_anchor*.png`):
+  the photo divided by the fitted light, every hair kept; relit, 637,497 of 637,497 pixels identical to the photo.
+  What still shows, at full resolution:
+  - the middle of his lower chest stays a little grey-blue (some of the navy left in);
+  - under his chin and on his peets it comes out too warm and bright (the light there too dark: the crease below his
+    chin in the surface, and his peets near the blanket);
+  - what is kept exactly as the photo still carries the photo's light, so against his brightened fur it looks darker:
+    his mouth, eye rings, peet marks, whiskers and wisps, and the 4 px edge (a grey rim). For the owner, later.
+- **Next:** the navy blanket as what it is: a large dark-blue surface under him, its glow on each spot by how much of
+  the blanket that spot faces and how close it is (not one fill "from below", the same at every height). Then the
+  true colour and the light test again.
 
 ### L3. His true colour from each photo
 - **True colour = the photo ÷ that photo's light,** pixel by pixel.

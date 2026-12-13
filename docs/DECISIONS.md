@@ -202,6 +202,20 @@ excuse and was withdrawn.)
   never searched (08's right ear, 04's far ear outside its old box, both ears in 09): they lie inside the ear lines,
   which the light fit leaves out, so L1-L2 do not depend on them; it is done before L3 (their skin and marks must
   not have light taken out).
+- **The Fullbright Bnuy keeps every hair; only the environment comes out** (owner, 2026-12-13, of the light test
+  picture): "The reason the fur down there is darker is because he's standing on the navy. Remember? ... You just
+  smoothed out everything. I envisioned somehow making this in such a way that the color is corrected entirely
+  gently, simply to account for shadow and the stuff like the navy blanket, such that those environmental things
+  aren't baked into his texture. It should be just as detailed and identical to the normal image when put in the same
+  lighting, just that it is normally just his fur texture, light independent." So:
+  - What I sent was the light test (his white in ONE colour under the fitted light): a test of the light only, smooth
+    by design. It is not the Fullbright Bnuy, and should not have been the first picture shown.
+  - The Fullbright Bnuy is his true colour: the photo divided by its light, pixel by pixel, every hair kept; under the
+    same light it is the photo again (first look 2026-12-13: 637,497 of 637,497 pixels identical).
+  - The light is the gentle part: smooth, it carries only the environment (the lamps, the room, the navy blanket).
+  - The darker, bluer fur low on his chest and around his peets is the navy blanket he stands on: environment, so it
+    goes into the light, not his texture.
+  - From now on the true colour (and it relit) is shown first; the light test supports it.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
@@ -874,6 +888,20 @@ excuse and was withdrawn.)
    Measured the same way (all of it, main and fills, as one direction over the fur it lights), it is 31.7 deg: they
    agree. -> compare like with like: every photo's light is reported both ways (`overall_light` in
    `tools/light_fit.py`), and the cross-check uses the overall one.
+54. **I reasoned about the light test's patches from the numbers alone, and showed the wrong picture** (owner,
+   2026-12-13: "he's standing on the navy. Remember? ... You just smoothed out everything"). Two mistakes, one cause:
+   I worked from what was in front of me (the left-over map, the fit) instead of re-reading what is already recorded
+   about the scene and the goal. (a) The navy blanket under him is recorded (DECISIONS, "The light in the anchor
+   photo", 2026-11-16; LIGHT_PLAN, "What the light is made of" 3), yet I listed his own body's shade, a "warm floor
+   bounce" and his colour as causes of the darker chest, and asked the owner a question already answered. Worse, I
+   proposed taking his own body's shade out as light, against the owner's 2026-12-08 decision ("don't mistake parts
+   of his body that cast a shadow as being a shadow caused by the light"). (b) I promised "one picture of the anchor
+   relit from his true colour" and sent the light test instead: his white in one colour, smooth by design, which
+   looked like everything had been smoothed away. -> before naming a cause or proposing a step, check it against
+   DECISIONS and the plan's recorded facts; show the owner the thing itself (his true colour, and it relit) before
+   any test of a part of it. Re-checked every cause and proposal in that report: own-body shade (withdrawn), warm
+   floor bounce (wrong: the floor is the navy blanket; withdrawn), the crease by his neck seam (the surface's shape,
+   next to his approved form: stands), his colour (possible: decided by L3's rule, as planned).
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

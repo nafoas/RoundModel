@@ -361,6 +361,79 @@ def any_distant_light(key, white):
     return out
 
 
+# ---------------------------------------------------------------------------------------------- a first look at L3
+# The parts of him whose light comes out: his fur (his white, his ears' and nose's own-colour fur, his form, the
+# flagged bits). Everything not touched, his whiskers and the edge stay exactly the photo.
+LIGHT_OUT = (light.FUR, light.NOSE_FUR, light.EAR_FUR, light.FORM, light.FLAG_DARK, light.FLAG_BRIGHT,
+             light.FLAG_COLOUR)
+
+
+def true_colour(key):
+    """His true colour from one photo, pixel by pixel: the photo divided by that photo's fitted light (linear light,
+    per channel), every hair kept; and the photo again from it (true colour x the same light)."""
+    p = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
+    S = surface(key)
+    m = S["m"]
+    rgb = m["rgb"]
+    el = np.load(CACHE / ("l0_anchor_elements.npz" if key == "anchor" else f"l0_elements_{key}.npz"))["el"]
+    out = m["mask"] & np.isin(el, LIGHT_OUT) & S["good"]
+    L = np.ones(rgb.shape, float)
+    L[out] = shading(p, S["N"][out])
+    I = light.to_linear(rgb)
+    A = I.copy()
+    A[out] = I[out] / np.maximum(L[out], 1e-6)                        # his true colour (linear; may pass 1)
+    back = np.round(light.to_srgb(A * L)).astype(np.uint8)            # the photo again, under its own light
+    same = (back == rgb).all(-1) & m["mask"]
+    return dict(S=S, el=el, out=out, light=L, true=A, back=back,
+                report=dict(pixels_light_taken_out=int(out.sum()), pixels_of_him=int(m["mask"].sum()),
+                            relit_identical_to_the_photo=int(same.sum())))
+
+
+def fullbright_pictures(T, path, crops_path):
+    """photo | the light alone (his white under it, grey) | his true colour | true colour x the light; and crops."""
+    m = T["S"]["m"]
+    him, rgb = m["mask"], m["rgb"]
+    lum = T["light"] @ np.array([0.2126, 0.7152, 0.0722])
+    grey = np.repeat(light.to_srgb(np.where(T["out"], lum / max(np.percentile(lum[T["out"]], 99), 1e-6), 1.0) *
+                                   0.75)[..., None], 3, -1)
+    grey[~T["out"]] = rgb[~T["out"]] * 0.35 + 255 * 0.65              # what keeps its photo colour: pale
+    true = light.to_srgb(T["true"])
+    panels = [np.where(him[..., None], a, 255).astype(np.uint8) for a in (rgb, grey, true, T["back"])]
+    labels = ["the photo", "its light alone", "his true colour (the Fullbright Bnuy, first look)",
+              "true colour x the same light"]
+    ys, xs = np.nonzero(him)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    import review_sheet as rs
+    f = rs.font(20)
+    ims = [Image.fromarray(a[y0:y1, x0:x1]) for a in panels]
+    im = Image.new("RGB", (sum(i.width for i in ims) + 60, ims[0].height + 50), "white")
+    d = ImageDraw.Draw(im)
+    x = 0
+    for i, t in zip(ims, labels):
+        im.paste(i, (x, 50)); d.text((x + 4, 12), t, fill=(0, 0, 0), font=f); x += i.width + 20
+    im.save(path)
+    rows = []
+    for name, (a0, b0, a1, b1) in FULLBRIGHT_CROPS.items():
+        ps = [Image.fromarray(a[b0:b1, a0:a1]) for a in (panels[0], panels[2], panels[3])]
+        row = Image.new("RGB", (sum(q.width for q in ps) + 40, ps[0].height + 34), "white")
+        ImageDraw.Draw(row).text((4, 6), f"{name}: x {a0}-{a1}, y {b0}-{b1}, full resolution: the photo | his true "
+                                 "colour | true colour x the same light", fill=(0, 0, 0), font=rs.font(18))
+        xx = 0
+        for q in ps:
+            row.paste(q, (xx, 34)); xx += q.width + 20
+        rows.append(row)
+    W = max(r.width for r in rows)
+    cm = Image.new("RGB", (W, sum(r.height + 16 for r in rows)), "white")
+    yy = 0
+    for r in rows:
+        cm.paste(r, (0, yy)); yy += r.height + 16
+    cm.save(crops_path)
+
+
+FULLBRIGHT_CROPS = {"his face and eyes": (330, 300, 790, 720),
+                    "his chest and peets, on the navy blanket": (230, 950, 870, 1433)}
+
+
 def test_only(key, white):
     """The light test's numbers for any photo, with its fitted light from l2.json (no new fit)."""
     p = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
@@ -386,6 +459,12 @@ def main(argv) -> int:
                 R = dict(S=surface(key))
                 crops_picture(R, pred, leftover, core, IMG / "l2_light_test_anchor_crops.png")
         (OUT / "l2.json").write_text(json.dumps(doc, indent=1))
+        return 0
+    if argv and argv[0] == "fullbright":                              # a first look at his true colour (L3)
+        T = true_colour("anchor")
+        fullbright_pictures(T, IMG / "l3_first_look_anchor.png", IMG / "l3_first_look_anchor_crops.png")
+        np.savez_compressed(CACHE / "l3_first_look_anchor.npz", true=T["true"].astype(np.float32), out=T["out"])
+        print(json.dumps(T["report"]))
         return 0
     if argv and argv[0] == "distant":                                 # would any distant light explain the patches?
         l0 = json.loads((OUT / "l0.json").read_text())

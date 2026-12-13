@@ -1747,7 +1747,29 @@ check.py output (if applicable), and the next step.
     would be painted into his fur and doubled when he is lit again.
 - Tests: `tests/test_light_fit.py` (5): directions are his; a known light is found again; stray hairs cannot pull
   it; the checkerboard; the general light reproduces the 12-number one. Full suite: 114 passed. check.py: does not exist.
-- **Next:** add his own shading to the light: how much of the room each spot of him can see, from his shape (the
+- **Next (withdrawn 2026-12-13, lesson 54):** add his own shading to the light: how much of the room each spot of him can see, from his shape (the
   chest under his head, between his peets), then the light test again. If the chest and crown patches shrink, that
   was the cause; what is left by the neck seam is his shape's crease, checked against the other photos. Then the
   deferred ear spot pass (08's right ear, 04's far ear, 09's ears), then L3.
+
+## 2026-12-13 — Session 11 (cont.): the owner's answer; a first look at the Fullbright Bnuy, FIRST PASS, NOT YET VERIFIED
+- The owner: "The reason the fur down there is darker is because he's standing on the navy. Remember? ... You just
+  smoothed out everything. ... It should be just as detailed and identical to the normal image when put in the same
+  lighting, just that it is normally just his fur texture, light independent." Recorded in DECISIONS ("The Fullbright
+  Bnuy keeps every hair; only the environment comes out"), with the cause (lesson 54): I reasoned from the numbers
+  without re-reading the recorded facts (the navy blanket), proposed taking his own shade out against the owner's
+  2026-12-08 decision (withdrawn), and sent the light test (smooth by design) instead of his true colour.
+- Photos used: the anchor.
+- **First look at his true colour** (`python tools/light_fit.py fullbright`): the photo divided by the fitted light,
+  pixel by pixel, on his fur (white, ears', nose's, form, flagged); not touched, whiskers and edge kept as the photo.
+  Relit with the same light: 637,497 of 637,497 pixels identical to the photo. 19,951 of 566,276 true-colour pixels
+  pass 1.0 (where the light is too dark). Pictures `docs/images/light/l3_first_look_anchor.png` (photo | light alone |
+  true colour | relit) and `_crops.png` (face; chest and peets), viewed at full resolution.
+  - Kept: every hair, his greys, the seam from his mouth, his pink nose fur.
+  - Still wrong: a little navy grey-blue left in the middle of his lower chest; too warm and bright under his chin and
+    on his peets; what is kept as the photo (mouth, eye rings, peet marks, whiskers, wisps, the 4 px edge) still
+    carries the photo's light, so it looks darker against his brightened fur.
+- Tests: full suite 114 passed. check.py: does not exist.
+- **Next** (replaces the one above, which went against the owner's 2026-12-08 decision): the navy blanket as a
+  surface under him, its glow on each spot by how much of it the spot faces and how close it is; then the true colour
+  and the light test again.
