@@ -1,0 +1,63 @@
+"""The light step's L2 (tools/light_fit.py): the light's directions are his (+X his left, +Y up, +Z his forward),
+and a known light on a synthetic round shape is found again from its colours alone. Synthetic, fast."""
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import light_fit as F  # noqa: E402
+
+
+def test_directions_are_his():
+    assert np.allclose(F.direction(0, 0), [0, 1, 0])                 # straight up
+    assert np.allclose(F.direction(90, 90), [1, 0, 0], atol=1e-12)   # level, toward his left
+    assert np.allclose(F.direction(90, 0), [0, 0, 1], atol=1e-12)    # level, toward his forward
+    assert np.allclose(F.direction(90, -90), [-1, 0, 0], atol=1e-12)  # level, toward his right
+
+
+def _sphere(n=6000, seed=0):
+    v = np.random.default_rng(seed).normal(size=(n, 3))
+    v /= np.linalg.norm(v, axis=1, keepdims=True)
+    return v[v[:, 2] > 0.05]                                          # the half a front camera sees
+
+
+def test_a_known_light_is_found_again():
+    N = _sphere()
+    white = np.array([0.72, 0.65, 0.60])
+    true = np.r_[40, -60, 0.3, 0.8, 0.75, 0.6, 0.25, 0.27, 0.32, 0.05, 0.06, 0.12]
+    I = white * F.shading(true, N)
+    p = F.fit_light(N, I, white)
+    assert np.abs(white * F.shading(p, N) - I).max() < 0.01          # it explains the colours
+    d, e = F.direction(p[0], p[1]), F.direction(true[0], true[1])
+    assert np.degrees(np.arccos(np.clip(d @ e, -1, 1))) < 5          # and the main light is where it was
+
+
+def test_stray_hairs_cannot_pull_the_light():
+    N = _sphere(seed=1)
+    white = np.array([0.72, 0.65, 0.60])
+    true = np.r_[40, -60, 0.3, 0.8, 0.75, 0.6, 0.25, 0.27, 0.32, 0.05, 0.06, 0.12]
+    I = white * F.shading(true, N)
+    bad = np.random.default_rng(2).choice(len(N), len(N) // 20, replace=False)
+    I[bad] = 0.02                                                     # 5% dark stray hairs
+    p = F.fit_light(N, I, white)
+    good = np.setdiff1d(np.arange(len(N)), bad)
+    assert np.median(np.abs(white * F.shading(p, N[good]) - I[good])) < 0.005
+
+
+def test_the_checkerboard_splits_into_2cm_patches():
+    X = np.array([[0.5, 0.5, 0.5], [2.5, 0.5, 0.5], [2.5, 2.5, 0.5], [0.5, 0.5, 2.5]])
+    assert list(F.checkerboard(X)) == [True, False, True, False]
+
+
+def test_any_distant_light_reproduces_the_12_number_light():
+    """The diagnostic's general light (27 numbers) can do what the 12-number light does, so if it leaves the same
+    patches, they are not the 12-number light's fault."""
+    N = _sphere(seed=2)
+    p = np.r_[50, -60, 0.3, 0.7, 0.65, 0.5, 0.5, 0.55, 0.65, 0.05, 0.05, 0.12]
+    white = np.array([0.72, 0.65, 0.6])
+    I = white * F.shading(p, N)
+    coef = F.fit_any_distant_light(N, I, white)
+    err = np.abs(white * (F.sh2_basis(N) @ coef) - I)
+    assert np.median(err) < 0.01

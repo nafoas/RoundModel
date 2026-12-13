@@ -1,4 +1,4 @@
-# Light plan: the Fullbright Bnuy (approved 2026-12-08; L0 in progress)
+# Light plan: the Fullbright Bnuy (approved 2026-12-08; L0 done 2026-12-13; L1-L2 first pass 2026-12-13, stopped at the light test)
 
 Written 2026-12-08, revised with the owner's answers the same day. Owner: "After that, begin."
 
@@ -105,7 +105,7 @@ color. It needs to maintain its' pinkish nose identity".
 | Nose, nostrils | nose and nostril landmarks, plus pink near them | not touched |
 | Mouth: its inside, the dark line of his lips, philtrum | lip and mouth corner and philtrum landmarks | not touched (the fur around it IS fur) |
 | Ear insides (pink skin, thin fur) | the ear parts, plus pink near the ears (none shows from the front; 03 and 07 show them from the side) | not touched (the furry parts of his ears ARE fur) |
-| His ears' fur (owner, 2026-12-10: "the ear fur should be answered differently") | to do: his ears' fur outside the skin and marking, up to a line at each ear's base (`tools/ear_lines.py`: drawn by looking 2026-12-12, passed by the owner except 07's lobe and 05's middle, fixed 2026-12-13 and waiting for the owner; sheets `docs/images/review/2026-12-12_ear_bases_*.png`, `2026-12-13_ear_bases_fixed*.png`) | fur: the light is taken out, its own colour kept (like the pink fur around his nose) |
+| His ears' fur (owner, 2026-12-10: "the ear fur should be answered differently") | his ears' fur outside the skin and marking, up to a line at each ear's base (`tools/ear_lines.py`: drawn by looking 2026-12-12, passed by the owner except 07's lobe and 05's middle, fixed 2026-12-13; the fix's recommendations stand, owner 2026-12-13: "we've beaten around the bush enough"; sheets `docs/images/review/2026-12-12_ear_bases_*.png`, `2026-12-13_ear_bases_fixed*.png`). Its own element, `EAR_FUR` in `tools/light.py`, 2026-12-13 | fur: the light is taken out, its own colour kept (like the pink fur around his nose) |
 | His ears' darker grey-brown marking ("that little brown spot") | the peets' half-way rule on each ear, outside its skin (none from the front; 03, 07, 04, 06, 05), each zone decided one by one | not touched (owner: "the same reason he has the little eye marks") |
 | Dark marks on his peets (probably his hocks) | compact dark spots at least 12 px inside a peet (darker bits at a peet's edge are shade); each edge half way to the fur around it | not touched (owner: "Err on the side of caution. Don't mess with them") |
 | Whiskers, eyebrow whiskers, wisps | the traced whiskers and wisps | left out entirely: weight 0, added last, never painted over |
@@ -206,6 +206,9 @@ lesson 42).
   Not the combined model with its holes filled (withdrawn 2026-12-08 with lesson 42: it carries the combined
   model's holes and seams). Where a photo saw him edge-on (stretched cells), its surface directions are least sure,
   so those pixels count less in the fit.
+  - *Done 2026-12-13 (first pass):* smoothed with a 0.5 cm Gaussian (about 1 cm across); seen more than 80 deg
+    edge-on is left out. Counting the rest less by how head-on they are was tested on the anchor: the light moved
+    1-2 deg and the error did not change, so they are not weighted.
 
 ### L2. Each photo's light, fitted on his white fur only
 - **Pixels used:** his white fur only. Left out:
@@ -223,6 +226,25 @@ lesson 42).
   - If the tested half is clearly worse than the fitted half, the light is copying noise: stop and report.
 - **Cross-check, the anchor's main light:** it should come out near the earlier measurement (about 33 deg from
   straight up toward his right). If not, find out why before going on.
+  - *Result 2026-12-13:* the light as a whole (main and fills together, measured as one direction, as the earlier
+    measurement did) is 31.7 deg from straight up toward his right: it agrees. The main light alone is 75 deg,
+    because the fill from above takes the "from above" part (DECISIONS, lesson 53). Seen from the side, the light
+    as a whole comes 32 deg from behind him (not measured before).
+
+### L1-L2 status (2026-12-13, first pass, not yet verified by the owner)
+- `tools/light_fit.py`, results in `data/scene/light/l2.json`, pictures `docs/images/light/l2_light_test_anchor*.png`.
+- All ten photos fitted (anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05); no overfitting stop (tested half at most 1.20x
+  the fitted half's error, 09 and 10; limit 1.25).
+- **The light test on the anchor:** his light and shade explained 0.872 pixel by pixel, 0.926 over half a cm;
+  colour difference median 4.6, p95 11.2.
+- **Stopped here** ("the light test leaves big patches that no plausible light explains"):
+  - The broad patches left over are about 5-6 L*: the top of his head and forehead, the photo brighter; his cheeks,
+    the photo darker; his left side by the neck seam, the photo brighter; his lower chest between his peets, the
+    photo darker; his right peet, the photo brighter.
+  - The most general distant light (27 numbers instead of 12) leaves the same patches at the same size
+    (`python tools/light_fit.py distant`), so they are not the 12-number light's fault.
+  - Their cause is one of the light's effects that depend on where a spot is, not on which way it faces, or his
+    shape, or his colour. Not yet told apart.
 
 ### L3. His true colour from each photo
 - **True colour = the photo ÷ that photo's light,** pixel by pixel.

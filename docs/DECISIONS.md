@@ -194,6 +194,14 @@ excuse and was withdrawn.)
   except 4 and 5, both of which you made his ears extend down into parts of his anatomy they shouldn't be": 07's
   lobe behind his ear is not ear, and in 05 the fur between his ears is the back of his head (lesson 52). The other
   lines (08, 03, 07, 04, 06, 05's bases, 09) passed; the fix shown on `docs/images/review/2026-12-13_ear_bases_fixed.png`.
+- **Enough review rounds: start the light** (owner, 2026-12-13, after the ear-base fix sheet): "I think we've
+  beaten around the bush enough, and I am getting antsy to start this thing". Taken as: the fix sheet's
+  recommendations stand (03's bump in front of its ear cut at its notch; the five shaded flares kept as ear), L0 is
+  closed, and the light (L1, L2) starts now. Ask the owner only what is genuinely theirs to decide; report results
+  with their checks, not a sheet of questions per step. Deferred, not dropped: the spot-by-spot pass for the ears
+  never searched (08's right ear, 04's far ear outside its old box, both ears in 09): they lie inside the ear lines,
+  which the light fit leaves out, so L1-L2 do not depend on them; it is done before L3 (their skin and marks must
+  not have light taken out).
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
@@ -859,6 +867,13 @@ excuse and was withdrawn.)
    cut, shown to the owner as a change to a passed line; five small flares (06 near and far, 05 both outer bases, 04
    far ear) are the ear's shaded fur: kept, shown; the rest meet his outline at the corner. Notches in
    `tools/ear_lines.py` `CUT_AT_NOTCH`, tested.
+53. **I compared one part of the fitted light with a measurement of the whole light** (caught 2026-12-13, L2's
+   cross-check, before reporting). The anchor's fitted main light came out 75 deg from straight up toward his right,
+   against the earlier 33 deg. Cause: the light has a fill from above, and the fit gave the "from above" part to
+   that fill, so the main light only had the sideways part left; the earlier 33 deg measured all the light together.
+   Measured the same way (all of it, main and fills, as one direction over the fur it lights), it is 31.7 deg: they
+   agree. -> compare like with like: every photo's light is reported both ways (`overall_light` in
+   `tools/light_fit.py`), and the cross-check uses the overall one.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

@@ -1691,3 +1691,63 @@ check.py output (if applicable), and the next step.
 - **Next:** the owner's answers (3 and 4). With the lines approved: his ears' fur as its own part (light out, its own
   colour kept), and the spot-by-spot pass for the ears never searched (08's right ear, 04's far ear outside its old
   box, both ears in 09). Then L1.
+
+## 2026-12-13 — Session 11: the light starts (L1, L2 and the anchor's light test), FIRST PASS, NOT YET VERIFIED BY THE OWNER
+- The owner: "I think we've beaten around the bush enough, and I am getting antsy to start this thing". Taken as: the
+  ear-base fix sheet's recommendations stand (03's bump cut, the five flares kept), L0 is closed, the light starts;
+  ask only what is genuinely the owner's (DECISIONS, "Enough review rounds: start the light").
+- Photos used: the anchor and `by_angle` 17, 08, 03, 07, 09, 10, 04, 06, 05 (the ten the 3D work uses). Not 01 or
+  18 (the anchor's own moment), not 11-16 or 02 (not placed in the room yet).
+- **His ears' fur, its own element** (`EAR_FUR` in `tools/light.py`, 18): inside each ear's line, fur that is not skin
+  or marking. Its light will come out with its own colour kept, never pulled to his white. Anchor 13324 px; 08 15754,
+  03 22141, 07 18394, 09 35951, 04 12139, 06 22798, 05 32089 (17 and 10 show no ears). L0 re-run (3.5 min).
+  - His white changed slightly: it had taken 2312 px from his ears; now it is all head fur: sRGB [220,210,203],
+    Lab [84.9,1.9,4.8] (was [221,211,203], [85.1,1.9,5.0]).
+- **L1, his shape for light** (`tools/light_fit.py`): each photo's own MoGe-2 surface, placed as approved, smoothed
+  with a 0.5 cm Gaussian; directions face its camera. Checked: no fitted pixel's direction points into his body; the
+  odd directions at the very edge are outside him and never used.
+- **L2, each photo's light** (12 numbers: main light direction, softness and colour; fill from above; fill from
+  below), robust fit on his white fur only (no peets, ears, nose fur, form, flags, whiskers, edge, or more than 80
+  deg edge-on). Down-weighting edge-on pixels was tried on the anchor: 1-2 deg, no change in error, not used.
+
+  | photo | fur px fitted | overfitting (tested/fitted) | explained (px / half cm) | dE median / p95 | light overall: deg from up toward his right / toward his forward |
+  |---|---|---|---|---|---|
+  | anchor | 480769 | 1.078 | 0.872 / 0.926 | 4.57 / 11.24 | 31.7 / -32.4 |
+  | 17 | 936245 | 1.004 | 0.799 / 0.873 | 4.70 / 12.77 | 22.4 / -37.9 |
+  | 08 | 429579 | 1.011 | 0.808 / 0.896 | 3.77 / 11.84 | 39.7 / -0.7 |
+  | 03 | 528350 | 1.016 | 0.856 / 0.941 | 3.56 / 10.41 | -7.6 / -25.8 |
+  | 07 | 488966 | 1.065 | 0.821 / 0.907 | 4.05 / 11.07 | -5.0 / 25.4 |
+  | 09 | 606145 | 1.202 | 0.811 / 0.923 | 2.34 / 8.41 | 44.9 / -31.9 |
+  | 10 | 443702 | 1.204 | 0.713 / 0.803 | 4.17 / 15.02 | 108.6 / 52.3 (he is belly up: "up" for him is down) |
+  | 04 | 538739 | 1.014 | 0.902 / 0.963 | 4.13 / 10.49 | -29.1 / -10.0 |
+  | 06 | 523401 | 1.104 | 0.926 / 0.971 | 3.05 / 8.60 | -4.6 / 41.4 |
+  | 05 | 555558 | 0.951 | 0.931 / 0.971 | 3.53 / 9.10 | -26.3 / 27.4 |
+
+  Each photo's light is in his own frame, and he sat differently to the room's lamps each time, so they differ.
+- **Cross-check:** the anchor's light as a whole is 31.7 deg from up toward his right, against the earlier 33: it
+  agrees. The fitted main light alone said 75 deg; the fill from above had taken the "from above" part (lesson 53).
+- **The light test** (L5 check 1, the anchor): his white in one colour under the fitted light, against the photo.
+  Explained 0.872 pixel by pixel, 0.926 over half a cm; dE median 4.57, p95 11.24, worst 45.3; left-over lightness
+  over half a cm median 2.2, p95 7.3 L*. `docs/images/light/l2_light_test_anchor.png` (photo | his white under the
+  light | left over: red where the model is brighter, blue darker), and full-resolution crops of his face, both
+  sides, top and ears, and peets (`l2_light_test_anchor_crops.png`), all viewed at full resolution.
+- **Stopped, per the plan** ("the light test leaves big patches that no plausible light explains"). Mean left-over
+  L* by zone (+: the model brighter than the photo): top of his head and forehead -4.8; cheeks +3.2, +4.6; his left
+  side by the neck seam -6.4; lower chest between his peets +5.6; his right peet -4.9. The most general distant light
+  (27 numbers) leaves the same: -4.9, +2.6, +5.1, -5.7, +6.1, -5.8 (`python tools/light_fit.py distant`). So no
+  light that depends only on which way his fur faces explains them. Likely causes, not yet told apart:
+  - **His own body shading himself:** his chest sits under his head and between his peets, so less of the room's
+    light reaches it; the top of his head sees all of it. Matches the chest (+) and the top (-).
+  - **His shape:** by the neck seam on his left, the surface dips into a crease (directions pointing well down),
+    deeper than his fur looks; the model darkens it, the photo does not.
+  - **Light from nearby:** the floor's warm bounce on his peets.
+  - **His colour:** a greyer chest or whiter crown would look the same in one photo.
+  - Why it matters for L3: its rule ("a broad leftover in the same place in two or more photos is his colour") cannot
+    tell his own shading from his colour, because his head shades his chest in every photo. Left as is, that shade
+    would be painted into his fur and doubled when he is lit again.
+- Tests: `tests/test_light_fit.py` (5): directions are his; a known light is found again; stray hairs cannot pull
+  it; the checkerboard; the general light reproduces the 12-number one. Full suite: 114 passed. check.py: does not exist.
+- **Next:** add his own shading to the light: how much of the room each spot of him can see, from his shape (the
+  chest under his head, between his peets), then the light test again. If the chest and crown patches shrink, that
+  was the cause; what is left by the neck seam is his shape's crease, checked against the other photos. Then the
+  deferred ear spot pass (08's right ear, 04's far ear, 09's ears), then L3.

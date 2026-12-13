@@ -30,6 +30,7 @@ from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import visible_depth as vd  # noqa: E402
+import ear_lines  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/scene/light"
@@ -39,7 +40,7 @@ ANCHOR = ROOT / "data/photos/anchor_front.webp"
 
 # ---------------------------------------------------------------------------------------------- his elements
 FUR, EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, STRAND, EDGE, FORM, FLAG_DARK, FLAG_BRIGHT, FLAG_COLOUR, HOCK, \
-    NOSE_FUR, EYE_AND_RING, EAR_MARK = range(1, 18)
+    NOSE_FUR, EYE_AND_RING, EAR_MARK, EAR_FUR = range(1, 19)
 NAMES = {FUR: "his fur", EYE: "eye (not touched)", SHINE: "eye shine (not touched)",
          RING: "eye ring and lashes (not touched)", NOSE: "nose (not touched)", MOUTH: "mouth (not touched)",
          EAR_INSIDE: "ear inside (not touched)", STRAND: "whisker or wisp (weight 0, added last)",
@@ -50,12 +51,15 @@ NAMES = {FUR: "his fur", EYE: "eye (not touched)", SHINE: "eye shine (not touche
          HOCK: "dark marks on his peets, probably his hocks (not touched)",
          NOSE_FUR: "pink fur around his nose (fur: light out, its pink always kept)",
          EYE_AND_RING: "eye with its shine, eye ring and lashes together (not touched; not split in this photo)",
-         EAR_MARK: "his ears' darker grey-brown marking (not touched; like his eye marks)"}
+         EAR_MARK: "his ears' darker grey-brown marking (not touched; like his eye marks)",
+         EAR_FUR: "his ears' fur (fur: light out, its own colour kept; owner 2026-12-10)"}
 NOT_TOUCHED = (EYE, SHINE, RING, NOSE, MOUTH, EAR_INSIDE, HOCK, EYE_AND_RING, EAR_MARK)
 TINT = {FUR: None, EYE: (40, 90, 255), SHINE: (0, 230, 255), RING: (150, 40, 220), NOSE: (255, 60, 160),
         MOUTH: (255, 140, 0), EAR_INSIDE: (255, 0, 255), STRAND: (0, 200, 60), EDGE: (120, 120, 120),
         FORM: (240, 210, 0), FLAG_DARK: (220, 0, 0), FLAG_BRIGHT: (0, 0, 0), FLAG_COLOUR: (130, 70, 0),
-        HOCK: (0, 150, 150), NOSE_FUR: (255, 175, 205), EYE_AND_RING: (95, 65, 255), EAR_MARK: (170, 85, 0)}
+        HOCK: (0, 150, 150), NOSE_FUR: (255, 175, 205), EYE_AND_RING: (95, 65, 255), EAR_MARK: (170, 85, 0),
+        EAR_FUR: (230, 150, 60)}
+OWN_COLOUR = (NOSE_FUR, EAR_FUR)    # fur whose light comes out but whose own colour is kept: never his white
 
 EDGE_PX = vd.EDGE_INSET_PX          # his outermost 4 px blend into the removed background
 EYE_GROW_PX = 2                     # each named part grown by this much (its soft, anti-aliased edge)
@@ -547,6 +551,9 @@ def anchor_elements(rgb=None):
     plain = (reg == 1) & (el == FUR) & (dn > NOSE_FUR_FAR_PX)
     nose_fur, a_thr = pink_nose_fur(a, him, el, dn, plain, NOSE_FUR_PX)
     el[nose_fur] = NOSE_FUR
+    ear_fur = (reg == 5) & him & (el == FUR)                          # his approved ears' fur (owner, 2026-12-10)
+    el[ear_fur] = EAR_FUR
+    measured["ear_fur_px"] = int(ear_fur.sum())
     measured["pink_fur_around_his_nose"] = dict(
         pinker_than_a=round(a_thr, 2), rule=f"a* (lightly smoothed) above the {NOSE_FUR_PCT}th percentile of his head "
         f"fur more than {NOSE_FUR_FAR_PX} px from his nose, joined to his nose, within {NOSE_FUR_PX} px",
@@ -904,6 +911,10 @@ def photo_elements(key, m, fur_C99, his_px_anchor, features=None):
         el[nose_fur] = NOSE_FUR
         measured["pink_fur_around_his_nose"] = dict(pinker_than_a=round(a_thr, 2), within_px=round(far),
                                                     px=int(nose_fur.sum()))
+    if key in ear_lines.EAR_LINES:                                    # his ears' fur, up to each ear's base line
+        ears = np.any(list(ear_lines.ear_regions(key, mask).values()), 0)
+        el[ears & (el == FUR)] = EAR_FUR
+        measured["ear_fur_px"] = int((el == EAR_FUR).sum())
 
     el[gap & ~np.isin(el, NOT_TOUCHED)] = EDGE                       # where they overlap, a mark wins (caution)
     el[mask & (inner <= EDGE_PX)] = EDGE
@@ -1542,7 +1553,7 @@ def ears_review():
             name_ = f"{key}, ear {i + 1}" if two else key
             skin, faint, dd = ear_skin(a_s, Lab[..., 0], box_mask(H, W, b) & mask, inner, mask, white_a)
             kept = el[key] == EAR_INSIDE
-            hairs = dd.get("_hairs", np.zeros_like(skin)) & (el[key] == FUR)
+            hairs = dd.get("_hairs", np.zeros_like(skin)) & np.isin(el[key], (FUR, EAR_FUR))
             d = meas[key]["ear_insides"][i]
             if skin.any():
                 nums, entries = [], []
@@ -1579,7 +1590,7 @@ def ears_review():
             if groups:
                 pending.append((key, b, name_, groups, kept, bg))
             # his ear's fur against the head fur right beside it, in about the same light (the question in item 3)
-            ear_fur = box_mask(H, W, b) & (el[key] == FUR) & (inner > EDGE_PX + 2)
+            ear_fur = box_mask(H, W, b) & np.isin(el[key], (FUR, EAR_FUR)) & (inner > EDGE_PX + 2)
             any_ear = np.zeros((H, W), bool)
             for bb in PHOTO_FEATURES[key]["ears"]:
                 any_ear |= box_mask(H, W, bb)

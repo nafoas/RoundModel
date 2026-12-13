@@ -1,0 +1,430 @@
+"""The light step, L1 and L2 (docs/LIGHT_PLAN.md): each photo's light, fitted on his white fur only; then the light
+test on the anchor (L5 check 1, the owner's direct point of reference).
+
+L1, his shape for light only: each photo's own surface (its MoGe-2 points, placed in the room as approved: the
+anchor's placement, the others fitted to his box plus their stage A move), smoothed over about 1 cm, so his creases
+(the seam under his mouth is about 7.5 mm across) stay his and are never read as light.
+
+L2, each photo's light, a handful of numbers (12), in linear light, per colour channel:
+  * the main light: its direction (2), colour (3) and softness (1: how far round him it wraps);
+  * the soft fill from above (3) and from below (3: in the anchor, the navy blanket's blue).
+  The camera's exposure and white balance are in those colours. His fur is taken as one colour while the light is
+  fitted (his measured white, data/scene/light/l0.json); his layers come back in L3.
+  Pixels used: his white fur only (element FUR: never what is not touched, his form, his ears' or nose's own-colour
+  fur, whiskers, flags), more than 6 px inside his outline, measured, seen less than 80 deg edge-on, not sticking out
+  of his outline, not his peets. The fit is robust (stray hairs cannot pull it). Overfitting test: fitted on half of
+  his fur (2 cm patches, a checkerboard), tested on the other half.
+
+The light test: his white fur in ONE colour, lit by the anchor's light alone, from the anchor's camera, against the
+photo; what is left over is how wrong the light is.
+
+Would any distant light do better? The most general one (second-order spherical harmonics, 27 numbers) is fitted
+the same way as a diagnostic: if it leaves the same patches, their cause is not the light model's form.
+
+    python tools/light_fit.py [keys]  -> data/scene/light/l2.json, docs/images/light/l2_light_test_anchor.png
+    python tools/light_fit.py tests   -> every photo's light test numbers, l2_light_test_anchor_crops.png
+    python tools/light_fit.py distant -> the anchor's light test with any distant light, by zone
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
+from scipy.optimize import least_squares
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import light  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data/scene/light"
+IMG = ROOT / "docs/images/light"
+CACHE = ROOT / ".cache"
+
+SMOOTH_CM = 0.5                     # L1: his surface smoothed with this sigma (about 1 cm across)
+FIT_INSIDE_PX = light.EDGE_PX + 2   # fur used for the light: at least this far inside his outline
+EDGE_ON_DEG = 80.0                  # ...and seen less edge-on than this
+FIT_SAMPLE = 40000                  # pixels the fit uses per photo (random, fixed seed); every pixel is tested
+PATCH_CM = 2.0                      # the overfitting test's checkerboard
+OVERFIT_RATIO = 1.25                # the tested half's median error this much worse than the fitted half's: stop
+BROAD_CM = 0.5                      # "his light and shade" compared over this much (single hairs averaged out)
+ROBUST_SCALE = 0.02                 # linear-light error beyond which a pixel counts less (stray hairs, odd marks)
+EXPECTED_TILT_DEG = 33.0            # the anchor's main light, measured 2026-11-16: about 33 deg from straight up
+                                    # toward his right (DECISIONS, "The light in the anchor photo")
+
+
+# ---------------------------------------------------------------------------------------------- L1
+def surface(key):
+    """One photo's own surface in the room, per pixel: points X, normals N (smoothed over about 1 cm, facing its
+    camera), how head-on its camera sees each (cos), and where the normal can be trusted."""
+    import pixel_models as px
+    import seam_optimizer as so
+    m = px.load(key)
+    box = px.his_box()
+    centre = np.asarray(box["centre_cm"])
+    pl = px.anchor_placement(m) if key == "anchor" else px.fit_to_box(m, box)
+    X = px.room(m, pl)
+    cam = np.asarray(pl["shift"], float)                              # its camera: the frame's origin, placed
+    moves = json.loads((CACHE / "stage_a_moves.json").read_text())["moves"] \
+        if (CACHE / "stage_a_moves.json").exists() else {}
+    if key != "anchor" and key in moves:
+        q = np.asarray(moves[key][:7], float)
+        X = so.move(X.reshape(-1, 3), q, centre).reshape(X.shape)
+        cam = so.move(cam[None], q, centre)[0]
+    ok = m["measured"] & np.isfinite(X).all(-1)
+    step = np.linalg.norm(X[:, 1:] - X[:, :-1], axis=-1)[ok[:, 1:] & ok[:, :-1]]
+    cm_per_px = float(np.median(step))
+    s = SMOOTH_CM / cm_per_px
+    w = ndi.gaussian_filter(ok.astype(float), s)
+    Xs = np.stack([ndi.gaussian_filter(np.where(ok, X[..., i], 0.0), s) for i in range(3)], -1) / \
+        np.maximum(w, 1e-9)[..., None]
+    N = np.cross(np.gradient(Xs, axis=1), np.gradient(Xs, axis=0))
+    N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-12)
+    to_cam = cam - X
+    to_cam /= np.maximum(np.linalg.norm(to_cam, axis=-1, keepdims=True), 1e-12)
+    flip = (N * to_cam).sum(-1) < 0
+    N[flip] *= -1
+    cos = (N * to_cam).sum(-1)
+    good = ok & (w > 0.5) & np.isfinite(N).all(-1)
+    return dict(m=m, X=X, N=N, cos=cos, good=good, cam=cam, cm_per_px=cm_per_px)
+
+
+# ---------------------------------------------------------------------------------------------- L2
+NAMES = ["main light: up-tilt (deg from straight up)", "main light: turn (deg from his forward toward his left)",
+         "main light: softness (wrap, 0 hard .. 1 all round)"] + \
+        [f"main light: {c}" for c in "RGB"] + [f"fill from above: {c}" for c in "RGB"] + \
+        [f"fill from below: {c}" for c in "RGB"]
+
+
+def direction(tilt_deg, turn_deg):
+    """Room direction (+X his left, +Y up, +Z his forward) from tilt off straight up and turn from his forward."""
+    t, p = np.radians(tilt_deg), np.radians(turn_deg)
+    return np.array([np.sin(t) * np.sin(p), np.cos(t), np.sin(t) * np.cos(p)])
+
+
+def shading(params, N):
+    """The light falling on a surface facing N, per colour channel (linear): main light wrapped by its softness,
+    fill from above and below."""
+    tilt, turn, wrap = params[:3]
+    S, A, B = params[3:6], params[6:9], params[9:12]
+    lam = N @ direction(tilt, turn)
+    main = np.maximum(0.0, (lam + wrap) / (1.0 + wrap))
+    up = (1 + N[:, 1]) / 2
+    return main[:, None] * S + up[:, None] * A + (1 - up)[:, None] * B
+
+
+def fit_light(N, I, white, starts=None):
+    """The 12 numbers that best explain the fur's linear colours I (n, 3) as white x shading(N), robustly."""
+    def resid(p):
+        return (white * shading(p, N) - I).ravel()
+    lo = [0, -180, 0] + [0] * 9
+    hi = [180, 180, 0.999] + [5] * 9
+    few = np.random.default_rng(1).choice(len(N), min(4000, len(N)), replace=False)
+
+    def resid_few(p):
+        return (white * shading(p, N[few]) - I[few]).ravel()
+    best = None                                                       # many starts on a few pixels: no local trap
+    for tilt in (20, 50, 80, 110, 150):
+        for turn in range(-180, 180, 45):
+            p0 = np.r_[tilt, turn, 0.3, [0.6] * 3, [0.3] * 3, [0.2] * 3]
+            r = least_squares(resid_few, p0, bounds=(lo, hi), loss="soft_l1", f_scale=ROBUST_SCALE, max_nfev=80)
+            if best is None or r.cost < best.cost:
+                best = r
+    r = least_squares(resid, best.x, bounds=(lo, hi), loss="soft_l1", f_scale=ROBUST_SCALE, max_nfev=500)
+    p = r.x.copy()
+    p[1] = (p[1] + 180) % 360 - 180
+    return p
+
+
+def fur_for_light(key, S):
+    """His white fur in this photo that the light is fitted on (see the module docstring)."""
+    m = S["m"]
+    el = np.load(CACHE / ("l0_anchor_elements.npz" if key == "anchor" else f"l0_elements_{key}.npz"))["el"]
+    use = (el == light.FUR) & (m["inner"] > FIT_INSIDE_PX) & S["good"] & ~m["sticking_out"] & \
+        (S["cos"] > np.cos(np.radians(EDGE_ON_DEG)))
+    H, W = use.shape
+    if key == "anchor":
+        reg = np.load(CACHE / "l0_anchor_elements.npz")["reg"]
+        use &= ~np.isin(reg, (6, 8))                                  # his peets
+    else:                                                             # his peets: left out of the fit only
+        for b in light.PHOTO_FEATURES.get(key, {}).get("peets", []):
+            use &= ~light.box_mask(H, W, b)
+    return use, el
+
+
+def checkerboard(X):
+    i = np.floor(X / PATCH_CM).astype(int)
+    return (i.sum(-1) % 2) == 0
+
+
+def photo_light(key, white):
+    S = surface(key)
+    use, el = fur_for_light(key, S)
+    rgb = S["m"]["rgb"]
+    I = light.to_linear(rgb[use])
+    N = S["N"][use]
+    X = S["X"][use]
+    rng = np.random.default_rng(0)
+    half = checkerboard(X)
+    a = np.flatnonzero(half)
+    b = np.flatnonzero(~half)
+    pick = rng.choice(a, min(FIT_SAMPLE, a.size), replace=False)
+    p_half = fit_light(N[pick], I[pick], white)
+
+    def med_err(p, idx):
+        return float(np.median(np.abs(white * shading(p, N[idx]) - I[idx]).mean(-1)))
+    overfit = dict(fitted_half_median=round(med_err(p_half, a), 5), tested_half_median=round(med_err(p_half, b), 5))
+    overfit["ratio"] = round(overfit["tested_half_median"] / max(overfit["fitted_half_median"], 1e-9), 3)
+    overfit["copying_noise"] = overfit["ratio"] > OVERFIT_RATIO
+    pick = rng.choice(use.sum(), min(FIT_SAMPLE, int(use.sum())), replace=False)
+    p = fit_light(N[pick], I[pick], white)
+    d = direction(p[0], p[1])
+    in_plane = float(np.degrees(np.arctan2(-d[0], d[1])))             # off straight up toward his right, in his front
+    return dict(S=S, use=use, el=el, params=p, report=dict(
+        pixels_fitted_on=int(use.sum()), cm_per_px=round(S["cm_per_px"], 4),
+        light={n: round(float(v), 4) for n, v in zip(NAMES, p)},
+        main_light_direction_room=[round(float(v), 3) for v in d],
+        main_light_seen_from_the_front_deg_from_up_toward_his_right=round(in_plane, 1),
+        median_error_linear=round(med_err(p, np.arange(use.sum())), 5), overfitting_test=overfit))
+
+
+# ---------------------------------------------------------------------------------------------- the light test
+def lab_of_linear(v):
+    return light.lab(np.clip(light.to_srgb(v), 0, 255).astype(np.float64))
+
+
+def light_test(R, white, shade=None):
+    """His white fur in one colour, lit by the anchor's light, from the anchor's camera, against the photo.
+    shade(params, N): the light model (default: the 12-number one)."""
+    shade = shade or shading
+    S, el, p = R["S"], R["el"], R["params"]
+    m = S["m"]
+    rgb = m["rgb"]
+    him = m["mask"]
+    fur = (el == light.FUR) & S["good"]
+    pred = rgb.astype(float).copy()
+    lin = white * shade(p, S["N"][fur])
+    pred[fur] = light.to_srgb(lin)
+    Lp, Lq = light.lab(rgb.astype(float)), light.lab(pred)
+    dE = np.linalg.norm(Lp - Lq, axis=-1)
+    dL = Lq[..., 0] - Lp[..., 0]                                       # + : the model is brighter than the photo
+    Y = Lp[..., 0]
+    Yq = Lq[..., 0]
+
+    def explained(a, b, mask):
+        return float(1 - ((a - b)[mask] ** 2).sum() / ((a[mask] - a[mask].mean()) ** 2).sum())
+    sig = BROAD_CM / S["cm_per_px"]
+    w = ndi.gaussian_filter(fur.astype(float), sig)
+    Yb = ndi.gaussian_filter(np.where(fur, Y, 0), sig) / np.maximum(w, 1e-9)
+    Yqb = ndi.gaussian_filter(np.where(fur, Yq, 0), sig) / np.maximum(w, 1e-9)
+    core = fur & (w > 0.6)
+    rep = dict(fur_pixels=int(fur.sum()),
+               light_and_shade_explained_pixel_by_pixel=round(explained(Y, Yq, fur), 3),
+               light_and_shade_explained_over_half_a_cm=round(explained(Yb, Yqb, core), 3),
+               colour_difference_dE=dict(median=round(float(np.median(dE[fur])), 2),
+                                         p95=round(float(np.percentile(dE[fur], 95)), 2),
+                                         worst=round(float(dE[fur].max()), 2)),
+               lightness_left_over_over_half_a_cm=dict(
+                   median_abs=round(float(np.median(np.abs(Yqb - Yb)[core])), 2),
+                   p95_abs=round(float(np.percentile(np.abs(Yqb - Yb)[core], 95)), 2)))
+    return pred.astype(np.uint8), dL, fur, rep, (Yqb - Yb), core
+
+
+def left_over_picture(rgb, him, leftover, core, scale=6.0):
+    """The left-over lightness over half a cm, tinted on the photo: red where the model is brighter, blue darker
+    (full colour at `scale` L*)."""
+    out = np.where(him[..., None], rgb, 255).astype(float)
+    a = np.clip(np.abs(leftover) / scale, 0, 1)[..., None] * 0.7
+    col = np.where((leftover > 0)[..., None], np.array([230, 0, 0]), np.array([0, 60, 255]))
+    out = np.where(core[..., None], out * (1 - a) + col * a, out)
+    return out.astype(np.uint8)
+
+
+def sheet(R, pred, leftover, core, rep, path):
+    m = R["S"]["m"]
+    rgb, him = m["rgb"], m["mask"]
+    show = np.where(him[..., None], rgb, 255).astype(np.uint8)
+    pr = np.where(him[..., None], pred, 255).astype(np.uint8)
+    lo = left_over_picture(rgb, him, leftover, core)
+    ys, xs = np.nonzero(him)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    panels = [Image.fromarray(a[y0:y1, x0:x1]) for a in (show, pr, lo)]
+    W = sum(p.width for p in panels) + 40
+    head = 70
+    im = Image.new("RGB", (W, panels[0].height + head), "white")
+    d = ImageDraw.Draw(im)
+    import review_sheet as rs
+    f = rs.font(20)
+    labels = ["the photo", "his white in one colour, under the fitted light",
+              "left over (over half a cm): red brighter, blue darker than the photo"]
+    x = 0
+    for p, t in zip(panels, labels):
+        im.paste(p, (x, head))
+        d.text((x + 4, 10), t, fill=(0, 0, 0), font=f)
+        x += p.width + 20
+    im.save(path)
+    return im
+
+
+CROPS = {"his face and eyes": (330, 300, 790, 720), "his right side (left of the photo)": (150, 560, 470, 1060),
+         "his left side (right of the photo)": (650, 560, 980, 1060), "the top of his head and his ears": (330, 170, 760, 420),
+         "his peets and underneath": (230, 1080, 870, 1433)}
+
+
+def crops_picture(R, pred, leftover, core, path, crops=CROPS):
+    """Rule 6: each region at full resolution, photo | his white under the fitted light | what is left over."""
+    import review_sheet as rs
+    m = R["S"]["m"]
+    rgb, him = m["rgb"], m["mask"]
+    show = np.where(him[..., None], rgb, 255).astype(np.uint8)
+    pr = np.where(him[..., None], pred, 255).astype(np.uint8)
+    lo = left_over_picture(rgb, him, leftover, core)
+    rows = []
+    for name, (x0, y0, x1, y1) in crops.items():
+        ps = [Image.fromarray(a[y0:y1, x0:x1]) for a in (show, pr, lo)]
+        row = Image.new("RGB", (sum(p.width for p in ps) + 40, ps[0].height + 34), "white")
+        ImageDraw.Draw(row).text((4, 6), f"{name}: x {x0}-{x1}, y {y0}-{y1}, full resolution", fill=(0, 0, 0),
+                                 font=rs.font(20))
+        x = 0
+        for p_ in ps:
+            row.paste(p_, (x, 34)); x += p_.width + 20
+        rows.append(row)
+    W = max(r.width for r in rows)
+    im = Image.new("RGB", (W, sum(r.height + 16 for r in rows)), "white")
+    y = 0
+    for r in rows:
+        im.paste(r, (0, y)); y += r.height + 16
+    im.save(path)
+    return im
+
+
+def overall_light(params, N):
+    """Where the light comes from overall, main light and fills together: the brightness on his fur fitted as
+    a + b . n over the surface directions the photo sees; b's direction (first order, like the earlier
+    measurement on the anchor's shading)."""
+    lum = shading(params, N) @ np.array([0.2126, 0.7152, 0.0722])
+    A = np.c_[np.ones(len(N)), N]
+    b = np.linalg.lstsq(A, lum, rcond=None)[0][1:]
+    d = b / np.linalg.norm(b)
+    return dict(direction_room=[round(float(v), 3) for v in d],
+                seen_from_the_front_deg_from_up_toward_his_right=round(float(np.degrees(np.arctan2(-d[0], d[1]))), 1),
+                toward_his_forward_deg=round(float(np.degrees(np.arcsin(np.clip(d[2], -1, 1)))), 1))
+
+
+# ---------------------------------------------------------------------------------------------- any distant light?
+# Where the anchor's light test leaves its broadest patches (picked by looking at the left-over map, 2026-12-13).
+LEFTOVER_ZONES = {"top of his head and forehead": (420, 290, 700, 420), "cheek, picture left": (340, 470, 480, 600),
+                  "cheek, picture right": (700, 480, 760, 560), "his left side by the neck seam": (650, 780, 760, 880),
+                  "lower chest between his peets": (450, 1090, 800, 1200),
+                  "his right peet (picture left)": (250, 1090, 400, 1200)}
+
+
+def sh2_basis(N):
+    """Second-order spherical harmonics of the surface direction: 9 shapes that capture almost all of what ANY
+    distant light can do to a matte surface (Ramamoorthi and Hanrahan 2001)."""
+    x, y, z = N[:, 0], N[:, 1], N[:, 2]
+    return np.c_[np.ones_like(x), y, z, x, x * y, y * z, 3 * z * z - 1, x * z, x * x - y * y]
+
+
+def fit_any_distant_light(N, I, white, rounds=15):
+    """27 numbers (9 per channel), robust like the 12-number fit: the most general distant light, as a diagnostic."""
+    B = sh2_basis(N)
+    coef = np.zeros((9, 3))
+    for c in range(3):
+        w = np.ones(len(N))
+        for _ in range(rounds):
+            coef[:, c] = np.linalg.lstsq(B * white[c] * np.sqrt(w)[:, None], I[:, c] * np.sqrt(w), rcond=None)[0]
+            w = 1 / np.sqrt(1 + (np.abs(B @ coef[:, c] * white[c] - I[:, c]) / ROBUST_SCALE) ** 2)
+    return coef
+
+
+def any_distant_light(key, white):
+    """Would any distant light explain the light test's patches? The 12-number light and the most general distant
+    light, side by side: the light test's numbers and the mean left-over lightness in each zone (+: model brighter)."""
+    S = surface(key)
+    use, el = fur_for_light(key, S)
+    I = light.to_linear(S["m"]["rgb"][use])
+    N = S["N"][use]
+    pick = np.random.default_rng(0).choice(use.sum(), min(2 * FIT_SAMPLE, int(use.sum())), replace=False)
+    twelve = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
+    general = fit_any_distant_light(N[pick], I[pick], white)
+    out = {}
+    for name, fn, p in (("the 12-number light", shading, twelve),
+                        ("any distant light (27 numbers)", lambda q, n: sh2_basis(n) @ q, general)):
+        pred, dL, fur, rep, leftover, core = light_test(dict(S=S, el=el, params=p), white, shade=fn)
+        rep["zones_mean_left_over_L"] = {z: round(float(np.mean(leftover[y0:y1, x0:x1][core[y0:y1, x0:x1]])), 1)
+                                         for z, (x0, y0, x1, y1) in LEFTOVER_ZONES.items()}
+        out[name] = rep
+    return out
+
+
+def test_only(key, white):
+    """The light test's numbers for any photo, with its fitted light from l2.json (no new fit)."""
+    p = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
+    S = surface(key)
+    use, el = fur_for_light(key, S)
+    out = light_test(dict(S=S, el=el, params=p), white)
+    out[3]["overall_light"] = overall_light(p, S["N"][use])
+    return out
+
+
+def main(argv) -> int:
+    if argv and argv[0] == "tests":                                   # light test numbers for every fitted photo
+        l0 = json.loads((OUT / "l0.json").read_text())
+        white = np.asarray(l0["his_white"]["his_white"]["linear"], float)
+        doc = json.loads((OUT / "l2.json").read_text())
+        for key in doc["photos"]:
+            pred, dL, fur, rep, leftover, core = test_only(key, white)
+            doc["photos"][key]["light_test"] = rep
+            print(key, rep["light_and_shade_explained_pixel_by_pixel"], rep["light_and_shade_explained_over_half_a_cm"],
+                  rep["colour_difference_dE"], rep["lightness_left_over_over_half_a_cm"], rep["overall_light"],
+                  flush=True)
+            if key == "anchor":
+                R = dict(S=surface(key))
+                crops_picture(R, pred, leftover, core, IMG / "l2_light_test_anchor_crops.png")
+        (OUT / "l2.json").write_text(json.dumps(doc, indent=1))
+        return 0
+    if argv and argv[0] == "distant":                                 # would any distant light explain the patches?
+        l0 = json.loads((OUT / "l0.json").read_text())
+        white = np.asarray(l0["his_white"]["his_white"]["linear"], float)
+        doc = json.loads((OUT / "l2.json").read_text())
+        res = any_distant_light("anchor", white)
+        doc["light_test_anchor"]["any_distant_light"] = res
+        print(json.dumps(res, indent=1))
+        (OUT / "l2.json").write_text(json.dumps(doc, indent=1))
+        return 0
+    import pixel_models as px
+    OUT.mkdir(parents=True, exist_ok=True)
+    IMG.mkdir(parents=True, exist_ok=True)
+    l0 = json.loads((OUT / "l0.json").read_text())
+    white = np.asarray(l0["his_white"]["his_white"]["linear"], float)
+    keys = argv or list(px.PHOTOS)
+    doc = dict(about=__doc__.split("\n\n")[0], status="L1-L2 first pass, not yet verified by the owner",
+               his_white_linear=[float(v) for v in white], photos={})
+    for key in keys:
+        R = photo_light(key, white)
+        doc["photos"][key] = R["report"]
+        print(key, json.dumps(R["report"]["light"]), R["report"]["overfitting_test"],
+              R["report"]["main_light_seen_from_the_front_deg_from_up_toward_his_right"])
+        if key == "anchor":
+            pred, dL, fur, rep, leftover, core = light_test(R, white)
+            rep["expected_main_light_deg_from_up_toward_his_right"] = EXPECTED_TILT_DEG
+            doc["light_test_anchor"] = rep
+            sheet(R, pred, leftover, core, rep, IMG / "l2_light_test_anchor.png")
+            np.savez_compressed(CACHE / "l2_anchor.npz", pred=pred, leftover=leftover, core=core,
+                                N=R["S"]["N"].astype(np.float32))
+            print(json.dumps(rep, indent=1))
+    old = json.loads((OUT / "l2.json").read_text()) if (OUT / "l2.json").exists() and argv else None
+    if old:
+        old["photos"].update(doc["photos"])
+        doc["photos"] = old["photos"]
+        doc.setdefault("light_test_anchor", old.get("light_test_anchor"))
+    (OUT / "l2.json").write_text(json.dumps(doc, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

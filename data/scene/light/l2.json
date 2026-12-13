@@ -1,0 +1,612 @@
+{
+ "about": "The light step, L1 and L2 (docs/LIGHT_PLAN.md): each photo's light, fitted on his white fur only; then the light\ntest on the anchor (L5 check 1, the owner's direct point of reference).",
+ "status": "L1-L2 first pass, not yet verified by the owner",
+ "his_white_linear": [
+  0.7123,
+  0.6474,
+  0.5974
+ ],
+ "photos": {
+  "anchor": {
+   "pixels_fitted_on": 480769,
+   "cm_per_px": 0.0198,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 78.1677,
+    "main light: turn (deg from his forward toward his left)": -129.3277,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.6759,
+    "main light: R": 0.7364,
+    "main light: G": 0.6688,
+    "main light: B": 0.4918,
+    "fill from above: R": 0.6881,
+    "fill from above: G": 0.7304,
+    "fill from above: B": 0.8427,
+    "fill from below: R": 0.0,
+    "fill from below: G": 0.029,
+    "fill from below: B": 0.1612
+   },
+   "main_light_direction_room": [
+    -0.757,
+    0.205,
+    -0.62
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": 74.8,
+   "median_error_linear": 0.02876,
+   "overfitting_test": {
+    "fitted_half_median": 0.02678,
+    "tested_half_median": 0.02888,
+    "ratio": 1.078,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 511716,
+    "light_and_shade_explained_pixel_by_pixel": 0.872,
+    "light_and_shade_explained_over_half_a_cm": 0.926,
+    "colour_difference_dE": {
+     "median": 4.57,
+     "p95": 11.24,
+     "worst": 45.31
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 2.24,
+     "p95_abs": 7.34
+    },
+    "overall_light": {
+     "direction_room": [
+      -0.443,
+      0.718,
+      -0.536
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": 31.7,
+     "toward_his_forward_deg": -32.4
+    }
+   }
+  },
+  "17": {
+   "pixels_fitted_on": 936245,
+   "cm_per_px": 0.0112,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 89.7575,
+    "main light: turn (deg from his forward toward his left)": -95.7953,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.0,
+    "main light: R": 0.7663,
+    "main light: G": 0.6441,
+    "main light: B": 0.4304,
+    "fill from above: R": 0.8994,
+    "fill from above: G": 0.905,
+    "fill from above: B": 0.9597,
+    "fill from below: R": 0.0897,
+    "fill from below: G": 0.1121,
+    "fill from below: B": 0.2278
+   },
+   "main_light_direction_room": [
+    -0.995,
+    0.004,
+    -0.101
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": 89.8,
+   "median_error_linear": 0.03254,
+   "overfitting_test": {
+    "fitted_half_median": 0.03249,
+    "tested_half_median": 0.03263,
+    "ratio": 1.004,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 940226,
+    "light_and_shade_explained_pixel_by_pixel": 0.799,
+    "light_and_shade_explained_over_half_a_cm": 0.873,
+    "colour_difference_dE": {
+     "median": 4.7,
+     "p95": 12.77,
+     "worst": 42.76
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 2.64,
+     "p95_abs": 7.7
+    },
+    "overall_light": {
+     "direction_room": [
+      -0.301,
+      0.73,
+      -0.614
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": 22.4,
+     "toward_his_forward_deg": -37.9
+    }
+   }
+  },
+  "08": {
+   "pixels_fitted_on": 429579,
+   "cm_per_px": 0.0214,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 77.4519,
+    "main light: turn (deg from his forward toward his left)": -85.0397,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.6032,
+    "main light: R": 0.8557,
+    "main light: G": 0.7616,
+    "main light: B": 0.6003,
+    "fill from above: R": 0.7696,
+    "fill from above: G": 0.7933,
+    "fill from above: B": 0.8657,
+    "fill from below: R": 0.0411,
+    "fill from below: G": 0.0696,
+    "fill from below: B": 0.1724
+   },
+   "main_light_direction_room": [
+    -0.972,
+    0.217,
+    0.084
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": 77.4,
+   "median_error_linear": 0.03067,
+   "overfitting_test": {
+    "fitted_half_median": 0.03114,
+    "tested_half_median": 0.03149,
+    "ratio": 1.011,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 464581,
+    "light_and_shade_explained_pixel_by_pixel": 0.808,
+    "light_and_shade_explained_over_half_a_cm": 0.896,
+    "colour_difference_dE": {
+     "median": 3.77,
+     "p95": 11.84,
+     "worst": 46.06
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 2.16,
+     "p95_abs": 7.27
+    },
+    "overall_light": {
+     "direction_room": [
+      -0.638,
+      0.77,
+      -0.013
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": 39.7,
+     "toward_his_forward_deg": -0.7
+    }
+   }
+  },
+  "03": {
+   "pixels_fitted_on": 528350,
+   "cm_per_px": 0.0194,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 55.8165,
+    "main light: turn (deg from his forward toward his left)": -159.1523,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.0229,
+    "main light: R": 0.5554,
+    "main light: G": 0.505,
+    "main light: B": 0.4144,
+    "fill from above: R": 0.8061,
+    "fill from above: G": 0.8339,
+    "fill from above: B": 0.9104,
+    "fill from below: R": 0.0,
+    "fill from below: G": 0.0294,
+    "fill from below: B": 0.1936
+   },
+   "main_light_direction_room": [
+    -0.294,
+    0.562,
+    -0.773
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": 27.7,
+   "median_error_linear": 0.03548,
+   "overfitting_test": {
+    "fitted_half_median": 0.0356,
+    "tested_half_median": 0.03616,
+    "ratio": 1.016,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 535889,
+    "light_and_shade_explained_pixel_by_pixel": 0.856,
+    "light_and_shade_explained_over_half_a_cm": 0.941,
+    "colour_difference_dE": {
+     "median": 3.56,
+     "p95": 10.41,
+     "worst": 46.65
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 1.56,
+     "p95_abs": 6.07
+    },
+    "overall_light": {
+     "direction_room": [
+      0.119,
+      0.893,
+      -0.435
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": -7.6,
+     "toward_his_forward_deg": -25.8
+    }
+   }
+  },
+  "07": {
+   "pixels_fitted_on": 488966,
+   "cm_per_px": 0.0202,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 57.8738,
+    "main light: turn (deg from his forward toward his left)": 25.355,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.0,
+    "main light: R": 0.4755,
+    "main light: G": 0.408,
+    "main light: B": 0.282,
+    "fill from above: R": 0.762,
+    "fill from above: G": 0.8022,
+    "fill from above: B": 0.8892,
+    "fill from below: R": 0.0,
+    "fill from below: G": 0.02,
+    "fill from below: B": 0.1524
+   },
+   "main_light_direction_room": [
+    0.363,
+    0.532,
+    0.765
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": -34.3,
+   "median_error_linear": 0.03804,
+   "overfitting_test": {
+    "fitted_half_median": 0.0368,
+    "tested_half_median": 0.0392,
+    "ratio": 1.065,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 502252,
+    "light_and_shade_explained_pixel_by_pixel": 0.821,
+    "light_and_shade_explained_over_half_a_cm": 0.907,
+    "colour_difference_dE": {
+     "median": 4.05,
+     "p95": 11.07,
+     "worst": 30.06
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 1.65,
+     "p95_abs": 6.78
+    },
+    "overall_light": {
+     "direction_room": [
+      0.079,
+      0.9,
+      0.429
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": -5.0,
+     "toward_his_forward_deg": 25.4
+    }
+   }
+  },
+  "09": {
+   "pixels_fitted_on": 606145,
+   "cm_per_px": 0.0199,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 71.1557,
+    "main light: turn (deg from his forward toward his left)": -134.3183,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.0709,
+    "main light: R": 0.6199,
+    "main light: G": 0.5946,
+    "main light: B": 0.4999,
+    "fill from above: R": 0.5571,
+    "fill from above: G": 0.5912,
+    "fill from above: B": 0.6955,
+    "fill from below: R": 0.0444,
+    "fill from below: G": 0.0,
+    "fill from below: B": 0.0
+   },
+   "main_light_direction_room": [
+    -0.677,
+    0.323,
+    -0.661
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": 64.5,
+   "median_error_linear": 0.03014,
+   "overfitting_test": {
+    "fitted_half_median": 0.02775,
+    "tested_half_median": 0.03336,
+    "ratio": 1.202,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 608643,
+    "light_and_shade_explained_pixel_by_pixel": 0.811,
+    "light_and_shade_explained_over_half_a_cm": 0.923,
+    "colour_difference_dE": {
+     "median": 2.34,
+     "p95": 8.41,
+     "worst": 50.94
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 1.23,
+     "p95_abs": 5.43
+    },
+    "overall_light": {
+     "direction_room": [
+      -0.599,
+      0.602,
+      -0.529
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": 44.9,
+     "toward_his_forward_deg": -31.9
+    }
+   }
+  },
+  "10": {
+   "pixels_fitted_on": 443702,
+   "cm_per_px": 0.0187,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 131.4593,
+    "main light: turn (deg from his forward toward his left)": -35.7078,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.0,
+    "main light: R": 0.8109,
+    "main light: G": 0.79,
+    "main light: B": 0.7443,
+    "fill from above: R": 0.8665,
+    "fill from above: G": 0.8926,
+    "fill from above: B": 0.8473,
+    "fill from below: R": 0.1421,
+    "fill from below: G": 0.1427,
+    "fill from below: B": 0.2015
+   },
+   "main_light_direction_room": [
+    -0.437,
+    -0.662,
+    0.609
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": 146.5,
+   "median_error_linear": 0.03933,
+   "overfitting_test": {
+    "fitted_half_median": 0.03575,
+    "tested_half_median": 0.04303,
+    "ratio": 1.204,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 610474,
+    "light_and_shade_explained_pixel_by_pixel": 0.713,
+    "light_and_shade_explained_over_half_a_cm": 0.803,
+    "colour_difference_dE": {
+     "median": 4.17,
+     "p95": 15.02,
+     "worst": 45.65
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 2.38,
+     "p95_abs": 10.13
+    },
+    "overall_light": {
+     "direction_room": [
+      -0.58,
+      -0.195,
+      0.791
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": 108.6,
+     "toward_his_forward_deg": 52.3
+    }
+   }
+  },
+  "04": {
+   "pixels_fitted_on": 538739,
+   "cm_per_px": 0.0173,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 64.8707,
+    "main light: turn (deg from his forward toward his left)": 146.3029,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.0,
+    "main light: R": 0.5228,
+    "main light: G": 0.4386,
+    "main light: B": 0.2795,
+    "fill from above: R": 0.7843,
+    "fill from above: G": 0.8438,
+    "fill from above: B": 0.9327,
+    "fill from below: R": 0.0,
+    "fill from below: G": 0.0,
+    "fill from below: B": 0.2019
+   },
+   "main_light_direction_room": [
+    0.502,
+    0.425,
+    -0.753
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": -49.8,
+   "median_error_linear": 0.03374,
+   "overfitting_test": {
+    "fitted_half_median": 0.03369,
+    "tested_half_median": 0.03416,
+    "ratio": 1.014,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 546765,
+    "light_and_shade_explained_pixel_by_pixel": 0.902,
+    "light_and_shade_explained_over_half_a_cm": 0.963,
+    "colour_difference_dE": {
+     "median": 4.13,
+     "p95": 10.49,
+     "worst": 28.31
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 1.36,
+     "p95_abs": 5.55
+    },
+    "overall_light": {
+     "direction_room": [
+      0.479,
+      0.861,
+      -0.173
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": -29.1,
+     "toward_his_forward_deg": -10.0
+    }
+   }
+  },
+  "06": {
+   "pixels_fitted_on": 523401,
+   "cm_per_px": 0.0188,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 69.3179,
+    "main light: turn (deg from his forward toward his left)": 47.3145,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.0,
+    "main light: R": 0.6865,
+    "main light: G": 0.582,
+    "main light: B": 0.35,
+    "fill from above: R": 0.77,
+    "fill from above: G": 0.8336,
+    "fill from above: B": 0.968,
+    "fill from below: R": 0.0,
+    "fill from below: G": 0.0087,
+    "fill from below: B": 0.1874
+   },
+   "main_light_direction_room": [
+    0.688,
+    0.353,
+    0.634
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": -62.8,
+   "median_error_linear": 0.02932,
+   "overfitting_test": {
+    "fitted_half_median": 0.02798,
+    "tested_half_median": 0.03089,
+    "ratio": 1.104,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 524487,
+    "light_and_shade_explained_pixel_by_pixel": 0.926,
+    "light_and_shade_explained_over_half_a_cm": 0.971,
+    "colour_difference_dE": {
+     "median": 3.05,
+     "p95": 8.6,
+     "worst": 25.64
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 1.5,
+     "p95_abs": 4.16
+    },
+    "overall_light": {
+     "direction_room": [
+      0.061,
+      0.748,
+      0.661
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": -4.6,
+     "toward_his_forward_deg": 41.4
+    }
+   }
+  },
+  "05": {
+   "pixels_fitted_on": 555558,
+   "cm_per_px": 0.0178,
+   "light": {
+    "main light: up-tilt (deg from straight up)": 67.5735,
+    "main light: turn (deg from his forward toward his left)": 87.6207,
+    "main light: softness (wrap, 0 hard .. 1 all round)": 0.0,
+    "main light: R": 0.605,
+    "main light: G": 0.4812,
+    "main light: B": 0.268,
+    "fill from above: R": 0.8199,
+    "fill from above: G": 0.8648,
+    "fill from above: B": 0.9702,
+    "fill from below: R": 0.0,
+    "fill from below: G": 0.0,
+    "fill from below: B": 0.1466
+   },
+   "main_light_direction_room": [
+    0.924,
+    0.381,
+    0.038
+   ],
+   "main_light_seen_from_the_front_deg_from_up_toward_his_right": -67.6,
+   "median_error_linear": 0.02635,
+   "overfitting_test": {
+    "fitted_half_median": 0.02689,
+    "tested_half_median": 0.02558,
+    "ratio": 0.951,
+    "copying_noise": false
+   },
+   "light_test": {
+    "fur_pixels": 556336,
+    "light_and_shade_explained_pixel_by_pixel": 0.931,
+    "light_and_shade_explained_over_half_a_cm": 0.971,
+    "colour_difference_dE": {
+     "median": 3.53,
+     "p95": 9.1,
+     "worst": 29.75
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 0.91,
+     "p95_abs": 4.93
+    },
+    "overall_light": {
+     "direction_room": [
+      0.393,
+      0.796,
+      0.46
+     ],
+     "seen_from_the_front_deg_from_up_toward_his_right": -26.3,
+     "toward_his_forward_deg": 27.4
+    }
+   }
+  }
+ },
+ "light_test_anchor": {
+  "fur_pixels": 511716,
+  "light_and_shade_explained_pixel_by_pixel": 0.872,
+  "light_and_shade_explained_over_half_a_cm": 0.926,
+  "colour_difference_dE": {
+   "median": 4.57,
+   "p95": 11.24,
+   "worst": 45.31
+  },
+  "lightness_left_over_over_half_a_cm": {
+   "median_abs": 2.24,
+   "p95_abs": 7.34
+  },
+  "expected_main_light_deg_from_up_toward_his_right": 33.0,
+  "any_distant_light": {
+   "the 12-number light": {
+    "fur_pixels": 511716,
+    "light_and_shade_explained_pixel_by_pixel": 0.872,
+    "light_and_shade_explained_over_half_a_cm": 0.926,
+    "colour_difference_dE": {
+     "median": 4.57,
+     "p95": 11.24,
+     "worst": 45.31
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 2.24,
+     "p95_abs": 7.34
+    },
+    "zones_mean_left_over_L": {
+     "top of his head and forehead": -4.8,
+     "cheek, picture left": 3.2,
+     "cheek, picture right": 4.6,
+     "his left side by the neck seam": -6.4,
+     "lower chest between his peets": 5.6,
+     "his right peet (picture left)": -4.9
+    }
+   },
+   "any distant light (27 numbers)": {
+    "fur_pixels": 511716,
+    "light_and_shade_explained_pixel_by_pixel": 0.867,
+    "light_and_shade_explained_over_half_a_cm": 0.92,
+    "colour_difference_dE": {
+     "median": 3.87,
+     "p95": 12.1,
+     "worst": 45.6
+    },
+    "lightness_left_over_over_half_a_cm": {
+     "median_abs": 2.31,
+     "p95_abs": 6.92
+    },
+    "zones_mean_left_over_L": {
+     "top of his head and forehead": -4.9,
+     "cheek, picture left": 2.6,
+     "cheek, picture right": 5.1,
+     "his left side by the neck seam": -5.7,
+     "lower chest between his peets": 6.1,
+     "his right peet (picture left)": -5.8
+    }
+   }
+  }
+ }
+}
