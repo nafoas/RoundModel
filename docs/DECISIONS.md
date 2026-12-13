@@ -190,6 +190,10 @@ excuse and was withdrawn.)
   from a brightness measurement, was too far). The ear on image left's base
   includes the shaded flare below its hook, down to where the outline turns
   into the head's side (351.5, 311.8).
+- **His ears end at the notch, in every photo** (2026-12-13, of the ear-base sheet): "everything seems sensible
+  except 4 and 5, both of which you made his ears extend down into parts of his anatomy they shouldn't be": 07's
+  lobe behind his ear is not ear, and in 05 the fur between his ears is the back of his head (lesson 52). The other
+  lines (08, 03, 07, 04, 06, 05's bases, 09) passed; the fix shown on `docs/images/review/2026-12-13_ear_bases_fixed.png`.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
@@ -840,7 +844,21 @@ excuse and was withdrawn.)
    flowing out of the parting between his ears. Cause: a soft fur edge cannot be placed at 2x; the evidence was the
    notch in his outline and where the shading and the fur's flow change, seen only up close. -> each line moved to
    that evidence; every other ear re-checked at 3-4x for the same cause (08, 03, 04, 07: no change; 03's flare after
-   its notch stays, like the front photo's approved "shaded flare below its hook").
+   its notch stays, like the front photo's approved "shaded flare below its hook"; reversed 2026-12-13, lesson 52).
+52. **Parts I could read either way were given to his ears** (owner, 2026-12-13, of the ear-base sheet: "everything
+   seems sensible except 4 and 5, both of which you made his ears extend down into parts of his anatomy they
+   shouldn't be"). 07: the lobe behind his ear, below a notch in his outline, counted as ear because its fur flowed
+   on from the ear's; 05: the fur between his ears, split down a crease I took for the backs of two ears meeting.
+   Cause: where a part could be read either way, I gave it to the ear, instead of stopping at the evidence: the notch
+   where his outline stops being ear, and the change from the ear's streaky fur to his head's smoother fur. -> an
+   ear ends at that notch; past it, only the ear's own shaded fur running on to where his outline turns into his head
+   stays (the front photo's approved "shaded flare below its hook"), never a bump of fur like his head's. 07 cut at
+   its notch (676,369) along where the ear's streaky fur ends; 05: each ear's inner edge from the notch beside the V
+   (513,181), (606,183) straight down, the back of his head between (about half an ear wide, as in 06). Every place a
+   line meets his outline re-checked at 4-6x: 03's bump in front of its ear (lesson 51 had kept it) is the same:
+   cut, shown to the owner as a change to a passed line; five small flares (06 near and far, 05 both outer bases, 04
+   far ear) are the ear's shaded fur: kept, shown; the rest meet his outline at the corner. Notches in
+   `tools/ear_lines.py` `CUT_AT_NOTCH`, tested.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

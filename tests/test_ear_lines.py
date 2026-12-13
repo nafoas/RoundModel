@@ -78,3 +78,23 @@ def test_every_photo_with_ear_lines_is_described_on_the_sheet():
     assert set(E.VIEWS) == set(E.EAR_LINES)
     for where, says in E.VIEWS.values():
         assert where and says and "px" not in says                    # said in terms of him, not the photo file
+
+
+def test_each_ear_stops_at_the_notch_where_his_outline_stops_being_ear():
+    # owner, 2026-12-13: 07's lobe and 05's middle are not ear; 03's bump is the same (lesson 52)
+    for key, notches in E.CUT_AT_NOTCH.items():
+        s = np.vstack([E._smooth(c) for c in E.EAR_LINES[key]["curves"]])
+        for x, y in notches:
+            assert np.hypot(s[:, 0] - x, s[:, 1] - y).min() < 2, (key, (x, y))
+    mask = px.load("07")["mask"]
+    ear = E.ear_regions("07", mask)["his left ear"]
+    assert not ear[385:415, 690:715].any()                            # the lobe behind his ear
+    mask = px.load("05")["mask"]
+    regs = E.ear_regions("05", mask)
+    assert not any(r[200:280, 530:585].any() for r in regs.values())  # the back of his head between his ears
+
+
+def test_the_shaded_flares_past_a_small_notch_stay_ear():
+    for key, (x, y), box, _ in E.KEPT_FLARES:
+        regs = E.ear_regions(key, px.load(key)["mask"])
+        assert any(r[y - 3:y + 4, x - 3:x + 4].any() for r in regs.values()), (key, (x, y))

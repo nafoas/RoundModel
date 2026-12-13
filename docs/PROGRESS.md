@@ -1668,3 +1668,26 @@ check.py output (if applicable), and the next step.
 - **Next:** the owner's answers to the sheet (lines to move, 07's lobe, the middle of 05). Then, with the lines
   approved: his ears' fur as its own part (light out, its own colour kept), and the spot-by-spot pass for the ears
   never searched (08's right ear, 04's far ear outside its old box, both ears in 09). Then L1.
+
+## 2026-12-13 — Session 10: his ears end at the notch (the owner's answer), FIRST PASS OF THE FIX, NOT YET VERIFIED
+- The owner, of the ear-base sheet: "everything seems sensible except 4 and 5, both of which you made his ears extend
+  down into parts of his anatomy they shouldn't be". Recorded in DECISIONS, with the cause (lesson 52).
+- Photos used: `by_angle` 07, 05, 03, 06, 04 (and every ear line's photo for the re-check: 08, 03, 07, 04, 06, 05).
+- Fixed: 07 stops at the notch behind his ear (676,369), cut along where the ear's streaky fur ends down to the
+  approved base: the lobe behind is out (29152 -> 25977 px). 05: each ear's inner edge from the notch beside the V
+  ((513,181), (606,183)) straight down to its base, along where the ear's coarser fur ends (measured: lightness
+  texture rises at about x 595-600 and 515-520); the back of his head between them (21575/22278 -> 18019/16854 px).
+- Same cause, re-checked at every place a line meets his outline (16 places, 4-6x, with contrast): 03's bump in front
+  of its ear is the same shape and fur as 07's lobe: cut at its notch (681,266) (32877 -> 32157 px), shown to the
+  owner as a change to a line they had passed. Five small flares past a notch (06 near and far, 05 both outer bases,
+  04 far ear) are the ear's own shaded fur running on, like the front photo's approved flare: kept, shown. The rest
+  meet his outline at the corner where the ear's edge turns into his head.
+- `tools/ear_lines.py`: `FIRST_DRAWN` (the lines as first shown), `CUT_AT_NOTCH`, `KEPT_FLARES`; `ear_regions` takes
+  curves; `python tools/ear_lines.py` builds `docs/images/review/2026-12-13_ear_bases_fixed*.png`. Tests: the lines
+  pass through their notches, the lobe and the back of his head are not ear, the kept flares are ear.
+- Review sheet: `docs/images/review/2026-12-13_ear_bases_fixed.png` (1 page): 1) 07 fixed; 2) 05 fixed; 3) 03 fixed
+  by the same cause: keep the cut?; 4) five flares checked and kept: should any go?
+- Tests: 109 passed. check.py: does not exist.
+- **Next:** the owner's answers (3 and 4). With the lines approved: his ears' fur as its own part (light out, its own
+  colour kept), and the spot-by-spot pass for the ears never searched (08's right ear, 04's far ear outside its old
+  box, both ears in 09). Then L1.
