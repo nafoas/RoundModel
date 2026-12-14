@@ -198,3 +198,32 @@ def test_a_glow_brighter_than_his_white_goes_into_the_light_and_nothing_else_doe
     hairs = lambda v: np.std((v @ F.LUMA - sm(v))[inner] / sm(v)[inner])
     assert abs(hairs(out) / hairs(G) - 1) < 0.1                                              # his hairs stay
     assert np.allclose((out[..., 2] / out[..., 0]), (G[..., 2] / G[..., 0]))                   # colour untouched
+
+
+def test_relit_he_is_bright_where_a_new_light_falls():
+    """His true colour lit again by a light that is not the photo's: on a round surface, a light from his left
+    makes his left half the bright one (his left is the picture's right, facing the camera), from his right the
+    other half, and one even light from all around leaves his colour as it is."""
+    import light
+    H, W, r = 140, 140, 60.0
+    yy, xx = np.mgrid[:H, :W]
+    nx, ny = (xx - 70) / r, -(yy - 70) / r                                                   # +X his left, +Y up
+    mask = nx ** 2 + ny ** 2 < 0.95
+    N = np.zeros((H, W, 3))
+    N[..., 0], N[..., 1] = nx, ny
+    N[..., 2] = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))                                # toward the camera
+    inner = ndi.distance_transform_edt(mask)
+    S = dict(m=dict(rgb=np.full((H, W, 3), 150, np.uint8), mask=mask, inner=inner), N=N, good=mask,
+             cm_per_px=0.1)
+    el = np.where(mask, light.FUR, 0)
+    rng = np.random.default_rng(7)
+    A = np.where(mask[..., None], 0.5 * (1 + 0.05 * rng.normal(size=(H, W, 1))), 1.0)       # an even coat, hairs
+    T = dict(S=S, el=el, true=A, to_light=np.ones(3))
+    picture_left, picture_right = mask & (nx < -0.3), mask & (nx > 0.3)
+    lum = lambda v, w: float((v @ F.LUMA)[w].mean())
+    lit, _ = F.relight(T, F.studio(80, 90))
+    assert lum(lit, picture_right) > 1.5 * lum(lit, picture_left)                           # his left is lit
+    lit, _ = F.relight(T, F.studio(80, -90))
+    assert lum(lit, picture_left) > 1.5 * lum(lit, picture_right)                           # his right is lit
+    lit, L = F.relight(T, None)
+    assert np.allclose(L[mask], L[mask][0]) and np.allclose(lit[mask] / A[mask], lit[mask][0] / A[mask][0])

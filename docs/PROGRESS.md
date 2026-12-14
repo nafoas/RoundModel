@@ -1902,3 +1902,36 @@ check.py output (if applicable), and the next step.
   into the light and nothing else does. Full suite: 121 passed. check.py: does not exist.
 - **Next:** the owner's look at the third pass (his white, his ears' colour, checks 7 and 8). Then the pinned navy
   step (its darkening).
+
+## 2026-12-14 — Session 12, continued: the relight test (owner's request), FIRST PASS
+- The owner on the third pass: "I like it. No notes." Then: "It looks entirely like him when the light is applied
+  now, right? Test both the light from the photo plus other lighting perspectives. Let's make sure that he looks
+  sensical and normal from all lighting conditions, so that we haven't just madfe something weird specifically for
+  this." Recorded in DECISIONS ("He must look like himself under any light"), LIGHT_PLAN L5b ("Relight test").
+- Photos used: the anchor (his true colour, lit again); all 10 photos' fitted lights; photo 10's own true colour
+  for his chest; photo 17 looked at and not used as evidence (its light is from above too).
+- New (`python tools/light_fit.py relight`):
+  - `gentle_light` (the light-building step, taken out of `true_colour`; his true colour is unchanged:
+    `true_colour_same_as_the_fullbright` true);
+  - `relight`, `relight_checks`, `photo_light_left_in`, `STUDIO`;
+  - `data/scene/light/l5b_relight.json`;
+  - pictures in `docs/images/light/`: `l5b_relight_photo_light.png` (photo | relit | difference x50 | the 12-number
+    light alone), `l5b_relight_other_photos.png` (each photo next to him under its light), `l5b_relight_studio.png`,
+    `l5b_relight_crops.png` (full resolution: from his left, from his right, from below, a warm lamp).
+- Results (anchor):
+  - the photo's light: 637,497 of 637,497 identical (by construction; not the test);
+  - 17 other lights: 16 sensible, his zones following the light 0.81-0.98; at most 119 px past full white; no glow
+    or seam at full resolution (face, sides, top and ears, peets). Under photos 03-06's lights his front is
+    lavender: the room's cool fill, with the lamp behind him;
+  - the one thing: his chest under his chin, 14-19 L* below his white in his true colour, stays dark when lit from
+    below (photo 10's light: 0.12) or the front;
+  - photo 10, where light falls straight on his chest, with its own light out (`true_colour("10", reference=None)`;
+    relit 669,485 of 669,485 identical; boxes x 400-520 and 640-760 by y 230-320 beside his nose, x 480-700 by y
+    400-500 under his mouth, x 470-670 by y 500-620 between his front peets): chest 88-91 L* against his face 83. So
+    the anchor's dark chest is the anchor's light, not his colour;
+  - the photo's light still in his true colour: broader than 3 cm correlation 0.92 but small (L* spread 10.7 -> 3.4:
+    mostly his chest); 1-3 cm 0.57 (photo 0.79: his layers and tufts, by design).
+- Tests: 13 in `tests/test_light_fit.py` (new: relit, he is bright where a new light falls). Full suite: 122 passed.
+  check.py: does not exist.
+- **Next:** the owner's call on the shade his head casts on his chest (DECISIONS, 2026-12-08 vs this test); then the
+  pinned navy step (its darkening), which this test shows is needed.

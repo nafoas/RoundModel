@@ -576,6 +576,34 @@ def by_size(srgb, fur, inner, cm_per_px, inside_cm=1.0):
     return out
 
 
+def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth_light=True):
+    """The light a 12-number light (`params`) gives on him in one photo (S: its surface; el: its elements), as
+    true_colour takes it out: shaded by his fur's own surface directions only, carried smoothly over everything else,
+    then ONE gentle light over all of him, its brightness smoothed over bright_cm, its colour over colour_cm. Any
+    light can be given, so his true colour can be lit again by a light that is not the photo's (relight)."""
+    rgb, him = S["m"]["rgb"], S["m"]["mask"]
+    # The light is read off his fur's own surface directions only. Everything else takes the light of the fur around
+    # it: what was kept as the photo; his form (its darkness is his, owner 2026-12-08), never the dip the surface
+    # makes there; and his ears' fur (a Sensitive Bnuy Area, the careful choice: a thin ear's surface is the least
+    # sure, so his ears take the light of his head around them. On the anchor his ears keep the photo's relation to
+    # the fur right beside them: lightness 3.7 below it vs 2.9 in the photo, hue within 0.7).
+    have = him & S["good"] & np.isin(el, LIGHT_OUT) & ~np.isin(el, (light.FORM, light.EAR_FUR))
+    L = np.ones(rgb.shape, float)
+    L[have] = shading(np.asarray(params, float), S["N"][have])
+    px = 1.0 / S["cm_per_px"]
+    L = fill_smooth(L, have, him, SMOOTH_CM * px)                     # the light everywhere on him, smoothly
+
+    def smooth_on_him(v, s):
+        w = ndi.gaussian_filter(him.astype(float), s)
+        return np.stack([ndi.gaussian_filter(np.where(him, v[..., c], 0.0), s) for c in range(v.shape[-1])], -1) / \
+            np.maximum(w, 1e-9)[..., None]
+    if smooth_light:                                                  # ONE gentle light: its brightness over
+        lum = (L @ LUMA)[..., None]                                   # bright_cm, its colour over colour_cm
+        L = smooth_on_him(lum, bright_cm * px) * smooth_on_him(L / np.maximum(lum, 1e-6), colour_cm * px)
+        L[~him] = 1.0
+    return L
+
+
 def true_colour(key, reference="his forehead", everything=True, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM,
                 even_cm=EVEN_CM, no_brighter_cm=NO_BRIGHTER_CM, colour_read_cm=None, smooth_light=True, correct=False):
     """His true colour from one photo, pixel by pixel: the photo divided by that photo's light (linear light, per
@@ -612,25 +640,8 @@ def true_colour(key, reference="his forehead", everything=True, bright_cm=BRIGHT
     rgb, him = m["rgb"], m["mask"]
     el = np.load(CACHE / ("l0_anchor_elements.npz" if key == "anchor" else f"l0_elements_{key}.npz"))["el"]
     out = him & (np.isin(el, LIGHT_OUT) | everything)
-    # The light is read off his fur's own surface directions only. Everything else takes the light of the fur around
-    # it: what was kept as the photo; his form (its darkness is his, owner 2026-12-08), never the dip the surface
-    # makes there; and his ears' fur (a Sensitive Bnuy Area, the careful choice: a thin ear's surface is the least
-    # sure, so his ears take the light of his head around them. On the anchor his ears keep the photo's relation to
-    # the fur right beside them: lightness 3.7 below it vs 2.9 in the photo, hue within 0.7).
-    have = him & S["good"] & np.isin(el, LIGHT_OUT) & ~np.isin(el, (light.FORM, light.EAR_FUR))
-    L = np.ones(rgb.shape, float)
-    L[have] = shading(p, S["N"][have])
+    L = gentle_light(p, S, el, bright_cm, colour_cm, smooth_light)    # the photo's light, one gentle light
     px = 1.0 / S["cm_per_px"]
-    L = fill_smooth(L, have, him, SMOOTH_CM * px)                     # the light everywhere on him, smoothly
-
-    def smooth_on_him(v, s):
-        w = ndi.gaussian_filter(him.astype(float), s)
-        return np.stack([ndi.gaussian_filter(np.where(him, v[..., c], 0.0), s) for c in range(v.shape[-1])], -1) / \
-            np.maximum(w, 1e-9)[..., None]
-    if smooth_light:                                                  # ONE gentle light: its brightness over
-        lum = (L @ LUMA)[..., None]                                   # bright_cm, its colour over colour_cm
-        L = smooth_on_him(lum, bright_cm * px) * smooth_on_him(L / np.maximum(lum, 1e-6), colour_cm * px)
-        L[~him] = 1.0
     I = light.to_linear(rgb)
     measure = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)  # his white fur
     K = np.ones(rgb.shape)
@@ -680,7 +691,8 @@ def true_colour(key, reference="his forehead", everything=True, bright_cm=BRIGHT
     ref_L = float(light.lab(light.to_srgb(ref)[None, None])[0, 0, 0])
     BR = E[fur][:, 2] / E[fur][:, 0]
     return dict(S=S, el=el, out=out, light=Lc, blanket=K, evened=E, base_light=white * L, correction=C, true=A,
-                back=back, white=ref, report=dict(
+                back=back, white=ref, glow=X, to_light=white / (white if reference is None else np.asarray(reference)),
+                params=p, report=dict(
         pixels_light_taken_out=int(out.sum()), pixels_of_him=int(him.sum()),
         relit_identical_to_the_photo=int(same.sum()),
         his_white_srgb=[int(round(v)) for v in light.to_srgb(ref)],
@@ -784,6 +796,123 @@ def nose_pink(photo_srgb, true_srgb, fur, el, white_photo, white_true, near_px=6
     return out
 
 
+# ---------------------------------------------------------------------------------------------- L5b
+# His true colour lit again by lights that are not the photo's, to see he looks like himself under any light, not
+# only the photo's (owner, 2026-12-14: "make sure that he looks sensical and normal from all lighting conditions, so
+# that we haven't just made something weird specifically for this"). Studio lights, 12 numbers each (NAMES): a main
+# light from one side, a little fill from above and less from below.
+def studio(tilt, turn, main=(1.0, 1.0, 1.0), above=(0.25, 0.25, 0.25), below=(0.05, 0.05, 0.05), wrap=0.3):
+    return [tilt, turn, wrap, *main, *above, *below]
+
+
+STUDIO = {"even, from all around": None,
+          "from the front": studio(60, 0),
+          "from straight above": studio(5, 0),
+          "from his left": studio(80, 90),
+          "from his right": studio(80, -90),
+          "from behind him": studio(60, 180),
+          "from below": studio(150, 0),
+          "a warm lamp, high, front left": studio(45, 40, main=(1.0, 0.78, 0.5), above=(0.2, 0.22, 0.28)),
+          "soft cool daylight": studio(30, -30, main=(0.82, 0.92, 1.05), above=(0.4, 0.42, 0.48), wrap=0.9)}
+RELIGHT_PERCENTILE = 98             # exposed like a camera: his white fur's brightness at this percentile at the photo's
+
+
+def relight(T, params):
+    """His true colour (true_colour's T) lit by a light: 12 numbers (NAMES), or None for one even white light from
+    all around. The light as the model will carry it (gentle_light: the same smoothing the photo's light was taken
+    out with), in the photo's colour scale (T["to_light"]), then exposed like a camera (RELIGHT_PERCENTILE). Returns
+    his colour lit (linear) and the light."""
+    S, el = T["S"], T["el"]
+    m = S["m"]
+    him = m["mask"]
+    L = np.ones(m["rgb"].shape) if params is None else gentle_light(params, S, el) * T["to_light"]
+    lit = T["true"] * L
+    fur = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)
+    k = np.percentile(light.to_linear(m["rgb"])[fur] @ LUMA, RELIGHT_PERCENTILE) / \
+        np.percentile(lit[fur] @ LUMA, RELIGHT_PERCENTILE)
+    return lit * k, L * k
+
+
+def relight_checks(T, lit, L):
+    """Does he look like himself under this light? On his white fur: how many pixels go past full white; per zone
+    (zone_masks), his lightness lit and the light's alone (a sensible coat is bright where the light is); and how
+    closely his lit brightness, over 1 cm, follows the light's (1: all of it is the light; his own greys lower it)."""
+    m = T["S"]["m"]
+    him, el = m["mask"], T["el"]
+    fur = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)
+    zl, zL = {}, {}
+    lab = light.lab(np.clip(light.to_srgb(lit), 0, 255))
+    Llum = light.lab(np.clip(light.to_srgb(np.repeat((L @ LUMA)[..., None], 3, -1)), 0, 255))[..., 0]
+    for n, z in zone_masks(fur, el).items():
+        zl[n] = round(float(np.median(lab[..., 0][z])), 1)
+        zL[n] = round(float(np.median(Llum[z])), 1)
+    px = 1.0 / T["S"]["cm_per_px"]
+    w = ndi.gaussian_filter(fur.astype(float), px)
+    core = fur & (w > 0.6)
+    sm = lambda v: ndi.gaussian_filter(np.where(fur, v, 0.0), px) / np.maximum(w, 1e-9)
+    a, b = sm(np.log(np.maximum(lit @ LUMA, 1e-6)))[core], sm(np.log(np.maximum(L @ LUMA, 1e-6)))[core]
+    follows = float(np.corrcoef(a, b)[0, 1]) if b.std() > 1e-6 else None
+    za, zb = np.array(list(zl.values())), np.array(list(zL.values()))
+    return dict(fur_past_full_white=int((fur & (lit > 1).any(-1)).sum()),
+                zones_lightness_lit=zl, zones_lightness_of_the_light_alone=zL,
+                zones_lit_follow_the_light=None if zb.std() < 1e-6 else round(float(np.corrcoef(za, zb)[0, 1]), 3),
+                lit_follows_the_light_over_1cm=None if follows is None else round(follows, 3),
+                brightest_zone=max(zl, key=zl.get), darkest_zone=min(zl, key=zl.get),
+                brightest_zone_of_the_light=max(zL, key=zL.get), darkest_zone_of_the_light=min(zL, key=zL.get))
+
+
+def photo_light_left_in(T):
+    """How much of the photo's own light is still in his true colour, size by size: over his white fur, the
+    correlation of his true colour's brightness with the photo's light (not smoothed: shaded by his surface
+    directions) at 1-3 cm and broader than 3 cm; and the photo's own, for comparison. Broad: should be about 0 (the
+    light is out). 1-3 cm: the light's own fine shade, kept as his layers and tufts by design (BRIGHT_CM)."""
+    S, el = T["S"], T["el"]
+    m = S["m"]
+    him = m["mask"]
+    fur = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)
+    Lraw = gentle_light(T["params"], S, el, smooth_light=False)
+    px = 1.0 / S["cm_per_px"]
+    w1, w3 = (ndi.gaussian_filter(fur.astype(float), s * px) for s in (1.0, 3.0))
+    core = fur & (w1 > 0.6) & (w3 > 0.6)
+
+    def bands(v):
+        lv = np.where(fur, np.log(np.maximum(v @ LUMA, 1e-6)), 0.0)
+        g1 = ndi.gaussian_filter(lv, px) / np.maximum(w1, 1e-9)
+        g3 = ndi.gaussian_filter(lv, 3 * px) / np.maximum(w3, 1e-9)
+        return (g1 - g3)[core], g3[core]
+    l13, l3 = bands(Lraw)
+    out = {}
+    for name, v in (("photo", light.to_linear(m["rgb"])), ("true colour", T["true"])):
+        b13, b3 = bands(v)
+        out[name] = {"1-3 cm": round(float(np.corrcoef(b13, l13)[0, 1]), 3),
+                     "broader than 3 cm": round(float(np.corrcoef(b3, l3)[0, 1]), 3)}
+    return out
+
+
+def relight_sheet(cells, path, scale=0.5, per_row=5):
+    """A grid of pictures of him (sRGB, white around him), each with its label, scaled by `scale`."""
+    import review_sheet as rs
+    f = rs.font(18)
+    ims = [(t, Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))) for t, a in cells]
+    ims = [(t, i.resize((max(1, int(i.width * scale)), max(1, int(i.height * scale))), Image.LANCZOS)) for t, i in ims]
+    cw, ch = max(i.width for _, i in ims), max(i.height for _, i in ims)
+    rows = -(-len(ims) // per_row)
+    sheet_ = Image.new("RGB", (per_row * (cw + 20), rows * (ch + 50)), "white")
+    d = ImageDraw.Draw(sheet_)
+    for n, (t, i) in enumerate(ims):
+        x, y = (n % per_row) * (cw + 20), (n // per_row) * (ch + 50)
+        d.text((x + 4, y + 8), t, fill=(0, 0, 0), font=f)
+        sheet_.paste(i, (x, y + 40))
+    sheet_.save(path)
+
+
+def him_only(rgb, mask, pad=4):
+    """One photo's pixels of him, white around him, cropped to him."""
+    ys, xs = np.nonzero(mask)
+    a = np.where(mask[..., None], rgb, 255)
+    return a[max(ys.min() - pad, 0):ys.max() + pad, max(xs.min() - pad, 0):xs.max() + pad]
+
+
 def test_only(key, white):
     """The light test's numbers for any photo, with its fitted light from l2.json (no new fit)."""
     p = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
@@ -831,9 +960,79 @@ def main(argv) -> int:
             light.to_linear(m["rgb"]), T["base_light"], fur, zone_masks(fur, T["el"]))]
         doc = dict(about="L3 on the anchor (tools/light_fit.py fullbright): his true colour, the Fullbright Bnuy: the "
                          "photo divided by one gentle light, every pixel of him; relit, the photo again.",
-                   status="third pass (2026-12-14: his white, evened), not yet verified by the owner", anchor=rep)
+                   status="third pass (2026-12-14: his white, evened); the owner: \"I like it. No notes.\"", anchor=rep)
         (OUT / "l3_first_look.json").write_text(json.dumps(doc, indent=1))
         print(json.dumps(rep, indent=1))
+        return 0
+    if argv and argv[0] == "relight":                                 # his true colour under other lights (L5b)
+        T = true_colour("anchor")
+        m = T["S"]["m"]
+        him, rgb = m["mask"], m["rgb"]
+        cached = np.load(CACHE / "l3_first_look_anchor.npz")["true"]
+        show = lambda lin: np.where(him[..., None], np.round(light.to_srgb(np.clip(lin, 0, 1))), 255)
+        ys, xs = np.nonzero(him)
+        box = (slice(ys.min() - 4, ys.max() + 4), slice(xs.min() - 4, xs.max() + 4))
+        rep = dict(about="L5b on the anchor (tools/light_fit.py relight): his true colour lit again, by the photo's own "
+                         "light and by lights that are not the photo's. Each light as the model will carry it "
+                         "(gentle_light), exposed like a camera (his white fur's 98th percentile of brightness at the "
+                         "photo's).", status="first pass (2026-12-14), not yet verified by the owner",
+                   true_colour_same_as_the_fullbright=bool(np.abs(T["true"].astype(np.float32) - cached).max() < 1e-5),
+                   photo_light={"relit_identical_to_the_photo": T["report"]["relit_identical_to_the_photo"],
+                                "pixels_of_him": T["report"]["pixels_of_him"]},
+                   photo_light_left_in_his_true_colour=photo_light_left_in(T), lights={})
+        diff = np.abs(T["back"].astype(int) - rgb.astype(int)).max(-1)
+        own, own_L = relight(T, T["params"])
+        rep["lights"]["the photo's own 12-number light, without the two corrections"] = relight_checks(T, own, own_L)
+        relight_sheet([("the photo", np.where(him[..., None], rgb, 255)[box]),
+                       ("his true colour x the photo's light", np.where(him[..., None], T["back"], 255)[box]),
+                       ("difference x 50 (black: none)", np.where(him[..., None], np.repeat(
+                           np.clip(diff * 50, 0, 255)[..., None], 3, -1), 255)[box]),
+                       ("the photo's 12-number light alone", show(own)[box])],
+                      IMG / "l5b_relight_photo_light.png", scale=0.5, per_row=4)
+        lights = json.loads((OUT / "l2.json").read_text())["photos"]
+        import pixel_models as px
+        cells, keep = [], {}
+        for key, v in lights.items():
+            if key == "anchor":
+                continue
+            lit, L = relight(T, list(v["light"].values()))
+            name = f"photo {key}'s light"
+            rep["lights"][name] = relight_checks(T, lit, L)
+            mk = px.load(key)
+            cells += [(f"photo {key}", him_only(mk["rgb"], mk["mask"])), (f"him under photo {key}'s light", show(lit)[box])]
+            print(name, rep["lights"][name]["brightest_zone"], rep["lights"][name]["zones_lit_follow_the_light"],
+                  flush=True)
+        relight_sheet(cells, IMG / "l5b_relight_other_photos.png", scale=0.4, per_row=6)
+        cells = []
+        for name, params in STUDIO.items():
+            lit, L = relight(T, params)
+            rep["lights"][name] = relight_checks(T, lit, L)
+            cells.append((name, show(lit)[box]))
+            keep[name] = show(lit)
+            print(name, rep["lights"][name]["brightest_zone"], rep["lights"][name]["zones_lit_follow_the_light"],
+                  flush=True)
+        relight_sheet(cells, IMG / "l5b_relight_studio.png", scale=0.5, per_row=5)
+        rows = []
+        import review_sheet as rs
+        tests = ("from his left", "from his right", "from below", "a warm lamp, high, front left")
+        for region, (a0, b0, a1, b1) in FULLBRIGHT_CROPS.items():
+            ps = [Image.fromarray(keep[t][b0:b1, a0:a1].astype(np.uint8)) for t in tests]
+            row = Image.new("RGB", (sum(q.width for q in ps) + 20 * len(ps), ps[0].height + 34), "white")
+            ImageDraw.Draw(row).text((4, 6), f"{region}, full resolution: " + " | ".join(tests), fill=(0, 0, 0),
+                                     font=rs.font(18))
+            xx = 0
+            for q in ps:
+                row.paste(q, (xx, 34)); xx += q.width + 20
+            rows.append(row)
+        cm = Image.new("RGB", (max(r.width for r in rows), sum(r.height + 16 for r in rows)), "white")
+        yy = 0
+        for r in rows:
+            cm.paste(r, (0, yy)); yy += r.height + 16
+        cm.save(IMG / "l5b_relight_crops.png")
+        np.savez_compressed(CACHE / "l5b_relight_anchor.npz", **{k.replace(" ", "_").replace(",", ""): v.astype(np.uint8)
+                                                                  for k, v in keep.items()})
+        (OUT / "l5b_relight.json").write_text(json.dumps(rep, indent=1))
+        print(json.dumps({k: v for k, v in rep.items() if k != "lights"}, indent=1))
         return 0
     if argv and argv[0] == "distant":                                 # would any distant light explain the patches?
         l0 = json.loads((OUT / "l0.json").read_text())

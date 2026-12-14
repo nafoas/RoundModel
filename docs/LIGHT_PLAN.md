@@ -321,6 +321,7 @@ lesson 42).
     - check 7: the pink by his nose is 3.03 a* above his white, against 4.41 in the photo. Against the fur right
       around it, it is exact (+2.80 vs +2.81).
   - Still showing: his lower chest darker under his chin (his own shade and the pinned step's darkening).
+  - **Owner, 2026-12-14: "I like it. No notes."**
 
 ## Pinned: the navy blanket step (owner, 2026-12-13; after the Fullbright Bnuy is fixed)
 - **Its colour is done** (owner, 2026-12-14: "Remove the lavender"; third pass: all broad colour on his white fur
@@ -328,7 +329,8 @@ lesson 42).
 - The navy blanket as what it is: a large dark-blue surface under him. Its glow on each spot depends on how much of
   the blanket that spot faces and how close it is, not one fill "from below", the same at every height.
 - Why: the darker, bluer fur low on his chest and around his peets is the blanket he stands on (owner, 2026-12-13),
-  so it belongs in the light, never in his texture.
+  so it belongs in the light, never in his texture. The relight test (L5b, 2026-12-14) shows it: lit from below or
+  from the front, his chest stays darker than his white, and photo 10 says it is not.
 - Then the true colour and the light test again.
 
 ### L3. His true colour from each photo
@@ -400,6 +402,29 @@ lesson 42).
   that is still there was left in the albedo by mistake. Exceptions: his own form (the neck seam, creases) and his
   real colour layers.
 - **Agreement:** where two photos see the same spot, their albedos should agree (L5 check 6).
+- **Relight test** (owner, 2026-12-14: "make sure that he looks sensical and normal from all lighting conditions";
+  `python tools/light_fit.py relight`, `data/scene/light/l5b_relight.json`, `docs/images/light/l5b_relight_*.png`).
+  First pass, anchor:
+  - **Method:** his true colour lit by the photo's own light, and by 17 others on the anchor's shape: the other
+    photos' fitted lights; even light from all around; studio lights from the front, above, each side, behind and
+    below; a warm lamp; cool daylight.
+    - Each light is carried as the model will carry it (`gentle_light`: brightness over 3 cm, colour over 1 cm),
+      then exposed like a camera.
+    - Checks per light: fur past full white; his zones' lightness against the light's alone; over 1 cm, how closely
+      he follows the light.
+  - **The photo's light:** 637,497 of 637,497 pixels identical (by construction).
+  - **Other lights:** 16 of 17 sensible (zones follow the light 0.81-0.98); at most 119 px past full white; no glow
+    or seam. Under photos 03-06's lights his front is lavender: the room's cool fill, the lamp being behind him.
+  - **Not sensible:** lit from below (photo 10's light: 0.12) or from the front, his chest under his chin stays
+    darker. It is 14-19 L* below his white in his true colour. Photo 10's own true colour has his chest as white as
+    his face, so this is the anchor's light (the pinned navy step, and his head's shade). For the owner (DECISIONS).
+  - **The photo's light still in his true colour** (`photo_light_left_in`; correlation with the photo's light
+    unsmoothed):
+    - broader than 3 cm: 0.92, but small (L* spread 10.7 in the photo, 3.4 in his true colour). It is mostly his
+      chest, above;
+    - 1-3 cm: 0.57 (photo 0.79). That is his layers and tufts, kept by design (BRIGHT_CM).
+  - **Also seen:** his eye shine stays where the photo has it (owner: not to change). A thin pale outline at his
+    very edge under some lights: the 4 px rim's background mix, for the edge step.
 
 ### L6. Pictures (rule 6: full size, crops of ears, peets, sides, eyes)
 - **Each photo:** the photo | its light alone (grey) | its true colour.

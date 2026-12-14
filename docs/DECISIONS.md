@@ -303,6 +303,40 @@ excuse and was withdrawn.)
       off the fur around it too (muzzle a* 3.5 -> 2.4).
     - His ears: warm cream in the photo (b* 5.2), his white now (1.7), like the top of his head around them. Against
       the fur beside them they are as before.
+  - **Owner, 2026-12-14: "I like it. No notes."** The third pass stands, including his ears' white and checks 7 and
+    8 as reported.
+- **He must look like himself under any light** (owner, 2026-12-14: "It looks entirely like him when the light is
+  applied now, right? Test both the light from the photo plus other lighting perspectives. Let's make sure that he
+  looks sensical and normal from all lighting conditions, so that we haven't just madfe something weird
+  specifically for this."). LIGHT_PLAN L5b, `python tools/light_fit.py relight`. First pass:
+  - **The photo's light:** relit, 637,497 of 637,497 pixels identical. That holds by construction, so it proves
+    nothing on its own; the other lights are the test.
+  - **17 other lights** on the anchor's shape, each carried the way the model will carry it (brightness over 3 cm,
+    colour over 1 cm), exposed like a camera:
+    - the other 9 photos' fitted lights (real conditions he was in);
+    - an even light from all around;
+    - white studio lights from the front, above, his left, his right, behind and below;
+    - a warm lamp and soft cool daylight.
+  - **What holds:** under 16 of the 17 he is brightest where the light falls and darkest where it does not (his
+    zones follow the light alone, 0.81-0.98). Lit from his left, his left side is the bright one; from his right,
+    his right side. Warm light makes him warm, daylight cool. Almost nothing goes past full white (119 px at most,
+    under the warm lamp). No glow, no seam.
+  - **Under photos 03-06's lights his front looks lavender.** In those photos the lamp is behind him, so the front
+    the anchor shows gets mostly the room's cool fill from above. That is the light, not his colour.
+  - **What does not hold: his chest under his chin.** In his true colour it is 14-19 L* darker than his white (top
+    of chest 62.3, middle 66.7, against forehead 80.9). Lit from above it looks like natural shade. Lit from below
+    (photo 10's light, zones follow only 0.12) or from the front, it looks like a shadow that should not be there.
+  - **Photo 10 says the darkness is not his colour.** Photo 10 is the one where light falls straight onto his chest.
+    Taking its own light out (relit, 669,485 of 669,485 identical), roughly the same part of him comes out: chest
+    88-91 L* against his face beside his nose 83. In the anchor's true colour: chest 62-67, cheeks 76. So the
+    anchor's dark chest is the anchor's light: the navy blanket's darkening (the pinned step) and his head shading
+    his chest.
+    - Photo 17 (looking up at his chin) does not decide it: its light is also from above, so his chest is dark there
+      too (L* 55-57 against 74).
+  - **For the owner:** the 2026-12-08 decision keeps "parts of his body that cast a shadow" in him, with the neck
+    seam as the example. Should the broad shade his head casts on his chest come out too, as the model's own shape
+    will make it under any light, keeping the narrow neck seam? That, and the pinned navy step, are the one thing
+    this test found.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
