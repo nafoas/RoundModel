@@ -269,6 +269,40 @@ excuse and was withdrawn.)
   - Anchor, photo -> his true colour: L* at 1-3 cm 3.43 -> 2.50 (2.27 before; the rest is shade); every finer band
     kept (at least the photo's); his pink variety kept (a* layers 0.78 -> 0.77). Far brighter than his white 30,253
     -> 35,613 px; past full white 0 -> 40 px.
+- **His white is the photo's white; every broad colour on it is the light** (owner, 2026-12-14, of the second pass:
+  "Fix his white, make it more detailed, and fix the weird artifacts of the original lighting in the form of how his
+  color changes a lot"; asked what was off about his white: "All of these, to an extent. It is just slightly off in
+  many ways. Generally, his white in the photo is just his white. Like, there are some areas affected by the
+  lighting but the issue is that his actual, true, natural white is being affected by something and pulled towards
+  beige."). Relit he is still the photo, pixel for pixel. So:
+  - **His white:** his forehead in the anchor as the photo shows it (where he is plainly lit, facing the camera). The
+    light on his forehead is 1, so his forehead's true colour is the photo's: sRGB [204,198,197], Lab (80.4, 2.0,
+    1.1). This replaces the 2026-12-13 white (his head's fur as it looks, L* 71.8: an average that took in his
+    shaded cheeks and muzzle, so it came out darker). Its hue agrees with the hue from every photo (a* 2.6, b* 1.5).
+  - **His colour evened over 1 cm, all of him at once** (`colour_evened`): every colour his white fur shows broader
+    than about 1 cm is the light's. That is the navy's blue down his face and chest, and the lamps' warmth on his
+    sides, his peets and the top of his head. His colour finer than that stays. All his brightness stays too: his
+    greys, his own shade, his neck seam (his, 2026-12-08). This decides the warm leftovers the second pass kept for
+    L3 (his peets' cream, his left side's beige, his ears' warmth): they are the light's, on the owner's word. L3
+    still checks across photos.
+  - **One field over all of him.** Evening each part on its own (head and body, each peet, the tuft) was tried and
+    not used. It put a seam on the peet line: b* jumps of up to 9.5 that the photo does not have, because the peet
+    line is a hidden boundary and the light does not change there. Over all of him at once: at most 2.8, mean 1.0.
+  - **More detail:** the light's brightness is smoothed over 3 cm (was 2 cm). L* at 1-3 cm: 2.50 -> 2.81 (photo
+    3.43).
+  - **No glow brighter than his white** (`brighter_than_his_white`). His right peet came out glowing: the fitted
+    light puts it in shade, but the photo shows it lit like his forehead. Rule: smoothed over 0.5 cm, nothing of his
+    white fur is brighter than his forehead at its brightest; the excess goes into the light. It touched only his
+    right peet and the fur just above it (9,004 px, at most 1.48x). Past full white: 1,130 -> 0.
+  - **For the owner** (anchor, `data/scene/light/l3_first_look.json`):
+    - Evened colour measures like lesson 55's flat version: colour layers a* 0.21, b* 0.88. His greys stay (L* layers
+      6.3), and so does each hair's colour (a* 0.60, b* 0.83; photo 0.51, 0.74).
+    - Check 8: his colour at 3-10 mm is below the photo's (a* 0.17 vs 0.22, b* 0.60 vs 0.89).
+    - Check 7: against the fur right around it, the pink by his nose is the photo's (+2.80 vs +2.81). Above his white
+      it is 3.03, against 4.41 in the photo, so it fails as written. The 1.4 is the muzzle's violet tint, which came
+      off the fur around it too (muzzle a* 3.5 -> 2.4).
+    - His ears: warm cream in the photo (b* 5.2), his white now (1.7), like the top of his head around them. Against
+      the fur beside them they are as before.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
@@ -980,6 +1014,23 @@ excuse and was withdrawn.)
    in the photo, +3.09 now; above his white 4.13 in the photo (against the anchor head's a* 2.3), 3.94 now (against
    his white's a* 2.64): 0.19 toward his white, shown to the owner (check 7). Also: my last PROGRESS entry said 9
    light tests; there were 7 (now 9).
+57. **The beige was the light model's colour, kept as his** (owner, 2026-12-14: "his actual, true, natural white is
+   being affected by something and pulled towards beige").
+   - Cause: I trusted the fitted light's colour wherever it did not leave blue along the blanket. That 12-number
+     light is fitted to all his fur. Its colour is wrong in places: it carries some of the blanket's blue up onto his
+     forehead and misses the lamps' warmth on his sides and peets. Dividing by it warmed him.
+   - In the second pass even his forehead came out beiger and darker than the photo: b* +3.3 vs +1.0, L* 77.1 vs 81.2.
+     I kept every warm leftover as "his, for L3" without any evidence that it was his.
+   - His white's lightness was an average of his head that took in shaded fur, so it was darker than his plainly lit
+     forehead.
+   - -> his white is the photo's forehead; every colour broader than 1 cm on his white fur is the light's, all of him
+     at once.
+   - Re-checked every place the same cause applies, that is, wherever the light's colour reaches his true colour.
+     His forehead (now the photo's), cheeks and muzzle (b* 1.4 and 0.3), chest (1.5 and 0.3), both sides (1.3, 1.1),
+     peets (2.7, was 9.1), ears (1.7, was 4.8; against the fur beside them unchanged). The parts that are not fur
+     take the evened light of the fur around them: his eyes, rings, nose, mouth and marks keep the photo's look
+     against it.
+   - Found on the way, same family (the light wrongly dark): his right peet glowing (now capped at his white).
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

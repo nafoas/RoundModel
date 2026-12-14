@@ -1852,3 +1852,53 @@ check.py output (if applicable), and the next step.
   its darkening only now).
 - Correction: my last entry said 9 light tests; there were 7. Now 9 (new: only the blanket's blue comes out, his
   hairs and warmth stay; detail by size).
+
+## 2026-12-14 — Session 12, continued: his white fixed, evened, more detail (owner's request), FIRST PASS, NOT YET VERIFIED
+- The owner: "Fix his white, make it more detailed, and fix the weird artifacts of the original lighting in the form
+  of how his color changes a lot". Asked what was off about his white: "All of these, to an extent. It is just
+  slightly off in many ways. Generally, his white in the photo is just his white. Like, there are some areas
+  affected by the lighting but the issue is that his actual, true, natural white is being affected by something and
+  pulled towards beige." Recorded in DECISIONS ("His white is the photo's white"), cause in lesson 57.
+- Photos used: the anchor (his true colour); all 10 measuring photos for the hue cross-check.
+- Now (`python tools/light_fit.py fullbright`):
+  - his white: his forehead as the photo shows it, sRGB [204,198,197], Lab (80.4, 2.0, 1.1). The second pass had his
+    forehead beiger and darker than the photo (b* +3.3 vs +1.0, L* 77.1 vs 81.2);
+  - his white fur's colour evened over 1 cm, all of him at once (`colour_evened`); his brightness untouched;
+  - the light's brightness over 3 cm (was 2 cm);
+  - no glow brighter than his white (`brighter_than_his_white`, over 0.5 cm): his right peet only.
+- Tried and not used:
+  - evening each part on its own: a seam on the peet line, b* jumps of up to 9.5. Over all of him at once: at most
+    2.8, mean 1.0;
+  - also evening his brightness over 6 or 10 cm: more hot spots (12,028-15,382 px far brighter), and his shade
+    under his chin is his (2026-12-08);
+  - colour over 2 cm: it smeared the chest's blue across the peet line (peets b* 5.0, chest -2.0).
+- Results (anchor; `data/scene/light/l3_first_look.json`):
+  - relit, 637,497 of 637,497 pixels identical;
+  - b* photo -> true colour: forehead +1.0 -> +1.2, muzzle -5.1 -> +1.4, cheeks -3.6 -> +0.3, top of chest -11.2 ->
+    +1.5, middle of chest -12.6 -> +0.3, his right side +4.6 -> +1.3, his left side -2.5 -> +1.1, peets -0.8 -> +2.7,
+    ears' fur +5.2 -> +1.7. Second pass: from 0.0 to 9.1;
+  - detail, L* by size (photo / second pass / now): 1-3 cm 3.43 / 2.50 / 2.81; finer bands 1.82, 0.97, 1.79, all
+    above the photo's;
+  - past full white 40 -> 0 px; 4,137 px of single hairs more than 7 L* above his white (35,613 before, against the
+    darker white);
+  - his right peet: the fitted light puts it in shade, so it glowed (L* 95-99). Now taken down to his white (9,004
+    px, at most 1.48x); its fluff and toe marks show again.
+- Not met, shown to the owner:
+  - check 8: his colour at 3-10 mm is below the photo's (a* 0.17 vs 0.22, b* 0.60 vs 0.89), and colour layers
+    measure like lesson 55's flat version (a* 0.21, b* 0.88). His greys stay (L* layers 6.3) and so does each
+    hair's colour;
+  - check 7: the pink by his nose is +2.80 against the fur around it (photo +2.81, exact), but 3.03 above his
+    white, against 4.41 in the photo. The 1.4 is the muzzle's violet tint, which came off the fur around it too.
+- Viewed at full resolution, photo | second pass | now:
+  - face, both sides, top and ears, peets (`docs/images/light/l3_before_after_anchor.png`);
+  - 2x: his eyes, nose and mouth, chin, ears, both peets, and the peet line.
+  - Beige gone; no seam on the peet line or at his chin; his eyes, rings, nose, mouth and marks keep their look
+    against the fur around them.
+  - Still showing: a small warm spot in the dip on his left side (finer than 1 cm); a narrow cream band along the
+    bottom of his left peet (finer than 1 cm, close to the photo's look); his chest darker under his chin (his own
+    shade, and the pinned step's darkening).
+- Tests: 12 in `tests/test_light_fit.py`. New: his white evened but his hairs, greys and marks stay, with no seam;
+  the smooth fill refuses to run with nothing known (per-part runs had hung); a glow brighter than his white goes
+  into the light and nothing else does. Full suite: 121 passed. check.py: does not exist.
+- **Next:** the owner's look at the third pass (his white, his ears' colour, checks 7 and 8). Then the pinned navy
+  step (its darkening).
