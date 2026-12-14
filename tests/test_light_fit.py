@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -85,3 +86,44 @@ def test_the_smooth_fill_reaches_everywhere_and_keeps_what_is_known():
     out = F.fill_smooth(f, have, where, 3)
     assert np.isfinite(out).all() and np.allclose(out[:, :30], 1.0)
     assert np.allclose(out[:, 30:], 1.0)                              # only ones known: ones carried over
+
+
+def test_only_the_blankets_blue_comes_out_and_his_hairs_and_warmth_stay():
+    """The navy blanket's blue the fitted light misses (growing down him) is read off his white fur and taken out;
+    a warm patch of his own (like his peets' cream) is left alone; his hair-by-hair colour stays; no brightness."""
+    rng = np.random.default_rng(4)
+    H, W = 160, 120
+    yy = np.mgrid[:H, :W][0] / H
+    coat = np.array([0.45, 0.43, 0.42]) * (1 + 0.15 * rng.normal(size=(H, W, 1)))          # his white, hair by hair
+    coat[..., 2] *= 1 + 0.05 * rng.normal(size=(H, W))                                      # and their own colour
+    coat[:40, :30] *= [1.04, 1.0, 0.9]                                                      # a warm patch, his own
+    blue = np.exp(np.clip(yy - 0.5, 0, None)[..., None] * 0.4 * F.BLANKET_BLUE)            # the blanket, lower half
+    I = coat * blue
+    predicted = np.full((H, W, 3), [0.45, 0.43, 0.42])                                      # a light that misses it
+    fur = np.ones((H, W), bool)
+    zero = yy < 0.3                                                                         # fur it cannot reach
+    K = F.blanket_read(I, predicted, fur, zero, fur, 8)
+    assert np.allclose(K @ F.LUMA, 1, atol=1e-6)                                             # colour only
+    A = I / K
+    ratio = lambda v: (v[..., 2] / v[..., 0])
+    top, bottom = ratio(A)[50:60, 40:-20].mean(), ratio(A)[-40:-30, 20:-20].mean()
+    assert abs(bottom / top - 1) < 0.03                                                      # the blue is out
+    assert ratio(I)[-40:-30, 20:-20].mean() / ratio(I)[50:60, 40:-20].mean() - 1 > 0.08      # (it was there)
+    warm = (slice(5, 30), slice(3, 22))
+    assert abs(ratio(A)[warm].mean() / ratio(coat)[warm].mean() - 1) < 0.01                 # his warmth stays
+    inner = (slice(20, -20), slice(20, -20))
+    hairs = lambda v: np.std(ratio(v)[inner] - ndi.gaussian_filter(ratio(v), 10)[inner])
+    assert abs(hairs(A) / hairs(coat) - 1) < 0.1                                             # his hairs stay
+
+
+def test_by_size_finds_hairs_fine_and_the_blue_broad():
+    rng = np.random.default_rng(5)
+    H = W = 300
+    yy = np.mgrid[:H, :W][0]
+    hairs = np.repeat(rng.normal(0, 6, (H, W, 1)), 3, -1)
+    broad = np.stack([0 * yy, 0 * yy, -0.12 * yy], -1)                                       # bluer toward the bottom
+    fur = np.ones((H, W), bool)
+    inner = np.full((H, W), 999.0)
+    b = F.by_size(180 + hairs + broad, fur, inner, 0.05)               # 15 cm across
+    assert b["L*"]["finer than 1 mm"] > 3 * b["L*"]["broader than 3 cm"]                     # hairs are fine
+    assert b["b*"]["broader than 3 cm"] > 3 * b["b*"]["1-3 mm"]                              # the blue is broad

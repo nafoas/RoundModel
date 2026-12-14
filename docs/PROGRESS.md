@@ -1811,3 +1811,44 @@ check.py output (if applicable), and the next step.
 - Tests: 9 in `tests/test_light_fit.py` (new: a flattened coat is caught; the smooth fill). Full suite 116 passed.
   check.py: does not exist.
 - **Next:** the owner's look at the fixed Fullbright Bnuy. Then the pinned navy step.
+
+## 2026-12-14 — Session 12: the lavender out, his detail back (owner's request), FIRST PASS, NOT YET VERIFIED
+- The owner: "Remove the lavender without making him any flatter. Try to re add detail that was smoothed out via any
+  means without messing up the Fulbright Bnuy." Recorded in DECISIONS ("The lavender comes out, his detail comes
+  back, nothing flatter"), with the causes (lesson 56).
+- Photos used: the anchor (his true colour); all 10 measuring photos (anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05)
+  for his white's hue.
+- What the lavender was, measured:
+  - his white's hue (the anchor head's fur, b* -1.2: the anchor's cool light) tinting all of him;
+  - the navy blanket's blue growing down his face and chest (photo b*: forehead +1, cheeks -3.6, muzzle -5.1, chest
+    -11 to -12.6). No light from far away gives it: the 12-number light, a 15-number one (a front fill), a blue
+    channel from any distant light, and any distant light (27 numbers) all leave his lower face about 5 b* bluer
+    than his forehead; the blue-channel ones also made a cream streak down his forehead (b* 6.4 against 2.8 beside
+    it; photo 1.9 against 1.0). Not used.
+- Now (`python tools/light_fit.py fullbright`):
+  - his white: the anchor head's lightness, its hue from every photo (`his_white`, `his_white_hue`): sRGB
+    [182,174,173], Lab (71.8, 2.6, 1.5);
+  - the blanket's blue read off his white fur over 2 cm, along the blanket's colour only, counted from his up-facing
+    fur, only bluer comes out (`blanket_read`). A first version took every colour leftover out; it cost his peets
+    2.7 b* of cream and his ears 1.5 of peach and halved his pink's variety at 1-3 cm (lesson 55's cause again), so
+    it was narrowed before anything was shown;
+  - the light's brightness over 2 cm (was 1 cm), its colour over 1 cm. Tried and not used: brightness over 3 cm
+    (more of his broad shade left in, 43% more hot spots); sizing the light band by band to what the photo shows
+    (kept nothing more); by depth into him (unstable).
+- Results (anchor; `data/scene/light/l3_first_look.json`):
+  - relit, 637,497 of 637,497 pixels identical;
+  - b* photo -> true colour: forehead +1.0 -> +3.3, muzzle -5.1 -> +1.0, cheeks -3.6 -> +0.3, middle of chest
+    -12.6 -> 0.0, his right side +4.6 -> +3.8; peets -0.8 -> +9.1 (their cream, kept); ears' fur +5.2 -> +4.8;
+  - detail by size (`by_size`, new; check 8): L* at 1-3 cm 3.43 in the photo, 2.27 last time, 2.50 now; every band
+    finer than 1 cm at least the photo's; his pink's variety kept (a* layers 0.78 -> 0.77);
+  - far brighter than his white 30,253 -> 35,613 px; past full white 0 -> 40 px;
+  - his ears against the fur beside them: photo L* -2.9, a* +0.8, b* 0.0; now -3.7, +0.7, -0.9 (as last time);
+  - the pink by his nose (check 7): above the white fur around it +2.81 in the photo, +3.09 now; above his white
+    4.13 in the photo, 3.94 now (his white's a* rose 2.3 -> 2.64): 0.19 toward his white, for the owner.
+- Viewed at full resolution: face, both sides, top and ears, peets (`docs/images/light/l3_first_look_anchor_crops.png`),
+  the 3x edge of his left side, and before/after (`docs/images/light/l3_before_after_anchor.png`). Lavender gone from
+  his face, sides and top; every hair kept; the grey bands by his nose kept. Still showing: his left side beige (a
+  warm leftover of the light model, left for L3's rule across photos); his lower chest darker (the pinned navy step,
+  its darkening only now).
+- Correction: my last entry said 9 light tests; there were 7. Now 9 (new: only the blanket's blue comes out, his
+  hairs and warmth stay; detail by size).

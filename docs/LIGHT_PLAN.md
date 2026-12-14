@@ -65,15 +65,20 @@ in all ten (checked), so the light can be read everywhere.
   its own grey or lavender; only the light comes out.
   - Checked: the variety of his fur's colour, measured before and after taking the light out, must survive.
   - A flattened, one-colour coat is a failure (it happened once, 2026-12-13, lesson 55: the check now runs every time).
-- **His white for the true colour** (owner, 2026-12-13: "how he really looks, minus the shadow"): his head's white
-  fur as it looks in the anchor, sRGB [179,175,178]. The most directly lit white above still fixes the light's scale
-  while fitting; his true colour is then rescaled to this one (the light takes the opposite scale, so he relights the
-  same).
+- **His white for the true colour** (owner, 2026-12-13: "how he really looks, minus the shadow"): the lightness of
+  his head's white fur as it looks in the anchor (L* 71.8); its hue from every photo (2026-12-14, the lavender out:
+  the anchor head's own hue, b* -1.2, was the anchor's cool light): halfway between the median of all his white fur
+  and of each photo's best-lit 10%. a* 2.6, b* 1.5, sRGB [182,174,173]. The most directly lit white above still fixes
+  the light's scale while fitting; his true colour is then rescaled to this one (the light takes the opposite scale,
+  so he relights the same).
 - **His lavender against the blanket's blue.** The anchor's underside is bluish partly from the navy blanket (owner,
   2026-11-16: "some of the blueness from underneath is from that"). Where a lavender patch belongs is decided by the
   L3 test, never assumed either way:
   - it shows at the same place on him in other photos: it is his colour;
   - only in the anchor: it is the blanket.
+  - **Owner, 2026-12-14: "Remove the lavender".** On the anchor the blanket's blue now comes out (read off his white
+    fur along the blanket's own colour, only bluer than his up-facing fur; DECISIONS, "The lavender comes out").
+    The L3 test above still runs: lavender at the same place on him in other photos comes back as his.
 - **Cross-check:** the same average, taken from each other photo's best-lit normal fur after its own light is taken
   out, should agree with the anchor's. The differences are reported.
 
@@ -278,7 +283,24 @@ lesson 42).
     on his left side; his right side 1-3 L* darker than his left (the light model takes out a little more than the
     lamp gave).
 
+- **The Fullbright Bnuy, second pass (2026-12-14; owner: "Remove the lavender without making him any flatter. Try
+  to re add detail that was smoothed out"; `python tools/light_fit.py fullbright`, `data/scene/light/l3_first_look.json`,
+  `docs/images/light/l3_first_look_anchor*.png`, before/after `l3_before_after_anchor.png`):**
+  - **His white's hue from every photo** (above): his whole coat no longer carries the anchor's cool light.
+  - **The blanket's blue out:** read off his white fur over 2 cm, along the blanket's colour only, counted from his
+    up-facing fur; only bluer comes out (54% of his white fur has some taken out; at most B/R 1.145). Any warmer
+    leftover stays his for L3. The navy's darkening stays pinned.
+  - **The light's brightness over 2 cm** (was 1 cm), its colour over 1 cm: finer shade is his fur's own layers.
+  - Anchor: relit, 637,497 of 637,497 pixels identical. Photo -> true colour b*: forehead +1.0 -> +3.3, muzzle -5.1
+    -> +1.0, cheeks -3.6 -> +0.3, middle of chest -12.6 -> 0.0; peets -0.8 -> +9.1 (cream, kept); ears' fur +5.2 ->
+    +4.8. L* at 1-3 cm 3.43 -> 2.50 (2.27 before), finer bands kept, a* layers 0.78 -> 0.77.
+  - Still showing: his left side comes out beige (b* 6.0 against 3.3 on his forehead): a warm leftover of the light
+    model, left for L3's rule across photos; his lower chest darker (the pinned step); 35,613 px far brighter than
+    his white (30,253 before), 40 px past full white; the pink by his nose 0.19 a* nearer his white (check 7).
+
 ## Pinned: the navy blanket step (owner, 2026-12-13; after the Fullbright Bnuy is fixed)
+- **Its colour is done** (owner, 2026-12-14: "Remove the lavender"): the blanket's blue is read off his fur. What
+  is still pinned is its darkening.
 - The navy blanket as what it is: a large dark-blue surface under him. Its glow on each spot depends on how much of
   the blanket that spot faces and how close it is, not one fill "from below", the same at every height.
 - Why: the darker, bluer fur low on his chest and around his peets is the blanket he stands on (owner, 2026-12-13),
@@ -341,7 +363,9 @@ lesson 42).
    - The pink fur around his nose stays pink: in its true colour, its pinkness above his white's (a*) is at least
      what the photo shows. It never moves toward his white.
 8. **His layers survive:** the variety of his fur's colour (its greys and lavender) is measured before and after
-   taking the light out. A one-colour coat is a failure.
+   taking the light out. A one-colour coat is a failure. Measured size by size (`by_size`, 2026-12-14): finer than
+   1 mm, 1-3 mm, 3-10 mm, 1-3 cm, broader than 3 cm, for L*, a*, b*. Every band finer than 1 cm stays at least the
+   photo's; broader bands lose the light's shade and the blanket's blue, by design.
 
 ### L5b. Albedo tests (owner: "I think doing an albedo test could also help a lot")
 - **Albedo = his true colour.** The model is drawn three ways:

@@ -237,6 +237,38 @@ excuse and was withdrawn.)
     linear light between the 10% and 90% by lightness): sRGB [179,175,178]. The darker whites looked better to the
     owner; B is "how he really looks". The most directly lit white (L0, [220,210,203]) still fixes the light's scale
     while fitting; changing his white only rescales his true colour, and the light takes the opposite scale.
+- **The lavender comes out, his detail comes back, nothing flatter** (owner, 2026-12-14, of the fixed Fullbright
+  Bnuy: "Remove the lavender without making him any flatter. Try to re add detail that was smoothed out via any means
+  without messing up the Fulbright Bnuy"). Relit he is still the photo, pixel for pixel. So:
+  - **The lavender was two things.** (1) His white's hue: his head's fur as it looks in the anchor (b* -1.2, bluish)
+    tinted all of him, and that blue is the anchor's light, not him. (2) The navy blanket's blue, growing down his
+    face and chest toward the blanket (photo b*: forehead +1, cheeks -3.6, muzzle -5.1, chest -11 to -12.6).
+  - **His white** keeps the anchor head's lightness (L* 71.8, the owner's choice of 2026-12-13) and takes its hue from
+    every photo (all 10): halfway between the median of all his white fur (a* 2.75, b* -2.1: shade and the blanket
+    in it, too blue) and of each photo's best-lit 10% (a* 2.52, b* +5.17: the lamps' warmth, too warm). a* 2.6,
+    b* 1.5, sRGB [182,174,173] (`his_white` in `tools/light_fit.py`).
+  - **The blanket's blue** cannot come from a light far away: the 12-number light, a 15-number one with a front fill
+    and any distant light (27 numbers) all leave his lower face about 5 b* bluer than his forehead, because the
+    blanket's glow depends on how near the blanket a spot is, not only on the way it faces. So it is read off his
+    white fur over 2 cm, along the blanket's blue only (measured: the leftover colour of his chest against his
+    forehead, more blue and less red, like navy), counted from his up-facing fur (the blanket cannot light it). Only
+    bluer than that comes out. Any warmer leftover stays his, for L3's rule across photos: his peets' cream, his
+    ears' peach, the warm patch on his left side (`blanket_read`).
+  - **This decides on the anchor what LIGHT_PLAN left to L3** ("His lavender against the blanket's blue ... never
+    assumed either way"): the owner's call now. L3 still checks it: lavender at the same place on him in other
+    photos is his, and comes back.
+  - **The navy's darkening** (his lower chest still darker than his face) stays the pinned step.
+  - **Detail:** the light's brightness is smoothed over 2 cm (was 1 cm); its colour still over 1 cm. The light's own
+    pattern at 1-3 cm is in the photo (correlation 0.68-0.89), so it is shade. But shade that small on fur is his
+    layers and tufts shading each other (his, owner 2026-12-08), and the model only rebuilds his shape at about 2 cm
+    and up. 3 cm kept more (L* at 1-3 cm 2.86) but left more of his broad shade and 43% more hot spots. Tried and
+    not used: sizing the light band by band to what the photo shows (it kept nothing more: over all his fur the
+    photo confirms 91-97% of the light at 1-3 cm); sizing it by depth into him (unstable from band to band).
+  - **Flatness is now measured size by size** (`by_size`; LIGHT_PLAN check 8): the old "layers" number counted the
+    blanket's blue-pink as his variety, so taking the blanket out read as flattening.
+  - Anchor, photo -> his true colour: L* at 1-3 cm 3.43 -> 2.50 (2.27 before; the rest is shade); every finer band
+    kept (at least the photo's); his pink variety kept (a* layers 0.78 -> 0.77). Far brighter than his white 30,253
+    -> 35,613 px; past full white 0 -> 40 px.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
@@ -935,6 +967,19 @@ excuse and was withdrawn.)
    change in it): over his neck seam the light came from the dip the surface makes there, so the seam came out
    bright and yellow with a jagged edge, against the owner's 2026-12-08 decision that its darkness is his. Fixed by
    one smooth light over all of him (nothing in it sharper than 1 cm): his form takes the light of the fur around it.
+56. **The lavender and the lost detail were mine** (owner, 2026-12-14: "Remove the lavender ... re add detail that was
+   smoothed out"). Causes: (1) I took his white from the anchor's head with its hue, so the anchor's cool light
+   tinted all of him lavender (b* -1.2); (2) I pinned all of the navy step, though its blue, not its darkness, is
+   what read as lavender on his face; (3) I smoothed the light over 1 cm, finer than the size the model rebuilds,
+   so some of his fur's own layering (his, 2026-12-08) came out with it. -> his white's hue from every photo; the
+   blanket's blue read off his fur, along its own colour only; the light's brightness over 2 cm. Re-checked where
+   the same causes could apply: my first colour read took every broad colour leftover out (lesson 55's cause again:
+   his peets lost 2.7 b* of cream, his ears 1.5 of peach, his pink's variety at 1-3 cm halved): narrowed to the
+   blanket's blue before anything was shown. His ears against the fur beside them: photo L* -2.9, a* +0.8, b* 0.0;
+   now -3.7, +0.7, -0.9 (unchanged from the last look). The pink by his nose: above the white fur around it +2.81
+   in the photo, +3.09 now; above his white 4.13 in the photo (against the anchor head's a* 2.3), 3.94 now (against
+   his white's a* 2.64): 0.19 toward his white, shown to the owner (check 7). Also: my last PROGRESS entry said 9
+   light tests; there were 7 (now 9).
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
