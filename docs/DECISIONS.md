@@ -457,8 +457,11 @@ excuse and was withdrawn.)
     which the plain 3-6 px fade covers.
 - **He himself first, then the rest of the lighting** (owner, 2026-12-15: "begin the other angles. We can finish
   the lighting once he himself is done ... Pin it and we can come back to the possibility of windows and some such").
-  The lighting's open questions are pinned in LIGHT_PLAN ("Pinned: the rest of the lighting"); the work goes back to
-  building him from the other angles (MORE_PHOTOS).
+  **Corrected the same day** (owner: "I thought we would be doing the Fullbright Bnuy to the other parts?"): "the
+  other angles" meant the Fullbright Bnuy for every other photo, now; only the room's light (a window, the light from
+  below, the rise under the hand) is pinned (LIGHT_PLAN, "Pinned: the room's light"). I had read it as the 3D build's
+  open fixes and pinned the other photos' Fullbright too (lesson 59). The edge fix done meanwhile (below) stands: the
+  master's edge needed it either way.
 - **The anchor and 01_front are different moments** (owner, 2026-12-15, sending the photo the anchor was cut from:
   "it is the same as the one you're using except it is a slightly different instance of him staring at me like
   that"; "It's one of the other times he stared at me like that ... I took a photo of when he did it again, to show
@@ -1262,6 +1265,20 @@ excuse and was withdrawn.)
        -3.6, -1.8, -3.4 now). That is the fitted light's navy fill from below, which reaches his lower face. Is that
        the blanket or his own violet? Only the pinned navy step (the blanket as a real surface) or L3 (other photos)
        can tell; until then, said plainly, not decided.
+59. **I pinned what the owner asked for next** (owner, 2026-12-15: "I thought we would be doing the Fullbright Bnuy
+   to the other parts?").
+   - What happened: the owner said "begin the other angles. We can finish the lighting once he himself is done ...
+     Pin it and we can come back to the possibility of windows". I read "the other angles" as the 3D build's open
+     fixes (MORE_PHOTOS) and "the lighting" as all of the light plan, so I pinned the other photos' Fullbright Bnuy
+     and did an edge fix instead. The owner meant the Fullbright Bnuy for every other angle now, and only the
+     room's light (windows and the like) later.
+   - Cause: "the other angles" had two meanings in the docs (the build and the light per photo), and I took the one
+     I had been planning without checking it against what the owner had just approved (the Fullbright Bnuy, whose
+     natural next step is the other photos). I then answered "yes, that order is fine" to an order I had misread.
+   - Re-checked every place it reached: LIGHT_PLAN's pinned list (corrected), DECISIONS "He himself first"
+     (corrected), PROGRESS's next steps (corrected). The edge fix stands; it was needed either way.
+   - Rule: when an instruction names a next step in words that could mean two plans, say which one I am about to do
+     in one line before starting, and when approving an order, restate it in the owner's terms.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

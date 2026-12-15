@@ -2237,3 +2237,15 @@ check.py output (if applicable), and the next step.
 - The owner, asked whether 18 is the anchor's moment: "I think so". Recorded (DECISIONS); index.json already says so,
   unchanged. The build's tolerance goes from 13 to 18 mm (the anchor and 18's wobble, 0.113) as part of the holes
   step, since it decides what is pulled in and what is left out.
+
+## 2026-12-15 — Session 12, continued: corrected: the Fullbright Bnuy for every other photo is next
+- The owner: "I thought we would be doing the Fullbright Bnuy to the other parts?" I had misread "begin the other
+  angles ... finish the lighting once he himself is done" and pinned the other photos' Fullbright with the room's
+  light (lesson 59). Corrected: LIGHT_PLAN ("Pinned: the room's light"), DECISIONS ("He himself first", lesson 59).
+  The edge fix stands (the master's edge needed it either way); the holes and the 18 mm switch wait behind it.
+- Checked: `light_fit.true_colour` already runs on the other photos (08: every pixel relit identical). Its white
+  ("his forehead") is the anchor's only; with "his white" 08's fur comes out (187, 178, 175), the anchor's approved
+  Fullbright (192, 187, 188): not yet matched.
+- **Next:** L3 for 17, 08, 03, 07, 09, 10, 04, 06, 05, as the anchor's approved fifth pass (only the light comes
+  out, following his shape at 2 cm, every hair kept), each photo's white matched to the approved Fullbright where it
+  sees the same part of him (in the build's order, through the photos done before it); then the across-photos test.
