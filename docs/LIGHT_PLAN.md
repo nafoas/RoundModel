@@ -377,7 +377,7 @@ lesson 42).
     (above, "His white for the true colour"). Of the relight: "I especially love the soft, cool daylight. That
     literally looks like the original photo, just without him being on the lavender blanket."
 
-## Pinned: the navy blanket step (owner, 2026-12-13; after the Fullbright Bnuy is fixed)
+## The navy blanket step (owner, 2026-12-13, pinned; started 2026-12-15)
 - **Its colour is pinned again too** (2026-12-15). The third pass's evening took the navy's blue out by reading his
   colour; that is gone (lesson 58). Now only the fitted light's navy fill from below comes out. The rest of the blue
   on his chest and lower face, and the violet it may take from his nose, mouth and the pink fur by his nose, waits
@@ -388,6 +388,25 @@ lesson 42).
   so it belongs in the light, never in his texture. The relight test (L5b, 2026-12-14) shows it: lit from below or
   from the front, his chest stays darker than his white, and photo 10 says it is not.
 - Then the true colour and the light test again.
+- **Done, first pass (2026-12-15): the blanket's surface measured, and its light tested** (`tools/blanket.py`;
+  DECISIONS, "The navy blanket he stands on" and "The navy blanket's glow cannot be ..."). The owner: "you send out
+  rays to the blanket, and you meticulously recreate the surface the little bun is standing on".
+  - **Its surface:** MoGe-2 on the photo the anchor was cut from, placed like his surface. 758 half-cm cells
+    measured, the rest inferred and marked (`data/scene/blanket_surface.json`). He sits in a shallow dip; it rises
+    behind him on both sides.
+  - **Its light on him:** from each spot of him, 64 rays cosine-weighted over what it faces, each landing on the
+    measured surface and glowing by the blanket's brightness there in the photo. His own body is never in the way
+    (2026-12-08).
+  - **Result: the blanket is nearly black,** reflecting 1-2%. Its glow is about a ninth of the light "from below"
+    the photo's fit wants: his fur would have to reflect 8.9 times more than white fur can. With it, the middle of
+    his chest is left darker (-0.118 log against -0.079) and bluer (b* -5.5 against -3.0). So the darker, bluer
+    lower chest is not the blanket's light. Asked the owner (their 2026-12-13 answer said it is the blanket). His
+    true colour is unchanged.
+  - **His world:** him on the measured blanket under the photo's light and five others
+    (`docs/images/world/world_sheet.png`). Its shape by height: `docs/images/world/blanket_surface.png`. In the
+    room viewer: the measured surface, pale where inferred.
+  - **Next, if the owner agrees:** test a low, soft light from his front (a window) in place of the fill from below.
+    The 12 numbers can only call such a light "below".
 
 ### L3. His true colour from each photo
 - **True colour = the photo ÷ that photo's light,** pixel by pixel.

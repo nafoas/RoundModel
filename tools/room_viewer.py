@@ -1,9 +1,9 @@
 """An interactive 3D view of Prince's room: one self-contained HTML file (no internet needed).
 
-Shows the room (floor grid, the room's axes at the origin), the anchor camera with the photo on its picture
-plane, and the rays through his outline (coloured by part) and through every landmark. Drag to orbit, wheel or
-pinch to zoom, right-drag or two fingers to move. "Camera's view" puts your eye exactly where the shown camera
-was: every ray then shrinks to a point on the photo (each pixel IS one ray).
+Shows the room (floor grid, the room's axes at the origin, the navy blanket he stands on, its surface measured by
+depth rays: data/scene/blanket_surface.json), the anchor camera with the photo on its picture plane, and the rays
+through his outline (coloured by part) and through every landmark. Drag to orbit, wheel or pinch to zoom, right-drag or two fingers to move. "Camera's view" puts your eye
+exactly where the shown camera was: every ray then shrinks to a point on the photo (each pixel IS one ray).
 
 Also shows his surface as each depth model measured it (tools/visible_depth.py): every ray of him from that
 model's OWN camera, cut at its measured distance, each point coloured as the photo. Nothing invented.
@@ -94,12 +94,31 @@ def main() -> int:
         facing = dict(head=[(E - 2.5 * Xh).tolist(), (E + 2.5 * Xh).tolist(), E.tolist(), (E + 3.5 * Zh).tolist()],
                       body=[Pb[1].tolist(), Pb[0].tolist(), mb.tolist(), (mb + 3.5 * Zb).tolist()],
                       text=fd["summary"]["tipped"] + "; turned " + fd["summary"]["turned"].split(":")[0])
+    blanket = None
+    bpath, spath = ROOT / "data/scene/blanket.json", ROOT / "data/scene/blanket_surface.json"
+    if bpath.exists() and spath.exists():               # the navy blanket he stands on (tools/blanket.py)
+        bd, sd = json.loads(bpath.read_text()), json.loads(spath.read_text())
+        look = np.asarray(bd["measured_around_him"][bd["used"]]["median_srgb"], float) / 255   # as in the photo, lit
+        g = sd["grid"]
+        h = np.asarray(sd["height_mm"], float)[::2, ::2] / 10.0                # every 1 cm
+        kind = np.array([list(r) for r in sd["kind"]])[::2, ::2]
+        xs = g["x0_cm"] + g["cell_cm"] * 2 * np.arange(h.shape[1])
+        zs = g["z0_cm"] + g["cell_cm"] * 2 * np.arange(h.shape[0])
+        gz, gx = np.gradient(h, g["cell_cm"] * 2)
+        n = np.stack([-gx, np.ones_like(h), -gz], -1)
+        n /= np.linalg.norm(n, axis=-1, keepdims=True)
+        sun = np.array([-0.45, 0.8, 0.4]) / np.linalg.norm([-0.45, 0.8, 0.4])
+        shade = 0.45 + 0.9 * np.clip(n @ sun, 0, 1)                            # its folds, shaded by a fixed light
+        col = np.where((kind == "m")[..., None], look, 0.55 * look + 0.45 * np.array([0.62, 0.64, 0.72]))
+        col = np.clip(col * shade[..., None], 0, 1)                            # inferred (not seen): paler
+        blanket = dict(nx=len(xs), nz=len(zs), x=np.round(xs, 2).tolist(), z=np.round(zs, 2).tolist(),
+                       y=np.round(h, 2).ravel().tolist(), colour=np.round(col, 3).reshape(-1, 3).ravel().tolist())
     buf = io.BytesIO()
     Image.open(ROOT / "data/photos/anchor_front.webp").convert("RGB").save(buf, "JPEG", quality=88)
     data = dict(camera=dict(C=C.tolist(), R=cam["rotation_room_to_camera"], f=cam["focal_px"],
                             cx=cam["principal_point_px"][0], cy=cam["principal_point_px"][1],
                             W=cam["image_size_px"][0], H=cam["image_size_px"][1], status=cam["status"]),
-                outline=outline, lines=lines, landmarks=lms, facing=facing, visible=visible,
+                outline=outline, lines=lines, landmarks=lms, facing=facing, visible=visible, blanket=blanket,
                 photo="data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode())
     three = (ROOT / "tools/vendor/three-0.159.0.min.js").read_text()
     sz = cam["his_size_estimate_cm"]
@@ -147,7 +166,8 @@ PAGE = r"""<!DOCTYPE html>
  In the camera's view the photo is hidden: what you see is his measured surface, every point on its own pixel.</p>
  <p><b>The room's camera for this photo is MoGe-2's.</b> /*CAMTEXT*/</p>
  <div><label><input type="checkbox" id="cOut"> outline rays</label><label><input type="checkbox" id="cLm"> landmark rays</label>
-  <label><input type="checkbox" id="cLines"> part-line rays</label><label><input type="checkbox" id="cFace" checked> how he faces</label></div>
+  <label><input type="checkbox" id="cLines"> part-line rays</label><label><input type="checkbox" id="cFace" checked> how he faces</label>
+  <label><input type="checkbox" id="cBlanket" checked> his navy blanket (measured; pale: inferred)</label></div>
   <p><span class="key" style="background:#eb8c1e"></span>head<span class="key" style="background:#3ca0e6"></span>intermediate
   <span class="key" style="background:#8c5ae6"></span>undercarriage<span class="key" style="background:#46be5a"></span>ears
   <span class="key" style="background:#148c3c"></span>top of head<span class="key" style="background:#dc3232"></span>/<span class="key" style="background:#c8aa00"></span>peets
@@ -167,6 +187,15 @@ const view = new THREE.PerspectiveCamera(45, 1, 0.05, 2000);
 // ---- room: floor grid (2 cm, darker every 10 cm) and the room's axes at the origin
 const grid = new THREE.GridHelper(100, 50, 0x8a8f96, 0x9ca1a8); scene.add(grid);
 const grid10 = new THREE.GridHelper(100, 10, 0x6e737a, 0x6e737a); grid10.position.y = 0.002; scene.add(grid10);
+// ---- the navy blanket he stands on (tools/blanket.py): its surface measured by depth rays, every 1 cm; pale where
+// inferred (not seen: behind and under him, beyond the picture)
+const gBlanket = new THREE.Group(); scene.add(gBlanket);
+if (D.blanket){ const b=D.blanket, pos=[], idx=[];
+  for(let i=0;i<b.nz;i++) for(let j=0;j<b.nx;j++) pos.push(b.x[j], b.y[i*b.nx+j]-0.02, b.z[i]);
+  for(let i=0;i<b.nz-1;i++) for(let j=0;j<b.nx-1;j++){ const a=i*b.nx+j; idx.push(a,a+b.nx,a+1, a+1,a+b.nx,a+b.nx+1); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(b.colour,3)); g.setIndex(idx);
+  gBlanket.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.DoubleSide}))); }
 function seg(pts, colour){ return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(V)), new THREE.LineBasicMaterial({color:colour})); }
 scene.add(seg([[0,0,0],[4,0,0]],0xd22828)); scene.add(seg([[0,0,0],[0,4,0]],0x28a028)); scene.add(seg([[0,0,0],[0,0,4]],0x2850dc));
 // ---- labels: each belongs to a group and shows only when that group is shown
@@ -263,7 +292,7 @@ el.addEventListener('touchmove',e=>{ for(const t of e.changedTouches) touches.se
 el.addEventListener('touchend',e=>{ for(const t of e.changedTouches) touches.delete(t.identifier); if(touches.size<2) pinch=null; },{passive:true});
 // ---- toggles, resize, drawing
 const tog=(id,obj)=>document.getElementById(id).onchange=e=>{obj.visible=e.target.checked; draw();};
-tog('cOut',gOut); tog('cLm',gLm); tog('cLines',gLines); tog('cFace',gFace);
+tog('cOut',gOut); tog('cLm',gLm); tog('cLines',gLines); tog('cFace',gFace); tog('cBlanket',gBlanket);
 document.getElementById('cBand').onchange=e=>{ bands.forEach(b=>b.visible=e.target.checked); draw(); };
 document.getElementById('cRays').onchange=e=>{ rayls.forEach(b=>b.visible=e.target.checked); draw(); };
 document.getElementById('cTags').onchange=()=>draw();

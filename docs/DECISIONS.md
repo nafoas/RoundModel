@@ -220,7 +220,7 @@ excuse and was withdrawn.)
   First comes fixing the Fullbright bnuy. First of all, tons of areas look weird, jagged, or unaffected. Second of
   all, he has some weird unnatural luminous quality. He isn't his own white color, he's way brighter than he should
   be. We should nail these things down first, without changing the pixel identical effects of relighting him."
-  The navy step is pinned in LIGHT_PLAN ("Pinned: the navy blanket step").
+  The navy step is in LIGHT_PLAN ("The navy blanket step").
 - **The same smooth light comes out of every part of him** (owner, 2026-12-13, asked with a side-by-side sheet:
   "Yes, all of them"): his eyes and their shine, eye rings and lashes, nose, mouth, peet marks, ear skin and
   markings, whiskers and wisps, and the 4 px rim of his outline are divided by the same smooth light as the fur
@@ -407,6 +407,61 @@ excuse and was withdrawn.)
   - A few spots of his lightest fur (his right peet) come out past full white in his true colour at this
     brightness. They are kept as they are, not clipped (lesson 58: his peets really are lighter); only pictures clip
     them.
+- **The navy blanket he stands on: its surface measured by depth rays** (owner, 2026-12-15: "Do the navy blanket
+  step. Make it so the little Bnuy exists on a cozy little navy blanket in his little world"; then, of my first try,
+  a flat blanket with made-up folds: "What if instead of doing this, you used the same depth technique you did for
+  the Bnuy himself? You send out rays to the blanket, and you meticulously recreate the surface the little bun is
+  standing on"). So (`tools/blanket.py`):
+  - **Measured like him.** MoGe-2 runs on the photo the anchor was cut from. That photo is the owner's, sent in the
+    session; it is not in the repo, as it shows the owner's home. The run is placed in his room by the rules that
+    placed his surface, from the pixels of him only. Then every blanket pixel's ray is cut at its measured distance.
+  - **Its height per 0.5 cm of floor** is the median of the rays landing there: 758 cells measured, about 300 rays
+    each, spread within a cell 0.09 cm (median).
+  - **Not seen = inferred,** marked cell by cell:
+    - under him, flat at his peet bottoms (he presses it flat where he sits);
+    - behind him and beyond the picture, filled smoothly from the measured cells and settling to their median
+      (1.0 cm) over 4 cm.
+  - **Only its shape and numbers are committed** (`data/scene/blanket_surface.json`, `blanket.json`). Its brightness
+    per cell, a picture of the owner's blanket, stays in `.cache`. It never goes into his colour.
+  - **What it shows** (first pass, the owner to look): he sits in a shallow dip. Beside his right side it is 0.1 cm
+    above his peet bottoms, in front of him 1.1 cm, beside his left 1.4 cm. Behind him it rises on both sides: 3 cm
+    out on his right, and 5.7 cm (up to 7.9) out on his left, right under the owner's hand. That rise may be the
+    blanket bunched up, or something else dark blue under the hand; the owner to say.
+  - **Licensing is no object** (owner, 2026-12-15: "this is just me that is gonna be using this. Don't treat any
+    licensing stuff as an object"): MoGe-2's weights moved to microsoft/moge-2-vitl-normal under CC BY-NC-SA; same
+    weights.
+- **The navy blanket's glow cannot be his lavender or the dark middle of his chest** (measured 2026-12-15; the owner
+  to decide; nothing in his true colour changed). Fit on the fur L2 fits on, rays from 93,517 spots of him, 64 each:
+  - The blanket fills most of what his lower parts face: 67-78% for his chest, 70% for his peets, 42-47% for his
+    sides. But it is nearly black: it reflects 1-2% of the light (sRGB about [20, 24, 35] where the lamp lights it).
+  - For its glow to give the light "from below" that the photo's 12 numbers found, his fur would have to reflect 8.9
+    times more than a perfectly white fur can (6.4 with a free fill beside it). The phone's handling of dark colours
+    cannot make up a factor like that.
+  - With the measured blanket in the light, the middle of his chest is left 11% darker than the light explains
+    (-0.118 log) and bluer (b* -5.5); with the photo's 12 numbers, -0.079 and -3.0. The blanket's light makes it
+    worse, not better. Median fit error 0.0286 (12 numbers), 0.0293 (the measured blanket).
+  - So the blue from below and the darker lower chest are not the blanket's light. They could be: the room's bluer
+    daylight reaching his front low down (a window; the 12 numbers can only call that "below"); the phone's
+    processing of shade; or his head's own shade on his chest, which stays his (2026-12-08).
+  - The owner said on 2026-12-13 that this darker, bluer fur is the blanket he stands on. The measurement says the
+    blanket's light is far too weak for it. Asked the owner; until they answer, his true colour stays as approved.
+- **His world on the measured blanket (pictures only):** the anchor's pixels on the blanket as the depth run's own
+  camera sees it (the photo the anchor was cut from has the anchor's exact pixels, so the blanket lands where the
+  photo shows it). Under other lights the blanket is lit by its measured folds and slope, shaded by his rough round
+  body (an ellipsoid of his size, inferred) and by its own folds. The wall behind is a placeholder.
+  - His outermost pixels on his sides carry the cut-out's pure white background between his hair tips, up to 9 px
+    in (seen at 4x: white dots along his edge against the navy). In the pictures only, each is un-mixed: how much of
+    it is hair, read from its brightness between the white and his fur 10-16 px in, and the hair's own colour with
+    the white taken out; the blanket shows where the white was. A first try (darkening band by band) left the dots
+    and darkened his peets' edge by up to 20%. Never on his ears or peets: there the white reaches only 1-3 px,
+    which the plain 3-6 px fade covers.
+- **The anchor and 01_front are different moments** (owner, 2026-12-15, sending the photo the anchor was cut from:
+  "it is the same as the one you're using except it is a slightly different instance of him staring at me like
+  that"; "It's one of the other times he stared at me like that ... I took a photo of when he did it again, to show
+  that he just stares at me like that sometimes"). This conflicts with the 2026-11-19 record (the anchor, 01_front
+  and 18 one moment, three shots in quick succession; above, "Where the numbers come from"), with
+  `data/photos/index.json` and MORE_PHOTOS §8. Not changed yet: asked the owner whether index.json may say so, and
+  whether 18 is a third moment.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge

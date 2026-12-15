@@ -2095,3 +2095,66 @@ check.py output (if applicable), and the next step.
   Fullbright bnuy"; the Fullbright Bnuy is now approved). After it, L3: his true colour from the other photos, and
   the across-photos test that decides what is his and what is light (his right peet's brightness, the lavender on
   his lower face, the violet by his nose).
+
+## 2026-12-15 — Session 12, continued: the navy blanket step, its surface measured by depth rays (FIRST PASS)
+- The owner: "Do the navy blanket step. Make it so the little Bnuy exists on a cozy little navy blanket in his
+  little world". Then, of my first try (a flat blanket with made-up folds, never committed): "What if instead of
+  doing this, you used the same depth technique you did for the Bnuy himself? You send out rays to the blanket, and
+  you meticulously recreate the surface the little bun is standing on". The owner also sent the photo the anchor was
+  cut from, and said the photo I had first used (01_front) is a different moment from the anchor (DECISIONS, "The
+  anchor and 01_front are different moments"; index.json not changed, asked).
+- **Photos used:** the anchor (his fur, for the light test; his pixels in his world); the photo the anchor was cut
+  from (the owner's, in the session; NOT in the repo, it shows their home): the depth run, the blanket's points and
+  its brightness. Only the blanket's shape and summary numbers are committed. 01_front: looked at, then dropped.
+- **New: `tools/blanket.py`** (replaces the flat blanket); `tests/test_blanket.py` (6 tests).
+  - `measure`: MoGe-2 (now at microsoft/moge-2-vitl-normal, same weights; `tools/visible_depth.py` MODELS updated)
+    on the original photo. It is placed by `visible_depth.place` (new optional `frame`), from the pixels of him only:
+    lens 1164.3 px, scale 0.2284, camera 11.86 cm up, 13.26 cm from his nose (the owner remembered about 15.2), top
+    of his head 15.64 cm.
+  - Blanket pixels: dark and blue, at least 6 px from his outline: 374,463.
+  - Heights per 0.5 cm: 758 cells measured (median 315 rays each; spread within a cell 0.09 cm, p90 0.32). The rest
+    inferred and marked: under him flat at 0; elsewhere filled smoothly, settling to 1.0 cm over 4 cm.
+    `data/scene/blanket_surface.json` (shape only), `data/scene/blanket.json` (colour numbers, its light on him).
+- **The surface (first pass, `docs/images/world/blanket_surface.png`).** He sits in a shallow dip.
+  - In front of him 1.06 cm (p10-p90 0.46-1.48).
+  - Beside his right side 0.07 (-0.51-0.53); beside his left 1.42 (0.53-2.31).
+  - Out on his right 3.0 (up to 3.8); out on his left 5.7 (up to 7.9), right under the owner's hand. That rise may
+    be the blanket bunched up, or something else dark blue there: the owner to say.
+  - Checked against the photo at full resolution (scratch only, never committed): heights drawn as 1 cm contours over
+    the original, crops of both sides and the front. The contours follow the blanket's folds; whiskers over the
+    blanket leave thin streaks, which the per-cell median ignores.
+- **Its light on him (`python tools/blanket.py light`).** 93,517 spots of him, 64 rays each, against the measured
+  surface and its measured brightness. His own body is never in the way (2026-12-08).
+  - The blanket fills 67-78% of what his chest faces, 70% for his peets, 42-47% for his sides, 3% for his ears.
+  - Fits on L2's fur:
+    - the photo's 12 numbers: median error 0.0286, overfit 1.07;
+    - the measured blanket (lamp, room light where the blanket leaves it open, the blanket's glow): 0.0293, overfit
+      1.05;
+    - plus a free fill from below: 0.0288, and that fill comes out [0, 0, 0.051], blue only.
+  - The glow's strength, as his fur's reflectance: 8.9 (6.4 with the free fill). White fur is at most 1, so the
+    blanket's glow is about a ninth of what the fit wants from below. The blanket is nearly black: it reflects 1-2%.
+  - Middle of his chest, left over (log brightness, b*): 12 numbers -0.079, -3.0; measured blanket -0.118, -5.5.
+    Worse. So the blue from below and the darker lower chest are not the blanket's light. Asked the owner. His true
+    colour is unchanged.
+- **His world (`python tools/blanket.py world`, `docs/images/world/world_*.png`, `world_sheet.png`).**
+  - Him on the measured blanket, seen by the depth run's own camera: the original photo has the anchor's exact
+    pixels, so the blanket lands where the photo shows it.
+  - Six lights: the photo's own and five of the relight lights in his world (their fill from below = the blanket's
+    glow).
+  - The blanket is lit by its measured slope, shaded by his rough round body (inferred ellipsoid) and its own folds.
+    The wall behind is a placeholder.
+  - Under the photo's own light, every pixel of him from 10 px in is the photo, unchanged.
+  - **His edge:** at 4x the first render showed white dots along his sides against the navy: the cut-out's pure white
+    background between his hair tips, up to 9 px in. Now un-mixed in the pictures only (DECISIONS). His ears and
+    peets are not touched (plain fade).
+- **Room viewer:** the measured surface every 1 cm, navy, shaded by its folds, pale where inferred (Playwright: no
+  errors).
+- Tests: `tests/test_blanket.py` 6; full suite 127 passed. check.py: does not exist.
+- **For the owner:**
+  1. Look at the surface and his world.
+  2. Is the rise under your hand the blanket?
+  3. The blanket's light cannot be the darker, bluer lower chest: what should it be (a window's light from the
+     front, the phone, his head's own shade)?
+  4. May index.json say the anchor and 01_front are different moments, and is 18 a third?
+- **Next:** the owner's answers. If they agree, test a low, soft light from his front (a window) in place of the
+  fill from below.

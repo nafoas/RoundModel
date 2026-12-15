@@ -40,7 +40,8 @@ sys.path.insert(0, str(ROOT))
 from prince.space import Camera  # noqa: E402
 
 OUT_IMG = ROOT / "docs/images/space"
-MODELS = {"depthpro": "apple/DepthPro-hf", "moge2": "Ruicheng/moge-2-vitl-normal"}
+MODELS = {"depthpro": "apple/DepthPro-hf", "moge2": "microsoft/moge-2-vitl-normal"}  # MoGe-2 moved here 2026-12-11
+# from Ruicheng/moge-2-vitl-normal: the same weights (model.pt sha256 280741fd...), now licensed CC BY-NC-SA 4.0
 NAMES = {"depthpro": "Depth Pro (Apple)", "moge2": "MoGe-2 (Microsoft)"}
 WIDTH_CM = 15.5          # his width, OWNER-approved 2026-11-16 (sets his size; the model cannot tell size here)
 EYES_ABOVE_CAMERA_CM = 0.5  # OWNER: "basically exactly at his eye level. Maybe just a tiny bit lower" (sets which way is up)
@@ -172,10 +173,11 @@ def point_near(P, uv, reach=NEAR_PX):
     return np.median(pts, axis=0) if len(pts) else np.full(3, np.nan)
 
 
-def place(name, mask, lm, widest_y):
+def place(name, mask, lm, widest_y, frame=None):
     """Put one model's measured surface into the room with its own camera; return (camera, points (H, W, 3) in the
-    room, scale, report)."""
-    Pc, cam, meta = surface_camera_frame(name)
+    room, scale, report). frame: (points in the model's camera frame, its camera) to place instead of the saved
+    surface of him (tools/blanket.py: a whole picture's points, placed by the same rules from the pixels of him)."""
+    Pc, cam, meta = surface_camera_frame(name) if frame is None else (*frame, {})
     own_width = width_across(Pc, mask, widest_y)
     s = WIDTH_CM / own_width                                     # one number: his approved width, shape untouched
     eyes_c = s * (point_near(Pc, lm["eye_his_left"]["at_px"]) + point_near(Pc, lm["eye_his_right"]["at_px"])) / 2
