@@ -88,34 +88,6 @@ def test_the_smooth_fill_reaches_everywhere_and_keeps_what_is_known():
     assert np.allclose(out[:, 30:], 1.0)                              # only ones known: ones carried over
 
 
-def test_only_the_blankets_blue_comes_out_and_his_hairs_and_warmth_stay():
-    """The navy blanket's blue the fitted light misses (growing down him) is read off his white fur and taken out;
-    a warm patch of his own (like his peets' cream) is left alone; his hair-by-hair colour stays; no brightness."""
-    rng = np.random.default_rng(4)
-    H, W = 160, 120
-    yy = np.mgrid[:H, :W][0] / H
-    coat = np.array([0.45, 0.43, 0.42]) * (1 + 0.15 * rng.normal(size=(H, W, 1)))          # his white, hair by hair
-    coat[..., 2] *= 1 + 0.05 * rng.normal(size=(H, W))                                      # and their own colour
-    coat[:40, :30] *= [1.04, 1.0, 0.9]                                                      # a warm patch, his own
-    blue = np.exp(np.clip(yy - 0.5, 0, None)[..., None] * 0.4 * F.BLANKET_BLUE)            # the blanket, lower half
-    I = coat * blue
-    predicted = np.full((H, W, 3), [0.45, 0.43, 0.42])                                      # a light that misses it
-    fur = np.ones((H, W), bool)
-    zero = yy < 0.3                                                                         # fur it cannot reach
-    K = F.blanket_read(I, predicted, fur, zero, fur, 8)
-    assert np.allclose(K @ F.LUMA, 1, atol=1e-6)                                             # colour only
-    A = I / K
-    ratio = lambda v: (v[..., 2] / v[..., 0])
-    top, bottom = ratio(A)[50:60, 40:-20].mean(), ratio(A)[-40:-30, 20:-20].mean()
-    assert abs(bottom / top - 1) < 0.03                                                      # the blue is out
-    assert ratio(I)[-40:-30, 20:-20].mean() / ratio(I)[50:60, 40:-20].mean() - 1 > 0.08      # (it was there)
-    warm = (slice(5, 30), slice(3, 22))
-    assert abs(ratio(A)[warm].mean() / ratio(coat)[warm].mean() - 1) < 0.01                 # his warmth stays
-    inner = (slice(20, -20), slice(20, -20))
-    hairs = lambda v: np.std(ratio(v)[inner] - ndi.gaussian_filter(ratio(v), 10)[inner])
-    assert abs(hairs(A) / hairs(coat) - 1) < 0.1                                             # his hairs stay
-
-
 def test_by_size_finds_hairs_fine_and_the_blue_broad():
     rng = np.random.default_rng(5)
     H = W = 300
@@ -129,43 +101,45 @@ def test_by_size_finds_hairs_fine_and_the_blue_broad():
     assert b["b*"]["broader than 3 cm"] > 3 * b["b*"]["1-3 mm"]                              # the blue is broad
 
 
-def test_his_white_is_evened_but_his_hairs_greys_and_marks_stay():
-    """Every colour his white fur shows broadly is the light's (the blanket's blue growing down him, a lamp's warm
-    patch) and comes out; his hair-by-hair colour, his greys (brightness) and a mark's colour against the fur around
-    it stay; one smooth field over all of him, so two parts side by side get no seam between them."""
-    rng = np.random.default_rng(5)
-    H, W = 160, 120
+def test_only_the_light_comes_out_and_both_ways():
+    """Purely subtractive (owner, 2026-12-15): the light comes out and nothing else. His own colours (a cream peet, a
+    grey place, a pink mark, each hair) keep every relation to each other. The light's colour on his forehead is
+    white, so his forehead's hue is the photo's. With the photo's brightness, his overall brightness stays the
+    photo's: where the light brightened him comes off as well as where it darkened him. With his forehead's, his
+    forehead is the photo's and the rest of him comes out brighter."""
+    rng = np.random.default_rng(8)
+    H, W = 120, 100
     yy, xx = np.mgrid[:H, :W] / H
-    coat = np.array([0.45, 0.43, 0.42]) * (1 + 0.15 * rng.normal(size=(H, W, 1)))          # his white, hair by hair
-    coat[..., 2] *= 1 + 0.05 * rng.normal(size=(H, W))                                      # and their own colour
-    coat *= (1 - 0.3 * np.exp(-((yy - 0.7) ** 2 + (xx - 0.3) ** 2) / 0.02))[..., None]     # a grey of his own
-    mark = (slice(70, 80), slice(60, 70))
-    coat[mark] *= [1.1, 0.8, 0.85]                                                          # a pink mark, not fur
-    blue = np.exp(np.clip(yy - 0.5, 0, None)[..., None] * 0.4 * F.BLANKET_BLUE)            # the blanket, lower half
-    warm = np.exp(np.exp(-((yy - 0.25) ** 2 + (xx - 0.2) ** 2) / 0.01)[..., None] * np.array([0.06, 0.0, -0.1]))
-    I = coat * blue * warm
-    predicted = np.full((H, W, 3), [0.45, 0.43, 0.42])                                      # a light that misses both
-    him = np.ones((H, W), bool)
-    fur = him.copy()
-    fur[mark] = False
-    E = F.colour_evened(I, predicted, fur, him, 8)
-    assert np.allclose(E @ F.LUMA, 1, atol=1e-6)                                             # colour only
-    A = I / E
-    ratio = lambda v: (v[..., 2] / v[..., 0])
-    inner = (slice(20, -20), slice(20, -20))
-    broad = ndi.gaussian_filter(ratio(A), 12)[inner]
-    assert broad.std() / ndi.gaussian_filter(ratio(I), 12)[inner].std() < 0.15              # broad colour out
-    hairs = lambda v: np.std(ratio(v)[inner] - ndi.gaussian_filter(ratio(v), 10)[inner])
-    assert abs(hairs(A) / hairs(coat) - 1) < 0.1                                             # his hairs stay
-    lum = lambda v: ndi.gaussian_filter(v @ F.LUMA, 6)[inner]
-    assert np.corrcoef(lum(A).ravel(), lum(I).ravel())[0, 1] > 0.99                          # his greys stay
-    ring = np.ones((18, 18), bool)
-    ring[4:14, 4:14] = False                                                                 # the fur around it
-    around = (slice(66, 84), slice(56, 74))
-    rel = lambda v: ratio(v)[mark].mean() / ratio(v)[around][ring].mean()
-    assert abs(rel(A) / rel(I) - 1) < 0.03                                                   # the mark's look stays
-    step = np.abs(np.diff(np.log(E), axis=0)).max() + np.abs(np.diff(np.log(E), axis=1)).max()
-    assert step < 0.02                                                                       # one smooth field
+    coat = np.array([0.55, 0.53, 0.53]) * (1 + 0.1 * rng.normal(size=(H, W, 1)))           # his white, hair by hair
+    coat[90:, :40] *= [1.06, 1.0, 0.85]                                                      # a cream peet, lighter
+    coat[90:, :40] *= 1.15
+    coat[40:60, 60:90] *= 0.8                                                                # a grey place of his own
+    coat[50:55, 20:25] *= [1.1, 0.7, 0.8]                                                    # a pink mark
+    shade = (1.2 - 0.8 * yy)[..., None]                                                      # lit from above
+    tint = np.exp(np.clip(yy - 0.4, 0, None)[..., None] * np.array([-0.3, 0.0, 0.4]))      # bluer toward the floor
+    Lc = shade * tint * np.array([1.0, 0.95, 0.8])                                           # a warm lamp
+    I = coat * Lc
+    fur = np.ones((H, W), bool)
+    fh = (yy < 0.15) & (xx > 0.3) & (xx < 0.7)                                               # his forehead
+    gm = lambda v, w: np.exp(np.log(v[w]).mean(0))
+    for brightness in ("the photo's", "his forehead's"):
+        A = I / (Lc / F.light_scale(Lc, fh, fur, brightness))
+        k = A / coat
+        assert np.allclose(k, k[0, 0])                                                       # only the light came out
+        hue = lambda v: v / v[1]
+        assert np.allclose(hue(gm(A, fh)), hue(gm(I, fh)))                                   # his forehead's hue
+        lighter = (A @ F.LUMA > I @ F.LUMA * 1.001).mean()
+        if brightness == "the photo's":
+            light_now = Lc / F.light_scale(Lc, fh, fur, brightness)
+            assert np.isclose(gm(light_now @ F.LUMA, fur), 1.0)                              # the light averages 1
+            assert np.isclose(gm(A @ F.LUMA, fur), gm(I @ F.LUMA, fur), rtol=0.01)           # his overall brightness
+            assert 0.2 < lighter < 0.8                                                       # the light out both ways
+        else:
+            assert np.allclose(gm(A, fh), gm(I, fh))                                         # his forehead, as photo
+            assert lighter > 0.85                                                            # the rest made brighter
+    import pytest
+    with pytest.raises(ValueError):
+        F.light_scale(Lc, fh, fur, "his ears'")
 
 
 def test_the_smooth_fill_refuses_to_run_with_nothing_known():
@@ -173,31 +147,6 @@ def test_the_smooth_fill_refuses_to_run_with_nothing_known():
     import pytest
     with pytest.raises(ValueError):
         F.fill_smooth(np.zeros((10, 10, 1)), np.zeros((10, 10), bool), np.ones((10, 10), bool), 2)
-
-
-def test_a_glow_brighter_than_his_white_goes_into_the_light_and_nothing_else_does():
-    """Where the light is wrongly dark, his true colour glows brighter than his white: that glow (broad) comes down to
-    his white's brightest; elsewhere nothing changes; his hairs and the glow's colour stay."""
-    rng = np.random.default_rng(6)
-    H, W = 160, 120
-    yy, xx = np.mgrid[:H, :W] / H
-    A = np.array([0.55, 0.53, 0.52]) * (1 + 0.1 * rng.normal(size=(H, W, 1)))             # his white, hair by hair
-    A *= (1 - 0.25 * (yy > 0.5))[..., None]                                                # his own grey, lower half
-    glow = np.exp(-((yy - 0.8) ** 2 + (xx - 0.5) ** 2) / 0.004)[..., None]
-    G = A * (1 + 0.6 * glow)                                                                # a glow, the light's
-    fur = np.ones((H, W), bool)
-    white_where = (yy < 0.3) & (xx > 0.2) & (xx < 0.8)                                       # his forehead
-    X = F.brighter_than_his_white(G, fur, white_where, fur, 4)
-    assert X.min() >= 1.0 and X.shape == (H, W, 1)
-    out = G / X
-    assert np.allclose(X[glow[..., 0] < 1e-4], 1.0)                                          # elsewhere untouched
-    sm = lambda v: np.exp(ndi.gaussian_filter(np.log(v @ F.LUMA), 4))                     # broad (log: hairs equal)
-    assert sm(out)[110:150, 40:80].max() <= sm(G)[white_where].max() * 1.02                  # down to his white
-    assert sm(G)[110:150, 40:80].max() > sm(G)[white_where].max() * 1.05                     # (it glowed)
-    inner = (slice(115, 145), slice(45, 75))
-    hairs = lambda v: np.std((v @ F.LUMA - sm(v))[inner] / sm(v)[inner])
-    assert abs(hairs(out) / hairs(G) - 1) < 0.1                                              # his hairs stay
-    assert np.allclose((out[..., 2] / out[..., 0]), (G[..., 2] / G[..., 0]))                   # colour untouched
 
 
 def test_relit_he_is_bright_where_a_new_light_falls():

@@ -369,25 +369,26 @@ LIGHT_OUT = (light.FUR, light.NOSE_FUR, light.EAR_FUR, light.FORM, light.FLAG_DA
              light.FLAG_COLOUR)
 
 
-# The broad correction (below) took every broad difference out as light: tried 2026-12-13 and NOT used, it flattened
-# his layers (L5 check 8 on the anchor: a* variety 0.78 -> 0.20, b* 6.0 -> 0.9; owner: "all three look really flat
-# ... Not just monochrome"). Kept for L3's rule, where only a leftover one photo alone shows goes into its light.
+# Only the light comes out of him (owner, 2026-12-15: "accounting for the light would be a purely subtractive thing-
+# figure out how the light affects the color, where it affects it, and subtract it, leaving the true color. We don't
+# change his color or smooth out actual differences"). The light is the photo's fitted light on his shape (the 12
+# numbers: the lamp, the room's fill from above, the navy blanket's from below), carried gently; nothing is read off
+# his colour after the fit. Tried, NOT used and removed (lesson 58; in git history before 2026-12-15): his
+# white's colour evened over 1 cm, all of him
+# (colour_evened, 2026-12-14: it took his peets' cream, his fur's own colours and the pink of his nose); a cap at his
+# forehead's brightness (brighter_than_his_white, 2026-12-14: his peets really are lighter); the blanket's blue read
+# off his fur (blanket_read, 2026-12-14: it took the violet of his nose's fur). Also NOT used: the broad correction
+# (below) took every broad difference out as light, 2026-12-13, and flattened his layers (lesson 55). It is kept for
+# L3's rule, where only a leftover one photo alone shows goes into its light.
 BRIGHT_CM = 3.0                     # the light's brightness: nothing in it sharper than this (sigma). Shade finer than
                                     # this is his fur's own layers and tufts shading each other (his, owner 2026-12-08)
                                     # and his detail (owner 2026-12-14: "make it more detailed"; was 2 cm)
 COLOUR_CM = 1.0                     # the fitted light's colour: nothing in it sharper than this (sigma)
-EVEN_CM = 1.0                       # his white's colour evened over this much (sigma), all of him at once: every
-                                    # colour his white fur shows broader than this is the light's (owner 2026-12-14:
-                                    # "his white in the photo is just his white"); his colour finer than this stays his
-NO_BRIGHTER_CM = 0.5                # nothing of his white fur, smoothed over this much (sigma), is brighter than his
-                                    # forehead (where the photo is his white) at its brightest, smoothed the same way
-COLOUR_READ_CM = 2.0                # (2026-12-14, first pass; replaced by EVEN_CM; pass it as colour_read_cm) the navy
-                                    # blanket's blue the fitted light misses, read off his white fur over this much
-BLANKET_BLUE = np.array([-0.445, 0.031, 0.895])   # the blanket's blue as a change of the light's colour (log linear
-                                    # R, G, B; unit length): measured 2026-12-14 on the anchor, the leftover colour of
-                                    # the middle of his chest against his forehead (re-measured in every report)
-UP_FACING = 0.5                     # fur whose surface faces up more than this (y of its direction): the blanket under
-                                    # him cannot light it, so there the blanket's blue is zero
+BRIGHTNESS = "the photo's"          # his true colour's overall brightness, one number for all of him: "the photo's"
+                                    # (the light averages 1 over his white fur: where it brightened him comes off as
+                                    # well as where it darkened him; owner 2026-12-15: "you equally brightened
+                                    # everything") or "his forehead's" (the light is 1 on his forehead, the scale of
+                                    # 2026-12-14: every other part of him came out brighter than the photo)
 LUMA = np.array([0.2126, 0.7152, 0.0722])                             # linear light's brightness from its RGB
 HEAD_REGION = 1                     # the anchor's approved head (light.REGION_NAMES): where his white as he looks
                                     # is measured
@@ -423,75 +424,24 @@ def broad_correction(I, predicted, measure, where, sigma_px):
     return np.exp(fill_smooth(np.where(have[..., None], sm, 0.0), have, where, sigma_px))
 
 
-def colour_left_over(I, predicted, measure):
-    """Each pixel's colour over the light's prediction, its brightness taken out (colour only), in log, on `measure`."""
-    lr = np.zeros(I.shape)
-    lr[measure] = np.log(np.maximum(I[measure], 1e-4) / np.maximum(predicted[measure], 1e-6))
-    lr[measure] -= np.log(np.maximum(np.exp(lr[measure]) @ LUMA, 1e-6))[:, None]
-    return lr
-
-
-def blanket_read(I, predicted, measure, zero, where, sigma_px, blue=BLANKET_BLUE):
-    """The navy blanket's blue the fitted light misses, read off his white fur (`measure`) and nothing else: each
-    pixel's colour left over (colour_left_over), how far it lies along the blanket's blue (`blue`), smoothed with
-    sigma_px (a dark hair and a bright one count the same), carried over `where`; counted from its median on `zero`
-    (fur the blanket cannot light). Only bluer than that is the blanket: a warmer leftover (his peets' cream, his
-    ears' peach) is left alone, for L3's rule across photos. Multiplies the light; its brightness is 1."""
-    s = colour_left_over(I, predicted, measure) @ blue
-    s0 = float(np.median(s[zero & measure]))
-    w = ndi.gaussian_filter(measure.astype(float), sigma_px)
-    sm = ndi.gaussian_filter(np.where(measure, s, 0.0), sigma_px) / np.maximum(w, 1e-9)
-    have = w > 0.05
-    sm = fill_smooth(np.where(have, sm, 0.0)[..., None], have, where, sigma_px)[..., 0]
-    K = np.exp(np.maximum(sm - s0, 0.0)[..., None] * blue)
-    return K / (K @ LUMA)[..., None]
-
-
-def colour_evened(I, predicted, measure, where, sigma_px):
-    """The light's colour the fitted light misses, read off his white fur (`measure`): each pixel's colour left over
-    (colour_left_over: its brightness out, so his greys and his own shade stay), smoothed with sigma_px over all of
-    him at once (one smooth field, so no seam where his parts meet), carried over `where`. His white fur's colour
-    broader than sigma_px comes out with it (the navy blanket's blue, the lamps' warmth); finer stays his. Multiplies
-    the light; its brightness is 1."""
-    lr = colour_left_over(I, predicted, measure)
-    w = ndi.gaussian_filter(measure.astype(float), sigma_px)
-    sm = np.stack([ndi.gaussian_filter(lr[..., c], sigma_px) for c in range(3)], -1) / np.maximum(w, 1e-9)[..., None]
-    have = w > 0.05
-    K = np.exp(fill_smooth(np.where(have[..., None], sm, 0.0), have, where, sigma_px))
-    return K / (K @ LUMA)[..., None]
-
-
-def brighter_than_his_white(A, measure, white_where, where, sigma_px, rounds=4):
-    """How much of his true colour (linear) is broadly brighter than his white: its brightness smoothed with sigma_px
-    over his white fur (`measure`, in log: a dark hair and a bright one pull equally), over the brightest of
-    `white_where` (his forehead, where the photo is his white) smoothed the same way, carried over `where`. 1 where
-    it is not brighter. Where the light is wrongly dark (on the anchor his right peet, which the fitted light puts in
-    shade although the photo shows it lit like his forehead), his true colour would glow; this goes into the light
-    instead. Brightness only, one smooth field; his hairs and marks keep their look against the fur around them.
-    Repeated `rounds` times (smoothing blurs a glow's peak, so one round takes out only part of it)."""
-    ll = np.log(np.maximum(A @ LUMA, 1e-6))
-    w = ndi.gaussian_filter(measure.astype(float), sigma_px)
-    have = w > 0.05
-    logX = np.zeros(A.shape[:2] + (1,))
-    for _ in range(rounds):
-        v = ll - logX[..., 0]
-        br = ndi.gaussian_filter(np.where(measure, v, 0.0), sigma_px) / np.maximum(w, 1e-9)
-        over = np.maximum(br - br[white_where].max(), 0.0)
-        logX += fill_smooth(np.where(have, over, 0.0)[..., None], have, where, sigma_px)
-    return np.exp(logX)
-
-
 def forehead(el, fur):
-    """His forehead's white fur on the anchor (BLANKET_ZONES): where he is plainly lit, the photo is his white."""
+    """His forehead's white fur on the anchor (BLANKET_ZONES): where he is plainly lit, facing the camera. The light's
+    colour there is white, so his white's hue is the photo's forehead (owner 2026-12-14; lesson 57)."""
     return zone_masks(fur, el)["forehead"]
 
 
-def blanket_blue_measured(I, predicted, measure, el_zones):
-    """The blanket's blue as BLANKET_BLUE measures it: the leftover colour of the middle of his chest against his
-    forehead (median, log linear RGB), unit length."""
-    lr = colour_left_over(I, predicted, measure)
-    d = np.median(lr[el_zones["middle of chest"]], 0) - np.median(lr[el_zones["forehead"]], 0)
-    return d / np.linalg.norm(d)
+def light_scale(Lc, fh, fur, brightness=BRIGHTNESS):
+    """What the light (Lc, linear, per channel) is divided by, so that its colour on his forehead (`fh`) is white
+    and its brightness is 1 where `brightness` says: "the photo's" (its geometric mean over his white fur `fur`: his
+    overall brightness stays the photo's, and where the light brightened him comes off as well as where it darkened
+    him) or "his forehead's" (1 on his forehead: every other part of him comes out brighter). One number per colour
+    channel for all of him: it changes no difference between any two parts of him."""
+    ref = np.exp(np.log(np.maximum(Lc[fh], 1e-6)).mean(0))            # the light on his forehead, colour and all
+    if brightness == "the photo's":
+        ref = ref * np.exp(np.log(np.maximum((Lc[fur] / ref) @ LUMA, 1e-6)).mean())
+    elif brightness != "his forehead's":
+        raise ValueError(f"brightness: \"the photo's\" or \"his forehead's\", not {brightness!r}")
+    return ref
 
 
 @functools.lru_cache(None)
@@ -604,35 +554,27 @@ def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth
     return L
 
 
-def true_colour(key, reference="his forehead", everything=True, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM,
-                even_cm=EVEN_CM, no_brighter_cm=NO_BRIGHTER_CM, colour_read_cm=None, smooth_light=True, correct=False):
+def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything=True, bright_cm=BRIGHT_CM,
+                colour_cm=COLOUR_CM, smooth_light=True, correct=False):
     """His true colour from one photo, pixel by pixel: the photo divided by that photo's light (linear light, per
     channel), every hair kept; and the photo again from it (true colour x the same light).
-    The light: the fitted 12-number light, read off his fur's surface directions, carried smoothly over fur with no
-    surface direction (holes, the very edge of the measured surface), over his form (the neck seam and fold: its
-    darkness is his, so its light comes from the fur around it) and over everything that is not fur. Then ONE gentle
-    light over all of him, so no edge can appear that the photo lacks: its brightness smoothed over bright_cm (finer
-    shade is his fur's own layers, owner 2026-12-08, and the model only rebuilds his shape at about that size), its
-    colour over colour_cm.
-    even_cm: his white's colour evened over this much, all of him at once (colour_evened; owner 2026-12-14: "his
-    white in the photo is just his white ... his actual, true, natural white is being affected by something and
-    pulled towards beige"): the colour his white fur shows broader than this is the light's (the navy blanket's blue
-    down his face and chest, which a light from far away cannot give; the lamps' warmth on his sides and peets). His
-    colour finer than this, and all his brightness (his greys, his own shade), stays his. None: not evened.
-    no_brighter_cm: with "his forehead", nothing of his white fur smoothed over this much is brighter than his
-    forehead at its brightest (brighter_than_his_white): where the fitted light is wrongly dark, the glow goes into
-    the light. None: not checked.
-    colour_read_cm: (the first pass of 2026-12-14, replaced by even_cm) only the blanket's blue, read off his white
-    fur over this much (blanket_read), any warmer leftover kept. None (the default): not read.
-    reference: his white (linear) the true colour is scaled to: "his forehead" (the default, the anchor only: where
-    he is plainly lit, the photo is his white, so the light on his forehead is 1 and his forehead's true colour is
-    the photo's), "his white" (his_white: the anchor head's lightness, his hue from every photo), "as he looks"
+    Only the light comes out (owner, 2026-12-15: "purely subtractive"): the fitted 12-number light, read off his fur's
+    surface directions, carried smoothly over fur with no surface direction (holes, the very edge of the measured
+    surface), over his form (the neck seam and fold: its darkness is his, so its light comes from the fur around it)
+    and over everything that is not fur. Then ONE gentle light over all of him, so no edge can appear that the photo
+    lacks: its brightness smoothed over bright_cm (finer shade is his fur's own layers, owner 2026-12-08, and the model
+    only rebuilds his shape at about that size), its colour over colour_cm. Nothing is read off his colour: every
+    colour and every lighter or darker place of his own stays his (his peets' cream, his greys, his lavender places).
+    This light is exactly what relight() carries for the photo's own 12 numbers.
+    reference: the white the light's colour is balanced to: "his forehead" (the default, the anchor only: where he is
+    plainly lit, the light's colour is white, so his forehead's hue is the photo's; its brightness: `brightness`,
+    light_scale), "his white" (his_white: the anchor head's lightness, his hue from every photo), "as he looks"
     (his_white_as_he_looks, the first look of 2026-12-13), None for his most directly lit white (l0.json), or a
     colour. The light takes the opposite scale, so relit he is the same.
     everything: the same smooth light comes out of every pixel of him, the parts kept as the photo included (what is
     not touched, whiskers and wisps, the 4 px edge), so their look against the fur around them stays the photo's
     (owner, 2026-12-13: "Yes, all of them"). False: only his fur.
-    correct: also take every broad leftover out as light (not used: it flattens his layers)."""
+    correct: also take every broad leftover out as light (not used: it flattens his layers, lesson 55)."""
     p = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
     white = np.asarray(json.loads((OUT / "l0.json").read_text())["his_white"]["his_white"]["linear"], float)
     S = surface(key)
@@ -644,19 +586,10 @@ def true_colour(key, reference="his forehead", everything=True, bright_cm=BRIGHT
     px = 1.0 / S["cm_per_px"]
     I = light.to_linear(rgb)
     measure = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)  # his white fur
-    K = np.ones(rgb.shape)
-    if colour_read_cm:                                                # the navy blanket's blue the light misses
-        zero = S["good"] & (S["N"][..., 1] > UP_FACING)
-        K = blanket_read(I, white * L, measure, zero, him, colour_read_cm * px)
-        K[~him] = 1.0
-    E = np.ones(rgb.shape)
-    if even_cm:                                                       # the light's colour the fitted light misses
-        E = colour_evened(I, white * L * K, measure, him, even_cm * px)
-        E[~him] = 1.0
     C = np.ones(rgb.shape)
     if correct:
-        C = broad_correction(I, white * L * K * E, measure, him, bright_cm * px)
-    Lc = L * K * E * C
+        C = broad_correction(I, white * L, measure, him, bright_cm * px)
+    Lc = L * C
     fh = None
     ref_name = reference if isinstance(reference, str) else "his most directly lit white (l0)" if reference is None \
         else "a colour"
@@ -664,8 +597,9 @@ def true_colour(key, reference="his forehead", everything=True, bright_cm=BRIGHT
         if reference == "his forehead":
             if key != "anchor":
                 raise ValueError("his forehead is measured on the anchor only")
-            fh = forehead(el, measure)                                # the light there is 1 (geometric mean)
-            reference = white * np.exp(np.log(np.maximum(Lc[fh], 1e-6)).mean(0))
+            fh = forehead(el, measure)
+            reference = white * light_scale(Lc, fh, measure, brightness)
+            ref_name = f"his forehead's colour, {brightness} brightness"
         elif reference == "his white":
             reference = his_white()
         else:
@@ -674,38 +608,33 @@ def true_colour(key, reference="his forehead", everything=True, bright_cm=BRIGHT
         Lc = Lc * (white / np.asarray(reference, float))
     A = I.copy()
     A[out] = I[out] / np.maximum(Lc[out], 1e-6)                       # his true colour (linear)
-    X = np.ones(rgb.shape[:2] + (1,))
-    if fh is not None and no_brighter_cm:                             # no glow brighter than his white
-        X = brighter_than_his_white(A, measure, fh, him, no_brighter_cm * px)
-        X[~him] = 1.0
-        Lc = Lc * X
-        A[out] = I[out] / np.maximum(Lc[out], 1e-6)
     back = rgb.copy()
     back[out] = np.round(light.to_srgb(A[out] * Lc[out])).astype(np.uint8)
     same = (back == rgb).all(-1) & him
     fur = out & (el == light.FUR)
     Ls = light.lab(light.to_srgb(A))[..., 0]
     ref = white if reference is None else np.asarray(reference, float)
-    if fh is not None:                                                # his white: his forehead as the photo shows it
-        ref = np.exp(np.log(np.maximum(I[fh], 1e-4)).mean(0))
+    ref_photo = ref
+    if fh is not None:                                                # his white: his forehead, true colour and photo
+        ref = np.exp(np.log(np.maximum(A[fh], 1e-4)).mean(0))
+        ref_photo = np.exp(np.log(np.maximum(I[fh], 1e-4)).mean(0))
     ref_L = float(light.lab(light.to_srgb(ref)[None, None])[0, 0, 0])
-    BR = E[fur][:, 2] / E[fur][:, 0]
-    return dict(S=S, el=el, out=out, light=Lc, blanket=K, evened=E, base_light=white * L, correction=C, true=A,
-                back=back, white=ref, glow=X, to_light=white / (white if reference is None else np.asarray(reference)),
+    lum = Lc[out] @ LUMA
+    return dict(S=S, el=el, out=out, light=Lc, base_light=white * L, correction=C, true=A, back=back, white=ref,
+                white_photo=ref_photo, to_light=white / (white if reference is None else np.asarray(reference)),
                 params=p, report=dict(
         pixels_light_taken_out=int(out.sum()), pixels_of_him=int(him.sum()),
         relit_identical_to_the_photo=int(same.sum()),
+        only_the_fitted_light_taken_out=not correct,
+        his_white_from=ref_name,
         his_white_srgb=[int(round(v)) for v in light.to_srgb(ref)],
         his_white_lab=[round(float(v), 1) for v in light.lab(light.to_srgb(ref)[None, None])[0, 0]],
         true_colour_fur_srgb_median=[int(round(v)) for v in np.median(light.to_srgb(A[fur]), 0)],
+        pixels_made_lighter_by_the_light_coming_out=int((lum < 0.98).sum()),
+        pixels_made_darker_by_the_light_coming_out=int((lum > 1.02).sum()),
         fur_far_brighter_than_his_white=int((fur & (Ls > ref_L + 7)).sum()),
         fur_past_full_white=int((fur & (A > 1).any(-1)).sum()),
-        light_brightness_cm=bright_cm, light_colour_cm=colour_cm, his_white_evened_cm=even_cm,
-        colour_read_cm=colour_read_cm, his_white_from=ref_name,
-        evened_light_colour_B_over_R_1_99_percent=[round(float(v), 3) for v in np.percentile(BR, [1, 99])],
-        no_brighter_than_his_forehead_cm=no_brighter_cm if fh is not None else None,
-        pixels_taken_down_to_his_white=int((him & (X[..., 0] > 1.01)).sum()),
-        most_taken_down=round(float(X.max()), 3)))
+        light_brightness_cm=bright_cm, light_colour_cm=colour_cm))
 
 
 def fullbright_pictures(T, path, crops_path):
@@ -796,6 +725,39 @@ def nose_pink(photo_srgb, true_srgb, fur, el, white_photo, white_true, near_px=6
     return out
 
 
+MARKS = {"his eyes": light.EYE, "his eye rings": light.RING, "his nose": light.NOSE, "his mouth": light.MOUTH,
+         "the pink fur by his nose": light.NOSE_FUR, "his peets' marks": light.HOCK}
+PEETS = {"his right peet": 6, "his left peet": 8}                    # the anchor's regions (light.REGION_NAMES)
+
+
+def marks_lab(photo_srgb, true_srgb, him, fur, el, near_px=25):
+    """His Sensitive Bnuy Areas (owner 2026-12-15: "his little pink nose and black eye markings are less vibrant,
+    even his mouth looks less dark"), the photo then his true colour: each mark's median L*, chroma (how vivid) and
+    b*, and its L* against the white fur right around it (within near_px). Then his peets' white fur: L* and b*
+    (owner: "his peets are lighter", "Cream peet is actually cream")."""
+    lp, lt = light.lab(np.clip(photo_srgb, 0, 255)), light.lab(np.clip(true_srgb, 0, 255))
+    r1 = lambda v: round(float(v), 1)
+    out = {}
+    for name, e in MARKS.items():
+        s = him & (el == e)
+        ring = fur & ndi.binary_dilation(s, iterations=near_px) & ~s
+        row = {}
+        for k, lab in (("photo", lp), ("true colour", lt)):
+            v = np.median(lab[s], 0)
+            row[k] = dict(L=r1(v[0]), chroma=r1(np.median(np.hypot(lab[s][:, 1], lab[s][:, 2]))), b=r1(v[2]),
+                          L_against_the_fur_around_it=r1(v[0] - np.median(lab[ring][:, 0])))
+        out[name] = row
+    reg = np.load(CACHE / "l0_anchor_elements.npz")["reg"]
+    for name, r in PEETS.items():
+        z = fur & (reg == r)
+        out[name] = {k: dict(L=r1(np.median(lab[z][:, 0])), b=r1(np.median(lab[z][:, 2])))
+                     for k, lab in (("photo", lp), ("true colour", lt))}
+    z = fur & ~np.isin(reg, tuple(PEETS.values()))
+    out["the rest of his white fur"] = {k: dict(L=r1(np.median(lab[z][:, 0])), b=r1(np.median(lab[z][:, 2])))
+                                        for k, lab in (("photo", lp), ("true colour", lt))}
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- L5b
 # His true colour lit again by lights that are not the photo's, to see he looks like himself under any light, not
 # only the photo's (owner, 2026-12-14: "make sure that he looks sensical and normal from all lighting conditions, so
@@ -842,7 +804,9 @@ def relight_checks(T, lit, L):
     fur = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)
     zl, zL = {}, {}
     lab = light.lab(np.clip(light.to_srgb(lit), 0, 255))
-    Llum = light.lab(np.clip(light.to_srgb(np.repeat((L @ LUMA)[..., None], 3, -1)), 0, 255))[..., 0]
+    lum = L @ LUMA                                                    # the light alone, on its own scale (its
+    lum = lum / max(float(lum[fur].max()), 1e-9)                      # brightest on his fur is full white), so
+    Llum = light.lab(np.clip(light.to_srgb(np.repeat(lum[..., None], 3, -1)), 0, 255))[..., 0]   # it never clips
     for n, z in zone_masks(fur, el).items():
         zl[n] = round(float(np.median(lab[..., 0][z])), 1)
         zL[n] = round(float(np.median(Llum[z])), 1)
@@ -955,12 +919,24 @@ def main(argv) -> int:
         rep["variety_photo"] = variety(m["rgb"].astype(float), fur, cpp)
         rep["variety_true_colour"] = variety(true, fur, cpp)
         rep["zones_photo_then_true_colour_Lab"] = zones_lab(m["rgb"].astype(float), true, fur, T["el"])
-        rep["nose_pink_check_7"] = nose_pink(m["rgb"].astype(float), true, fur, T["el"], T["white"], T["white"])
-        rep["blanket_blue_measured_now"] = [round(float(v), 3) for v in blanket_blue_measured(
-            light.to_linear(m["rgb"]), T["base_light"], fur, zone_masks(fur, T["el"]))]
+        rep["nose_pink_check_7"] = nose_pink(m["rgb"].astype(float), true, fur, T["el"], T["white_photo"], T["white"])
+        rep["his_marks_and_peets_photo_then_true_colour"] = marks_lab(m["rgb"].astype(float), true, m["mask"], fur,
+                                                                      T["el"])
+        other = "his forehead's" if BRIGHTNESS == "the photo's" else "the photo's"
+        T2 = true_colour("anchor", brightness=other)
+        rep[f"with {other} brightness instead"] = dict(
+            his_white_lab=T2["report"]["his_white_lab"],
+            pixels_made_lighter_by_the_light_coming_out=T2["report"]["pixels_made_lighter_by_the_light_coming_out"],
+            pixels_made_darker_by_the_light_coming_out=T2["report"]["pixels_made_darker_by_the_light_coming_out"],
+            fur_past_full_white=T2["report"]["fur_past_full_white"],
+            zones_photo_then_true_colour_Lab=zones_lab(m["rgb"].astype(float), light.to_srgb(T2["true"]), fur, T["el"]),
+            his_marks_and_peets_photo_then_true_colour=marks_lab(m["rgb"].astype(float), light.to_srgb(T2["true"]),
+                                                                 m["mask"], fur, T["el"]))
+        np.savez_compressed(CACHE / "l3_fourth_pass_other_brightness.npz", true=T2["true"].astype(np.float32))
         doc = dict(about="L3 on the anchor (tools/light_fit.py fullbright): his true colour, the Fullbright Bnuy: the "
                          "photo divided by one gentle light, every pixel of him; relit, the photo again.",
-                   status="third pass (2026-12-14: his white, evened); the owner: \"I like it. No notes.\"", anchor=rep)
+                   status="fourth pass (2026-12-15: purely subtractive, only the fitted light comes out; his overall "
+                          "brightness the photo's), first pass, not yet verified by the owner", anchor=rep)
         (OUT / "l3_first_look.json").write_text(json.dumps(doc, indent=1))
         print(json.dumps(rep, indent=1))
         return 0
@@ -975,19 +951,25 @@ def main(argv) -> int:
         rep = dict(about="L5b on the anchor (tools/light_fit.py relight): his true colour lit again, by the photo's own "
                          "light and by lights that are not the photo's. Each light as the model will carry it "
                          "(gentle_light), exposed like a camera (his white fur's 98th percentile of brightness at the "
-                         "photo's).", status="first pass (2026-12-14), not yet verified by the owner",
+                         "photo's).",
+                   status="second run (2026-12-15, the fourth pass's true colour: only the fitted light out), not yet "
+                          "verified by the owner",
                    true_colour_same_as_the_fullbright=bool(np.abs(T["true"].astype(np.float32) - cached).max() < 1e-5),
                    photo_light={"relit_identical_to_the_photo": T["report"]["relit_identical_to_the_photo"],
                                 "pixels_of_him": T["report"]["pixels_of_him"]},
                    photo_light_left_in_his_true_colour=photo_light_left_in(T), lights={})
         diff = np.abs(T["back"].astype(int) - rgb.astype(int)).max(-1)
         own, own_L = relight(T, T["params"])
-        rep["lights"]["the photo's own 12-number light, without the two corrections"] = relight_checks(T, own, own_L)
+        rep["lights"]["the photo's own 12-number light"] = relight_checks(T, own, own_L)
+        own_srgb = np.round(light.to_srgb(own)).astype(np.uint8)
+        rep["photo_light"]["relit_by_its_12_numbers_as_the_model_carries_them_identical"] = int(
+            ((own_srgb == rgb).all(-1) & T["out"]).sum())
+        rep["photo_light"]["of_pixels_light_taken_out"] = int(T["out"].sum())
         relight_sheet([("the photo", np.where(him[..., None], rgb, 255)[box]),
                        ("his true colour x the photo's light", np.where(him[..., None], T["back"], 255)[box]),
                        ("difference x 50 (black: none)", np.where(him[..., None], np.repeat(
                            np.clip(diff * 50, 0, 255)[..., None], 3, -1), 255)[box]),
-                       ("the photo's 12-number light alone", show(own)[box])],
+                       ("his true colour x the photo's 12 numbers, as the model carries them", show(own)[box])],
                       IMG / "l5b_relight_photo_light.png", scale=0.5, per_row=4)
         lights = json.loads((OUT / "l2.json").read_text())["photos"]
         import pixel_models as px

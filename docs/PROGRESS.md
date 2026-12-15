@@ -1935,3 +1935,77 @@ check.py output (if applicable), and the next step.
   check.py: does not exist.
 - **Next:** the owner's call on the shade his head casts on his chest (DECISIONS, 2026-12-08 vs this test); then the
   pinned navy step (its darkening), which this test shows is needed.
+
+## 2026-12-15 — Session 12, continued: the Fullbright Bnuy, fourth pass: only the light comes out, FIRST PASS
+- The owner on the third pass: he is "still... flat"; "you sorta mistook "fullbright bnuy" for "let's average out
+  his color and brush it over his whole little round body."" They want "a purely subtractive thing- figure out how
+  the light affects the color, where it affects it, and subtract it, leaving the true color. We don't change his
+  color or smooth out actual differences". Their examples:
+  - "Cream peet is actually cream. Like, his peets are lighter";
+  - "you smoothed all the variations";
+  - "his little pink nose and black eye markings are less vibrant, even his mouth looks less dark, you equally
+    brightened everything".
+  Recorded in DECISIONS ("Only the light comes out; nothing else"), lesson 58, and LIGHT_PLAN (his white, the
+  fourth pass, the navy step, L5b's second run).
+- Photos used: the anchor only (its true colour and its relight; the other 9 photos' fitted lights for the relight
+  test).
+- **Cause (lesson 58):** three things came out of him that were not light:
+  - his colour evened over 1 cm;
+  - a cap at his forehead's brightness;
+  - the light on his forehead, his most brightly lit spot, set to 1, so taking the light out could only brighten
+    him (528,399 of 637,497 pixels lighter than the photo, his marks with them).
+  Behind it:
+  - my 2026-12-14 question listed his real variation as a fault;
+  - lesson 55's cause again: broad colour read as light without evidence;
+  - I reported check 8's warning instead of stopping.
+- **Changed (`tools/light_fit.py`):**
+  - Only the fitted 12-number light comes out, on his shape, brightness over 3 cm and colour over 1 cm. Removed:
+    `colour_evened`, `brighter_than_his_white`, `blanket_read` and their helpers (`colour_left_over`,
+    `blanket_blue_measured`, `BLANKET_BLUE`, `UP_FACING`).
+  - New `light_scale` / `BRIGHTNESS`: the light's colour on his forehead is white (his hue, lesson 57). Its
+    brightness averages 1 over his white fur ("the photo's"), so it comes off both ways. "his forehead's" is the
+    other choice, shown to the owner.
+  - New `marks_lab`: his Sensitive Bnuy Areas and peets, photo against true colour, in the report.
+  - The relight test now counts pixels relit by the photo's own 12 numbers. It measures the light alone on its own
+    scale; the old measure clipped with the new brightness, see LIGHT_PLAN.
+- **Results (anchor, `data/scene/light/l3_first_look.json`, `l5b_relight.json`):**
+  - Relit: 637,497 of 637,497 identical. Also by the photo's 12 numbers as the model carries them: 637,497 of
+    637,497. That is new: the third pass's corrections were never carried.
+  - The light out both ways: 300,524 px lighter, 317,910 darker. Past full white 0. His white (forehead) L* 66.9,
+    sRGB [167,162,161]. At his forehead's brightness: L* 80.4, with 528,399 lighter.
+  - His own colours back:
+    - his right peet L* 69.4, b* +8.5 (cream, lighter than the rest);
+    - his left peet 52.3, +3.4;
+    - the rest of his white fur 62.8, -0.2. Third pass: 82.3, +2.8 / 63.5, +2.6 / 75.6, +0.9.
+    - Colour layers a* 0.71, b* 3.27. Photo 0.78, 6.01; third pass 0.21, 0.88.
+  - Marks, photo -> third pass -> now (L*, chroma):
+    - eyes 14.0, 2.6 -> 14.4, 2.2 -> 10.2, 1.8;
+    - eye rings 43.7, 3.6 -> 45.0, 2.7 -> 36.5, 2.4;
+    - nose 30.1, 14.8 -> 36.9, 12.5 -> 29.5, 12.0;
+    - mouth 16.8, 9.4 -> 24.3, 4.6 -> 18.6, 4.4;
+    - pink fur by his nose 53.4, 13.4 -> 64.1, 5.6 -> 52.9, 6.7;
+    - peet marks 29.9, 2.7 -> 45.7, 3.3 -> 37.1, 4.5.
+    Against the fur around them, all within 5 L* of the photo's.
+  - Detail by size: L* 1.56 / 0.85 / 1.62 / 2.50 / 2.90 (finer than 1 mm ... broader than 3 cm). Photo: 1.43 /
+    0.84 / 1.63 / 3.43 / 10.71. The finer bands are kept. The 1-3 cm band reads lower than the third pass's 2.81
+    only because he is darker overall: the same light.
+  - Relight, 17 other lights: 16 follow the light, 0.82-0.98; photo 10's 0.12 (his chest, as before). Past full
+    white: his right peet under the even light (1,261 px) and from below (2,945); 2,349 under photo 10's light; 986
+    of red on his forehead under a warm lamp. That is exposure; the third pass's cap held his peet down.
+- **Not met / not decided, for the owner:**
+  - His marks' violet is weaker (nose b* -7.5 -> -3.6, mouth -7.8 -> -1.8, pink fur -11.8 -> -3.4). The cause is
+    the fitted light's navy fill from below on his lower face. Blanket or his own violet: the pinned navy step or L3
+    decides.
+  - Blue low on his chest (b* -4.2) and lavender on his lower face (-3.5) stay. It is the navy's blue a light from
+    far away cannot give, or his own; the same steps decide.
+  - His left peet darker than his right.
+  - His eyes and eye rings come out darker than in the photo (the light on his upper face is above his average).
+  - His brightness: the photo's (default) or his forehead's. Shown side by side.
+- Viewed at full resolution: face and eyes, nose and mouth (2x), peets, lower face, chest and sides. Photo | third
+  pass | now | his forehead's brightness (`docs/images/light/l3_fourth_pass_compare.png`); where he came out
+  lighter or darker, on top of the photo (`l3_fourth_pass_lighter_darker.png`); the relight sheets and crops. No
+  seam, no glow.
+- Tests: 11 in `tests/test_light_fit.py`. The three for the evening, the cap and the blanket read are removed. New:
+  only the light comes out, both ways. Full suite: 120 passed. check.py: does not exist.
+- **Next:** the owner's look, and their choice of brightness. Then the pinned navy step: the blanket as a real
+  surface, for its blue and its darkening.

@@ -65,13 +65,16 @@ in all ten (checked), so the light can be read everywhere.
   its own grey or lavender; only the light comes out.
   - Checked: the variety of his fur's colour, measured before and after taking the light out, must survive.
   - A flattened, one-colour coat is a failure (it happened once, 2026-12-13, lesson 55: the check now runs every time).
-- **His white for the true colour** (owner, 2026-12-14: "his white in the photo is just his white"): his forehead
-  in the anchor as the photo shows it, where he is plainly lit: the light on his forehead is 1, so his forehead's
-  true colour is the photo's. sRGB [204,198,197], Lab (80.4, 2.0, 1.1). Its hue agrees with the hue from every photo
-  (halfway between the median of all his white fur and of each photo's best-lit 10%: a* 2.6, b* 1.5). Before: the
-  lightness of his head's fur as it looks (L* 71.8, 2026-12-13), which took in his shaded cheeks and muzzle and came
-  out darker (lesson 57). The most directly lit white above still fixes the light's scale while fitting; his true
-  colour is then rescaled to this one (the light takes the opposite scale, so he relights the same).
+- **His white for the true colour** (owner, 2026-12-14: "his white in the photo is just his white"; brightness
+  changed 2026-12-15): the light's colour on his forehead, where he is plainly lit, is white, so his white's hue is
+  the photo's forehead (a* 2.0, b* 1.1; it agrees with the hue from every photo, a* 2.6, b* 1.5; lesson 57). Its
+  brightness: the light averages 1 over all his white fur, so his overall brightness stays the photo's, and where
+  the lamp brightened him comes off as well as where the shade darkened him (owner, 2026-12-15: "you equally
+  brightened everything"; `light_scale`, `BRIGHTNESS`). His forehead comes out L* 67 (sRGB [167,162,161]). The other
+  choice, shown to the owner: his forehead's brightness (L* 80.4, the 2026-12-14 scale), where every other part of
+  him came out lighter than the photo. Before that: the lightness of his head's fur as it looks (L* 71.8,
+  2026-12-13). The most directly lit white above still fixes the light's scale while fitting; his true colour is
+  then rescaled (the light takes the opposite scale, so he relights the same).
 - **His lavender against the blanket's blue.** The anchor's underside is bluish partly from the navy blanket (owner,
   2026-11-16: "some of the blueness from underneath is from that"). Where a lavender patch belongs is decided by the
   L3 test, never assumed either way:
@@ -84,6 +87,10 @@ in all ten (checked), so the light can be read everywhere.
     towards beige".** On the anchor every colour his white fur shows broader than about 1 cm is the light's, warm or
     blue, all of him at once (DECISIONS, "His white is the photo's white"). The L3 test still runs both ways: a
     colour at the same place on him in other photos comes back as his.
+  - **Owner, 2026-12-15: "purely subtractive ... We don't change his color or smooth out actual differences".** The
+    evening is gone (lesson 58). Nothing is read off his colour: only the fitted light's own blue (its navy fill from
+    below) comes out. Whatever lavender that light does not explain stays in his true colour, undecided. The pinned
+    navy step (the blanket as a real surface) and L3 decide it, never his colour alone.
 - **Cross-check:** the same average, taken from each other photo's best-lit normal fur after its own light is taken
   out, should agree with the anchor's. The differences are reported.
 
@@ -323,9 +330,31 @@ lesson 42).
   - Still showing: his lower chest darker under his chin (his own shade and the pinned step's darkening).
   - **Owner, 2026-12-14: "I like it. No notes."**
 
+- **The Fullbright Bnuy, fourth pass (2026-12-15; owner: "accounting for the light would be a purely subtractive
+  thing- figure out how the light affects the color, where it affects it, and subtract it, leaving the true color";
+  same command and files, plus `docs/images/light/l3_fourth_pass_compare.png` and
+  `l3_fourth_pass_lighter_darker.png`):**
+  - **Only the fitted light comes out:** the 12 numbers on his shape, brightness over 3 cm, colour over 1 cm. The
+    evening, the glow cap and the blanket read are gone (lesson 58). That light is exactly what `relight` carries for
+    the photo's 12 numbers.
+  - **His brightness:** the photo's (above); his forehead's shown beside it for the owner.
+  - Anchor: relit, 637,497 of 637,497 pixels identical; 300,524 px lighter and 317,910 darker than the photo (at his
+    forehead's brightness: 528,399 lighter, 82,798 darker); past full white 0.
+  - His own colours back: his right peet L* 69.4 b* +8.5, his left peet 52.3, +3.4, the rest of his white fur 62.8,
+    -0.2 (third pass: peets 82.3, +2.8 and 63.5, +2.6 against the rest 75.6, +0.9). Colour layers a* 0.71, b* 3.27
+    (photo 0.78, 6.01; third pass 0.21, 0.88).
+  - His marks (L*, photo -> now): eyes 14.0 -> 10.2, eye rings 43.7 -> 36.5, nose 30.1 -> 29.5, mouth 16.8 -> 18.6,
+    pink fur by his nose 53.4 -> 52.9, peet marks 29.9 -> 37.1. Their violet is weaker (nose b* -7.5 -> -3.6,
+    mouth -7.8 -> -1.8, pink fur -11.8 -> -3.4): the fitted light's navy fill from below. Undecided (below).
+  - Still in his true colour: blue low on his chest (middle of chest b* -4.2) and a lavender tint on his lower face
+    (muzzle -3.5), the part of the navy's blue a light from far away cannot give, or his own lavender; his left peet
+    darker than his right.
+
 ## Pinned: the navy blanket step (owner, 2026-12-13; after the Fullbright Bnuy is fixed)
-- **Its colour is done** (owner, 2026-12-14: "Remove the lavender"; third pass: all broad colour on his white fur
-  evened). What is still pinned is its darkening.
+- **Its colour is pinned again too** (2026-12-15). The third pass's evening took the navy's blue out by reading his
+  colour; that is gone (lesson 58). Now only the fitted light's navy fill from below comes out. The rest of the blue
+  on his chest and lower face, and the violet it may take from his nose, mouth and the pink fur by his nose, waits
+  for this step. Its darkening was pinned already.
 - The navy blanket as what it is: a large dark-blue surface under him. Its glow on each spot depends on how much of
   the blanket that spot faces and how close it is, not one fill "from below", the same at every height.
 - Why: the darker, bluer fur low on his chest and around his peets is the blanket he stands on (owner, 2026-12-13),
@@ -425,6 +454,22 @@ lesson 42).
     - 1-3 cm: 0.57 (photo 0.79). That is his layers and tufts, kept by design (BRIGHT_CM).
   - **Also seen:** his eye shine stays where the photo has it (owner: not to change). A thin pale outline at his
     very edge under some lights: the 4 px rim's background mix, for the edge step.
+  - **Second run (2026-12-15, the fourth pass's true colour: only the fitted light out):**
+    - The photo's 12 numbers, carried as the model will carry them, relight him to 637,497 of 637,497 pixels
+      identical. That is no longer by construction alone: the third pass divided out two corrections no other light
+      carried, so its "own light" relight was not the photo.
+    - The "light alone" lightness is now measured on its own scale (its brightest on his fur is full white). The
+      first run's measure could clip; with the new brightness it clipped every zone under the even light and photo
+      10's light, so it read "None".
+    - Other lights: 16 of 17 follow the light, 0.82-0.98. Photo 10's light 0.12 (his chest, as before).
+    - Past full white (his white fur): none under 12 of the 19 lights (the photo's own included), at most 42 px
+      under 3 more. More under 4:
+      - his right peet, now his lightest fur (owner: "his peets are lighter"): under the even light 1,261 px, from
+        below 2,945;
+      - photo 10's light: 2,349;
+      - a strong warm lamp clips red on his forehead: 986.
+      That is exposure: he is exposed like a camera to the photo's 98th percentile. The third pass's cap held his
+      peet down, so the most was 119.
 
 ### L6. Pictures (rule 6: full size, crops of ears, peets, sides, eyes)
 - **Each photo:** the photo | its light alone (grey) | its true colour.

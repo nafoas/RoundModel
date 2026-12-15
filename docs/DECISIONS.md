@@ -274,7 +274,9 @@ excuse and was withdrawn.)
   color changes a lot"; asked what was off about his white: "All of these, to an extent. It is just slightly off in
   many ways. Generally, his white in the photo is just his white. Like, there are some areas affected by the
   lighting but the issue is that his actual, true, natural white is being affected by something and pulled towards
-  beige."). Relit he is still the photo, pixel for pixel. So:
+  beige."). Relit he is still the photo, pixel for pixel. **Replaced 2026-12-15** ("Only the light comes out",
+  below; lesson 58): the evening and the glow cap are gone, and his forehead keeps only the white's hue, not its
+  brightness. So, at the time:
   - **His white:** his forehead in the anchor as the photo shows it (where he is plainly lit, facing the camera). The
     light on his forehead is 1, so his forehead's true colour is the photo's: sRGB [204,198,197], Lab (80.4, 2.0,
     1.1). This replaces the 2026-12-13 white (his head's fur as it looks, L* 71.8: an average that took in his
@@ -337,6 +339,38 @@ excuse and was withdrawn.)
     seam as the example. Should the broad shade his head casts on his chest come out too, as the model's own shape
     will make it under any light, keeping the narrow neck seam? That, and the pinned navy step, are the one thing
     this test found.
+- **Only the light comes out; nothing else** (owner, 2026-12-15, of the third pass and the relight test: "I feel as
+  if we are going in the right direction, but he is still... flat? Like, you sorta mistook "fullbright bnuy" for
+  "let's average out his color and brush it over his whole little round body." that's not quite what I wanted, and
+  it leads to him looking very monochrome and almost ghostly. He's still a living animal with color contrast, places
+  that get darker/lighter and so forth, and places that look uniquely like *him* despite the light. My vision for
+  this step was that accounting for the light would be a purely subtractive thing- figure out how the light affects
+  the color, where it affects it, and subtract it, leaving the true color. We don't change his color or smooth out
+  actual differences, we just subtract the light effects, leaving us with *him*. The real him. We definitely took
+  steps there, but we also took some missteps. Case in point- the peets. Cream peet is actually cream. Like, his
+  peets are lighter. That's something found in all rabbits. I am looking at him right now and his peets are actually
+  a different color. Same goes for the rest of his fur- you smoothed all the variations. He needs to just be him,
+  without the lighting effects. Not a ghost. Even his little pink nose and black eye markings are less vibrant, even
+  his mouth looks less dark, you equally brightened everything"). So:
+  - **What comes out is the light, and only the light:** the photo's fitted 12-number light (the lamp, the room's
+    fill from above, the navy blanket's from below) on his shape, carried gently (brightness over 3 cm, colour over
+    1 cm). Nothing is read off his colour after the fit. Every colour of his own and every lighter or darker place
+    of his own stays: his peets' cream, his greys, his warm and lavender places, the pink by his nose.
+  - **Gone (lesson 58):** his colour evened over 1 cm (it was his colour, not light); the cap at his forehead's
+    brightness (his peets really are lighter); the blanket's blue read off his fur (it took the violet of his nose's
+    fur). The code is removed (`tools/light_fit.py`; git history keeps it).
+  - **The light comes off both ways.** The third pass set the light on his forehead, his most brightly lit spot, to
+    1, so taking the light out could only brighten him: 528,399 of his 637,497 pixels came out lighter than the
+    photo, his marks with them ("you equally brightened everything"). Now the light averages 1 over his white fur:
+    where the lamp brightened him comes off as well as where the shade darkened him (300,524 lighter, 317,910
+    darker). His forehead still sets the white's hue (no beige, lesson 57). This brightness is one number for all of
+    him and changes no difference between any two parts of him.
+  - **The owner's to choose: his brightness.** Shown side by side (`docs/images/light/l3_fourth_pass_compare.png`):
+    the photo's brightness (the default now: his marks as dark as the photo's, his white fur greyer: forehead L*
+    67) or his forehead's (his white as the photo's forehead, L* 81, the fur of a white rabbit; his marks lighter
+    than the photo's, because they sit in the shade of his lower face).
+  - **First pass, not yet verified by the owner.** Numbers in PROGRESS (2026-12-15) and
+    `data/scene/light/l3_first_look.json`.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
@@ -1065,6 +1099,46 @@ excuse and was withdrawn.)
      take the evened light of the fur around them: his eyes, rings, nose, mouth and marks keep the photo's look
      against it.
    - Found on the way, same family (the light wrongly dark): his right peet glowing (now capped at his white).
+58. **I averaged his colour and called it light** (owner, 2026-12-15: "you sorta mistook "fullbright bnuy" for
+   "let's average out his color and brush it over his whole little round body."").
+   - What went wrong in the third pass. Three things came out of him that were not light:
+     - every colour of his white fur broader than 1 cm, all of him at once: his peets' cream, his own warm and
+       lavender places, the violet of the fur by his nose;
+     - a cap at his forehead's brightness, as if his forehead were his whitest: his peets really are lighter;
+     - brightness: the light on his forehead, his most brightly lit spot, was set to 1, so taking it out could only
+       brighten him. 83% of his pixels came out lighter than the photo, his mouth (+7.5 L*), nose (+6.8) and peet
+       marks (+15.8) with them.
+   - Causes:
+     - **My question framed his own colours as faults.** Asking what was off about his white (2026-12-14), I listed
+       his real variation ("Not one white (beige side, cream peets, grey chest)") as one of the faults. Then I read
+       "All of these, to an extent" as leave to even all of him.
+     - **Lesson 55's cause again:** a broad difference on his fur taken as light without evidence that it was light.
+       I read the light off his colour after the fit three times: the blanket read, then the evening, then the cap.
+       My own check 8 flagged it (colour layers a* 0.21, b* 0.88, "like lesson 55's flat version"), and I reported
+       it instead of stopping (rule 5).
+     - **I took "his white in the photo is just his white" to mean "no light on his forehead",** so the light could
+       only take brightness away and its removal could only add it.
+   - Fix: only the fitted light comes out, nothing is read off his colour, and the light averages 1 over his white
+     fur. Then the true colour is what the owner asked for: the photo minus the light.
+   - Re-checked everywhere the same cause could apply, i.e. everything that reads the light off his colour:
+     - `colour_evened`, `brighter_than_his_white`, `blanket_read` and the helpers only they used: removed.
+     - `broad_correction`: not used. It stays for L3's rule, which needs a leftover seen in one photo only.
+     - `his_white_hue`: not used by the default (the forehead sets the hue).
+     - The relight test: it now carries exactly the light that came out. The third pass divided out the two
+       corrections, which no other light carried, so they stayed baked into him under every other light.
+     - His Sensitive Bnuy Areas, mark by mark, photo -> third pass -> now (median L*, chroma; owner 2026-12-15):
+       - eyes 14.0, 2.6 -> 14.4, 2.2 -> 10.2, 1.8;
+       - eye rings 43.7, 3.6 -> 45.0, 2.7 -> 36.5, 2.4;
+       - nose 30.1, 14.8 -> 36.9, 12.5 -> 29.5, 12.0;
+       - mouth 16.8, 9.4 -> 24.3, 4.6 -> 18.6, 4.4;
+       - pink fur by his nose 53.4, 13.4 -> 64.1, 5.6 -> 52.9, 6.7;
+       - peet marks 29.9, 2.7 -> 45.7, 3.3 -> 37.1, 4.5.
+       Against the fur right around them, every mark keeps about the photo's contrast (within 5 L*: eyes
+       -56.0 -> -51.1, peet marks -12.9 -> -15.9, the rest within 3).
+     - What still loses colour: the nose's, mouth's and pink fur's violet (b* -7.5, -7.8, -11.8 in the photo;
+       -3.6, -1.8, -3.4 now). That is the fitted light's navy fill from below, which reaches his lower face. Is that
+       the blanket or his own violet? Only the pinned navy step (the blanket as a real surface) or L3 (other photos)
+       can tell; until then, said plainly, not decided.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
