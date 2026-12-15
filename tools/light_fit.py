@@ -380,10 +380,19 @@ LIGHT_OUT = (light.FUR, light.NOSE_FUR, light.EAR_FUR, light.FORM, light.FLAG_DA
 # off his fur (blanket_read, 2026-12-14: it took the violet of his nose's fur). Also NOT used: the broad correction
 # (below) took every broad difference out as light, 2026-12-13, and flattened his layers (lesson 55). It is kept for
 # L3's rule, where only a leftover one photo alone shows goes into its light.
-BRIGHT_CM = 3.0                     # the light's brightness: nothing in it sharper than this (sigma). Shade finer than
-                                    # this is his fur's own layers and tufts shading each other (his, owner 2026-12-08)
-                                    # and his detail (owner 2026-12-14: "make it more detailed"; was 2 cm)
-COLOUR_CM = 1.0                     # the fitted light's colour: nothing in it sharper than this (sigma)
+# The light follows his shape at the size the model rebuilds it (owner, 2026-12-15, of the fourth pass: "It looks
+# good, just, not enough. Do whatever you did but more"): the light on each spot is the 12-number light for the way
+# his surface, smoothed over SHAPE_CM, faces there. It was the light for his surface over 0.5 cm, blurred across the
+# picture over 3 cm (brightness) and 1 cm (colour). The blur mixed the light of parts that face different ways
+# (his lit chin and the shaded chest under it), so some of the photo's light stayed in him; the 1 cm colour took
+# his own fine colour out with it. Shade finer than SHAPE_CM is his fur's own layers and tufts shading each other
+# (his, owner 2026-12-08), and it stays.
+SHAPE_CM = 2.0                      # his surface smoothed over this (sigma) for the light's directions: the size the
+                                    # model rebuilds his shape at
+BRIGHT_CM = 2.0                     # the light's brightness then carried over this (sigma): no edge the photo lacks
+                                    # (was 3 cm on a light blurred across the picture; 2 -> 3 cm, owner 2026-12-14:
+                                    # "make it more detailed")
+COLOUR_CM = 2.0                     # the light's colour carried over this (sigma) (was 1 cm: finer than his shape)
 BRIGHTNESS = "the photo's"          # his true colour's overall brightness, one number for all of him: "the photo's"
                                     # (the light averages 1 over his white fur: where it brightened him comes off as
                                     # well as where it darkened him; owner 2026-12-15: "you equally brightened
@@ -526,12 +535,31 @@ def by_size(srgb, fur, inner, cm_per_px, inside_cm=1.0):
     return out
 
 
-def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth_light=True):
+def shape_normals(S, shape_cm):
+    """His surface's directions with the surface smoothed over shape_cm (sigma), facing the camera; kept in S."""
+    key = f"N_shape_{shape_cm}"
+    if key not in S:
+        X, ok = S["X"], S["m"]["measured"] & np.isfinite(S["X"]).all(-1)
+        s = shape_cm / S["cm_per_px"]
+        w = ndi.gaussian_filter(ok.astype(float), s)
+        Xs = np.stack([ndi.gaussian_filter(np.where(ok, X[..., i], 0.0), s) for i in range(3)], -1) / \
+            np.maximum(w, 1e-9)[..., None]
+        N = np.cross(np.gradient(Xs, axis=1), np.gradient(Xs, axis=0))
+        N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-12)
+        to_cam = S["cam"] - X
+        N[(N * to_cam).sum(-1) < 0] *= -1
+        S[key] = N
+    return S[key]
+
+
+def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth_light=True, shape_cm=SHAPE_CM):
     """The light a 12-number light (`params`) gives on him in one photo (S: its surface; el: its elements), as
-    true_colour takes it out: shaded by his fur's own surface directions only, carried smoothly over everything else,
-    then ONE gentle light over all of him, its brightness smoothed over bright_cm, its colour over colour_cm. Any
-    light can be given, so his true colour can be lit again by a light that is not the photo's (relight)."""
+    true_colour takes it out: shaded by the way his fur's own surface faces, that surface smoothed over shape_cm
+    (shape_normals; None: the surface as L1 measured it, over 0.5 cm), carried smoothly over everything else, then ONE
+    gentle light over all of him, its brightness smoothed over bright_cm, its colour over colour_cm. Any light can be
+    given, so his true colour can be lit again by a light that is not the photo's (relight)."""
     rgb, him = S["m"]["rgb"], S["m"]["mask"]
+    N = S["N"] if shape_cm is None else shape_normals(S, shape_cm)
     # The light is read off his fur's own surface directions only. Everything else takes the light of the fur around
     # it: what was kept as the photo; his form (its darkness is his, owner 2026-12-08), never the dip the surface
     # makes there; and his ears' fur (a Sensitive Bnuy Area, the careful choice: a thin ear's surface is the least
@@ -539,7 +567,7 @@ def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth
     # the fur right beside them: lightness 3.7 below it vs 2.9 in the photo, hue within 0.7).
     have = him & S["good"] & np.isin(el, LIGHT_OUT) & ~np.isin(el, (light.FORM, light.EAR_FUR))
     L = np.ones(rgb.shape, float)
-    L[have] = shading(np.asarray(params, float), S["N"][have])
+    L[have] = shading(np.asarray(params, float), N[have])
     px = 1.0 / S["cm_per_px"]
     L = fill_smooth(L, have, him, SMOOTH_CM * px)                     # the light everywhere on him, smoothly
 
@@ -555,11 +583,12 @@ def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth
 
 
 def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything=True, bright_cm=BRIGHT_CM,
-                colour_cm=COLOUR_CM, smooth_light=True, correct=False):
+                colour_cm=COLOUR_CM, smooth_light=True, correct=False, shape_cm=SHAPE_CM):
     """His true colour from one photo, pixel by pixel: the photo divided by that photo's light (linear light, per
     channel), every hair kept; and the photo again from it (true colour x the same light).
-    Only the light comes out (owner, 2026-12-15: "purely subtractive"): the fitted 12-number light, read off his fur's
-    surface directions, carried smoothly over fur with no surface direction (holes, the very edge of the measured
+    Only the light comes out (owner, 2026-12-15: "purely subtractive"): the fitted 12-number light, read off the way
+    his fur's surface faces (smoothed over shape_cm, the size the model rebuilds his shape), carried smoothly over fur
+    with no surface direction (holes, the very edge of the measured
     surface), over his form (the neck seam and fold: its darkness is his, so its light comes from the fur around it)
     and over everything that is not fur. Then ONE gentle light over all of him, so no edge can appear that the photo
     lacks: its brightness smoothed over bright_cm (finer shade is his fur's own layers, owner 2026-12-08, and the model
@@ -582,7 +611,7 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
     rgb, him = m["rgb"], m["mask"]
     el = np.load(CACHE / ("l0_anchor_elements.npz" if key == "anchor" else f"l0_elements_{key}.npz"))["el"]
     out = him & (np.isin(el, LIGHT_OUT) | everything)
-    L = gentle_light(p, S, el, bright_cm, colour_cm, smooth_light)    # the photo's light, one gentle light
+    L = gentle_light(p, S, el, bright_cm, colour_cm, smooth_light, shape_cm)   # the photo's light, one gentle light
     px = 1.0 / S["cm_per_px"]
     I = light.to_linear(rgb)
     measure = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)  # his white fur
@@ -634,7 +663,7 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
         pixels_made_darker_by_the_light_coming_out=int((lum > 1.02).sum()),
         fur_far_brighter_than_his_white=int((fur & (Ls > ref_L + 7)).sum()),
         fur_past_full_white=int((fur & (A > 1).any(-1)).sum()),
-        light_brightness_cm=bright_cm, light_colour_cm=colour_cm))
+        light_shape_cm=shape_cm, light_brightness_cm=bright_cm, light_colour_cm=colour_cm))
 
 
 def fullbright_pictures(T, path, crops_path):
@@ -829,12 +858,12 @@ def photo_light_left_in(T):
     """How much of the photo's own light is still in his true colour, size by size: over his white fur, the
     correlation of his true colour's brightness with the photo's light (not smoothed: shaded by his surface
     directions) at 1-3 cm and broader than 3 cm; and the photo's own, for comparison. Broad: should be about 0 (the
-    light is out). 1-3 cm: the light's own fine shade, kept as his layers and tufts by design (BRIGHT_CM)."""
+    light is out). 1-3 cm: the light's own finer shade, kept as his layers and tufts by design (SHAPE_CM)."""
     S, el = T["S"], T["el"]
     m = S["m"]
     him = m["mask"]
     fur = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)
-    Lraw = gentle_light(T["params"], S, el, smooth_light=False)
+    Lraw = gentle_light(T["params"], S, el, smooth_light=False, shape_cm=None)   # its finest: L1's surface, 0.5 cm
     px = 1.0 / S["cm_per_px"]
     w1, w3 = (ndi.gaussian_filter(fur.astype(float), s * px) for s in (1.0, 3.0))
     core = fur & (w1 > 0.6) & (w3 > 0.6)
@@ -932,11 +961,12 @@ def main(argv) -> int:
             zones_photo_then_true_colour_Lab=zones_lab(m["rgb"].astype(float), light.to_srgb(T2["true"]), fur, T["el"]),
             his_marks_and_peets_photo_then_true_colour=marks_lab(m["rgb"].astype(float), light.to_srgb(T2["true"]),
                                                                  m["mask"], fur, T["el"]))
-        np.savez_compressed(CACHE / "l3_fourth_pass_other_brightness.npz", true=T2["true"].astype(np.float32))
+        np.savez_compressed(CACHE / "l3_other_brightness.npz", true=T2["true"].astype(np.float32))
         doc = dict(about="L3 on the anchor (tools/light_fit.py fullbright): his true colour, the Fullbright Bnuy: the "
                          "photo divided by one gentle light, every pixel of him; relit, the photo again.",
-                   status="fourth pass (2026-12-15: purely subtractive, only the fitted light comes out; his overall "
-                          "brightness the photo's), first pass, not yet verified by the owner", anchor=rep)
+                   status="fifth pass (2026-12-15, the owner of the fourth: \"not enough... more\": the light follows "
+                          "his shape at 2 cm, so more of the light and none of him comes out; still purely "
+                          "subtractive, his overall brightness the photo's), first pass, not yet verified by the owner", anchor=rep)
         (OUT / "l3_first_look.json").write_text(json.dumps(doc, indent=1))
         print(json.dumps(rep, indent=1))
         return 0
@@ -952,8 +982,8 @@ def main(argv) -> int:
                          "light and by lights that are not the photo's. Each light as the model will carry it "
                          "(gentle_light), exposed like a camera (his white fur's 98th percentile of brightness at the "
                          "photo's).",
-                   status="second run (2026-12-15, the fourth pass's true colour: only the fitted light out), not yet "
-                          "verified by the owner",
+                   status="third run (2026-12-15, the fifth pass's true colour: the light follows his shape at 2 cm), "
+                          "not yet verified by the owner",
                    true_colour_same_as_the_fullbright=bool(np.abs(T["true"].astype(np.float32) - cached).max() < 1e-5),
                    photo_light={"relit_identical_to_the_photo": T["report"]["relit_identical_to_the_photo"],
                                 "pixels_of_him": T["report"]["pixels_of_him"]},

@@ -349,6 +349,29 @@ lesson 42).
   - Still in his true colour: blue low on his chest (middle of chest b* -4.2) and a lavender tint on his lower face
     (muzzle -3.5), the part of the navy's blue a light from far away cannot give, or his own lavender; his left peet
     darker than his right.
+  - **Owner, 2026-12-15: "It looks good, just, not enough. Do whatever you did but more."**
+
+- **The Fullbright Bnuy, fifth pass (2026-12-15; owner: "not enough... more"; same command and files, plus
+  `docs/images/light/l3_fifth_pass_compare.png` and `l3_fifth_pass_lighter_darker.png`, whose third panel is the
+  change from the fourth pass):**
+  - **The light follows his shape at 2 cm** (DECISIONS, "More: the light follows his shape"): his surface smoothed
+    over 2 cm for the light's directions (`shape_normals`, `SHAPE_CM`), then its brightness and colour carried over 2
+    cm (`BRIGHT_CM`, `COLOUR_CM`), instead of a blur across the picture. Still only the fitted 12-number light; relit,
+    637,497 of 637,497 pixels identical; past full white 0.
+  - More of the light out: his broadest lightness spread 2.90 -> 2.16 L* (photo 10.71); chest top and middle L* 51.4,
+    55.1 -> 53.2, 57.3 (forehead 66.2, the rest of his fur 62.3). Light left in (`photo_light_left_in`, correlation
+    with the photo's light): 1-3 cm 0.42, broader 0.85 (fourth pass: 0.57, 0.92).
+  - More of him kept: colour layers b* 3.27 -> 3.80 (photo 6.01), 1-3 cm b* 1.75 -> 2.02 (photo 2.56). His marks'
+    violet and colour (b*, chroma; photo -> fourth -> fifth): mouth -7.8, 9.4 -> -1.8, 4.4 -> -4.6, 6.4; pink fur by
+    his nose -11.8, 13.4 -> -3.4, 6.7 -> -5.9, 8.0; nose -7.5, 14.8 -> -3.6, 12.0 -> -4.2, 12.6. Pink of his nose
+    against the fur around it 2.64 -> 2.75 (photo 2.81).
+  - Peets: right L* 70.3, b* +10.6; left 53.4, +4.5; the rest 62.3, 0.0. Eyes 10.0, rings 36.0, peet marks 37.7.
+  - Costs: his mouth 18.6 -> 20.1 L* (photo 16.8; against the fur around it -8.0, photo -6.9). The top of his chest
+    bluer (b* -1.2 -> -4.9): the navy's blue the fitted light does not hold, for the pinned step.
+  - A small step: fourth -> fifth median 1.4 Delta E, 26% of him more than 2, 0.5% more than 5. Mostly just under his
+    mouth and on his chin (lighter) and his upper head (a little darker). His neck seam's shade is kept (14 L* below
+    the chin fur above it; photo 15).
+  - Why no further: DECISIONS. Finer takes his mouth's own shade out; broader puts the light back in.
 
 ## Pinned: the navy blanket step (owner, 2026-12-13; after the Fullbright Bnuy is fixed)
 - **Its colour is pinned again too** (2026-12-15). The third pass's evening took the navy's blue out by reading his
@@ -470,6 +493,17 @@ lesson 42).
       - a strong warm lamp clips red on his forehead: 986.
       That is exposure: he is exposed like a camera to the photo's 98th percentile. The third pass's cap held his
       peet down, so the most was 119.
+  - **Third run (2026-12-15, the fifth pass's true colour: the light follows his shape at 2 cm):**
+    - Relit by the photo's light, and by its 12 numbers as the model carries them: 637,497 of 637,497 identical.
+    - Every light follows his shape better (zones, fourth -> fifth): photo 10's 0.12 -> 0.39; from the front 0.84 ->
+      0.90; from below 0.82 -> 0.93; from his left 0.88 -> 0.91, his right 0.90 -> 0.92; the rest 0.93-0.99.
+      Photo 10's is still low: his chest (the pinned navy step).
+    - The photo's light left in his true colour: 1-3 cm 0.57 -> 0.42, broader 0.92 -> 0.85.
+    - Past full white (his white fur), the same places as before and somewhat more: his right peet under the even
+      light 2,295 and from below 3,694; photo 10's light 3,270; red on his forehead and ears under the warm lamp
+      1,781. Exposure, as in the second run: his right peet is his lightest fur.
+    - Viewed at full resolution (`l5b_relight_studio.png`, `l5b_relight_crops.png`): no seam, no glow. The 4 px rim's
+      pale outline as before (the edge step).
 
 ### L6. Pictures (rule 6: full size, crops of ears, peets, sides, eyes)
 - **Each photo:** the photo | its light alone (grey) | its true colour.

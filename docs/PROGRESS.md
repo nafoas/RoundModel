@@ -2009,3 +2009,55 @@ check.py output (if applicable), and the next step.
   only the light comes out, both ways. Full suite: 120 passed. check.py: does not exist.
 - **Next:** the owner's look, and their choice of brightness. Then the pinned navy step: the blanket as a real
   surface, for its blue and its darkening.
+
+## 2026-12-15 — Session 12, continued: the Fullbright Bnuy, fifth pass: the light follows his shape, FIRST PASS
+- The owner on the fourth pass: "It looks good, just, not enough. Do whatever you did but more". Read as: he is still
+  flatter and paler than the real him, so keep more of him and take out only the light. The brightness question
+  (the photo's or his forehead's) was not answered; the photo's stays the default. Recorded in DECISIONS ("More: the
+  light follows his shape") and LIGHT_PLAN (fifth pass, L5b's third run).
+- Photos used: the anchor only (its true colour and its relight). The other 9 photos' fitted lights for the
+  relight (03, 04, 05, 06, 07, 08, 09, 10, 17). No expression edits.
+- **Changed (`tools/light_fit.py`):** the light's directions come from his surface smoothed over 2 cm (new
+  `shape_normals`, `SHAPE_CM = 2`). Its brightness and colour are carried over 2 cm along him (`BRIGHT_CM` 3 -> 2,
+  `COLOUR_CM` 1 -> 2). Before: worked out on his 0.5 cm surface and blurred across the picture, which mixes the
+  light of parts that face different ways and sit side by side in the photo. Still only the fitted 12-number light;
+  nothing is read off his colour. `photo_light_left_in` still measures against the raw photo light (0.5 cm, no
+  smoothing).
+- Tried and not taken (anchor, all with 2 cm normals unless said):
+  - brightness over 1 cm: more light out of his chest (top 56.2), but his mouth and nose lighter (22.8, 32.1). The
+    light follows the shade inside his mouth, which is his (2026-12-08).
+  - colour over 3 cm: more violet in his mouth (b* -5.5) but more of the navy's blue on his chest (-6.0).
+  - normals over 3-4 cm: the light back in (left in, broader than 3 cm: 0.92-0.96).
+  - brightness over 5 cm (with the old blur): his chest and left peet darker, the photo's shade back.
+- **Results (anchor, `data/scene/light/l3_first_look.json`):**
+  - Relit 637,497 of 637,497 identical; past full white 0. 305,635 px lighter, 314,457 darker than the photo. His
+    white (forehead) L* 65.7, sRGB [164,159,158].
+  - Fourth -> fifth: median 1.4 Delta E; 26% of him changes by more than 2, 0.5% by more than 5. Mostly lighter just
+    under his mouth and on his chin, a little darker on his upper head. A small step.
+  - More light out: broadest L* spread 2.90 -> 2.16 (photo 10.71); chest top/middle L* 51.4/55.1 -> 53.2/57.3.
+    Light left in: 1-3 cm 0.57 -> 0.42, broader 0.92 -> 0.85.
+  - More of him: b* layers 3.27 -> 3.80 (photo 6.01). Marks, b* and chroma, photo -> fourth -> fifth:
+    - mouth -7.8, 9.4 -> -1.8, 4.4 -> -4.6, 6.4;
+    - pink fur by his nose -11.8, 13.4 -> -3.4, 6.7 -> -5.9, 8.0;
+    - nose -7.5, 14.8 -> -3.6, 12.0 -> -4.2, 12.6.
+  - Marks, L*, photo -> fifth: eyes 14.0 -> 10.0, rings 43.7 -> 36.0, nose 30.1 -> 30.4, mouth 16.8 -> 20.1 (fourth
+    18.6), pink fur 53.4 -> 54.3, peet marks 29.9 -> 37.7.
+  - Peets: right L* 70.3 b* +10.6, left 53.4 +4.5, the rest 62.3 0.0.
+  - His neck seam is kept: down his middle, 14 L* below the chin fur above it (fourth 14, photo 15).
+  - Costs: his mouth 1.5 L* lighter than the fourth pass; the top of his chest bluer (b* -1.2 -> -4.9), the navy's
+    blue for the pinned step.
+- **Relight (`data/scene/light/l5b_relight.json`):** by the photo's 12 numbers as carried, 637,497 of 637,497
+  identical. Every light follows his shape better: photo 10's 0.12 -> 0.39, from the front 0.84 -> 0.90, from below
+  0.82 -> 0.93, the rest 0.91-0.99. Past full white, the same places and somewhat more: his right peet under the even
+  light (2,295) and from below (3,694), photo 10's light (3,270), red on his forehead and ears under the warm lamp
+  (1,781). Exposure.
+- Viewed at full resolution: face and eyes, nose and mouth (2x), peets, lower face and chest, the chin and neck seam
+  (1x), the relight sheets and crops. Photo | fourth pass | fifth | fifth at his forehead's brightness
+  (`docs/images/light/l3_fifth_pass_compare.png`); lighter or darker than the photo, plus the change from the fourth
+  pass (`l3_fifth_pass_lighter_darker.png`). No seam, no glow.
+- Tests: `tests/test_light_fit.py` 12. New: the light follows the way each part faces (a ridge: the side facing the
+  light lit, the other not, right up to the ridge; bumps finer than 2 cm do not change the light). The relight test's
+  surface now has positions. Full suite: 121 passed. check.py: does not exist.
+- **Next:** the owner's look. If "more" means a bigger change than this: the biggest piece of light still in him is
+  the navy blanket's shade and blue on his chest. That is the pinned navy step, which the owner pinned for after
+  the Fullbright Bnuy. Their brightness choice is still open.

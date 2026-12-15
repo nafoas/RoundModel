@@ -1,6 +1,6 @@
 {
  "about": "L3 on the anchor (tools/light_fit.py fullbright): his true colour, the Fullbright Bnuy: the photo divided by one gentle light, every pixel of him; relit, the photo again.",
- "status": "fourth pass (2026-12-15: purely subtractive, only the fitted light comes out; his overall brightness the photo's), first pass, not yet verified by the owner",
+ "status": "fifth pass (2026-12-15, the owner of the fourth: \"not enough... more\": the light follows his shape at 2 cm, so more of the light and none of him comes out; still purely subtractive, his overall brightness the photo's), first pass, not yet verified by the owner",
  "anchor": {
   "pixels_light_taken_out": 637497,
   "pixels_of_him": 637497,
@@ -8,26 +8,27 @@
   "only_the_fitted_light_taken_out": true,
   "his_white_from": "his forehead's colour, the photo's brightness",
   "his_white_srgb": [
-   167,
-   162,
-   161
+   164,
+   159,
+   158
   ],
   "his_white_lab": [
-   66.9,
+   65.7,
    1.7,
    0.9
   ],
   "true_colour_fur_srgb_median": [
-   155,
-   151,
-   152
+   154,
+   150,
+   150
   ],
-  "pixels_made_lighter_by_the_light_coming_out": 300524,
-  "pixels_made_darker_by_the_light_coming_out": 317910,
-  "fur_far_brighter_than_his_white": 6542,
+  "pixels_made_lighter_by_the_light_coming_out": 305635,
+  "pixels_made_darker_by_the_light_coming_out": 314457,
+  "fur_far_brighter_than_his_white": 8613,
   "fur_past_full_white": 0,
-  "light_brightness_cm": 3.0,
-  "light_colour_cm": 1.0,
+  "light_shape_cm": 2.0,
+  "light_brightness_cm": 2.0,
+  "light_colour_cm": 2.0,
   "his_white_hue_from_every_photo": {
    "photos": 10,
    "all_fur": [
@@ -73,25 +74,25 @@
   },
   "by_size_true_colour": {
    "L*": {
-    "finer than 1 mm": 1.56,
+    "finer than 1 mm": 1.58,
     "1-3 mm": 0.85,
-    "3-10 mm": 1.62,
-    "1-3 cm": 2.5,
-    "broader than 3 cm": 2.9
+    "3-10 mm": 1.65,
+    "1-3 cm": 2.32,
+    "broader than 3 cm": 2.16
    },
    "a*": {
     "finer than 1 mm": 0.41,
     "1-3 mm": 0.18,
     "3-10 mm": 0.19,
-    "1-3 cm": 0.29,
-    "broader than 3 cm": 0.43
+    "1-3 cm": 0.3,
+    "broader than 3 cm": 0.37
    },
    "b*": {
     "finer than 1 mm": 0.48,
     "1-3 mm": 0.27,
-    "3-10 mm": 0.78,
-    "1-3 cm": 1.75,
-    "broader than 3 cm": 0.9
+    "3-10 mm": 0.85,
+    "1-3 cm": 2.02,
+    "broader than 3 cm": 1.06
    }
   },
   "variety_photo": {
@@ -103,12 +104,12 @@
    "b* single hairs": 0.74
   },
   "variety_true_colour": {
-   "L* layers": 5.59,
-   "L* single hairs": 2.53,
-   "a* layers": 0.71,
+   "L* layers": 4.95,
+   "L* single hairs": 2.55,
+   "a* layers": 0.69,
    "a* single hairs": 0.52,
-   "b* layers": 3.27,
-   "b* single hairs": 0.75
+   "b* layers": 3.8,
+   "b* single hairs": 0.77
   },
   "zones_photo_then_true_colour_Lab": {
    "forehead": [
@@ -118,9 +119,9 @@
      1.0
     ],
     [
-     67.4,
-     1.8,
-     0.9
+     66.2,
+     1.7,
+     0.8
     ]
    ],
    "muzzle": [
@@ -130,9 +131,9 @@
      -5.1
     ],
     [
-     61.9,
-     3.0,
-     -3.5
+     61.4,
+     2.8,
+     -2.4
     ]
    ],
    "cheeks": [
@@ -142,9 +143,9 @@
      -3.6
     ],
     [
-     63.0,
-     2.2,
-     -3.2
+     62.3,
+     2.1,
+     -2.1
     ]
    ],
    "top of chest": [
@@ -154,9 +155,9 @@
      -11.2
     ],
     [
-     51.4,
-     2.2,
-     -1.2
+     53.2,
+     2.7,
+     -4.9
     ]
    ],
    "middle of chest": [
@@ -166,9 +167,9 @@
      -12.6
     ],
     [
-     55.1,
+     57.3,
      1.6,
-     -4.2
+     -4.9
     ]
    ],
    "his right side": [
@@ -178,9 +179,9 @@
      4.6
     ],
     [
-     65.9,
-     1.6,
-     1.4
+     64.6,
+     1.4,
+     2.7
     ]
    ],
    "his left side": [
@@ -190,9 +191,9 @@
      -2.5
     ],
     [
-     64.5,
-     1.0,
-     3.5
+     64.2,
+     0.9,
+     3.9
     ]
    ],
    "his peets": [
@@ -202,9 +203,9 @@
      -0.8
     ],
     [
-     57.5,
+     58.6,
      -0.1,
-     6.4
+     7.9
     ]
    ],
    "his ears' fur": [
@@ -214,9 +215,9 @@
      5.2
     ],
     [
-     65.9,
-     2.5,
-     2.5
+     64.6,
+     2.4,
+     3.4
     ]
    ]
   },
@@ -226,8 +227,8 @@
     "above_the_white_fur_around_it": 2.81
    },
    "true colour": {
-    "above_his_white": 3.48,
-    "above_the_white_fur_around_it": 2.64
+    "above_his_white": 3.7,
+    "above_the_white_fur_around_it": 2.75
    }
   },
   "his_marks_and_peets_photo_then_true_colour": {
@@ -239,10 +240,10 @@
      "L_against_the_fur_around_it": -56.0
     },
     "true colour": {
-     "L": 10.2,
+     "L": 10.0,
      "chroma": 1.8,
      "b": 0.4,
-     "L_against_the_fur_around_it": -51.1
+     "L_against_the_fur_around_it": -50.6
     }
    },
    "his eye rings": {
@@ -253,10 +254,10 @@
      "L_against_the_fur_around_it": -25.6
     },
     "true colour": {
-     "L": 36.5,
+     "L": 36.0,
      "chroma": 2.4,
-     "b": 0.6,
-     "L_against_the_fur_around_it": -23.6
+     "b": 0.7,
+     "L_against_the_fur_around_it": -23.4
     }
    },
    "his nose": {
@@ -267,10 +268,10 @@
      "L_against_the_fur_around_it": -33.0
     },
     "true colour": {
-     "L": 29.5,
-     "chroma": 12.0,
-     "b": -3.6,
-     "L_against_the_fur_around_it": -30.0
+     "L": 30.4,
+     "chroma": 12.6,
+     "b": -4.2,
+     "L_against_the_fur_around_it": -29.5
     }
    },
    "his mouth": {
@@ -281,10 +282,10 @@
      "L_against_the_fur_around_it": -6.9
     },
     "true colour": {
-     "L": 18.6,
-     "chroma": 4.4,
-     "b": -1.8,
-     "L_against_the_fur_around_it": -7.5
+     "L": 20.1,
+     "chroma": 6.4,
+     "b": -4.6,
+     "L_against_the_fur_around_it": -8.0
     }
    },
    "the pink fur by his nose": {
@@ -295,10 +296,10 @@
      "L_against_the_fur_around_it": -7.3
     },
     "true colour": {
-     "L": 52.9,
-     "chroma": 6.7,
-     "b": -3.4,
-     "L_against_the_fur_around_it": -6.6
+     "L": 54.3,
+     "chroma": 8.0,
+     "b": -5.9,
+     "L_against_the_fur_around_it": -6.3
     }
    },
    "his peets' marks": {
@@ -309,10 +310,10 @@
      "L_against_the_fur_around_it": -12.9
     },
     "true colour": {
-     "L": 37.1,
-     "chroma": 4.5,
-     "b": 4.3,
-     "L_against_the_fur_around_it": -15.9
+     "L": 37.7,
+     "chroma": 5.4,
+     "b": 5.3,
+     "L_against_the_fur_around_it": -16.3
     }
    },
    "his right peet": {
@@ -321,8 +322,8 @@
      "b": 5.3
     },
     "true colour": {
-     "L": 69.4,
-     "b": 8.5
+     "L": 70.3,
+     "b": 10.6
     }
    },
    "his left peet": {
@@ -331,8 +332,8 @@
      "b": -4.9
     },
     "true colour": {
-     "L": 52.3,
-     "b": 3.4
+     "L": 53.4,
+     "b": 4.5
     }
    },
    "the rest of his white fur": {
@@ -341,8 +342,8 @@
      "b": -2.8
     },
     "true colour": {
-     "L": 62.8,
-     "b": -0.2
+     "L": 62.3,
+     "b": 0.0
     }
    }
   },
@@ -352,9 +353,9 @@
     2.0,
     1.1
    ],
-   "pixels_made_lighter_by_the_light_coming_out": 528399,
-   "pixels_made_darker_by_the_light_coming_out": 82798,
-   "fur_past_full_white": 1700,
+   "pixels_made_lighter_by_the_light_coming_out": 527144,
+   "pixels_made_darker_by_the_light_coming_out": 90415,
+   "fur_past_full_white": 3723,
    "zones_photo_then_true_colour_Lab": {
     "forehead": [
      [
@@ -365,7 +366,7 @@
      [
       80.9,
       2.1,
-      1.1
+      1.0
      ]
     ],
     "muzzle": [
@@ -375,9 +376,9 @@
       -5.1
      ],
      [
-      74.5,
-      3.5,
-      -4.1
+      75.3,
+      3.3,
+      -2.8
      ]
     ],
     "cheeks": [
@@ -387,9 +388,9 @@
       -3.6
      ],
      [
-      75.8,
-      2.6,
-      -3.7
+      76.3,
+      2.4,
+      -2.5
      ]
     ],
     "top of chest": [
@@ -399,9 +400,9 @@
       -11.2
      ],
      [
-      62.3,
-      2.5,
-      -1.4
+      65.6,
+      3.2,
+      -5.8
      ]
     ],
     "middle of chest": [
@@ -411,9 +412,9 @@
       -12.6
      ],
      [
-      66.7,
-      1.8,
-      -4.8
+      70.4,
+      1.9,
+      -5.7
      ]
     ],
     "his right side": [
@@ -423,9 +424,9 @@
       4.6
      ],
      [
-      79.2,
-      1.8,
-      1.7
+      79.1,
+      1.7,
+      3.1
      ]
     ],
     "his left side": [
@@ -435,9 +436,9 @@
       -2.5
      ],
      [
-      77.6,
-      1.2,
-      4.1
+      78.6,
+      1.1,
+      4.5
      ]
     ],
     "his peets": [
@@ -447,9 +448,9 @@
       -0.8
      ],
      [
-      69.5,
-      -0.2,
-      7.5
+      71.9,
+      -0.5,
+      9.2
      ]
     ],
     "his ears' fur": [
@@ -459,9 +460,9 @@
       5.2
      ],
      [
-      79.2,
+      79.1,
       2.9,
-      2.9
+      4.0
      ]
     ]
    },
@@ -474,10 +475,10 @@
       "L_against_the_fur_around_it": -56.0
      },
      "true colour": {
-      "L": 14.4,
-      "chroma": 2.2,
-      "b": 0.6,
-      "L_against_the_fur_around_it": -59.4
+      "L": 14.7,
+      "chroma": 2.3,
+      "b": 0.5,
+      "L_against_the_fur_around_it": -59.7
      }
     },
     "his eye rings": {
@@ -488,10 +489,10 @@
       "L_against_the_fur_around_it": -25.6
      },
      "true colour": {
-      "L": 45.0,
+      "L": 45.3,
       "chroma": 2.8,
-      "b": 0.7,
-      "L_against_the_fur_around_it": -27.5
+      "b": 0.8,
+      "L_against_the_fur_around_it": -27.6
      }
     },
     "his nose": {
@@ -502,9 +503,9 @@
       "L_against_the_fur_around_it": -33.0
      },
      "true colour": {
-      "L": 36.9,
-      "chroma": 13.9,
-      "b": -4.2,
+      "L": 38.7,
+      "chroma": 14.8,
+      "b": -4.9,
       "L_against_the_fur_around_it": -34.8
      }
     },
@@ -516,10 +517,10 @@
       "L_against_the_fur_around_it": -6.9
      },
      "true colour": {
-      "L": 24.3,
-      "chroma": 5.1,
-      "b": -2.1,
-      "L_against_the_fur_around_it": -8.8
+      "L": 26.5,
+      "chroma": 7.6,
+      "b": -5.4,
+      "L_against_the_fur_around_it": -9.4
      }
     },
     "the pink fur by his nose": {
@@ -530,10 +531,10 @@
       "L_against_the_fur_around_it": -7.3
      },
      "true colour": {
-      "L": 64.1,
-      "chroma": 7.8,
-      "b": -4.0,
-      "L_against_the_fur_around_it": -7.7
+      "L": 66.9,
+      "chroma": 9.5,
+      "b": -7.0,
+      "L_against_the_fur_around_it": -7.5
      }
     },
     "his peets' marks": {
@@ -544,10 +545,10 @@
       "L_against_the_fur_around_it": -12.9
      },
      "true colour": {
-      "L": 45.7,
-      "chroma": 5.2,
-      "b": 5.1,
-      "L_against_the_fur_around_it": -18.5
+      "L": 47.4,
+      "chroma": 6.4,
+      "b": 6.2,
+      "L_against_the_fur_around_it": -19.2
      }
     },
     "his right peet": {
@@ -556,8 +557,8 @@
       "b": 5.3
      },
      "true colour": {
-      "L": 83.3,
-      "b": 9.8
+      "L": 85.8,
+      "b": 12.0
      }
     },
     "his left peet": {
@@ -566,8 +567,8 @@
       "b": -4.9
      },
      "true colour": {
-      "L": 63.5,
-      "b": 4.0
+      "L": 65.8,
+      "b": 5.3
      }
     },
     "the rest of his white fur": {
@@ -576,8 +577,8 @@
       "b": -2.8
      },
      "true colour": {
-      "L": 75.6,
-      "b": -0.2
+      "L": 76.4,
+      "b": 0.0
      }
     }
    }

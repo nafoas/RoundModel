@@ -371,6 +371,27 @@ excuse and was withdrawn.)
     than the photo's, because they sit in the shade of his lower face).
   - **First pass, not yet verified by the owner.** Numbers in PROGRESS (2026-12-15) and
     `data/scene/light/l3_first_look.json`.
+- **More: the light follows his shape** (owner, 2026-12-15, of the fourth pass: "It looks good, just, not enough. Do
+  whatever you did but more"). Read as: he is still flatter and paler than the real him, so keep more of him and take
+  out only the light. The brightness question was not answered; the photo's stays the default. So:
+  - **The light's directions are his shape at 2 cm,** the size the model rebuilds his shape at: his surface smoothed
+    over 2 cm, then the 12-number light on it, then its brightness and colour carried over 2 cm along him
+    (`SHAPE_CM`, `BRIGHT_CM`, `COLOUR_CM` in `tools/light_fit.py`). Before, the light was worked out on his 0.5 cm
+    surface and then blurred across the picture (brightness 3 cm, colour 1 cm).
+  - **Why:** a blur across the picture mixes the light of parts of him that face different ways (his chin and his
+    chest, his cheek and his side) wherever they sit next to each other in the photo. So it left some of the light
+    in (the chest's shade) and took some of him out. The 1 cm colour took his finer colour with it (the violet in
+    his mouth and the fur by his nose).
+  - **Why 2 cm and no further:** finer (brightness over 1 cm) takes more of the light out of his chest, but the
+    light starts to follow the shade inside his mouth and by his nose: his mouth and nose come out lighter (mouth L*
+    22.8, nose 32.1). That is his own shade, which stays (2026-12-08). Broader colour (3 cm) keeps more violet in his
+    mouth, but leaves more of the navy's blue on his chest (b* -6.0). Broader shape (3-4 cm) puts the light back in.
+  - **Still purely subtractive:** only the fitted light comes out; relit, the photo again, pixel for pixel. His
+    neck seam's shade stays his (14 L* darker than the chin fur above it, as in the fourth pass; the photo's 15).
+  - **It is a small step.** Fourth pass to fifth: median 1.4 colour points (Delta E), 26% of him changes by more
+    than 2, 0.5% by more than 5. The biggest piece of light still in him is the navy blanket's shade and blue on
+    his chest: the pinned navy step.
+  - **First pass, not yet verified by the owner.** Numbers in PROGRESS (2026-12-15, fifth pass).
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge

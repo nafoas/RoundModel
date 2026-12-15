@@ -162,8 +162,9 @@ def test_relit_he_is_bright_where_a_new_light_falls():
     N[..., 0], N[..., 1] = nx, ny
     N[..., 2] = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))                                # toward the camera
     inner = ndi.distance_transform_edt(mask)
-    S = dict(m=dict(rgb=np.full((H, W, 3), 150, np.uint8), mask=mask, inner=inner), N=N, good=mask,
-             cm_per_px=0.1)
+    X = N * 6.0                                                                              # a ball 6 cm across
+    S = dict(m=dict(rgb=np.full((H, W, 3), 150, np.uint8), mask=mask, inner=inner, measured=mask), N=N, X=X,
+             cam=np.array([0.0, 0.0, 100.0]), good=mask, cm_per_px=0.1)
     el = np.where(mask, light.FUR, 0)
     rng = np.random.default_rng(7)
     A = np.where(mask[..., None], 0.5 * (1 + 0.05 * rng.normal(size=(H, W, 1))), 1.0)       # an even coat, hairs
@@ -176,3 +177,28 @@ def test_relit_he_is_bright_where_a_new_light_falls():
     assert lum(lit, picture_left) > 1.5 * lum(lit, picture_right)                           # his right is lit
     lit, L = F.relight(T, None)
     assert np.allclose(L[mask], L[mask][0]) and np.allclose(lit[mask] / A[mask], lit[mask][0] / A[mask][0])
+
+
+def test_the_light_follows_the_way_each_part_faces():
+    """The light follows his shape (SHAPE_CM), not a blur across the picture: two slopes side by side (a ridge), one
+    facing his left and one his right, under a light from his left: the one facing it is lit, the other is not,
+    right up close to the ridge. His fine bumps (finer than SHAPE_CM) do not change the light: they stay his."""
+    import light
+    H, W, cpp = 120, 160, 0.05                                                               # 8 cm across
+    yy, xx = np.mgrid[:H, :W]
+    x = (xx - 80) * cpp
+    mask = np.ones((H, W), bool)
+    el = np.full((H, W), light.FUR)
+    p = F.studio(90, 90, wrap=0.0, above=(0, 0, 0), below=(0, 0, 0))                         # from his left only
+
+    def lit(bumps):
+        X = np.stack([x, -(yy - 60) * cpp, 5.0 - 0.8 * np.abs(x) + bumps], -1)              # a ridge toward camera
+        S = dict(m=dict(rgb=np.full((H, W, 3), 150, np.uint8), mask=mask, measured=mask), X=X,
+                 cam=np.array([0.0, 0.0, 100.0]), N=np.zeros((H, W, 3)), good=mask, cm_per_px=cpp)
+        return F.gentle_light(p, S, el) @ F.LUMA
+    L = lit(0.0)
+    near = (slice(20, 100), slice(None))
+    his_left, his_right = L[near][:, 90:100].mean(), L[near][:, 60:70].mean()               # 0.5-1 cm from the ridge
+    assert his_left > 2 * his_right                                                          # each side its own light
+    Lb = lit(0.05 * np.sin(xx * 1.3) * np.sin(yy * 1.1))                                     # his fur, finer than 1 cm
+    assert np.abs(Lb - L)[near].max() / L[near].mean() < 0.005                               # the bumps stay his
