@@ -524,6 +524,21 @@ excuse and was withdrawn.)
     lower chest and front peets go to 10 either way; 2) his white: the same white all over, each best-lit photo's
     brightest white set to the approved forehead with everything relative to it kept (suggested), or creamier
     underneath, on top and behind, as those photos show it.
+  - **The owner's answers** (2026-12-15):
+    - **His white is a narrow range, with a gradient:** "think of it like this. He isn't an object. He's a little
+      rabbit, He has a color gradient. "his white" is actually just a narrow range of RGB values. His belly and peets
+      stand out the most, but even on the rest of his body it won't be the exact same. What matters is that his
+      color scheme is consistent, cohesive, and actually lines up without harsh color banding. If that happens, then
+      yes, it was a mistake, but if he just has natural variation, then no." So: each part may keep the colour its
+      best-lit photo shows; the test is the whole of him, consistent and cohesive, with no harsh banding where one
+      photo's colour meets the next. Banding is a mistake; natural variation is him.
+    - **His face: to be decided by comparing:** "send me a version where you do that to his front, then send me the
+      original, and let me compare". Sent (`docs/images/light/recolour_front_rule.png`, then
+      `recolour_front_original.png`, framed the same); the owner to choose.
+  - **Mine, for the owner to overrule: the recolouring moves his colour only, never his brightness.** The owner's
+    word is "colorize"; shade his own body casts is his (2026-12-08); and each photo's Fullbright brightness is set
+    by its own brightest place, so brightness does not compare across photos. My first try moved brightness too: it
+    lifted the front photo's darker places by up to 2.1x (99th percentile), the shade under his chin among them.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge

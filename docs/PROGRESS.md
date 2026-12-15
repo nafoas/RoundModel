@@ -2332,3 +2332,41 @@ check.py output (if applicable), and the next step.
   - each photo's broad colour matched to it, every hair kept, its light taking the difference (relit, each photo is
     still itself; the anchor exact from its camera);
   - then the across-photos test, L4, the rebuild with true colours, and the holes (9.8% of his underneath).
+
+## 2026-12-15 — Session 12, continued: his front coloured by the most directly lit photos — FIRST PASS, for comparison
+- **Photos used:** the anchor (recoloured), 17, 08, 03, 07, 09, 10, 04, 06, 05 (their Fullbright colours).
+  Expressions: not used.
+- **The owner's answers** (DECISIONS): his white is a narrow range with a natural gradient. The test is a consistent,
+  cohesive colour scheme with no harsh banding. On his face: "send me a version where you do that to his front, then
+  send me the original, and let me compare".
+- **How** (`python tools/recolour.py front`, new):
+  - each photo's Fullbright colour (his white fur, seen at most 60 deg off head-on; the front photo: all its fur, as
+    it is what gets recoloured) goes onto the build's direction grid, then is smoothed over his surface (2 cm) into
+    that photo's broad colour;
+  - each spot takes the most directly lit photo's broad colour, handed over between photos over 1 cm;
+  - his front's Fullbright x (that colour / the front photo's own broad colour), scaled so only colour moves.
+- **Fixed on the way:**
+  - My first run moved brightness too: up to 2.1x (99th percentile), lifting the front photo's darker places, his
+    own shade under his chin among them. Cause: a ratio of two photos' Fullbright colours carries their different
+    brightness (each set by its own brightest place) and the shade his body casts. Now colour only (DECISIONS).
+  - My banding measure first read 25 dE per cm on the original. Cause: it rounded to 8-bit before Lab, so every
+    one-level step counted. Now unrounded.
+- **Results** (`data/scene/light/recolour_front.json`):
+  - Who colours his front: the anchor 41%, 10 18% (lower chest, front peets), 07 15% and 03 14% (his sides),
+    09 5% (top of his head, ears), 17 4% (under his mouth), 08 3%.
+  - Lightness unchanged (99% of him within 0.3%). Relit by the front photo's light with the recolouring taken back:
+    637,497 of 637,497 px identical.
+  - Colour moves (Lab b*, original -> rule): middle of chest -5.7 -> -2.0 (10 takes out most of the navy's blue);
+    forehead +1.0 -> +1.8; cheeks -2.5 -> -1.6; his right side +3.1 -> +4.2, left +4.6 -> +5.1; muzzle unchanged.
+  - Banding: the recolouring alone changes his colour by at most 4.1 dE per cm (95% of him: 2.4). His own colour
+    changes by 15.4 dE per cm at the 95th percentile, the same with the rule (15.4) as without (15.5). At full size
+    no band is visible.
+  - His marks: eyes, rings, nose, mouth, peet marks keep their lightness and contrast exactly; their tint follows
+    the fur (eye rings b* +0.8 -> +2.1, peet marks +6.2 -> +7.8). His ears: b* +4.1 -> +4.5.
+  - **Not right yet:** his lower sides (beside his front peets, both sides) get bluer, by up to about 5.8 b*. They
+    take 03's and 07's colour (41% and 42% there), and those photos' lower bodies still carry some of the lavender
+    light from below that their Fullbright did not fully take out. That is their leftover light, not him.
+- Tests: `tests/test_recolour.py` (sampling wraps round him; only colour moves; the smoothing). Full suite: 136
+  passed. check.py: does not exist.
+- **Next:** the owner compares the two pictures (his face: the rule or the approved colour). Then the lower sides'
+  leftover lavender (03, 07), and the same recolouring for every other photo.

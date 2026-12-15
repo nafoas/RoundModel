@@ -1,0 +1,222 @@
+{
+ "about": "His front's Fullbright coloured by the photo that lights each part most directly (tools/recolour.py front; owner 2026-12-15). Only colour broader than about 2 cm moves; first pass, for the owner to compare with the approved Fullbright.",
+ "broad_cm": 2.0,
+ "blend_cm": 1.0,
+ "share_of_his_front_by_photo": {
+  "anchor": 0.407,
+  "17": 0.043,
+  "08": 0.025,
+  "03": 0.141,
+  "07": 0.149,
+  "09": 0.047,
+  "10": 0.184,
+  "04": 0.002,
+  "06": 0.003
+ },
+ "factor_range": {
+  "R": [
+   0.969,
+   1.02,
+   1.091
+  ],
+  "G": [
+   0.984,
+   0.995,
+   1.001
+  ],
+  "B": [
+   0.876,
+   0.982,
+   1.131
+  ]
+ },
+ "zones_lab_original_then_rule": {
+  "forehead": {
+   "original": [
+    80.9,
+    2.1,
+    1.0
+   ],
+   "rule": [
+    80.9,
+    2.1,
+    1.8
+   ]
+  },
+  "muzzle": {
+   "original": [
+    75.3,
+    3.3,
+    -2.9
+   ],
+   "rule": [
+    75.3,
+    3.3,
+    -2.8
+   ]
+  },
+  "cheeks": {
+   "original": [
+    76.3,
+    2.3,
+    -2.5
+   ],
+   "rule": [
+    76.3,
+    2.5,
+    -1.6
+   ]
+  },
+  "top of chest": {
+   "original": [
+    65.7,
+    3.2,
+    -5.7
+   ],
+   "rule": [
+    65.6,
+    3.5,
+    -5.0
+   ]
+  },
+  "middle of chest": {
+   "original": [
+    70.4,
+    2.0,
+    -5.7
+   ],
+   "rule": [
+    70.4,
+    2.3,
+    -2.0
+   ]
+  },
+  "his right side": {
+   "original": [
+    79.1,
+    1.6,
+    3.1
+   ],
+   "rule": [
+    79.1,
+    2.4,
+    4.2
+   ]
+  },
+  "his left side": {
+   "original": [
+    78.6,
+    1.1,
+    4.6
+   ],
+   "rule": [
+    78.6,
+    2.3,
+    5.1
+   ]
+  }
+ },
+ "broad_colour_change_dE_per_cm": {
+  "original": {
+   "p95": 15.45,
+   "p99": 19.36,
+   "max": 24.56
+  },
+  "rule": {
+   "p95": 15.38,
+   "p99": 19.27,
+   "max": 23.98
+  },
+  "the_recolouring_alone": {
+   "p95": 2.39,
+   "p99": 3.06,
+   "max": 4.12
+  }
+ },
+ "his_marks_original_then_rule": {
+  "his eyes": {
+   "photo": {
+    "L": 14.6,
+    "chroma": 2.3,
+    "b": 0.6,
+    "L_against_the_fur_around_it": -59.7
+   },
+   "true colour": {
+    "L": 14.6,
+    "chroma": 2.6,
+    "b": 1.3,
+    "L_against_the_fur_around_it": -59.7
+   }
+  },
+  "his eye rings": {
+   "photo": {
+    "L": 45.3,
+    "chroma": 2.9,
+    "b": 0.8,
+    "L_against_the_fur_around_it": -27.5
+   },
+   "true colour": {
+    "L": 45.3,
+    "chroma": 3.5,
+    "b": 2.1,
+    "L_against_the_fur_around_it": -27.6
+   }
+  },
+  "his nose": {
+   "photo": {
+    "L": 38.7,
+    "chroma": 14.9,
+    "b": -4.9,
+    "L_against_the_fur_around_it": -34.8
+   },
+   "true colour": {
+    "L": 38.7,
+    "chroma": 14.9,
+    "b": -4.8,
+    "L_against_the_fur_around_it": -34.8
+   }
+  },
+  "his mouth": {
+   "photo": {
+    "L": 26.6,
+    "chroma": 7.5,
+    "b": -5.5,
+    "L_against_the_fur_around_it": -9.4
+   },
+   "true colour": {
+    "L": 26.6,
+    "chroma": 7.3,
+    "b": -4.9,
+    "L_against_the_fur_around_it": -9.5
+   }
+  },
+  "the pink fur by his nose": {
+   "photo": {
+    "L": 66.9,
+    "chroma": 9.5,
+    "b": -7.0,
+    "L_against_the_fur_around_it": -7.5
+   },
+   "true colour": {
+    "L": 66.9,
+    "chroma": 9.4,
+    "b": -6.7,
+    "L_against_the_fur_around_it": -7.4
+   }
+  },
+  "his peets' marks": {
+   "photo": {
+    "L": 47.3,
+    "chroma": 6.4,
+    "b": 6.2,
+    "L_against_the_fur_around_it": -19.2
+   },
+   "true colour": {
+    "L": 47.4,
+    "chroma": 7.8,
+    "b": 7.8,
+    "L_against_the_fur_around_it": -19.2
+   }
+  }
+ }
+}
