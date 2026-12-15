@@ -259,15 +259,15 @@
    "cells": 1817352,
    "median_mm": 0.069,
    "mean_mm": 0.123,
-   "median_dE": 0.75,
-   "mean_dE": 1.19
+   "median_dE": 0.74,
+   "mean_dE": 1.17
   },
   "seam": {
    "cells": 49588,
    "median_mm": 9.71,
    "mean_mm": 15.9,
-   "median_dE": 8.14,
-   "mean_dE": 12.28
+   "median_dE": 7.85,
+   "mean_dE": 12.12
   }
  }
 }

@@ -73,9 +73,12 @@ EDGE_FROM, EDGE_OVER = 3.0, 3.0     # pictures only: his edge fades in from 3 to
 EDGE_WHITE_PX = 10                  # pictures only: his outer pixels carry the cut-out's removed white background, up
                                     # to 9 px in on his sides (brightness 0.56 at the edge, 0.31 from 9 px in; 1-3 px
                                     # at his peets): un-mixed from the white (edge_matte).
-EDGE_WHITE_KEEP = (5, 6, 8)         # ...but never on his ears or peets (Sensitive Bnuy Areas; their white reaches only
+EDGE_WHITE_KEEP = (5, 6, 7, 8)      # ...but never on his ears or peets (Sensitive Bnuy Areas; their white reaches only
                                     # 1-3 px, which the fade covers; a first band-by-band read darkened his peets'
-                                    # edge by up to 20%, so they are not touched)
+                                    # edge by up to 20%, so they are not touched), nor his underfluff tuft (his stance;
+                                    # 2026-12-15: its white reaches 1-4 px, and the cut-out's colour of its edge carries
+                                    # the near-black shadow beside it in the owner's photo, so un-mixed it came out
+                                    # 14 L* darker and bluer: the same cause as in pixel_models.edge_cover)
 
 
 # ---------------------------------------------------------------------------------------------- the light on a floor
@@ -666,7 +669,7 @@ def render(T, lit_him, k, params, surf, geo, sky_open, matte=None):
                 for i in range(len(levels)))
     inside = ndi.distance_transform_edt(him)                          # his very edge (pictures only): his outer
     alpha = np.clip((inside - EDGE_FROM) / EDGE_OVER, 0, 1)            # pixels carry the removed background's white
-    if matte is not None:                                             # un-mixed (edge_matte); ears and peets: the fade
+    if matte is not None:                                             # un-mixed (edge_matte); ears, peets, tuft: the fade
         a, band = matte
         alpha = np.where(band, a * np.clip((inside - 0.5) / 1.5, 0, 1), alpha)
     return lit_him * alpha[..., None] + world * (1 - alpha[..., None])
@@ -676,7 +679,7 @@ def edge_matte(rgb, him, sigma_px=8.0, reg=None):
     """Pictures only: his outer EDGE_WHITE_PX pixels, un-mixed from the cut-out's white background (255, pure). Each
     is hair plus some white: how much of it is hair (alpha) is read from its brightness between the white and his fur
     just inside (10-16 px in, nearby), and the hair's own colour is what is left when the white is taken out. Not on
-    the anchor's regions EDGE_WHITE_KEEP (his ears and peets), by their nearest region: those keep the plain fade.
+    the anchor's regions EDGE_WHITE_KEEP (his ears, peets and underfluff tuft), by their nearest region: those keep the plain fade.
     Returns (alpha, hair colour (linear), where it applies)."""
     I = light.to_linear(rgb.astype(float))
     d = ndi.distance_transform_edt(him)
@@ -727,7 +730,7 @@ def world(sizes=0.5):
                his_edge_unmixed_from_the_white=dict(px=EDGE_WHITE_PX, pixels=int(band.sum()),
                                                     hair_share_p10_p50_p90=[round(float(v), 3) for v in
                                                                             np.percentile(a_edge[band], [10, 50, 90])],
-                                                    not_on="his ears and peets (the plain 3-6 px fade there)"),
+                                                    not_on="his ears, peets and underfluff tuft (the plain 3-6 px fade there)"),
                camera="the depth run's own camera on the photo the anchor was cut from (blanket_surface.json)",
                blanket_pixels_in_the_picture=int(geo["hit"].sum()), lights={})
     tiles = []

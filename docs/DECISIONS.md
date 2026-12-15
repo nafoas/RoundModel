@@ -466,6 +466,26 @@ excuse and was withdrawn.)
   and 18 one moment, three shots in quick succession; above, "Where the numbers come from"), with
   `data/photos/index.json` and MORE_PHOTOS §8. **Changed with the owner's OK** (2026-12-15: "Yes"): index.json now
   says so, and the yardstick is regrouped ("The yardstick, measured"). Whether 18 is a third moment is asked.
+- **The master's edge, separated from the cut-out's white** (2026-12-15, first pass, the first of the other-angle
+  fixes; PROGRESS Session 7, "the pale rim"; for the owner's review). The master keeps every pixel of him, but its
+  outer pixels are part fur and part the cut-out's pure white, so from the side they showed as a pale line along
+  his seam with 03 and 07. Now each of his outer 10 px carries two values: how much of the pixel is him (its
+  cover) and his hair's own colour (the white taken out, in linear light; the fur's colour read 10-16 px in).
+  - From the anchor's camera the hair is laid back over the white, which gives the photo's pixel exactly (checked:
+    637,497 of 637,497 identical). From anywhere else his edge shows his hair's colour.
+  - **A rule it needs:** nothing of a lower photo may lie behind a partly white pixel of the master (it would show
+    through). The old rule already kept them off his outermost pixel. Cost, measured with the old placements: the
+    median step across a seam 0.62 -> 0.77 mm, and a few new hairline see-through gaps (one where his head meets 07
+    under his left ear). His share of holes is unchanged (1.76%). The holes step should close them.
+  - **Left as they were (precision protocol):** his ears and peets (Sensitive Bnuy Areas, their own parts later);
+    his underfluff tuft (his stance; separated from white it turned navy, because the cut-out's colour of its edge
+    carries the near-black shadow beside it in the owner's photo); anything within 10 px of those or of a mark that
+    is never touched (his right eye's lashes reach his outline; his hocks); whiskers and wisps; and 75 pixels whose
+    separated hair did not come out his fur's colour (unsure).
+  - **Not recovered:** the hair's fine texture inside the 10 px (one fur colour is read there, so each hair comes out
+    at the fur's average brightness), and about 2 dE of colour noise at his outermost pixel.
+  - **The same cause in the world pictures** (rule 7): their edge un-mixing (blanket step) had darkened his tuft's
+    edge by a median 14 L* and made it bluer. The tuft now keeps the plain fade there too, as his ears and peets do.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge

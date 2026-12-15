@@ -56,6 +56,18 @@ FUR_L, FUR_C = 25.0, 15.0         # his fur: lightness above 25 and colourfulnes
 EARS_OFF = 0.12                   # ears (and peets) removed for his extent: an opening 12% of his width across
                                   # (8%: ears kept; 12% and 16% agree to 1.5% on his length)
 CELL_DEG = 0.25                   # the grid of points on him (about 0.35 mm at his side)
+# His edge seen from anywhere but the master's own camera (2026-12-15; PROGRESS Session 7, "the pale rim"): the
+# master's outer pixels are part fur, part the cut-out's white background (pure 255), so from the side they showed as
+# a pale line. Each is separated into how much of it is him (its cover) and his hair's own colour; laid back over the
+# white, the hair gives the photo's pixel exactly (edge_cover).
+COVER_PX = 10                     # his outer 10 px carry the white (measured on his sides: up to 9 px in)
+COVER_FUR_PX = (10, 16)           # his fur's colour there: the fur 10-16 px in, nearby (an 8 px blur)
+COVER_REGIONS = (1, 2, 3)         # his head, intermediate bnuy and undercarriage only (light.REGION_NAMES). Not his
+                                  # ears or peets (Sensitive Bnuy Areas, their own parts) nor his underfluff tuft (his
+                                  # stance): there his edge met the blanket, not white, and separating it from white
+                                  # turned the tuft's edge navy (first try, 2026-12-15).
+COVER_CLEAR_PX = 10               # ...nor within 10 px of those, nor of any mark that is never touched (his right eye's
+                                  # lashes reach his outline; his hocks); whiskers and wisps (2 px around) left as well
 
 # The photos overlaid (data/photos/index.json): one per angle (the other front photos see nothing the anchor does
 # not). rank = how far the labelled angle is from the front (deg). yaw: the camera's direction from him (orbit
@@ -137,16 +149,59 @@ def load(key):
     inner = ndi.distance_transform_edt(mask)
     measured = (inner > EDGE_PX) & ~ndi.binary_dilation(depth_edges(np.nan_to_num(P)), iterations=EDGE_PX) \
         & np.isfinite(P[..., 0]) & (cos > np.cos(np.radians(EDGE_ON_DEG)))
+    cover, colour = None, rgb
     if key == "anchor":
         # The master keeps EVERY pixel of him (owner, 2026-12-07: from its own camera the model must look exactly like
         # the photo). Its outermost pixels blend into the removed background, so their measured distance is not his:
         # each stays on its own line of sight, at the depth of the nearest pixel 4 px or more inside his outline.
         P = fill_edge(P, mask, (inner > EDGE_PX) & np.isfinite(P[..., 0]), lens)
         seen = mask & np.isfinite(P[..., 0])
+        cover, colour = edge_cover(rgb, mask)                    # his colour from anywhere else: no white in it
     else:
         seen = measured
-    return dict(key=key, rgb=rgb, P=P, mask=mask, inner=inner, seen=seen, measured=measured, cos=cos,
-                sticking_out=sticking_out, K=m.get("K"))
+    return dict(key=key, rgb=rgb, colour=colour, cover=cover, P=P, mask=mask, inner=inner, seen=seen,
+                measured=measured, cos=cos, sticking_out=sticking_out, K=m.get("K"))
+
+
+def edge_cover(rgb, mask, el=None, reg=None):
+    """The master's edge separated from the cut-out's white background: per pixel how much of it is him (cover, 0-1)
+    and his hair's own colour (sRGB, float). Each of his outer COVER_PX pixels is hair of his fur's colour over pure
+    white: his fur's colour is read just inside (COVER_FUR_PX, nearby), and the cover is the one value (all three
+    channels at once) that best explains the pixel as that, raised if needed so that no channel of the hair goes
+    below black; the hair is then what is left when the white is taken out (linear light). Exact by construction:
+    cover x hair + (1 - cover) x white is the photo's pixel. Only on COVER_REGIONS, clear of the parts and marks that
+    are never touched (COVER_CLEAR_PX), not on whiskers and wisps; and a hair that comes out not his fur's colour
+    (FUR_L, FUR_C) is left as it was (unsure). Everywhere else: cover 1, the photo's own colour.
+    `el`, `reg`: the anchor's elements and parts (light.py l0: .cache/l0_anchor_elements.npz)."""
+    import light
+    from skimage import color
+    if el is None or reg is None:
+        path = CACHE / "l0_anchor_elements.npz"
+        if not path.exists():
+            raise FileNotFoundError(f"{path} is missing: run `python tools/light.py l0` first")
+        z = np.load(path)
+        el, reg = z["el"], z["reg"]
+    I = light.to_linear(rgb.astype(float))
+    d = ndi.distance_transform_edt(mask)
+    near = ((d > COVER_FUR_PX[0]) & (d <= COVER_FUR_PX[1])).astype(float)
+    w = ndi.gaussian_filter(near, 8.0)
+    fur = np.stack([ndi.gaussian_filter(I[..., c] * near, 8.0) for c in range(3)], -1) / \
+        np.maximum(w, 1e-9)[..., None]
+    nearest = reg[tuple(ndi.distance_transform_edt(reg == 0, return_distances=False, return_indices=True))]
+    clear = ~np.isin(nearest, COVER_REGIONS) | np.isin(el, light.NOT_TOUCHED)
+    keep = (ndi.distance_transform_edt(~clear) <= COVER_CLEAR_PX) | ndi.binary_dilation(el == light.STRAND,
+                                                                                          iterations=2)
+    band = mask & (d <= COVER_PX) & ~keep
+    u, v = 1.0 - I, 1.0 - fur                                     # what the white lacks: in the pixel, in his fur
+    a = (u * u).sum(-1) / np.maximum((u * v).sum(-1), 1e-12)     # least squares: u = a (white - hair) ~ a v
+    a = np.clip(np.maximum(a, u.max(-1)), 0.0, 1.0)
+    a = np.where(band & (a > 0), a, 1.0)
+    hair = 1.0 - u / a[..., None]
+    lab = color.rgb2lab(light.to_srgb(hair) / 255.0)
+    sure = (lab[..., 0] > FUR_L) & (np.hypot(lab[..., 1], lab[..., 2]) < FUR_C)
+    a = np.where(sure, a, 1.0)
+    hair = np.where((a < 1.0)[..., None], light.to_srgb(1.0 - u / a[..., None]), rgb.astype(float))
+    return a, hair
 
 
 def fill_edge(P, mask, core, lens):
@@ -409,7 +464,7 @@ def neighbour_mean(a):
 
 def on_grid(model, placement, centre):
     Xg = room(model, placement)
-    X, (rgb, cos) = dense(Xg, model["seen"], model["rgb"], model["cos"])
+    X, (rgb, cos) = dense(Xg, model["seen"], model.get("colour", model["rgb"]), model["cos"])
     return splat(X, centre, rgb, cos)
 
 
@@ -516,11 +571,14 @@ def camera_of(model, placement, q=None, centre=None):
 def inside_test(model, proj, behind_surface):
     """Room points -> True where a lower photo may be: on or above the floor and, seen from this photo's camera,
     inside his outline (outside the picture: no say) and, if `behind_surface` (the master), not in front of his
-    surface. The master's outline is taken 1 px in, so nothing of a lower photo lands on his edge pixels."""
+    surface. The master's outline is taken 1 px in, so nothing of a lower photo lands on his edge pixels, nor behind
+    a pixel that is partly the white background (its cover below 1: it would show through)."""
     mask = model["mask"]
     H, W = mask.shape
     if behind_surface:
         mask = ndi.binary_erosion(mask, iterations=1)
+        if model.get("cover") is not None:
+            mask = mask & (model["cover"] >= 1.0)
         Z = np.where(model["seen"], model["P"][..., 2], np.nan)
         scale = json.loads((ROOT / "data/scene/visible_depth_moge2.json").read_text())["placed_in_the_room"]["scale"]
         Z = Z * scale                                           # cm along the master's view
@@ -610,12 +668,18 @@ def floating_points(X_master, X_lower, voxel_cm=0.1):
 
 def master_check(anchor, cam_proj, lower_X, lower_rgb, master_X=None):
     """The owner's check: the model seen from the master's own camera, every point drawn nearest-first, against the
-    master photo, pixel by pixel. Returns the picture, and where it differs inside / shows outside his outline."""
+    master photo, pixel by pixel. The master's points carry his hair's colour and how much of each pixel is him
+    (its cover): the nearest point is laid over whatever is behind it, or the white background. Returns the picture,
+    and where it differs inside / shows outside his outline."""
     H, W = anchor["mask"].shape
     master_X = room_points_of(anchor) if master_X is None else master_X
-    X = np.concatenate([lower_X.reshape(-1, 3), master_X])                       # the master last: on a tie, on top
-    col = np.concatenate([lower_rgb.reshape(-1, 3).astype(float), anchor["rgb"][anchor["seen"]].astype(float)])
-    img, hit = draw(cam_proj, H, W, X, col)
+    seen = anchor["seen"]
+    lower_X = lower_X.reshape(-1, 3)
+    X = np.concatenate([lower_X, master_X])                                      # the master last: on a tie, on top
+    col = np.concatenate([lower_rgb.reshape(-1, 3).astype(float),
+                          np.asarray(anchor.get("colour", anchor["rgb"]), float)[seen]])
+    cov = None if anchor.get("cover") is None else np.r_[np.ones(len(lower_X)), anchor["cover"][seen]]
+    img, hit = draw(cam_proj, H, W, X, col, cov)
     photo = anchor["rgb"].astype(float)
     m = anchor["mask"]
     diff = np.abs(img - photo).max(-1)
@@ -628,17 +692,30 @@ def master_check(anchor, cam_proj, lower_X, lower_rgb, master_X=None):
         his_pixels_left_empty=int((m & ~hit).sum()))
 
 
-def draw(proj, H, W, X, col):
-    """Points drawn into a camera's picture, one pixel each, nearest drawn last (on top); at equal depth, the later
-    point in the list."""
+def draw(proj, H, W, X, col, cover=None):
+    """Points drawn into a camera's picture, one pixel each, nearest on top; at equal depth, the later point in the
+    list. With `cover` (how much of its pixel each point is, 0-1), the nearest point is laid over the next one behind
+    it, or over white (the cut-out's background) if there is none, in linear light."""
     u, v, z = proj(X)
     ui = np.floor(np.nan_to_num(u, nan=-1)).astype(int); vi = np.floor(np.nan_to_num(v, nan=-1)).astype(int)
-    ok = (ui >= 0) & (ui < W) & (vi >= 0) & (vi < H) & (z > 0)
-    order = np.argsort(-z[ok], kind="stable")
-    img = np.zeros((H, W, 3)); hit = np.zeros((H, W), bool)
-    img[vi[ok][order], ui[ok][order]] = col[ok][order]
-    hit[vi[ok], ui[ok]] = True
-    return img.astype(np.uint8), hit
+    ok = np.flatnonzero((ui >= 0) & (ui < W) & (vi >= 0) & (vi < H) & (z > 0))
+    pix = vi[ok] * W + ui[ok]
+    order = np.lexsort((-ok, z[ok], pix))                       # per pixel: nearest first; a tie: the later point
+    pix, idx = pix[order], ok[order]
+    first = np.r_[True, pix[1:] != pix[:-1]]
+    img = np.zeros((H * W, 3)); hit = np.zeros(H * W, bool)
+    img[pix[first]] = col[idx[first]]
+    hit[pix[first]] = True
+    if cover is not None:
+        import light
+        second = np.r_[False, first[:-1]] & ~first
+        back = np.full((H * W, 3), 255.0)
+        back[pix[second]] = col[idx[second]]
+        c = np.ones(H * W); c[pix[first]] = cover[idx[first]]
+        part = hit & (c < 1.0)
+        img[part] = light.to_srgb(c[part, None] * light.to_linear(img[part]) +
+                                  (1.0 - c[part, None]) * light.to_linear(back[part]))
+    return np.clip(np.rint(img), 0, 255).astype(np.uint8).reshape(H, W, 3), hit.reshape(H, W)
 
 
 _ROOM_POINTS = {}

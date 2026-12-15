@@ -2185,3 +2185,52 @@ check.py output (if applicable), and the next step.
 - Tests: full suite 127 passed. check.py: does not exist.
 - **Next:** the other angles (MORE_PHOTOS), where Session 7 left them (2026-12-08): holes 1.76%, the master's pale
   rim from the side, its stretched sides.
+
+## 2026-12-15 — Session 12, continued: the other angles, fix 1: the master's pale rim — FIRST PASS, NOT YET VERIFIED BY THE OWNER
+- Photos used: the anchor (`data/photos/anchor_front.webp`, the master: its edge separated) and, for the build,
+  `by_angle` 17, 08, 03, 07, 09, 10, 04, 06, 05 (02 held out, as before). The photo the anchor was cut from (the
+  owner's, in scratch, never committed) only measured what lay just outside his outline. Expressions: not used.
+- **Where the build stood** (re-run first): `pixel_models.py` and `seam_optimizer.py --reuse-a` gave outputs
+  byte-identical to the committed 12-08 ones; master check 637,497 of 637,497. Sound to build on.
+- **The fix** (`pixel_models.edge_cover`): each of the master's outer 10 px on his head, middle and undercarriage is
+  hair of his fur's colour over the cut-out's pure white. It now carries how much of it is him (cover) and his
+  hair's own colour (linear light; fur colour read 10-16 px in; cover fitted on all three channels at once).
+  - 13,695 pixels had some white taken out. Laid back over the white, every one is the photo's pixel exactly.
+  - The renderer lays each point over what is behind it (`draw(..., cover)`). The master check uses it.
+  - Seen from elsewhere and on the grid (the seam references), the master shows the hair.
+  - **New conform rule:** no lower photo behind a partly white master pixel, extending the old 1 px rule.
+- **Sensitive areas, spot by spot (precision protocol; pictures checked at 5x):**
+  - His right eye's lashes reach his outline (the ring 4 px from it). Separating them would have tinted the lash
+    tips brown. So nothing within 10 px of any not-touched mark is separated (eye rings, lashes, hocks).
+  - His underfluff tuft: separated from white, its edge turned near-black navy. Cause: in the owner's photo the tuft
+    sat beside near-black shadow (L* 3 just outside; his sides L* 27-39), and the cut-out's colour of the tuft's edge
+    carries some of it. So the tuft, his ears and peets, and 10 px around them are left as they were. Whiskers and
+    wisps are left too (2 px around).
+  - Not his fur's colour once separated (unsure, left): 75 pixels (yellow from the photo's colour noise at a 5% hair
+    share).
+- **Checked at full size:** `docs/images/overlay/rim_before_after.png` shows each side from the side, 3x.
+  - The pale rim is gone on both seams.
+  - Left: a faint warm line on his left seam (about 2 dE of colour noise at his outermost pixel); a few specks
+    (mostly whiskers and wisps, as they must stay, and the 75 unsure); the hair's fine texture within the 10 px
+    (it comes out at the fur's average brightness).
+  - Edge pixels still more than 10 L* paler than the fur inside them: 6,722 -> 2,519. Of those, 1,814 are on his
+    ears, peets and tuft (their own parts), 382 near a mark, 120 whiskers, 203 left as unsure or within 10 px of a
+    part.
+- **Same cause, world pictures (rule 7):** their edge un-mixing had darkened his tuft's edge by a median 14 L* and
+  made it bluer (a grey-teal ring against the navy). The tuft now keeps the plain fade, as his peets do (its white
+  reaches only 1-4 px). Re-rendered: only the tuft changed (1,041 px). See
+  `docs/images/world/tuft_edge_before_after.png`. Un-mixed pixels 21,348 -> 19,943.
+- **Results** (`data/scene/overlay/optimized.json`; stage A re-fitted, because the master's colours at its seams
+  changed):
+  - Master check: 637,497 of 637,497 identical, 0 differing, 0 outside his outline, 0 empty.
+  - Colour across seams: rough 8.17 -> 7.88 dE; after stage B 3.38 -> 3.21.
+  - Distance across seams after stage B: median 0.62 -> 0.75 mm. **Worse.** Isolated with the old stage A moves,
+    the new conform rule alone gives 0.77 mm: lower photos are pulled further in near his edge.
+  - Holes: 1.76% -> 1.75%. A few new hairline see-through gaps in the side views (under his left ear where his
+    head meets 07; beside an existing gap seen from above).
+- Tests: three new ones (`tests/test_pixel_models.py`: exact separation; marks and sensitive parts never
+  separated; a partly white pixel laid over what is behind it, and the limit). Full suite: 130 passed. check.py:
+  does not exist.
+- **Next:** the holes (Session 7 item 1, now with these hairline gaps): pull his fur onto the limit however far,
+  instead of leaving it out (ears and peets that do not fit: their own parts). Then the stretched sides.
+  Still asked: is 18 the anchor's moment (the build's 13 mm or 18 mm)?

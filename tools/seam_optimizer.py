@@ -26,7 +26,8 @@ far everything moved. Measuring and placing only: no photo is traced.
 
 Usage: python tools/seam_optimizer.py [--reuse-a | --pictures]
        -> data/scene/overlay/optimized.json + docs/images/overlay/optimized_*.png (--reuse-a: stage A's moves from
-          .cache/, as computed last time; it is deterministic)
+          .cache/, as computed last time; it is deterministic, but stale once any photo's colours or placement
+          change: run it without --reuse-a then)
 """
 from __future__ import annotations
 
@@ -178,7 +179,7 @@ def stage_a(models, placements, box):
 
 def splat_photo(Xg, m, centre, gain=None):
     """A photo on the grid: (distance, colour, how head-on, sticking out: its ears / peets out of his outline)."""
-    rgb = m["rgb"].astype(float) * (1 if gain is None else gain)
+    rgb = np.asarray(m.get("colour", m["rgb"]), float) * (1 if gain is None else gain)   # the master: no white in it
     vals = np.dstack([rgb, m["sticking_out"].astype(float)])
     X, (c, cos) = px.dense(Xg, m["seen"], vals, m["cos"])
     r, c, k = px.splat(X, centre, c, cos)
@@ -187,7 +188,7 @@ def splat_photo(Xg, m, centre, gain=None):
 
 def samples(Xg, m, zone, centre):
     X = Xg[m["seen"]]
-    rgb = m["rgb"][m["seen"]].astype(float)
+    rgb = np.asarray(m.get("colour", m["rgb"]), float)[m["seen"]]
     _, row, col = px.to_cells(X, centre)
     R, C = zone.shape
     keep = zone[np.clip(row.astype(int), 0, R - 1), np.clip(col.astype(int), 0, C - 1)]
@@ -577,7 +578,9 @@ def pictures(keys, centre, master, proj, own, rr, LL, master_img):
     X_m = px.room_points_of(master)
     pal = np.array([px.COLOURS[k] for k in keys], np.uint8)
     X = np.concatenate([X_m, X_low])
-    col = np.concatenate([master["rgb"][master["seen"]], rgb_low.astype(np.uint8)])
+    colf = np.concatenate([np.asarray(master["colour"], float)[master["seen"]], rgb_low])
+    col = np.rint(colf).astype(np.uint8)
+    cov = np.r_[master["cover"][master["seen"]], np.ones(len(X_low))]     # from its own camera: over the white
     owc = np.concatenate([np.repeat(pal[:1], len(X_m), 0), pal[low_own]])
     H, W = master["mask"].shape
     ys, xs = np.nonzero(master["mask"])
@@ -585,7 +588,7 @@ def pictures(keys, centre, master, proj, own, rr, LL, master_img):
     side = max(y1 - y0, x1 - x0)
     rows = []
     for colours in (col, owc):
-        img, _ = px.draw(proj, H, W, X, colours.astype(float))
+        img, _ = (px.draw(proj, H, W, X, colf, cov) if colours is col else px.draw(proj, H, W, X, colours.astype(float)))
         img = np.where(img.any(-1, keepdims=True), img, 255).astype(np.uint8)
         front = Image.new("RGB", (side, side), "white")
         front.paste(Image.fromarray(img[y0:y1, x0:x1]), ((side - (x1 - x0)) // 2, (side - (y1 - y0)) // 2))

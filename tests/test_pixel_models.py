@@ -284,3 +284,86 @@ def test_nothing_floats_in_3d():
     speck = np.array([[2.5, 2.5, 1.0], [2.52, 2.5, 1.0]])                 # 1 cm off his surface
     fl = px.floating_points(master, np.concatenate([touching, beyond, speck]))
     assert not fl[:2 * len(touching)].any() and fl[-2:].all()
+
+
+def _edge_photo(n=240, rad=80.0, ramp=6.0):
+    """A round 'him' of grey-blue fur with a little texture, his outer `ramp` px fading into a pure white background
+    (as the cut-out's edge does), every part the head (region 1) and his fur (element FUR)."""
+    import light
+    yy, xx = np.mgrid[0:n, 0:n]
+    r = np.hypot(xx + 0.5 - n / 2, yy + 0.5 - n / 2)
+    mask = r <= rad
+    true_cover = np.clip((rad - r) / ramp, 0, 1)
+    fur = np.stack([150 + 6 * np.sin(xx / 3.0), 152 + 6 * np.sin(xx / 3.0), 165 + 6 * np.sin(xx / 3.0)], -1)
+    lin = true_cover[..., None] * light.to_linear(fur) + (1 - true_cover[..., None])
+    rgb = np.where(mask[..., None], np.rint(light.to_srgb(lin)), 255).astype(np.uint8)
+    el = np.where(mask, light.FUR, 0); reg = np.where(mask, 1, 0)
+    return rgb, mask, el, reg, true_cover, fur
+
+
+def test_his_edge_is_separated_from_the_white_exactly():
+    """The pale rim (2026-12-15): his outer pixels are part fur, part the cut-out's white. Separated, the hair is his
+    fur's colour, how much of each pixel is him comes out right, and laid back over the white it is the photo,
+    every pixel."""
+    import light
+    rgb, mask, el, reg, true_cover, fur = _edge_photo()
+    cover, hair = px.edge_cover(rgb, mask, el, reg)
+    back = light.to_srgb(cover[..., None] * light.to_linear(hair) + (1 - cover[..., None]))
+    assert np.array_equal(np.rint(back).astype(np.uint8)[mask], rgb[mask])            # exact from its own camera
+    mixed = mask & (true_cover > 0.3) & (true_cover < 0.95)
+    assert mixed.sum() > 500
+    assert np.median(np.abs(cover[mixed] - true_cover[mixed])) < 0.03
+    # no white left in it: the hair is his fur's colour nearby (its fine texture within the edge is not recovered:
+    # the separation reads one colour of fur, so each hair comes out at the fur's average brightness there)
+    assert np.median(np.abs(hair[mixed] - np.array([150.0, 152.0, 165.0]))) < 2.0
+    assert np.all(cover[mask & (true_cover >= 1)] > 0.9)
+    assert np.all(cover[~mask] == 1.0)
+
+
+def test_his_marks_and_sensitive_parts_at_the_edge_are_never_separated():
+    """Never touched (precision protocol): within 10 px of an eye ring or any not-touched mark, on his ears, peets or
+    underfluff tuft (and 10 px around), and on a whisker: the photo's own colour, all of it him."""
+    import light
+    rgb, mask, el, reg, true_cover, _ = _edge_photo()
+    el = el.copy(); reg = reg.copy()
+    el[115:120, 38:44] = light.RING                            # a lash touching his outline on the left (x ~ 40)
+    reg[:, 190:] = np.where(mask[:, 190:], 6, 0)               # his right side is a peet
+    el[118:121, 120:240] = np.where(mask[118:121, 120:240], light.STRAND, el[118:121, 120:240])   # a whisker
+    cover, hair = px.edge_cover(rgb, mask, el, reg)
+    yy, xx = np.mgrid[0:240, 0:240]
+    from scipy import ndimage as ndi
+    lash = ndi.distance_transform_edt(el != light.RING) <= px.COVER_CLEAR_PX
+    for where in (lash & mask, mask & (xx >= 190), mask & (yy >= 118) & (yy <= 120) & (xx >= 120)):
+        assert where.any() and np.all(cover[where] == 1.0) and np.array_equal(hair[where], rgb[where].astype(float))
+    elsewhere = mask & (true_cover > 0.2) & (true_cover < 0.9) & ~lash & (xx < 175) & ((yy < 112) | (yy > 126))
+    assert np.all(cover[elsewhere] < 1.0)                      # the rest of his edge is separated
+
+
+def test_a_partly_white_pixel_is_laid_over_what_is_behind_it():
+    """From the master's camera his edge pixel is hair over the white: identical to the photo when nothing of him is
+    behind it, and seen through (so differing) when something is. Nothing of a lower photo may be behind it."""
+    proj = _pinhole()
+    rgb, mask, el, reg, true_cover, _ = _edge_photo(n=400, rad=150.0)
+    cover, hair = px.edge_cover(rgb, mask, el, reg)
+    H = W = 400
+    yy, xx = np.mgrid[0:H, 0:W]
+    d = np.stack([(xx + 0.5 - 200) / 400, -(yy + 0.5 - 200) / 400, np.ones((H, W))], -1)
+    Xm = (np.array([0, 0, -30.0]) + d * 30.0)[mask]             # a flat him at z = 0, each pixel on its own ray
+    anchor = dict(mask=mask, rgb=rgb, seen=mask, colour=hair, cover=cover)
+    _, chk = px.master_check(anchor, proj, np.zeros((0, 3)), np.zeros((0, 3)), master_X=Xm)
+    assert chk["identical_pixels"] == chk["his_pixels"] == mask.sum() and chk["differing_pixels"] == 0
+    edge = np.argwhere(mask & (cover < 0.6))[0]
+    inner = np.argwhere(mask & (cover == 1.0) & (np.hypot(xx - 200, yy - 200) < 50))[0]
+    behind = (np.array([0, 0, -30.0]) + d[tuple(edge)] * 31.0)[None]       # 1 cm behind that edge pixel
+    _, chk = px.master_check(anchor, proj, behind, np.full((1, 3), 30.0), master_X=Xm)
+    assert chk["differing_pixels"] == 1
+    hidden = (np.array([0, 0, -30.0]) + d[tuple(inner)] * 31.0)[None]      # behind a pixel that is all him
+    _, chk = px.master_check(anchor, proj, hidden, np.full((1, 3), 30.0), master_X=Xm)
+    assert chk["differing_pixels"] == 0
+    Z = np.where(mask, 30.0, np.nan)                                       # the limit: the same two points
+    model = dict(mask=mask, seen=mask, cover=cover, P=np.dstack([np.zeros((H, W, 2)), Z]))
+    import json
+    scale = json.loads((ROOT / "data/scene/visible_depth_moge2.json").read_text())["placed_in_the_room"]["scale"]
+    model["P"] = model["P"] / scale                                        # inside_test scales the master's depth
+    test = px.inside_test(model, lambda X: (lambda u, v, z: (u, v, z - 30.0 + 30.0))(*proj(X)), behind_surface=True)
+    assert not test(behind + [0, 1e-3, 0])[0] and test(hidden + [0, 1e-3, 0])[0]

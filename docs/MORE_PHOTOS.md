@@ -52,9 +52,13 @@ the front ... from the right angle, it should be indistinguishable whether you a
 ears and peets "an extension of this rule"; "any anatomy must connect to any other anatomy".
 - **The master keeps every pixel of him.** Its outer 4 px stay on their own lines of sight, at the depth of the
   nearest pixel 4 px inside.
+  - Its outer 10 px (head, middle, undercarriage) are separated from the cut-out's white (2026-12-15): each carries
+    how much of it is him and his hair's own colour. Laid back over the white from its own camera, they are the
+    photo exactly; from anywhere else his edge is his fur (DECISIONS, "The master's edge, separated from the
+    cut-out's white").
 - **A lower photo conforms to every photo ranked above it.** Seen from that photo's camera, it must stay inside his
-  outline (and, for the master, behind his surface). Everything must also be above the floor. Photos of equal rank
-  do not limit each other.
+  outline (and, for the master, behind his surface, and never behind a pixel that is partly white: it would show
+  through). Everything must also be above the floor. Photos of equal rank do not limit each other.
 - **How conforming is done:**
   - The limits are traced out from the box centre.
   - A piece of the lower photo within 13 mm past a limit is pulled onto it; further past is left out.
