@@ -365,9 +365,9 @@ excuse and was withdrawn.)
     where the lamp brightened him comes off as well as where the shade darkened him (300,524 lighter, 317,910
     darker). His forehead still sets the white's hue (no beige, lesson 57). This brightness is one number for all of
     him and changes no difference between any two parts of him.
-  - **The owner's to choose: his brightness.** Shown side by side (`docs/images/light/l3_fourth_pass_compare.png`):
-    the photo's brightness (the default now: his marks as dark as the photo's, his white fur greyer: forehead L*
-    67) or his forehead's (his white as the photo's forehead, L* 81, the fur of a white rabbit; his marks lighter
+  - **The owner's to choose: his brightness** (chosen 2026-12-15: his forehead's, below). Shown side by side
+    (`docs/images/light/l3_fourth_pass_compare.png`): the photo's brightness (the default then: his marks as dark as
+    the photo's, his white fur greyer: forehead L* 67) or his forehead's (his white as the photo's forehead, L* 81, the fur of a white rabbit; his marks lighter
     than the photo's, because they sit in the shade of his lower face).
   - **First pass, not yet verified by the owner.** Numbers in PROGRESS (2026-12-15) and
     `data/scene/light/l3_first_look.json`.
@@ -391,7 +391,22 @@ excuse and was withdrawn.)
   - **It is a small step.** Fourth pass to fifth: median 1.4 colour points (Delta E), 26% of him changes by more
     than 2, 0.5% by more than 5. The biggest piece of light still in him is the navy blanket's shade and blue on
     his chest: the pinned navy step.
-  - **First pass, not yet verified by the owner.** Numbers in PROGRESS (2026-12-15, fifth pass).
+  - **Approved by the owner (2026-12-15):** "okay, I like this ... Way to go, I love it." Of the relight: "I
+    especially love the soft, cool daylight. That literally looks like the original photo, just without him being
+    on the lavender blanket." Numbers in PROGRESS (2026-12-15, fifth pass).
+- **The Fullbright Bnuy's brightness is his forehead's** (owner, 2026-12-15: "Take his forehead's brightness as the
+  fullbright bnuy one, going forward, when it comes to Fullbright Bnuy, since that's the one where he is actually
+  fullbright"). So:
+  - The light is 1 on his forehead: his white is the photo's forehead (L* about 80), the fur of a white rabbit, and
+    every other part of him comes out lighter than the photo by the same factor (`BRIGHTNESS = "his forehead's"` in
+    `tools/light_fit.py`). It is one number for all of him: it changes no difference between any two parts of him,
+    so his marks keep their contrast against the fur around them.
+  - It answers the 2026-12-15 question (the photo's or his forehead's). It does not bring back the third pass: its
+    evening and cap stay gone (lesson 58). Only the overall brightness is the forehead's.
+  - Relit by any light, he is exposed like a camera, so this number does not change how he looks relit.
+  - A few spots of his lightest fur (his right peet) come out past full white in his true colour at this
+    brightness. They are kept as they are, not clipped (lesson 58: his peets really are lighter); only pictures clip
+    them.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge

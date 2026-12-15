@@ -140,6 +140,7 @@ def test_only_the_light_comes_out_and_both_ways():
     import pytest
     with pytest.raises(ValueError):
         F.light_scale(Lc, fh, fur, "his ears'")
+    assert F.BRIGHTNESS == "his forehead's"            # the owner's choice (2026-12-15): "where he is actually fullbright"
 
 
 def test_the_smooth_fill_refuses_to_run_with_nothing_known():

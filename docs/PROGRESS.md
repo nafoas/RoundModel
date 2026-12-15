@@ -2061,3 +2061,37 @@ check.py output (if applicable), and the next step.
 - **Next:** the owner's look. If "more" means a bigger change than this: the biggest piece of light still in him is
   the navy blanket's shade and blue on his chest. That is the pinned navy step, which the owner pinned for after
   the Fullbright Bnuy. Their brightness choice is still open.
+
+## 2026-12-15 — Session 12, continued: the Fullbright Bnuy approved; his forehead's brightness
+- The owner on the fifth pass: "okay, I like this. Take his forehead's brightness as the fullbright bnuy one, going
+  forward, when it comes to Fullbright Bnuy, since that's the one where he is actually fullbright. I especially love
+  the soft, cool daylight. That literally looks like the original photo, just without him being on the lavender
+  blanket. Way to go, I love it." Recorded in DECISIONS ("More: the light follows his shape", approved; "The
+  Fullbright Bnuy's brightness is his forehead's") and LIGHT_PLAN ("His white for the true colour", fifth pass).
+- Photos used: the anchor (its true colour); the other 9 photos' fitted lights for the relight.
+- **Changed:** `BRIGHTNESS = "his forehead's"` in `tools/light_fit.py` (was "the photo's"); statuses say
+  approved. A test pins the owner's choice. Nothing else changed: the light, its sizes and the relight are the
+  fifth pass's.
+- **Results (anchor, `data/scene/light/l3_first_look.json`):**
+  - Relit 637,497 of 637,497 identical.
+  - His white (forehead) L* 80.4, sRGB [204,198,197]; the rest of his white fur 76.4. 527,144 px lighter than the
+    photo, 90,415 darker.
+  - Marks, L* (against the fur around them; photo's in brackets):
+    - eyes 14.7 (-59.7; -56.0);
+    - eye rings 45.3 (-27.6; -25.6);
+    - nose 38.7 (-34.8; -33.0);
+    - mouth 26.5 (-9.4; -6.9);
+    - pink fur 66.9 (-7.5; -7.3);
+    - peet marks 47.4 (-19.2; -12.9).
+  - Peets: right 85.8, b* +12.0; left 65.8, +5.3.
+  - Past full white in his true colour: 3,723 px of his fur, nearly all the middle of his right peet (his lightest
+    fur). Kept as is, not clipped (lesson 58); only pictures clip it, and there its very middle looks a little
+    washed out. Whether that brightness is his or the light near the blanket is for the L3 test across photos.
+- **Relight (`data/scene/light/l5b_relight.json`):** identical to the fifth pass's run, every number and every
+  picture. He is exposed like a camera, so the brightness number cancels. The soft cool daylight the owner loved is
+  unchanged.
+- Tests: 12 in `tests/test_light_fit.py`; full suite 121 passed. check.py: does not exist.
+- **Next:** the pinned navy step (the owner, 2026-12-13: "Pin that navy step somewhere. First comes fixing the
+  Fullbright bnuy"; the Fullbright Bnuy is now approved). After it, L3: his true colour from the other photos, and
+  the across-photos test that decides what is his and what is light (his right peet's brightness, the lavender on
+  his lower face, the violet by his nose).

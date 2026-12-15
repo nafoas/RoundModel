@@ -66,14 +66,15 @@ in all ten (checked), so the light can be read everywhere.
   - Checked: the variety of his fur's colour, measured before and after taking the light out, must survive.
   - A flattened, one-colour coat is a failure (it happened once, 2026-12-13, lesson 55: the check now runs every time).
 - **His white for the true colour** (owner, 2026-12-14: "his white in the photo is just his white"; brightness
-  changed 2026-12-15): the light's colour on his forehead, where he is plainly lit, is white, so his white's hue is
-  the photo's forehead (a* 2.0, b* 1.1; it agrees with the hue from every photo, a* 2.6, b* 1.5; lesson 57). Its
-  brightness: the light averages 1 over all his white fur, so his overall brightness stays the photo's, and where
-  the lamp brightened him comes off as well as where the shade darkened him (owner, 2026-12-15: "you equally
-  brightened everything"; `light_scale`, `BRIGHTNESS`). His forehead comes out L* 67 (sRGB [167,162,161]). The other
-  choice, shown to the owner: his forehead's brightness (L* 80.4, the 2026-12-14 scale), where every other part of
-  him came out lighter than the photo. Before that: the lightness of his head's fur as it looks (L* 71.8,
-  2026-12-13). The most directly lit white above still fixes the light's scale while fitting; his true colour is
+  chosen by the owner 2026-12-15): the light's colour on his forehead, where he is plainly lit, is white, so his
+  white's hue is the photo's forehead (a* 2.0, b* 1.1; it agrees with the hue from every photo, a* 2.6, b* 1.5;
+  lesson 57). Its brightness: **his forehead's** (owner, 2026-12-15: "Take his forehead's brightness as the
+  fullbright bnuy one, going forward ... since that's the one where he is actually fullbright"; `light_scale`,
+  `BRIGHTNESS`): the light is 1 on his forehead, so his white is the photo's forehead (L* about 80) and every other
+  part of him comes out lighter than the photo by the same factor. The other, used for the fourth and fifth passes'
+  first looks: the photo's brightness (the light averages 1 over his white fur; forehead L* 66-67). It is one
+  number for all of him and changes no difference between his parts. Before that: the lightness of his head's fur
+  as it looks (L* 71.8, 2026-12-13). The most directly lit white above still fixes the light's scale while fitting; his true colour is
   then rescaled (the light takes the opposite scale, so he relights the same).
 - **His lavender against the blanket's blue.** The anchor's underside is bluish partly from the navy blanket (owner,
   2026-11-16: "some of the blueness from underneath is from that"). Where a lavender patch belongs is decided by the
@@ -372,6 +373,9 @@ lesson 42).
     mouth and on his chin (lighter) and his upper head (a little darker). His neck seam's shade is kept (14 L* below
     the chin fur above it; photo 15).
   - Why no further: DECISIONS. Finer takes his mouth's own shade out; broader puts the light back in.
+  - **Owner, 2026-12-15: "okay, I like this ... Way to go, I love it"**, with his forehead's brightness from now on
+    (above, "His white for the true colour"). Of the relight: "I especially love the soft, cool daylight. That
+    literally looks like the original photo, just without him being on the lavender blanket."
 
 ## Pinned: the navy blanket step (owner, 2026-12-13; after the Fullbright Bnuy is fixed)
 - **Its colour is pinned again too** (2026-12-15). The third pass's evening took the navy's blue out by reading his

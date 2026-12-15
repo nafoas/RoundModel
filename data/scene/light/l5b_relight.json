@@ -1,6 +1,6 @@
 {
  "about": "L5b on the anchor (tools/light_fit.py relight): his true colour lit again, by the photo's own light and by lights that are not the photo's. Each light as the model will carry it (gentle_light), exposed like a camera (his white fur's 98th percentile of brightness at the photo's).",
- "status": "third run (2026-12-15, the fifth pass's true colour: the light follows his shape at 2 cm), not yet verified by the owner",
+ "status": "fourth run (2026-12-15, the fifth pass's true colour at his forehead's brightness; the third run, the same at the photo's brightness, the owner: \"I especially love the soft, cool daylight\")",
  "true_colour_same_as_the_fullbright": true,
  "photo_light": {
   "relit_identical_to_the_photo": 637497,

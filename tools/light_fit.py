@@ -393,11 +393,12 @@ BRIGHT_CM = 2.0                     # the light's brightness then carried over t
                                     # (was 3 cm on a light blurred across the picture; 2 -> 3 cm, owner 2026-12-14:
                                     # "make it more detailed")
 COLOUR_CM = 2.0                     # the light's colour carried over this (sigma) (was 1 cm: finer than his shape)
-BRIGHTNESS = "the photo's"          # his true colour's overall brightness, one number for all of him: "the photo's"
-                                    # (the light averages 1 over his white fur: where it brightened him comes off as
-                                    # well as where it darkened him; owner 2026-12-15: "you equally brightened
-                                    # everything") or "his forehead's" (the light is 1 on his forehead, the scale of
-                                    # 2026-12-14: every other part of him came out brighter than the photo)
+BRIGHTNESS = "his forehead's"       # his true colour's overall brightness, one number for all of him. The owner's
+                                    # choice (2026-12-15, of the fifth pass): "Take his forehead's brightness as the
+                                    # fullbright bnuy one, going forward ... since that's the one where he is actually
+                                    # fullbright": the light is 1 on his forehead, so his white is the photo's
+                                    # forehead. The other: "the photo's" (the light averages 1 over his white fur).
+                                    # Either way it changes no difference between any two parts of him.
 LUMA = np.array([0.2126, 0.7152, 0.0722])                             # linear light's brightness from its RGB
 HEAD_REGION = 1                     # the anchor's approved head (light.REGION_NAMES): where his white as he looks
                                     # is measured
@@ -964,9 +965,9 @@ def main(argv) -> int:
         np.savez_compressed(CACHE / "l3_other_brightness.npz", true=T2["true"].astype(np.float32))
         doc = dict(about="L3 on the anchor (tools/light_fit.py fullbright): his true colour, the Fullbright Bnuy: the "
                          "photo divided by one gentle light, every pixel of him; relit, the photo again.",
-                   status="fifth pass (2026-12-15, the owner of the fourth: \"not enough... more\": the light follows "
-                          "his shape at 2 cm, so more of the light and none of him comes out; still purely "
-                          "subtractive, his overall brightness the photo's), first pass, not yet verified by the owner", anchor=rep)
+                   status="fifth pass (2026-12-15: the light follows his shape at 2 cm; purely subtractive), approved by "
+                          "the owner 2026-12-15 (\"okay, I like this\"), with his forehead's brightness (the owner's "
+                          "choice: \"the one where he is actually fullbright\")", anchor=rep)
         (OUT / "l3_first_look.json").write_text(json.dumps(doc, indent=1))
         print(json.dumps(rep, indent=1))
         return 0
@@ -982,8 +983,9 @@ def main(argv) -> int:
                          "light and by lights that are not the photo's. Each light as the model will carry it "
                          "(gentle_light), exposed like a camera (his white fur's 98th percentile of brightness at the "
                          "photo's).",
-                   status="third run (2026-12-15, the fifth pass's true colour: the light follows his shape at 2 cm), "
-                          "not yet verified by the owner",
+                   status="fourth run (2026-12-15, the fifth pass's true colour at his forehead's brightness; the third "
+                          "run, the same at the photo's brightness, the owner: \"I especially love the soft, cool "
+                          "daylight\")",
                    true_colour_same_as_the_fullbright=bool(np.abs(T["true"].astype(np.float32) - cached).max() < 1e-5),
                    photo_light={"relit_identical_to_the_photo": T["report"]["relit_identical_to_the_photo"],
                                 "pixels_of_him": T["report"]["pixels_of_him"]},
