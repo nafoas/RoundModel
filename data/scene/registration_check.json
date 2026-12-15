@@ -1,0 +1,203 @@
+{
+ "about": "Do the photos line up on the model? (2026-12-15, found while sharing his colour between photos.)",
+ "status": "measured 2026-12-15; nothing moved",
+ "photos_used": {
+  "anchor": "data/photos/anchor_front.webp",
+  "17": "data/photos/by_angle/11_front_low/17_from_below_da_boss.webp",
+  "08": "data/photos/by_angle/08_front_3q_his_left/08_front_3q_left.webp",
+  "03": "data/photos/by_angle/03_side_his_right/03_right_profile.webp",
+  "07": "data/photos/by_angle/07_side_his_left/07_left_profile.webp",
+  "09": "data/photos/by_angle/09_top/09_top_down.webp",
+  "10": "data/photos/by_angle/10_underneath/10_bottom_up.webp",
+  "04": "data/photos/by_angle/04_back_3q_his_right/04_back_3q_right.webp",
+  "06": "data/photos/by_angle/06_back_3q_his_left/06_back_3q_left.webp",
+  "05": "data/photos/by_angle/05_back/05_back.webp"
+ },
+ "front_photo_marks": [
+  {
+   "mark": "nose",
+   "room_cm": [
+    0.3,
+    9.7,
+    5.7
+   ]
+  },
+  {
+   "mark": "eye",
+   "room_cm": [
+    2.6,
+    13.6,
+    1.2
+   ]
+  },
+  {
+   "mark": "eye",
+   "room_cm": [
+    -3.1,
+    13.2,
+    0.9
+   ]
+  }
+ ],
+ "photos": {
+  "17": [
+   {
+    "mark": "nose",
+    "pixels": 6403,
+    "degrees_from_the_front_photos": 9.1,
+    "cm_from_the_front_photos": 1.5,
+    "room_cm": [
+     -0.8,
+     8.7,
+     5.4
+    ]
+   },
+   {
+    "mark": "eye (his left)",
+    "pixels": 3602,
+    "degrees_from_the_front_photos": 5.1,
+    "cm_from_the_front_photos": 1.7,
+    "room_cm": [
+     2.4,
+     14.7,
+     2.6
+    ]
+   },
+   {
+    "mark": "eye (his right)",
+    "pixels": 1252,
+    "degrees_from_the_front_photos": 2.8,
+    "cm_from_the_front_photos": 2.1,
+    "room_cm": [
+     -4.0,
+     15.0,
+     1.8
+    ]
+   }
+  ],
+  "08": [
+   {
+    "mark": "nose",
+    "pixels": 3194,
+    "degrees_from_the_front_photos": 37.0,
+    "cm_from_the_front_photos": 6.4,
+    "room_cm": [
+     6.2,
+     7.5,
+     5.4
+    ]
+   },
+   {
+    "mark": "eye (his left)",
+    "pixels": 8933,
+    "degrees_from_the_front_photos": 30.5,
+    "cm_from_the_front_photos": 3.9,
+    "room_cm": [
+     5.7,
+     11.3,
+     0.9
+    ]
+   }
+  ],
+  "03": [
+   {
+    "mark": "eye (his right)",
+    "pixels": 13087,
+    "degrees_from_the_front_photos": 12.5,
+    "cm_from_the_front_photos": 1.8,
+    "room_cm": [
+     -4.4,
+     12.3,
+     1.7
+    ]
+   }
+  ],
+  "07": [
+   {
+    "mark": "eye (his left)",
+    "pixels": 9829,
+    "degrees_from_the_front_photos": 17.4,
+    "cm_from_the_front_photos": 2.7,
+    "room_cm": [
+     5.3,
+     13.2,
+     1.7
+    ]
+   },
+   {
+    "mark": "eye (his left)",
+    "pixels": 51,
+    "degrees_from_the_front_photos": 20.7,
+    "cm_from_the_front_photos": 2.7,
+    "room_cm": [
+     5.0,
+     13.4,
+     -0.1
+    ]
+   }
+  ],
+  "09": [
+   {
+    "mark": "nose",
+    "pixels": 62,
+    "degrees_from_the_front_photos": 43.6,
+    "cm_from_the_front_photos": 9.0,
+    "room_cm": [
+     0.2,
+     18.7,
+     4.6
+    ]
+   },
+   {
+    "mark": "eye (his left)",
+    "pixels": 5582,
+    "degrees_from_the_front_photos": 10.7,
+    "cm_from_the_front_photos": 4.3,
+    "room_cm": [
+     2.3,
+     17.6,
+     2.8
+    ]
+   },
+   {
+    "mark": "eye (his right)",
+    "pixels": 2597,
+    "degrees_from_the_front_photos": 18.6,
+    "cm_from_the_front_photos": 4.8,
+    "room_cm": [
+     -1.8,
+     17.5,
+     2.7
+    ]
+   }
+  ],
+  "10": [
+   {
+    "mark": "nose",
+    "pixels": 1885,
+    "degrees_from_the_front_photos": 47.0,
+    "cm_from_the_front_photos": 6.8,
+    "room_cm": [
+     0.9,
+     3.7,
+     2.5
+    ]
+   }
+  ],
+  "04": [
+   {
+    "mark": "eye (his right)",
+    "pixels": 5321,
+    "degrees_from_the_front_photos": 18.5,
+    "cm_from_the_front_photos": 2.5,
+    "room_cm": [
+     -1.0,
+     13.7,
+     2.2
+    ]
+   }
+  ],
+  "06": [],
+  "05": []
+ }
+}

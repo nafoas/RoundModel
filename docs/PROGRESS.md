@@ -2370,3 +2370,45 @@ check.py output (if applicable), and the next step.
   passed. check.py: does not exist.
 - **Next:** the owner compares the two pictures (his face: the rule or the approved colour). Then the lower sides'
   leftover lavender (03, 07), and the same recolouring for every other photo.
+
+## 2026-12-15 — Session 12, continued: one colour shared by every photo — FIRST PASS, NOT TO BE USED YET (the photos don't line up)
+- **Photos used:** all ten real photos: the anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05 (each recoloured, each a
+  source). Expressions: not used.
+- **The owner:** chose the rule on his face ("Yeah, I like the new one"), then: "have this apply to all of them.
+  Ensure color banding never happens by actually making it such that photos influence his color variation in other
+  photos, such that there is never a harsh break. Even for stuff like his peets being creamier, there would be a
+  transition to that".
+- **How** (`python tools/recolour.py all`, new; the `front` command kept as the approved history):
+  - spot by spot on the build's grid, the photos that see the spot within 60 deg vote for their Fullbright colour
+    there, each by (its direct share)^4; the spot's whole vote fades below 15% direct light;
+  - the votes are spread over his surface (2 cm), and where few spots round a spot are lit directly, its colour is
+    gathered from further (4 cm);
+  - every photo's Fullbright x (the shared colour / its own broad colour), colour only.
+- **Fixed on the way:**
+  - First weighting: 10's very direct light outweighed the photos round it, so 10 took 41% of his front (18% in the
+    approved version). Now each spot has one vote, shared among its photos.
+  - First mixing smoothed each photo before mixing, so 03's blue from its unlit fur still reached the lower sides.
+    Now the spots are mixed first, then smoothed.
+  - `fill_coarse` made up zeros (lesson 61): dark patches on 10's back peet. Fixed, with a test.
+- **Results** (`data/scene/light/recolour_all.json`):
+  - Every photo relit with its light over the same factor gives back its photo, every pixel (10 of 10).
+  - No banding: the recolouring alone changes his colour by at most 2.1-3.1 dE per cm in every photo; his own
+    colour change (95th percentile) is the same before and after in each.
+  - Where two photos see the same spot, their colour differs by 0.64 dE (median; 95%: 2.03), before 2.87 (6.50).
+  - His front: muzzle b* -2.8 (approved) -> +0.1, cheeks -1.5 -> +0.4, forehead +1.7 -> +2.8, top of chest
+    -5.1 -> -2.1; his lower right side (the flaw) +5.7 in the Fullbright -> +3.6 (approved +3.1), now from 10 and
+    the front photo, with 03's unlit colour out; his far left side +6.7 -> +3.4, from 07, which lights it directly.
+  - His peets' fur (b*): 10 +9.0 -> +8.4, 08 +9.1 -> +8.9, front +8.1 -> +10.0, 07 +11.2 -> +6.9, 03 +13.9 -> +16.0.
+    Not agreeing yet: the colour is shared at 2 cm, the size of a peet.
+  - Full-size crops of every photo (`docs/images/light/recolour_all_*_crops.png`) checked: gradual, no edges; eyes,
+    ear marks and peet marks keep their contrast.
+- **The finding that stops it** (`python tools/registration_check.py`, new, measuring only): the photos are not
+  placed on the model well enough to match spots between them. His nose and eyes, against the front photo's: 17
+  1.5-2.1 cm, 03 1.8 cm, 04 2.5 cm, 07 2.7 cm; 08 6.4 cm (37 deg), 09 9.0 cm (44 deg), 10 6.8 cm (47 deg). 05 and 06
+  show neither. Lesson 60.
+- **Asked the owner** (`docs/images/review/2026-12-15_shared_colour.png`): line the photos up first (moving each
+  photo's placement until its nose, eyes and ear bases land on the front photo's), then redo the shared colour.
+- Tests: `tests/test_recolour.py` (8: votes, no jumps, borrowing from lit spots, every photo the same colour, no
+  made-up values). Full suite: 141 passed. check.py: does not exist.
+- **Next:** the owner's answer. If yes: "Other angles fix 3", the photos lined up by his nose, eyes and ear bases;
+  then most_direct_light.py and `recolour.py all` again (both read the placements).

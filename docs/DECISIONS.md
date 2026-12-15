@@ -535,6 +535,22 @@ excuse and was withdrawn.)
     - **His face: to be decided by comparing:** "send me a version where you do that to his front, then send me the
       original, and let me compare". Sent (`docs/images/light/recolour_front_rule.png`, then
       `recolour_front_original.png`, framed the same); the owner to choose.
+  - **The owner chose the rule on his face** (2026-12-15, comparing the two pictures): "Yeah, I like the new one. It's
+    subtly different but in a good way."
+  - **Then all of them, one colour shared by every photo** (2026-12-15): "Now, have this apply to all of them.
+    Ensure color banding never happens by actually making it such that photos influence his color variation in
+    other photos, such that there is never a harsh break. Even for stuff like his peets being creamier, there would
+    be a transition to that". Built as `python tools/recolour.py all` (first pass): spot by spot, the photos that
+    light a spot directly vote for their colour there (the most directly lit leads); the votes are spread over his
+    surface at 2 cm, so one photo's part fades into the next; every photo's Fullbright (the front's too) is
+    recoloured to that one colour, colour only.
+    - Cause found on the way, and fixed in the design: the front's lower sides went bluer in the first version
+      because 03 coloured them while it has no direct light there (share 0.00). A photo where only soft light
+      reaches a spot now has next to no vote there.
+    - **Not to be used yet: the photos do not line up on the model** (`tools/registration_check.py`): 08, 09 and 10
+      put his nose and eyes 31-47 deg (4-9 cm) from where the front photo puts them, so sharing colour spot by spot
+      matches parts that are not the same part of him. Asked the owner to line the photos up first
+      (`docs/images/review/2026-12-15_shared_colour.png`).
   - **Mine, for the owner to overrule: the recolouring moves his colour only, never his brightness.** The owner's
     word is "colorize"; shade his own body casts is his (2026-12-08); and each photo's Fullbright brightness is set
     by its own brightest place, so brightness does not compare across photos. My first try moved brightness too: it
@@ -1328,6 +1344,22 @@ excuse and was withdrawn.)
      (corrected), PROGRESS's next steps (corrected). The edge fix stands; it was needed either way.
    - Rule: when an instruction names a next step in words that could mean two plans, say which one I am about to do
      in one line before starting, and when approving an order, restate it in the owner's terms.
+60. **I shared colour between photos before checking that they line up** (found by me, 2026-12-15).
+   - What happened: the most-directly-lit map, the front's recolouring (which the owner approved) and the shared
+     colour all match spots between photos by where each photo is placed on the model. Checked only now, with his
+     nose and eyes (`tools/registration_check.py`): 08, 09 and 10 put them 31-47 deg (4-9 cm) from the front photo's.
+     So "10 colours his lower chest" may be 10's chin, and his peets' marks land 5-9 cm apart between photos.
+   - Cause: the across-photos test was still pending, and I took the placements as checked because the master check
+     passed (that checks the front photo against itself, not the others against it).
+   - Re-checked every place it reaches: most_direct_light (its map: which photo, by region, holds broadly; which
+     part exactly does not), the front's recolouring (approved, same cause: kept as history), the shared colour
+     (marked not to be used yet). The 3D build's merge uses the same placements: part of the same fix.
+   - Rule: before anything compares photos spot by spot, check the placements with plain marks and say how far off
+     they are.
+61. **My hole filling made up zeros** (found by me, 2026-12-15): photo 10 got dark patches on a peet. Cause:
+   `fill_coarse` filled cells with no measured neighbour with 0 and kept it; 10 sees the model's holes underneath.
+   Now it fills ring by ring from measured cells only; a test checks it never makes up a value. The front's approved
+   recolouring used the same helper but was not hit: every one of its pixels relit exactly, which a 0 would break.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
