@@ -465,7 +465,8 @@ excuse and was withdrawn.)
   that he just stares at me like that sometimes"). This conflicts with the 2026-11-19 record (the anchor, 01_front
   and 18 one moment, three shots in quick succession; above, "Where the numbers come from"), with
   `data/photos/index.json` and MORE_PHOTOS §8. **Changed with the owner's OK** (2026-12-15: "Yes"): index.json now
-  says so, and the yardstick is regrouped ("The yardstick, measured"). Whether 18 is a third moment is asked.
+  says so, and the yardstick is regrouped ("The yardstick, measured"). Asked whether 18 is the anchor's moment, the
+  owner said "I think so" (2026-12-15): it stays the anchor's moment, as index.json already says.
 - **The master's edge, separated from the cut-out's white** (2026-12-15, first pass, the first of the other-angle
   fixes; PROGRESS Session 7, "the pale rim"; for the owner's review). The master keeps every pixel of him, but its
   outer pixels are part fur and part the cut-out's pure white, so from the side they showed as a pale line along
@@ -687,7 +688,9 @@ excuse and was withdrawn.)
   tolerance 13.6%, depth wobble 0.113 eye spacings; 01_front, now another moment, is inside it; 13 and 14 are
   still 5-10x outside. The build's 13 mm (tools/pixel_models.py, seam_optimizer.py) still uses the three-shot
   0.081 until the owner says whether 18 is the anchor's moment: two shots are a thin base, and if 18 is another
-  moment too there is no same-moment pair left to measure the wobble from.
+  moment too there is no same-moment pair left to measure the wobble from. The owner: "I think so" (2026-12-15).
+  So the anchor and 18 are the measure, and the build's tolerance becomes 18 mm (0.113); switched with the holes
+  step, whose left-out pieces it decides.
 - **Perspective and his moving parts, accounted for** (owner, 2026-12-04: "I think it's a perspective thing ...
   It could also just be him sniffing/moving his nose, especially on the one with him looking down, since that was
   definitely him sniffing. I'd say it's normal, but also that it should be accounted for somehow, as to avoid the

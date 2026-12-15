@@ -2234,3 +2234,6 @@ check.py output (if applicable), and the next step.
 - **Next:** the holes (Session 7 item 1, now with these hairline gaps): pull his fur onto the limit however far,
   instead of leaving it out (ears and peets that do not fit: their own parts). Then the stretched sides.
   Still asked: is 18 the anchor's moment (the build's 13 mm or 18 mm)?
+- The owner, asked whether 18 is the anchor's moment: "I think so". Recorded (DECISIONS); index.json already says so,
+  unchanged. The build's tolerance goes from 13 to 18 mm (the anchor and 18's wobble, 0.113) as part of the holes
+  step, since it decides what is pulled in and what is left out.

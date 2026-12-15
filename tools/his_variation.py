@@ -33,8 +33,8 @@ head. Head lowered: the pinkness rule calls 13 and 14 "nose hidden", but on 13 t
 Y (his nose is pale there, not pink), so that rule is wrong for 13; 13 and 14 sit at +21% and +42%, far outside.
 REGROUPED (2026-12-15): the owner says 01_front is another moment (the same stare, another time), so the anchor's own
 moment is the anchor and 18 only (data/photos/index.json; `--regroup` recomputes from the saved measurements): wobble
-6.8%, tolerance 13.6%; 01_front, now another moment, is inside it. Two shots are a thin base; whether 18 is the
-anchor's moment too is asked.
+6.8%, tolerance 13.6%; 01_front, now another moment, is inside it. Two shots are a thin base; asked whether 18 is
+the anchor's moment too, the owner said "I think so" (2026-12-15).
 So the measure is NOT shown to be pose-proof: with his head lowered it jumps, either because his pale, tucked nose
 is found less reliably or because the depth model reads that pose differently. Shown, not hidden (rule 8).
 
