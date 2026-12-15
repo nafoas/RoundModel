@@ -203,3 +203,45 @@ def test_the_light_follows_the_way_each_part_faces():
     assert his_left > 2 * his_right                                                          # each side its own light
     Lb = lit(0.05 * np.sin(xx * 1.3) * np.sin(yy * 1.1))                                     # his fur, finer than 1 cm
     assert np.abs(Lb - L)[near].max() / L[near].mean() < 0.005                               # the bumps stay his
+
+
+def test_how_direct_the_light_is():
+    """The main light's share of all the light: all of it facing a hard main light with no fill, none facing away,
+    and in between with a fill (owner 2026-12-15: each part's colour from the photo that lights it most directly)."""
+    p = np.r_[0, 0, 0.0, 1, 1, 1, 0, 0, 0, 0, 0, 0]                  # a hard main light from straight up, no fill
+    N = np.array([[0, 1, 0], [0, -1, 0], [1, 0, 0]], float)
+    assert np.allclose(F.direct_share(p, N), [1, 0, 0])
+    p[6:9] = 1.0                                                      # a fill from above as strong as the main light
+    s = F.direct_share(p, N[:1])
+    assert 0.45 < s[0] < 0.55
+
+
+def test_the_brightest_lit_place_is_its_top_five_percent_seen_head_on():
+    """Each photo's white is where its light on him is brightest, as his forehead on the anchor; a grazing view
+    never counts."""
+    H, W = 40, 50
+    lum = np.random.default_rng(0).permutation(np.linspace(0.2, 1.0, H * W)).reshape(H, W)   # no ties
+    Lc = np.repeat(lum[..., None], 3, -1) / np.array(F.LUMA).sum()
+    measure = np.ones((H, W), bool)
+    cos = np.ones((H, W)); cos[:, -5:] = 0.2                           # these columns seen edge-on
+    S = dict(good=np.ones((H, W), bool), cos=cos)
+    fh = F.brightest_lit(S, Lc, measure)
+    assert fh.any() and not fh[:, -5:].any()
+    assert abs(fh.sum() - 0.05 * H * (W - 5)) <= 1                     # 5% of what may count
+    allowed = lum[:, :-5]
+    assert lum[fh].min() >= np.sort(allowed.ravel())[-int(fh.sum())] - 1e-12   # and the brightest of it
+
+
+def test_the_marks_check_skips_a_mark_this_photo_does_not_show():
+    """Another photo's eyes are one mark with their rings (EYE_AND_RING): it is checked; marks absent are skipped."""
+    import light
+    H, W = 60, 60
+    el = np.full((H, W), light.FUR)
+    el[20:30, 20:30] = light.EYE_AND_RING
+    him = np.ones((H, W), bool)
+    fur = el == light.FUR
+    rgb = np.full((H, W, 3), 200.0); rgb[el == light.EYE_AND_RING] = 20.0
+    out = F.marks_lab(rgb, rgb, him, fur, el, near_px=5, peets=False)
+    key = "his eyes with their rings (one mark where not split)"
+    assert key in out and "his eyes" not in out and "his nose" not in out
+    assert out[key]["photo"]["L_against_the_fur_around_it"] < -50

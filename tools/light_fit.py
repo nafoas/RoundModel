@@ -24,6 +24,9 @@ the same way as a diagnostic: if it leaves the same patches, their cause is not 
     python tools/light_fit.py [keys]  -> data/scene/light/l2.json, docs/images/light/l2_light_test_anchor.png
     python tools/light_fit.py tests   -> every photo's light test numbers, l2_light_test_anchor_crops.png
     python tools/light_fit.py distant -> the anchor's light test with any distant light, by zone
+    python tools/light_fit.py others [keys] -> the Fullbright Bnuy (L3) on every other photo, the anchor's approved
+        method; each photo's white is where its light on him is brightest, as his forehead on the anchor
+        -> data/scene/light/l3_other_photos.json, docs/images/light/l3_{key}.png and l3_{key}_crops.png
 """
 from __future__ import annotations
 
@@ -553,6 +556,35 @@ def shape_normals(S, shape_cm):
     return S[key]
 
 
+MOST_DIRECT = dict(top=0.05, seen_cos=0.5)   # where a photo's light on him is brightest ("fullbright", as his
+                                            # forehead is on the anchor): the 5% of his white fur under the most
+                                            # light, seen from its camera at most 60 deg off head-on. Its light is
+                                            # white and 1 there, so taking it out brightens him everywhere else, as on
+                                            # the anchor. (First try, 2026-12-15: the place with the most DIRECT light,
+                                            # its main light's share; in 08 that place has little fill, so less light
+                                            # in all, and his true colour came out darker than the photo. How direct
+                                            # the light is decides only which photo colours each spot:
+                                            # tools/most_direct_light.py.)
+
+
+def direct_share(params, N):
+    """How direct the light is on a surface facing N: the main light's share of all the light there (luminance)."""
+    params = np.asarray(params, float)
+    tilt, turn, wrap = params[:3]
+    lam = N @ direction(tilt, turn)
+    main = np.maximum(0.0, (lam + wrap) / (1.0 + wrap))[..., None] * params[3:6]
+    up = ((1 + N[..., 1]) / 2)[..., None]
+    total = main + up * params[6:9] + (1 - up) * params[9:12]
+    return (main @ LUMA) / np.maximum(total @ LUMA, 1e-9)
+
+
+def brightest_lit(S, Lc, measure, top=MOST_DIRECT["top"], seen_cos=MOST_DIRECT["seen_cos"]):
+    """Where a photo's light (Lc, the gentle light taken out) on his white fur is brightest (MOST_DIRECT)."""
+    lum = Lc @ LUMA
+    ok = measure & S["good"] & (S["cos"] >= seen_cos) & np.isfinite(lum)
+    return ok & (lum >= np.percentile(lum[ok], 100 * (1 - top)))
+
+
 def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth_light=True, shape_cm=SHAPE_CM):
     """The light a 12-number light (`params`) gives on him in one photo (S: its surface; el: its elements), as
     true_colour takes it out: shaded by the way his fur's own surface faces, that surface smoothed over shape_cm
@@ -630,6 +662,10 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
             fh = forehead(el, measure)
             reference = white * light_scale(Lc, fh, measure, brightness)
             ref_name = f"his forehead's colour, {brightness} brightness"
+        elif reference == "its brightest light":
+            fh = brightest_lit(S, Lc, measure)
+            reference = white * light_scale(Lc, fh, measure, "his forehead's")
+            ref_name = "where this photo's light on him is brightest (as his forehead on the anchor)"
         elif reference == "his white":
             reference = his_white()
         else:
@@ -667,8 +703,10 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
         light_shape_cm=shape_cm, light_brightness_cm=bright_cm, light_colour_cm=colour_cm))
 
 
-def fullbright_pictures(T, path, crops_path):
-    """photo | the light alone (his white under it, grey) | his true colour | true colour x the light; and crops."""
+def fullbright_pictures(T, path, crops_path, crops=None):
+    """photo | the light alone (his white under it, grey) | his true colour | true colour x the light; and crops
+    (default: the anchor's FULLBRIGHT_CROPS; "auto": four full-size boxes on this photo's own him, at his top, sides
+    and bottom)."""
     m = T["S"]["m"]
     him, rgb = m["mask"], m["rgb"]
     lum = T["light"] @ np.array([0.2126, 0.7152, 0.0722])
@@ -690,8 +728,15 @@ def fullbright_pictures(T, path, crops_path):
     for i, t in zip(ims, labels):
         im.paste(i, (x, 50)); d.text((x + 4, 12), t, fill=(0, 0, 0), font=f); x += i.width + 20
     im.save(path)
+    if crops == "auto":
+        h, w = y1 - y0, x1 - x0
+        cy, cx, half = (y0 + y1) // 2, (x0 + x1) // 2, 170
+        crops = {"his top": (cx - half, y0, cx + half, y0 + 2 * half),
+                 "left of the picture": (x0, cy - half, x0 + 2 * half, cy + half),
+                 "right of the picture": (x1 - 2 * half, cy - half, x1, cy + half),
+                 "his bottom": (cx - half, y1 - 2 * half, cx + half, y1)}
     rows = []
-    for name, (a0, b0, a1, b1) in FULLBRIGHT_CROPS.items():
+    for name, (a0, b0, a1, b1) in (crops or FULLBRIGHT_CROPS).items():
         ps = [Image.fromarray(a[b0:b1, a0:a1]) for a in (panels[0], panels[2], panels[3])]
         row = Image.new("RGB", (sum(q.width for q in ps) + 40, ps[0].height + 34), "white")
         ImageDraw.Draw(row).text((4, 6), f"{name}: x {a0}-{a1}, y {b0}-{b1}, full resolution: the photo | his true "
@@ -756,11 +801,13 @@ def nose_pink(photo_srgb, true_srgb, fur, el, white_photo, white_true, near_px=6
 
 
 MARKS = {"his eyes": light.EYE, "his eye rings": light.RING, "his nose": light.NOSE, "his mouth": light.MOUTH,
-         "the pink fur by his nose": light.NOSE_FUR, "his peets' marks": light.HOCK}
+         "the pink fur by his nose": light.NOSE_FUR, "his peets' marks": light.HOCK,
+         "his eyes with their rings (one mark where not split)": light.EYE_AND_RING,   # the other photos' eyes
+         "inside his ears": light.EAR_INSIDE, "his ears' marks": light.EAR_MARK}
 PEETS = {"his right peet": 6, "his left peet": 8}                    # the anchor's regions (light.REGION_NAMES)
 
 
-def marks_lab(photo_srgb, true_srgb, him, fur, el, near_px=25):
+def marks_lab(photo_srgb, true_srgb, him, fur, el, near_px=25, peets=True):
     """His Sensitive Bnuy Areas (owner 2026-12-15: "his little pink nose and black eye markings are less vibrant,
     even his mouth looks less dark"), the photo then his true colour: each mark's median L*, chroma (how vivid) and
     b*, and its L* against the white fur right around it (within near_px). Then his peets' white fur: L* and b*
@@ -770,6 +817,8 @@ def marks_lab(photo_srgb, true_srgb, him, fur, el, near_px=25):
     out = {}
     for name, e in MARKS.items():
         s = him & (el == e)
+        if not s.any():                                               # not in this photo
+            continue
         ring = fur & ndi.binary_dilation(s, iterations=near_px) & ~s
         row = {}
         for k, lab in (("photo", lp), ("true colour", lt)):
@@ -777,6 +826,8 @@ def marks_lab(photo_srgb, true_srgb, him, fur, el, near_px=25):
             row[k] = dict(L=r1(v[0]), chroma=r1(np.median(np.hypot(lab[s][:, 1], lab[s][:, 2]))), b=r1(v[2]),
                           L_against_the_fur_around_it=r1(v[0] - np.median(lab[ring][:, 0])))
         out[name] = row
+    if not peets:                                                     # his parts are drawn on the anchor only
+        return out
     reg = np.load(CACHE / "l0_anchor_elements.npz")["reg"]
     for name, r in PEETS.items():
         z = fur & (reg == r)
@@ -970,6 +1021,43 @@ def main(argv) -> int:
                           "choice: \"the one where he is actually fullbright\")", anchor=rep)
         (OUT / "l3_first_look.json").write_text(json.dumps(doc, indent=1))
         print(json.dumps(rep, indent=1))
+        return 0
+    if argv and argv[0] == "others":                                  # the Fullbright Bnuy for every other photo
+        import pixel_models as px                                     # (L3; owner 2026-12-15: "the exact same
+        keys = argv[1:] or [k for k in px.PHOTOS if k != "anchor"]   # fullbright method for everything")
+        path = OUT / "l3_other_photos.json"
+        doc = json.loads(path.read_text()) if path.exists() else {}
+        doc.update(about="L3 on every other photo (tools/light_fit.py others): his true colour from each photo by the "
+                         "anchor's approved method (fifth pass: only the light comes out, following his shape at 2 cm; "
+                         "every hair kept); each photo's light is white and 1 where it is brightest on him "
+                         "(MOST_DIRECT), as the anchor's is on his forehead. Not yet matched to each other.",
+                   status="first pass, not yet verified by the owner")
+        doc.setdefault("photos", {})
+        for k in keys:
+            T = true_colour(k, reference="its brightest light")
+            m = T["S"]["m"]
+            cpp = T["S"]["cm_per_px"]
+            fur = m["mask"] & (T["el"] == light.FUR) & (m["inner"] > light.EDGE_PX)
+            true = light.to_srgb(T["true"])
+            fh = brightest_lit(T["S"], T["light"], fur)
+            ys, xs = np.nonzero(fh)
+            rep = dict(T["report"], photo=px.PHOTOS[k]["path"],
+                       brightest_light_at_px=dict(pixels=int(fh.sum()), centre_xy=[int(xs.mean()), int(ys.mean())]),
+                       direct_share_there=round(float(np.median(direct_share(T["params"],
+                                                                             shape_normals(T["S"], SHAPE_CM))[fh])), 3),
+                       by_size_photo=by_size(m["rgb"].astype(float), fur, m["inner"], cpp),
+                       by_size_true_colour=by_size(true, fur, m["inner"], cpp),
+                       variety_photo=variety(m["rgb"].astype(float), fur, cpp),
+                       variety_true_colour=variety(true, fur, cpp),
+                       his_marks_photo_then_true_colour=marks_lab(m["rgb"].astype(float), true, m["mask"], fur,
+                                                                  T["el"], peets=False))
+            doc["photos"][k] = rep
+            np.savez_compressed(CACHE / f"l3_true_{k}.npz", true=T["true"].astype(np.float32),
+                                light=T["light"].astype(np.float32), brightest=fh)
+            fullbright_pictures(T, IMG / f"l3_{k}.png", IMG / f"l3_{k}_crops.png", crops="auto")
+            path.write_text(json.dumps(doc, indent=1))
+            print(k, json.dumps({x: rep[x] for x in ("relit_identical_to_the_photo", "pixels_of_him", "his_white_srgb",
+                                                     "true_colour_fur_srgb_median", "direct_share_there")}), flush=True)
         return 0
     if argv and argv[0] == "relight":                                 # his true colour under other lights (L5b)
         T = true_colour("anchor")

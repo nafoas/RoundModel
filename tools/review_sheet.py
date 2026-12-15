@@ -7,7 +7,9 @@ and shows each place: where it is on him (a small picture of him, the place boxe
 with the result outlined on the photo, and the same close-up without lines. Only him is ever shown (public repo).
 
     from review_sheet import build, view, swatch
-    build("title", ["line", ...], [dict(title=..., ask=..., views=[view(...)], swatches=[...])], path)
+    build("title", ["line", ...], [dict(title=..., ask=..., views=[view(...)], swatches=[...],
+                                        pictures=[(path, "caption"), ...])], path)
+  pictures: a finished picture (a map, a sheet of crops) shown at its own size, only shrunk if wider than the page.
 """
 from __future__ import annotations
 
@@ -141,8 +143,17 @@ def _item_image(n, item, photos):
             if (col, name) not in legend:
                 legend.append((col, name))
     sw = item.get("swatches", [])
+    pics = []
+    for path, cap in item.get("pictures", []):
+        pic = Image.open(path).convert("RGB")
+        if pic.width > WIDTH - 2 * PAD:                                # never wider than the page
+            s_ = (WIDTH - 2 * PAD) / pic.width
+            pic = pic.resize((int(pic.width * s_), int(pic.height * s_)), Image.LANCZOS)
+            cap += f" (shown at {s_:.0%})"
+        pics.append((pic, cap, _text(probe, (0, 0), cap, 18, WIDTH - 2 * PAD) + 6))
     h = PAD + 40 + text_h + 14 + (30 * len(legend) + 10 if legend else 0) + \
-        sum(max(i.height for i in r) + 24 for r in rows) + (190 if sw else 0) + PAD
+        sum(max(i.height for i in r) + 24 for r in rows) + sum(p.height + ch + 24 for p, _, ch in pics) + \
+        (190 if sw else 0) + PAD
     im = Image.new("RGB", (WIDTH, h), "white")
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, WIDTH - 1, h - 1], outline=(180, 180, 180), width=2)
@@ -159,6 +170,9 @@ def _item_image(n, item, photos):
         for v in r:
             im.paste(v, (x, y)); x += v.width + 30
         y += max(v.height for v in r) + 24
+    for pic, cap, ch in pics:
+        _text(d, (PAD, y), cap, 18, WIDTH - 2 * PAD, fill=(60, 60, 60))
+        im.paste(pic, (PAD, y + ch)); y += pic.height + ch + 24
     x = PAD
     for s_ in sw:
         d.rectangle([x, y, x + 260, y + 140], fill=s_["rgb"], outline=(0, 0, 0))

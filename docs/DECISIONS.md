@@ -490,6 +490,40 @@ excuse and was withdrawn.)
     at the fur's average brightness), and about 2 dE of colour noise at his outermost pixel.
   - **The same cause in the world pictures** (rule 7): their edge un-mixing (blanket step) had darkened his tuft's
     edge by a median 14 L* and made it bluer. The tuft now keeps the plain fade there too, as his ears and peets do.
+- **Each part's colour from the photo that lights it most directly** (owner, 2026-12-15: "Use the exact same
+  fullbright method for everything, but don't flatten detail. Keep every piece of advice I told you before for this.
+  I would also say that you should colorize things based on their color in the photo where that area is the most
+  directly colorized. For example, his peets and belly in the bottom-up one, directly in shine, are probably the most
+  earnest and direct depiction of his actual peets and belly color. If they are, then recolorize other shots of them
+  to match it, and do similar things for other body parts when they are the best lit."). First pass, for the
+  owner's review; nothing recoloured yet:
+  - **The same Fullbright on every other photo** (`python tools/light_fit.py others`): the approved fifth pass,
+    unchanged (only the light comes out, following his shape at 2 cm; every hair kept). Each photo's white is where
+    its light on him is brightest (the 5% of his white fur under the most light, seen at most 60 deg off head-on),
+    as his forehead is on the anchor. Relit with its own light, each gives back its photo, every pixel. A first try
+    used the place with the most *direct* light as the white instead; in 08 that place has little fill, so less light
+    in all, and he came out darker than the photo. Replaced.
+  - **Detail kept the way the approved pass keeps it:** fine detail (finer than 1 cm) rises a little in every photo;
+    the broad shading (the light) drops 20-56% ("L* layers"), the anchor's own approved pass 56%.
+  - **Most directly lit, measured** (`tools/most_direct_light.py`): at each spot, the main light's share of all the
+    light there, among the photos that see it at most 60 deg off head-on. Underneath: 10 (99%), the owner's example
+    confirmed. His top: 09 (92%). His back: 05 (56%), 04 (36%). His left side: 07 (73%). His right side: 03. His face
+    and chest from the front: the anchor 63%, then 17, 07, 08, 03 (the anchor's light is about 88% soft daylight).
+  - **Found, for the recolouring:** in every photo the direct light is a warm lamp and the soft light cool daylight.
+    So each best-lit photo's white is warmer than the approved forehead: b* +3.2 to +6.0 against +1.2. Part of that is
+    the photo's (09's top of his head +4.4, beside the anchor's forehead +1.0), part may be him (in 10 his belly +4.9,
+    his chin +3.2). Matching the photos to the anchor on the fur they share is ruled out for now: the anchor's chest
+    still carries the navy blue (b* -5.7, the open blanket question), and matching on it would carry that blue into
+    10.
+  - **His peets show why the rule is needed:** 10 (best lit, neutral light) gives their fur b* +9.0, about 3 b*
+    creamier than 10's own white, so they really are cream; 08 (+9.1) and 07 (+11.2) agree; 03 comes out +13.9, too
+    yellow, from dim light below that the fit makes very blue (lesson 57's failure, in one photo's deep shade).
+  - **Asked the owner** (`docs/images/review/2026-12-15_most_direct_light_1.png`, `_2.png`): 1) his head from the
+    front: keep the anchor's approved colour there (suggested), or the rule there too (the outer sides of his face
+    from 03 and 07, the top of his forehead and around his left eye from 09, a band under his mouth from 17); his
+    lower chest and front peets go to 10 either way; 2) his white: the same white all over, each best-lit photo's
+    brightest white set to the approved forehead with everything relative to it kept (suggested), or creamier
+    underneath, on top and behind, as those photos show it.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge

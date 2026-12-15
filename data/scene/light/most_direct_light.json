@@ -1,0 +1,45 @@
+{
+ "about": "Which photo lights each spot of him most directly (tools/most_direct_light.py; owner 2026-12-15): per spot, the photo whose fitted light there is most direct (the main light's share of all its light), among the photos that see it at most 60 deg off head-on.",
+ "status": "first pass, measuring only; for the owner's review",
+ "share_of_each_area_by_photo": {
+  "top of his head (up)": {
+   "anchor": 0.0,
+   "03": 0.0,
+   "07": 0.03,
+   "09": 0.92,
+   "04": 0.01,
+   "06": 0.04,
+   "05": 0.0
+  },
+  "his face and chest (front)": {
+   "anchor": 0.63,
+   "17": 0.14,
+   "08": 0.07,
+   "03": 0.06,
+   "07": 0.09,
+   "10": 0.01
+  },
+  "underneath (belly, peets)": {
+   "anchor": 0.0,
+   "17": 0.0,
+   "08": 0.0,
+   "03": 0.0,
+   "10": 0.99
+  },
+  "his back": {
+   "09": 0.0,
+   "10": 0.0,
+   "04": 0.36,
+   "06": 0.06,
+   "05": 0.56
+  },
+  "his left side": {
+   "07": 0.73,
+   "06": 0.27
+  },
+  "his right side": {
+   "anchor": 0.0,
+   "03": 1.0
+  }
+ }
+}

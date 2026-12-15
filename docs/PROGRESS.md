@@ -2249,3 +2249,86 @@ check.py output (if applicable), and the next step.
 - **Next:** L3 for 17, 08, 03, 07, 09, 10, 04, 06, 05, as the anchor's approved fifth pass (only the light comes
   out, following his shape at 2 cm, every hair kept), each photo's white matched to the approved Fullbright where it
   sees the same part of him (in the build's order, through the photos done before it); then the across-photos test.
+
+## 2026-12-15 — Session 12, continued: the Fullbright Bnuy on every other photo, and which photo lights each part most directly — FIRST PASS
+- **Photos used:** the anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05 (`data/photos/index.json`). Expressions: not used.
+- **The owner:** "Use the exact same fullbright method for everything, but don't flatten detail. Keep every piece of
+  advice I told you before for this. I would also say that you should colorize things based on their color in the
+  photo where that area is the most directly colorized ... If they are, then recolorize other shots of them to match
+  it". Recorded in DECISIONS ("Each part's colour from the photo that lights it most directly").
+- **The Fullbright Bnuy on all nine** (`python tools/light_fit.py others` -> `data/scene/light/l3_other_photos.json`,
+  `docs/images/light/l3_{key}.png` and `l3_{key}_crops.png`): the anchor's approved fifth pass, unchanged. Each
+  photo's white is where its light on him is brightest (top 5% of his white fur, seen at most 60 deg off head-on), as
+  his forehead is on the anchor.
+  - Relit with its own light, every photo gives back its photo exactly: 17 1,038,336 of 1,038,336 px; 08 545,592;
+    03 604,965; 07 559,992; 09 681,644; 10 669,485; 04 603,388; 06 575,475; 05 615,609.
+  - First try (killed, my own run): the white at the place with the most *direct* light. 08 came out darker than its
+    photo, because that place has little fill. Replaced by the brightest-lit place.
+  - **Detail** ("don't flatten detail"), photo -> Fullbright, against the anchor's approved pass:
+    - finer than 1 mm, L*: up in all nine (e.g. 08 1.84 -> 2.36, 03 2.72 -> 3.24; anchor 1.43 -> 1.86);
+    - single-hair variety, L*: up in all nine (e.g. 06 2.42 -> 2.94; anchor 2.42 -> 2.99);
+    - broad shading ("L* layers", 0.5 cm): down 20-56% (17 11.33 -> 9.05, 10 10.38 -> 7.85, 08 12.17 -> 6.54,
+      09 8.50 -> 3.75; the anchor's approved pass 13.37 -> 5.82, 56%). That is the light coming out, as approved.
+  - **Checked at full size, all nine crop sheets.** Every hair kept; his eyes, nose, mouth, ears' pink and peets
+    untouched in look. Left in, for the recolouring:
+    - the lavender under him in the photos from the front, sides and back (lighter, not gone);
+    - warm bands along his outline. These are in the photos themselves: the outer 45 px b* +2 to +8 against the
+      middle's -4 to +1. Only the fitted light comes out, so the difference stays;
+    - the back views' cool shadow side turns cream, like their lit side.
+  - **His marks against the fur around them** (L*, photo -> Fullbright; after the fix below): every mark keeps or
+    deepens its contrast. His eyes with their rings: 17 -27.2 -> -29.7, 08 -57.1 -> -60.0, 03 -62.3 -> -71.4,
+    07 -66.5 -> -67.9, 09 -39.3 -> -46.7, 04 -55.9 -> -58.8. Nose: 08 -30.1 -> -32.1, 10 -32.3 -> -33.9. Mouth:
+    10 -25.9 -> -26.5. Ears' marks: 03 -28.4 -> -29.2, 04 -30.0 -> -31.4, 06 -23.5 -> -24.1. Inside his ears:
+    07 -28.6 -> -28.9, 06 -38.0 -> -37.3.
+  - **His peets, spot by spot (Sensitive Bnuy Area; `docs/images/light/l3_peets_by_photo.png`, 4x).** His peet
+    marks: 03 chroma 6.4 -> 18.9. Looked at: in 03 the whole shaded peet turns from grey to strong yellow-cream.
+    Peet fur within 40 px of the marks, photo -> Fullbright b*:
+    - 10 +7.8 -> +9.0 (light taken out 0.80, neutral: blue/red 1.02). The best-lit view: his peets are cream, about
+      3 b* creamier than 10's own white (+6.0);
+    - 08 +2.0 -> +9.1 and 07 +8.5 -> +11.2: agree with 10;
+    - 03 +0.4 -> +13.9: about 5 b* too yellow. Its peet sits in dim light from below (0.37) that the fit makes very
+      blue (blue/red 1.45), and taking it out over-corrects. Lesson 57's failure (dividing by a light whose colour is
+      wrong warms him), here in one photo's deep shade.
+    The owner's rule (colour his peets from 10) fixes exactly this. Nothing changed until then.
+- **Found and fixed (rule 7): the marks check left out the other photos' eyes.** Cause: in the other photos each eye
+  is one mark with its ring, lashes and shine (EYE_AND_RING, not split there), and the check only knew the anchor's
+  separate EYE and RING. It printed NaN for every photo's eyes. Same cause, checked: his ears' insides and ear marks
+  were not in the check either. All three added; a mark a photo does not show is skipped. Re-run (results below).
+- **Which photo lights each part most directly** (`python tools/most_direct_light.py` ->
+  `data/scene/light/most_direct_light.json`, `docs/images/light/most_direct_light_map.png`): per spot, the main
+  light's share of all its light, among photos seeing it at most 60 deg off head-on.
+  - Underneath 10 (99%): the owner's example holds. Top 09 (92%). Back 05 56%, 04 36%. Left side 07 73%, 06 27%.
+    Right side 03. Face and chest from the front: the anchor 63%, 17 14%, 07 9%, 08 7%, 03 6%.
+  - Median direct share on him: anchor 0.12 (88% soft daylight), 17 and 08 0.00, 03 0.27, 07 0.28, 09 0.40,
+    10 0.77, 04 0.15, 06 0.18, 05 0.09.
+  - **Fixed in the picture:** spots no photo sees within 60 deg were left out, and the view showed through them.
+    They are drawn grey now. The blue (09) patches left inside the underneath view are the inside of his top seen
+    through holes: **9.8% of his underneath (within 45 deg of straight down) has no surface yet**, against 1.75%
+    of him overall. For the holes step.
+- **Found, for the recolouring:** in every photo the direct light is a warm lamp (R > G > B) and the soft light is
+  cool daylight. Each best-lit photo's white is warmer than the approved forehead: b* 03 +3.2, 05 +4.3, 07 +4.3,
+  09 +4.4, 10 +6.0, against +1.2.
+  - I first read 10 as about 2 b* warmer than the anchor on the same fur, from lesson 57's numbers. Those were the
+    third pass's, since replaced. Caught before sending. The approved fifth pass has the muzzle at -2.8, the cheeks
+    at -2.5, the chest at -5.7 (the navy blue, the owner's open question) and the forehead at +1.0.
+  - So the photos cannot be matched to the anchor on the fur they share: matching on the chest would carry its blue
+    into 10.
+- **Asked the owner** (sheet `docs/images/review/2026-12-15_most_direct_light_1.png` and `_2.png`, checked at full
+  size):
+  1) His head from the front: keep the anchor's approved colour (suggested), or the rule there too. That would
+     mean the outer sides of his face from 03 and 07; a strip along the top of his forehead and around the top of his
+     left eye from 09; a band under his mouth from 17. His lower chest and front peets go to 10 either way.
+  2) His white: the same all over (suggested), with each best-lit photo's brightest white set to the approved
+     forehead and everything relative to it kept; or creamier underneath, on top and behind, as those photos show it.
+  - Fixed on the sheet before sending: my first wording said "his cheeks" and "a band of his chest". The outlines
+    show the outer sides of his face and a band under his mouth. 09's spots were missing from the outlines.
+- Re-run of all nine after the marks fix: every number and picture identical to the first run.
+- Tests: three new ones in `tests/test_light_fit.py`: how direct the light is; the brightest-lit place, never a
+  grazing view (my first version of the test had ties in its own picture; fixed in the test); the marks check finds
+  another photo's eyes and skips absent marks. `review_sheet.py` can now show a finished picture. check.py: does
+  not exist.
+- **Next:** with the owner's answers, the recolouring:
+  - a smooth colour field over him from each part's best-lit photo, only colour broader than about 2 cm;
+  - each photo's broad colour matched to it, every hair kept, its light taking the difference (relit, each photo is
+    still itself; the anchor exact from its camera);
+  - then the across-photos test, L4, the rebuild with true colours, and the holes (9.8% of his underneath).
