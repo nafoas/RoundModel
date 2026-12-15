@@ -175,8 +175,9 @@ def silhouette_band(P, jump=JUMP, px=vd.EDGE_INSET_PX):
 
 
 def expected_disagreement_mm(A3):
-    """The perspective rule (MORE_PHOTOS §7): each photo's depth wobbles 0.081 eye spacings toward its camera (the
-    three same-moment shots); two photos compared: sqrt(2) times that; tolerance twice it."""
+    """The perspective rule (MORE_PHOTOS §7): each photo's depth wobbles toward its camera by the same-moment shots'
+    measured wobble (data/scene/his_variation.json; 0.081 eye spacings on three shots, 0.113 since 2026-12-15 on the
+    anchor and 18: 01_front is another moment); two photos compared: sqrt(2) times that; tolerance twice it."""
     per = json.loads((ROOT / "data/scene/his_variation.json").read_text())["perspective"]
     spacing = np.linalg.norm(A3["eye_his_left"] - A3["eye_his_right"]) * 10
     sd = np.sqrt(2) * per["depth_wobble_eye_spacings"] * spacing
@@ -234,8 +235,8 @@ def main() -> int:
             p90_abs_mm=round(float(np.quantile(np.abs(dv), .9)), 2),
             expected_wobble_mm=round(sd_mm, 2), tolerance_mm=round(tol_mm, 2),
             within_tolerance_fraction=round(float(np.mean(np.abs(dv) <= tol_mm)), 3),
-            tolerance_rule="MORE_PHOTOS §7: 2x the expected wobble; the depth model wobbles 0.081 eye spacings toward "
-                           "each camera (data/scene/his_variation.json), two photos: sqrt(2) x that"),
+            tolerance_rule="MORE_PHOTOS §7: 2x the expected wobble; the depth model's wobble toward each camera, "
+                           "in eye spacings (data/scene/his_variation.json), two photos: sqrt(2) x that"),
         checks=checks)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{Path(P17).stem}.json").write_text(json.dumps(doc, indent=1))

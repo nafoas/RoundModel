@@ -31,6 +31,10 @@ RESULT (2026-12-03): same-moment wobble 4.9% (flat on the picture the points wob
 model), so the tolerance is 9.7%. Head raised (12): inside, but 12's right eye is partly hidden behind his raised
 head. Head lowered: the pinkness rule calls 13 and 14 "nose hidden", but on 13 the point is plainly on his nose's
 Y (his nose is pale there, not pink), so that rule is wrong for 13; 13 and 14 sit at +21% and +42%, far outside.
+REGROUPED (2026-12-15): the owner says 01_front is another moment (the same stare, another time), so the anchor's own
+moment is the anchor and 18 only (data/photos/index.json; `--regroup` recomputes from the saved measurements): wobble
+6.8%, tolerance 13.6%; 01_front, now another moment, is inside it. Two shots are a thin base; whether 18 is the
+anchor's moment too is asked.
 So the measure is NOT shown to be pose-proof: with his head lowered it jumps, either because his pale, tucked nose
 is found less reliably or because the depth model reads that pose differently. Shown, not hidden (rule 8).
 
@@ -71,7 +75,14 @@ NOSE_BOXES = {
     PHOTOS + "13_looking_down_slight.webp": (480, 920, 650, 1060),
     PHOTOS + "14_looking_down_more.webp": (490, 980, 660, 1120),
 }
-SAME_MOMENT = {"anchor_front", "01_front", "18_staring_at_boss"}       # owner: three shots in quick succession
+def same_moment():
+    """The photos of the anchor's own moment, as data/photos/index.json records them (the owner's word: 2026-11-19
+    three shots in quick succession; 2026-12-15 01_front is another moment, the same stare another time)."""
+    idx = json.loads((ROOT / "data/photos/index.json").read_text())
+    return {"anchor_front"} | {Path(e["file"]).stem for e in idx["measuring_photos"] if e.get("same_moment_as_anchor")}
+
+
+SAME_MOMENT = same_moment()
 FIT_OK_PX = 3.0       # an eye fit further off than this ran into something else: rejected
 NOSE_SMOOTH_PX = 4.0  # the pinkest spot, smoothed over 4 px (lands on the anchor's Y-centre landmark)
 NOSE_FOUND = 7.5      # pinker than the box's middle by at least this (the gap: visible 10.5-18.8, hidden 3.3-4.7)
@@ -143,13 +154,20 @@ def picture(results, found):
     out.save(ROOT / "docs/images/space/his_variation_eyes.png")
 
 
-def main() -> int:
+def main(argv=()) -> int:
     results, found = {}, []
-    for path in EYE_BOXES:
-        res, eyes, nose = measure(path)
-        results[path] = res; found.append((eyes, nose))
-        print(Path(path).stem, "ratio", res["ratio"], "measured", res["measured"], "eye fits",
-              {k: v["fit_rms_px"] for k, v in res["eyes"].items()}, "nose pinker", res["nose"]["pinker_than_box_middle"])
+    if "--regroup" in argv:                   # the saved measurements, regrouped by index.json's moments (no rerun)
+        results = json.loads(OUT.read_text())["per_photo"]
+        for path, r in results.items():
+            r["same_moment_as_anchor"] = Path(path).stem in SAME_MOMENT
+            r.pop("perspective", None)
+    else:
+        for path in EYE_BOXES:
+            res, eyes, nose = measure(path)
+            results[path] = res; found.append((eyes, nose))
+            print(Path(path).stem, "ratio", res["ratio"], "measured", res["measured"], "eye fits",
+                  {k: v["fit_rms_px"] for k, v in res["eyes"].items()}, "nose pinker",
+                  res["nose"]["pinker_than_box_middle"])
     same = np.array([r["ratio"] for p, r in results.items() if r["same_moment_as_anchor"] and r["measured"]])
     mean, sd = float(same.mean()), float(same.std(ddof=1))
     tol = SPREAD * sd
@@ -181,7 +199,7 @@ def main() -> int:
             reading=("the depth model wobbles far more toward the camera than across the picture. Head raised (11, 12): "
                      "the nose line points almost at the camera (95%), so a wider expected wobble, and both are within it. "
                      "Head lowered (13, 14): the line runs across the picture (19-26% toward the camera), a tighter expected "
-                     "wobble (2.9%), and they are 7-14x outside: not the measuring but him (his nose moving, sniffing; his "
+                     "wobble (4.0%), and they are 5-10x outside: not the measuring but him (his nose moving, sniffing; his "
                      "eyes turning toward the camera) or a mis-found point"),
             policy=("each check's tolerance is 2x its own expected wobble from its geometry; beyond it: flagged with the "
                     "part named and shown to the owner, never a stop; parts that move (his nose) are not used as fixed "
@@ -208,10 +226,11 @@ def main() -> int:
                         weak=len(others) < WEAK_BELOW,
                         note=f"fewer than {WEAK_BELOW} other-moment photos could be measured: a weak test" if len(others) < WEAK_BELOW else ""))
     OUT.write_text(json.dumps(doc, indent=1))
-    picture(results, found)
+    if found:
+        picture(results, found)
     print(json.dumps({k: doc[k] for k in ("same_moment", "tolerance", "other_moments", "pose_proof")}, indent=1))
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

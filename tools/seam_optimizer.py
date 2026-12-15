@@ -47,6 +47,9 @@ import pixel_models as px  # noqa: E402
 
 # How far two photos' surfaces are expected to disagree (MORE_PHOTOS §7: each photo's depth wobbles 0.0807 eye
 # spacings toward its camera; two photos: sqrt 2 times that; his eye spacing 5.76 cm): 0.66 cm.
+# Measured 2026-12-03 on three shots counted as one moment; the owner said on 2026-12-15 that one of them (01_front)
+# is another moment. The anchor and 18 alone: 0.1131 (tolerance 18 mm). Kept at 0.0807 until the owner says whether
+# 18 is the anchor's moment (data/scene/his_variation.json, DECISIONS "The anchor and 01_front are different moments").
 SIGMA_R_CM = float(np.sqrt(2) * 0.0807 * 5.765)
 SIGMA_DE = 5.0                    # colour: dE 5 (a clearly visible difference)
 COST_AT = dict(turn_deg=5.0, shift_cm=1.0, scale=0.05, gain=0.05)     # the size of change that costs 1

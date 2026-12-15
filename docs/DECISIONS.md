@@ -455,13 +455,17 @@ excuse and was withdrawn.)
     the white taken out; the blanket shows where the white was. A first try (darkening band by band) left the dots
     and darkened his peets' edge by up to 20%. Never on his ears or peets: there the white reaches only 1-3 px,
     which the plain 3-6 px fade covers.
+- **He himself first, then the rest of the lighting** (owner, 2026-12-15: "begin the other angles. We can finish
+  the lighting once he himself is done ... Pin it and we can come back to the possibility of windows and some such").
+  The lighting's open questions are pinned in LIGHT_PLAN ("Pinned: the rest of the lighting"); the work goes back to
+  building him from the other angles (MORE_PHOTOS).
 - **The anchor and 01_front are different moments** (owner, 2026-12-15, sending the photo the anchor was cut from:
   "it is the same as the one you're using except it is a slightly different instance of him staring at me like
   that"; "It's one of the other times he stared at me like that ... I took a photo of when he did it again, to show
   that he just stares at me like that sometimes"). This conflicts with the 2026-11-19 record (the anchor, 01_front
   and 18 one moment, three shots in quick succession; above, "Where the numbers come from"), with
-  `data/photos/index.json` and MORE_PHOTOS §8. Not changed yet: asked the owner whether index.json may say so, and
-  whether 18 is a third moment.
+  `data/photos/index.json` and MORE_PHOTOS §8. **Changed with the owner's OK** (2026-12-15: "Yes"): index.json now
+  says so, and the yardstick is regrouped ("The yardstick, measured"). Whether 18 is a third moment is asked.
 - **Ears: pixel by pixel** (2026-11-09): every notch and kink, and the base on
   the left; asymmetry is fine. The whole top of the head (both ears, the dip,
   past each ear's base) now follows the photo's exact edge
@@ -659,6 +663,11 @@ excuse and was withdrawn.)
 - **The yardstick, measured** (2026-12-03, method approved by the owner 2026-11-19): his eye spacing / eyes to
   nose, in 3D. The three same-moment shots wobble 4.9% (the points 0.6%; the rest is the depth model): tolerance
   9.7%. Head raised: inside; head lowered: +21% / +42%. Not yet pose-proof (lesson 35). tools/his_variation.py.
+  **Regrouped 2026-12-15** (01_front is another moment, owner): on the anchor and 18 alone the wobble is 6.8%,
+  tolerance 13.6%, depth wobble 0.113 eye spacings; 01_front, now another moment, is inside it; 13 and 14 are
+  still 5-10x outside. The build's 13 mm (tools/pixel_models.py, seam_optimizer.py) still uses the three-shot
+  0.081 until the owner says whether 18 is the anchor's moment: two shots are a thin base, and if 18 is another
+  moment too there is no same-moment pair left to measure the wobble from.
 - **Perspective and his moving parts, accounted for** (owner, 2026-12-04: "I think it's a perspective thing ...
   It could also just be him sniffing/moving his nose, especially on the one with him looking down, since that was
   definitely him sniffing. I'd say it's normal, but also that it should be accounted for somehow, as to avoid the

@@ -408,6 +408,20 @@ lesson 42).
   - **Next, if the owner agrees:** test a low, soft light from his front (a window) in place of the fill from below.
     The 12 numbers can only call such a light "below".
 
+## Pinned: the rest of the lighting, after he himself is done (owner, 2026-12-15)
+- The owner: "begin the other angles. We can finish the lighting once he himself is done ... Pin it and we can
+  come back to the possibility of windows and some such."
+- What waits here, in order:
+  1. **The light from below.** The measured blanket's glow is about a ninth of it (above). Try a low, soft light
+     from his front (a window, "and some such") in place of the fill from below, then the darker, bluer lower chest
+     again. The owner's 2026-12-13 answer (it is the blanket) and the measurement disagree: theirs to settle.
+  2. **The rise under the owner's hand** in the blanket's surface: the blanket bunched up, or something else?
+  3. **L3 from the other photos** (each photo's true colour) and the across-photos test of what is his and what is
+     light: his right peet's brightness, the lavender on his lower face, the violet by his nose.
+  4. Then L4 onward as planned.
+- Until then the approved Fullbright Bnuy (fifth pass, his forehead's brightness) stands, and the other photos
+  keep their own light baked in; patchy colour where photos meet is expected and is not fixed by hand.
+
 ### L3. His true colour from each photo
 - **True colour = the photo ÷ that photo's light,** pixel by pixel.
 - **His fine detail goes into the true colour:** each hair's own shade, every pixel of his marks. That is his

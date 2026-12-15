@@ -6,9 +6,12 @@
   "angle": "front, about his eye level",
   "use": "the anchor: highest weight, the home pose; identical to the old branch's references/master/master_front_standing.webp",
   "same_moment_as": [
-   "by_angle/01_front/01_front.webp",
    "by_angle/01_front/18_staring_at_boss.webp"
-  ]
+  ],
+  "another_moment_of_the_same_stare": [
+   "by_angle/01_front/01_front.webp"
+  ],
+  "note_moment": "owner, 2026-12-15: 01_front is a different moment from the anchor (\"a slightly different instance of him staring at me like that\"; \"It's one of the other times he stared at me like that ... I took a photo of when he did it again, to show that he just stares at me like that sometimes\"). 18_staring_at_boss: still recorded as the anchor's moment (2026-11-19); asked 2026-12-15 whether it is a different moment too, not yet answered"
  },
  "measuring_photos": [
   {
@@ -19,8 +22,8 @@
    "his_pose": "sitting up, looking at the camera",
    "owners_label": "1. Front",
    "use": "measuring him (each area from one master photo: docs/MORE_PHOTOS.md)",
-   "same_moment_as_anchor": true,
-   "note_moment": "the same moment as the anchor (owner, 2026-11-19: three shots taken in quick succession while he stared at the owner; the anchor is the one whose background was removed): the same pose, so it shows the measuring's own repeatability, not how he varies between moments"
+   "same_moment_as_anchor": false,
+   "note_moment": "a DIFFERENT moment from the anchor: the same stare, another time (owner, 2026-12-15: \"it is the same as the one you're using except it is a slightly different instance of him staring at me like that\"). Corrects the 2026-11-19 record (three shots in quick succession), with the owner's OK (2026-12-15: \"Yes\")"
   },
   {
    "file": "data/photos/by_angle/01_front/18_staring_at_boss.webp",
@@ -31,7 +34,7 @@
    "owners_label": "18. Staring At Boss",
    "use": "measuring him (each area from one master photo: docs/MORE_PHOTOS.md)",
    "same_moment_as_anchor": true,
-   "note_moment": "the same moment as the anchor (owner, 2026-11-19: three shots taken in quick succession while he stared at the owner; the anchor is the one whose background was removed): the same pose, so it shows the measuring's own repeatability, not how he varies between moments"
+   "note_moment": "the same moment as the anchor (owner, 2026-11-19: three shots taken in quick succession while he stared at the owner; the anchor is the one whose background was removed): the same pose, so it shows the measuring's own repeatability, not how he varies between moments; asked 2026-12-15, after 01_front turned out to be another moment, whether 18 is one too: not yet answered"
   },
   {
    "file": "data/photos/by_angle/01_front/11_looking_up_slight.webp",

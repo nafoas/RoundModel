@@ -476,6 +476,9 @@ def seams(own, rr, cc):
 # in priority, only make the one next to it conform to it"; ears and peets "an extension of this rule", and "any
 # anatomy must connect to any other anatomy". So, seen from a higher photo's camera, a lower photo must stay inside
 # his outline there (and, for the master, behind his surface): it may never show from there. And nothing floats.
+# Measured 2026-12-03 on three shots counted as one moment; the owner said on 2026-12-15 that one of them (01_front)
+# is another moment. The anchor and 18 alone: 0.1131 (tolerance 18 mm). Kept at 0.0807 until the owner says whether
+# 18 is the anchor's moment (data/scene/his_variation.json, DECISIONS "The anchor and 01_front are different moments").
 TOLERANCE_CM = 2 * float(np.sqrt(2) * 0.0807 * 5.765)    # twice the expected disagreement of two photos (13 mm)
 JOIN_CM = TOLERANCE_CM                                    # neighbours closer than this are joined (one surface)
 STEP_CM, REACH_CM = 0.05, 16.0                            # how finely and how far out the limits are traced

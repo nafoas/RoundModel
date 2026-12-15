@@ -2158,3 +2158,30 @@ check.py output (if applicable), and the next step.
   4. May index.json say the anchor and 01_front are different moments, and is 18 a third?
 - **Next:** the owner's answers. If they agree, test a low, soft light from his front (a window) in place of the
   fill from below.
+
+## 2026-12-15 — Session 12, continued: 01_front is another moment; the lighting pinned; on to the other angles
+- The owner: "Yes" (index.json may say the anchor and 01_front are different moments). "After that, begin the other
+  angles. We can finish the lighting once he himself is done. Is that alright? Pin it and we can come back to the
+  possibility of windows and some such."
+- **`data/photos/index.json`** (with the owner's OK): 01_front `same_moment_as_anchor: false`, the anchor's record
+  lists it as "another moment of the same stare". 18 stays the anchor's moment (2026-11-19); whether it is another
+  moment too is asked.
+- **Every place the old record reached (rule 7):**
+  - `tools/his_variation.py` read its same-moment set from a hard-coded list: now from index.json. `--regroup`
+    recomputes from the saved measurements (the depth runs do not depend on the grouping). The yardstick on the
+    anchor and 18: wobble 6.8% (was 4.9% on three), tolerance 13.6% (was 9.7%); depth wobble 0.113 eye spacings (was
+    0.081). 01_front, now another moment, is inside it (+1.3%); 12 inside; 13 and 14 still 5-10x outside.
+  - The build's tolerance (13 mm; `tools/pixel_models.py`, `seam_optimizer.py`) was set from the three-shot 0.081.
+    **Kept for now, and marked:** the anchor and 18 alone would make it 18 mm. Two shots are too thin a base to
+    switch on, and if 18 is another moment too there is no same-moment pair left to measure it from.
+  - `tools/place_photo.py`'s text now says where its number comes from; its one output (17, chain link 1, a
+    superseded first pass) is left as it was run.
+  - Tests: `tests/test_his_variation.py` now follows the owner's moments (anchor and 18; 01_front another moment).
+  - DECISIONS ("The yardstick, measured", "The anchor and 01_front are different moments", "He himself first"),
+    MORE_PHOTOS §8.
+- **Pinned** (LIGHT_PLAN, "Pinned: the rest of the lighting"): the light from below (a window's light to try), the
+  rise under the owner's hand, L3 from the other photos and the across-photos test. The approved Fullbright Bnuy
+  stands; the other photos keep their own light for now.
+- Tests: full suite 127 passed. check.py: does not exist.
+- **Next:** the other angles (MORE_PHOTOS), where Session 7 left them (2026-12-08): holes 1.76%, the master's pale
+  rim from the side, its stretched sides.
