@@ -980,13 +980,14 @@ def box_name(kind, b):
 
 
 def photo_points(key, box, centre, moves):
-    """One photo's own pixels in the room: its placement (the anchor's approved one; the others fitted to his box,
-    then their small stage A move, all rigid). Each pixel also at four quarter-pixel points (from its neighbours)
+    """One photo's own pixels in the room: its placement (the anchor's approved one; the others fitted to his box at
+    their labelled angle corrected by their marks (pixel_models.place, tools/lineup.py), then their small stage A
+    move, all rigid). Each pixel also at four quarter-pixel points (from its neighbours)
     so the map has no pinholes; every point keeps the pixel it came from."""
     import pixel_models as px
     import seam_optimizer as so
     m = px.load(key)
-    pl = px.anchor_placement(m) if key == "anchor" else px.fit_to_box(m, box)
+    pl = px.place(m, box)
     X = px.room(m, pl)
     seen = m["seen"]
     if key != "anchor" and key in moves:

@@ -27,6 +27,11 @@ Replaces precise placement from landmarks (§3-§5 below are kept as history; §
 2. **Each photo's pixel model:** its measured surface (MoGe-2, its own camera; his outermost 4 px left out), turned
    to its labelled angle (front 0, three-quarter 45, side 90, back three-quarter 135, back 180 deg; top and
    underneath 90 deg up / down), scaled and moved to fit his box. No landmarks; his poses are not corrected for.
+   **Lined up (owner, 2026-12-16: "Line them up"): built, not applied, back to the owner.** `tools/lineup.py`
+   turns and shifts each photo, as one rigid piece with his size kept, until his nose, mouth and eyes (and his ear
+   bases, for photos with fewer face marks) land where the front photo puts them. Built on, it left 16% of his
+   surface uncovered (10 is mid-roll: lined up by its face, its belly leaves his underside). See DECISIONS, "Line
+   them up".
    One photo per angle; the front photos besides the anchor add nothing the anchor does not see.
 3. **One master per point:** each spot on him belongs only to the highest-ranked photo that sees it (not edge-on);
    rank = how far the photo's angle is from the front; the anchor first; a tie goes to the photo that sees that

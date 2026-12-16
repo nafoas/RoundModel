@@ -1,0 +1,224 @@
+{
+ "about": "His peets' colour in every photo that shows them: where the photos disagree, and why (owner, 2026-12-16: \"show me\nwhat is wrong with the peets\"). His peets are a Sensitive Bnuy Area: this only measures and shows; nothing here\nchanges him.",
+ "status": "measuring only; first pass, not yet verified by the owner",
+ "settings": {
+  "peet_cm": 1.0,
+  "ring_cm": [
+   1.5,
+   3.0
+  ],
+  "smooth_cm": 0.3
+ },
+ "photos": {
+  "anchor": {
+   "photo": "data/photos/anchor_front.webp",
+   "peet_pixels": 31692,
+   "white_next_to_them_pixels": 54385,
+   "how_cream_b": {
+    "photo": {
+     "peets": -1.0,
+     "white_next_to_them": -9.5,
+     "peets_creamier_by": 8.4
+    },
+    "Fullbright": {
+     "peets": 9.1,
+     "white_next_to_them": -1.7,
+     "peets_creamier_by": 10.8
+    },
+    "shared colour": {
+     "peets": 9.7,
+     "white_next_to_them": 1.2,
+     "peets_creamier_by": 8.5
+    }
+   },
+   "light_taken_out": {
+    "peets": {
+     "brightness": 0.43,
+     "blue_over_red": 1.28
+    },
+    "white_next_to_them": {
+     "brightness": 0.38,
+     "blue_over_red": 1.41
+    }
+   },
+   "shared_colour_takes_his_peets_colour_from": {
+    "anchor": 0.05,
+    "10": 0.86
+   },
+   "peets_room_cm": [
+    -1.59,
+    0.84,
+    -0.08
+   ]
+  },
+  "08": {
+   "photo": "data/photos/by_angle/08_front_3q_his_left/08_front_3q_left.webp",
+   "peet_pixels": 17935,
+   "white_next_to_them_pixels": 44502,
+   "how_cream_b": {
+    "photo": {
+     "peets": 0.4,
+     "white_next_to_them": -6.7,
+     "peets_creamier_by": 7.1
+    },
+    "Fullbright": {
+     "peets": 8.9,
+     "white_next_to_them": -0.5,
+     "peets_creamier_by": 9.3
+    },
+    "shared colour": {
+     "peets": 7.7,
+     "white_next_to_them": 0.2,
+     "peets_creamier_by": 7.5
+    }
+   },
+   "light_taken_out": {
+    "peets": {
+     "brightness": 0.4,
+     "blue_over_red": 1.31
+    },
+    "white_next_to_them": {
+     "brightness": 0.4,
+     "blue_over_red": 1.3
+    }
+   },
+   "shared_colour_takes_his_peets_colour_from": {
+    "anchor": 0.04,
+    "08": 0.03,
+    "07": 0.16,
+    "10": 0.75
+   },
+   "peets_room_cm": [
+    4.51,
+    1.08,
+    -0.01
+   ]
+  },
+  "03": {
+   "photo": "data/photos/by_angle/03_side_his_right/03_right_profile.webp",
+   "peet_pixels": 10849,
+   "white_next_to_them_pixels": 32626,
+   "how_cream_b": {
+    "photo": {
+     "peets": -1.6,
+     "white_next_to_them": -10.2,
+     "peets_creamier_by": 8.6
+    },
+    "Fullbright": {
+     "peets": 10.4,
+     "white_next_to_them": -3.1,
+     "peets_creamier_by": 13.5
+    },
+    "shared colour": {
+     "peets": 11.6,
+     "white_next_to_them": -0.3,
+     "peets_creamier_by": 11.9
+    }
+   },
+   "light_taken_out": {
+    "peets": {
+     "brightness": 0.37,
+     "blue_over_red": 1.45
+    },
+    "white_next_to_them": {
+     "brightness": 0.43,
+     "blue_over_red": 1.36
+    }
+   },
+   "shared_colour_takes_his_peets_colour_from": {
+    "anchor": 0.13,
+    "17": 0.05,
+    "03": 0.09,
+    "10": 0.71
+   },
+   "peets_room_cm": [
+    -4.61,
+    0.74,
+    0.04
+   ]
+  },
+  "07": {
+   "photo": "data/photos/by_angle/07_side_his_left/07_left_profile.webp",
+   "peet_pixels": 8834,
+   "white_next_to_them_pixels": 31248,
+   "how_cream_b": {
+    "photo": {
+     "peets": 7.3,
+     "white_next_to_them": 1.0,
+     "peets_creamier_by": 6.3
+    },
+    "Fullbright": {
+     "peets": 9.7,
+     "white_next_to_them": 2.0,
+     "peets_creamier_by": 7.7
+    },
+    "shared colour": {
+     "peets": 6.1,
+     "white_next_to_them": 1.4,
+     "peets_creamier_by": 4.7
+    }
+   },
+   "light_taken_out": {
+    "peets": {
+     "brightness": 0.69,
+     "blue_over_red": 1.03
+    },
+    "white_next_to_them": {
+     "brightness": 0.77,
+     "blue_over_red": 1.01
+    }
+   },
+   "shared_colour_takes_his_peets_colour_from": {
+    "08": 0.07,
+    "07": 0.2,
+    "10": 0.7
+   },
+   "peets_room_cm": [
+    4.49,
+    1.49,
+    2.26
+   ]
+  },
+  "10": {
+   "photo": "data/photos/by_angle/10_underneath/10_bottom_up.webp",
+   "peet_pixels": 163856,
+   "white_next_to_them_pixels": 128129,
+   "how_cream_b": {
+    "photo": {
+     "peets": 6.9,
+     "white_next_to_them": 3.5,
+     "peets_creamier_by": 3.4
+    },
+    "Fullbright": {
+     "peets": 7.9,
+     "white_next_to_them": 4.1,
+     "peets_creamier_by": 3.7
+    },
+    "shared colour": {
+     "peets": 7.1,
+     "white_next_to_them": 2.2,
+     "peets_creamier_by": 4.9
+    }
+   },
+   "light_taken_out": {
+    "peets": {
+     "brightness": 0.8,
+     "blue_over_red": 1.02
+    },
+    "white_next_to_them": {
+     "brightness": 0.83,
+     "blue_over_red": 1.02
+    }
+   },
+   "shared_colour_takes_his_peets_colour_from": {
+    "07": 0.04,
+    "10": 0.67
+   },
+   "peets_room_cm": [
+    1.8,
+    0.37,
+    -6.24
+   ]
+  }
+ }
+}

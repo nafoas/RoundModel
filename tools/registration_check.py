@@ -1,6 +1,7 @@
 """Do the photos line up on the model? (2026-12-15, found while sharing his colour between photos.)
 
-Every photo is placed in his room (pixel_models: fit_to_box, then stage_a's moves), and everything that compares
+Every photo is placed in his room (pixel_models.place: fit to his box at its labelled angle corrected by its
+marks, tools/lineup.py; then stage_a's moves), and everything that compares
 photos spot by spot (the build, most_direct_light.py, recolour.py all) goes by where that placement puts each pixel,
 as a direction from his centre on the build's grid. This checks that placement with marks every photo shows plainly:
 his nose and his eyes (the element maps, light.NOSE, EYE, EYE_AND_RING). Each photo's mark should land where the

@@ -2412,3 +2412,79 @@ check.py output (if applicable), and the next step.
   made-up values). Full suite: 141 passed. check.py: does not exist.
 - **Next:** the owner's answer. If yes: "Other angles fix 3", the photos lined up by his nose, eyes and ear bases;
   then most_direct_light.py and `recolour.py all` again (both read the placements).
+
+
+## 2026-12-16 — Session 12, continued: the photos lined up by his marks (built, NOT APPLIED: it emptied his underside) and what is wrong with his peets — FIRST PASS
+- **Photos used:** all ten real photos: the anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05. Expressions: not used.
+- **The owner:** "Line them up and show me what is wrong with the peets".
+- **The line-up** (`tools/lineup.py`, new -> `data/scene/overlay/lineup.json`, `docs/images/overlay/lineup.png`):
+  - each photo fitted to his box as before, then one rigid move (a turn about his box centre and a shift; his size
+    kept) puts its nose, mouth and eyes on the front photo's; the photos with fewer face marks also by his ear bases,
+    measured on the photos lined up by his face (08, 09);
+  - kept only if its surface then lies on the photos placed before it at least as closely as at its box fit;
+  - every tool now places a photo through `pixel_models.place` (light.py, light_fit.py, pixel_models.build,
+    seam_optimizer.py); it uses the line-up only once lineup.json says `"applied": true`. It does not.
+- **Results** (marks off the front photo's, cm; body gap to the photos placed before, mm):
+
+  | Photo | Turn deg / shift mm | Marks: box fit -> lined up (cm) | Body gap (mm) | |
+  |---|---|---|---|---|
+  | 17 | 20.1 / 15.3 | nose 2.29->0.64, mouth 2.0->0.62, eyes 1.76->0.75, 1.7->1.15 | 12.9 -> 25.2 | not kept (his head) |
+  | 08 | 35.9 / 18.6 | nose 6.29->0.09, mouth 5.84->0.42, left eye 3.82->0.65 | 15.5 -> 1.3 | kept |
+  | 09 | 47.3 / 56.5 | nose 9.37->1.6, mouth 10.63->2.42, eyes 4.73->2.44, 5.23->2.65 | 25.7 -> 8.0 | kept |
+  | 10 | 49.4 / 17.0 | nose 7.2->0.32, mouth 6.17->0.52 | 18.9 -> 10.2 | kept |
+  | 03 | 26.5 / 5.9 | right eye 1.8->0.23, right ear base 3.08->0.3 | 11.2 -> 8.5 | kept |
+  | 07 | 20.8 / 7.7 | left eye 2.85->0.76, left ear base 2.6->1.15 | 10.5 -> 6.5 | kept |
+  | 04 | 42.5 / 21.1 | right eye 2.75->1.27, ear bases 2.09->1.44, 4.67->3.03 | 8.9 -> 7.8 | kept |
+  | 06 | 20.6 / 16.2 | ear bases 2.68->0.32, 3.16->0.51 | 17.6 -> 12.5 | kept |
+  | 05 | 29.5 / 6.1 | ear bases 3.6->0.26, 3.06->0.61 | 15.0 -> 11.5 | kept |
+
+  - Uncertain: his ear bases from 08 and 09 disagree by 4.8 cm (left) and 6.3 cm (right); 09's eyes come out 4.0 cm
+    apart (5.8 in the front photo: from above only their tops show); 04's right ear is 167 px.
+  - Tried first and dropped: the marks also resizing him (17 -7%, 09 dragged 5 cm: lesson 62); turning only the
+    labelled angle and re-fitting his outline (worse for every photo).
+- **The build on it** (`seam_optimizer.py`, run in full): the front photo's check stayed exact (637,497 of 637,497
+  pixels); at the seams the colour improved (median dE 3.21 -> 2.90, mean 8.13 -> 5.93), the distance stayed the
+  same (median 0.75 -> 0.74 mm). **But 15.95% of his surface was left uncovered (1.75% before): his underside 59%,
+  his back 22%.** 81% of those holes had no photo on them even before the build trims anything: lined up by its face,
+  10 turns 49 deg and its belly and both peet soles leave his underside (he is mid-roll in 10), and 04, 06 and 05,
+  placed by the uncertain ear bases, leave parts of his back. Picture: `docs/images/overlay/lineup_underneath_compare.png`.
+  Lesson 63.
+- **Put back:** lineup.json `"applied": false`; the build re-run from the committed placements (stage A's moves
+  reused) came out identical to the commit (no change in `optimized.json` or any picture). So the Fullbright, the
+  most-directly-lit map and the shared colour were not re-run: nothing they read has changed.
+- **His peets** (`tools/peets_colour.py`, new, measuring only -> `data/scene/light/peets_colour.json`,
+  `docs/images/light/peets_colour.png`; on the committed placements). How cream (b*): his peets | his white 1.5-3 cm
+  from them | creamier by:
+
+  | Photo | In the photo | Fullbright | Shared colour | Light taken out at his peets (of the brightest; blue/red) |
+  |---|---|---|---|---|
+  | front | -1.0 / -9.5 / +8.4 | +9.1 / -1.7 / +10.8 | +9.7 / +1.2 / +8.5 | 0.43; 1.28 (next to them 1.41) |
+  | 08 | +0.4 / -6.7 / +7.1 | +8.9 / -0.5 / +9.3 | +7.7 / +0.2 / +7.5 | 0.40; 1.31 (1.30) |
+  | 03 | -1.6 / -10.2 / +8.6 | +10.4 / -3.1 / +13.5 | +11.6 / -0.3 / +11.9 | 0.37; 1.45 (1.36) |
+  | 07 | +7.3 / +1.0 / +6.3 | +9.7 / +2.0 / +7.7 | +6.1 / +1.4 / +4.7 | 0.69; 1.03 (1.01) |
+  | 10 (soles) | +6.9 / +3.5 / +3.4 | +7.9 / +4.1 / +3.7 | +7.1 / +2.2 / +4.9 | 0.80; 1.02 (1.02) |
+
+  - Right: in every photo that sees them from the front or side, his peets are creamier than his white next to them
+    by about the same, 6.3-8.6 (10 sees his soles: 3.4, next to a belly that is itself cream). The Fullbright also
+    brings the photos' peets together: +7.9 to +10.4, against -1.6 to +7.3 in the photos.
+  - **Wrong 1, taking the light out spreads the photos apart, 03 most:** the photos agree on how much creamier his
+    peets are (+6.3 to +8.6); their Fullbrights do not (+7.7 to +13.5). 03 is the odd one out, +13.5 against +8.6
+    in its photo: the light its fit takes out is bluer on his peets (1.45) than right next to them (1.36), so taking
+    it out adds cream exactly on his peets. Which Fullbright is closest to him I cannot tell from the numbers: light
+    bouncing off what he sits on can make a photo's peets look bluer than they are (the front photo's approved
+    Fullbright: +10.8, against +8.4 in the photo).
+  - **Wrong 2, the shared colour takes every photo's peets from 10:** 67-86% of their colour, in all five. 10 sees
+    his soles, a different part of his peets from the toes the others see, and with the current placements 10's soles
+    land where the others' toes do (10's face is 7 cm off).
+  - **Wrong 3, a peet is the size the colour is shared at (2 cm):** each photo's own peet-against-white difference
+    stays, so they still disagree after sharing (+4.7 to +11.9).
+- **Asked the owner** (`docs/images/review/2026-12-16_lineup_peets.png`): line up only 08, 09, 03 and 07, keeping 17,
+  10 and the back photos placed by their bodies? And which photo's Fullbright peets look most like his real peets?
+- Tests: `tests/test_lineup.py` (7), `tests/test_peets_colour.py` (3). Full suite: 151 passed. check.py: does not
+  exist.
+- The other tools that place photos were checked for this change: L0's flat maps (light.py) are review pictures
+  from an earlier step that nothing reads; with the line-up not applied, nothing changed for them.
+- **Next:** the owner's answer on the line-up: line up only the photos whose face and body agree and that keep
+  covering what only they see (08, 09, 03, 07; checked by the build's holes before it is used), and keep 17, 10 and
+  the back photos placed by their bodies. Then the Fullbright's light round his peets (wrong 1), then the shared
+  colour again.

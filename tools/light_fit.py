@@ -69,7 +69,7 @@ def surface(key):
     m = px.load(key)
     box = px.his_box()
     centre = np.asarray(box["centre_cm"])
-    pl = px.anchor_placement(m) if key == "anchor" else px.fit_to_box(m, box)
+    pl = px.place(m, box)
     X = px.room(m, pl)
     cam = np.asarray(pl["shift"], float)                              # its camera: the frame's origin, placed
     moves = json.loads((CACHE / "stage_a_moves.json").read_text())["moves"] \

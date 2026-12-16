@@ -263,6 +263,21 @@ def ellipsoid_extent(box, axis):
     return 2.0 * float(np.sqrt(np.sum((np.asarray(box["semi_axes_cm"]) * axis) ** 2)))
 
 
+_BOX_PREP = {}
+
+
+def _box_prep(model):
+    """The parts of the box fit that come from his outline alone (the same at every angle): kept per photo."""
+    key = (model["key"], int(model["mask"].sum()), int(model["seen"].sum()))
+    if key not in _BOX_PREP:
+        w = np.ptp(np.nonzero(model["mask"])[1])
+        no_ears = opening(model["mask"], EARS_OFF * w)
+        cut = cut_by_frame(model["mask"])
+        _BOX_PREP[key] = dict(b_open=band(model, no_ears), b_raw=band(model, model["mask"]), cut=cut,
+                              far_from_cut=~ndi.binary_dilation(cut, iterations=2 * BAND_PX) if cut.any() else None)
+    return _BOX_PREP[key]
+
+
 def fit_to_box(model, box):
     """Place a photo's pixel model: turned to its labelled angle, then each picture axis scaled so his extent
     (without ears and peets; with his peets at the bottom when he sits upright) fills the box's ellipsoid seen
@@ -274,15 +289,12 @@ def fit_to_box(model, box):
     Q = turn(model)
     X = model["P"] @ Q.T                                         # room directions, its own units
     right, up, fwd = view_axes(**cfg)
-    w = np.ptp(np.nonzero(model["mask"])[1])
-    no_ears = opening(model["mask"], EARS_OFF * w)
-    b_open, b_raw = band(model, no_ears), band(model, model["mask"])
+    prep = _box_prep(model)
+    b_open, b_raw = prep["b_open"], prep["b_raw"]
     centre = np.asarray(box["centre_cm"])
     scales, shift = {}, np.zeros(3)
-    cut = cut_by_frame(model["mask"])
-    if cut.any():                                                # he runs off the picture: his extent is unknown
-        s, a0, b0 = fit_outline_to_ellipse(X[b_open & ~ndi.binary_dilation(cut, iterations=2 * BAND_PX)],
-                                           right, up, box)
+    if prep["cut"].any():                                        # he runs off the picture: his extent is unknown
+        s, a0, b0 = fit_outline_to_ellipse(X[b_open & prep["far_from_cut"]], right, up, box)
         scales.update(right=s, up=s)
         shift += right * a0 + up * b0
     else:
@@ -349,6 +361,41 @@ def anchor_placement(model):
     cam = Camera.from_dict(meta["camera"])
     return dict(M=meta["scale"] * cam.R.T, shift=cam.C, scales=dict(all=meta["scale"]), depth_shift_cm=None,
                 aim_off_picture_centre_deg=None)
+
+
+LINEUP = OUT / "lineup.json"
+
+
+def lineup_moves():
+    """Each photo's line-up move kept by tools/lineup.py: 6 numbers (a turn as a rotation vector, a shift in cm) about
+    his box centre. Empty until the owner has decided to use it (lineup.json "applied"; 2026-12-16 it is not: lined
+    up by his face, 10's belly and peets leave his underside, he is mid-roll in it), and for a photo not kept."""
+    if not LINEUP.exists():
+        return {}
+    doc = json.loads(LINEUP.read_text())
+    if not doc.get("applied"):
+        return {}
+    return {k: np.asarray(v["move"], float) for k, v in doc["photos"].items() if v.get("kept")}
+
+
+def moved(placement, q, centre):
+    """A placement turned (q[:3], rotation vector) about `centre` and shifted (q[3:6], cm): rigid, his size kept."""
+    from scipy.spatial.transform import Rotation
+    R = Rotation.from_rotvec(np.asarray(q[:3], float)).as_matrix()
+    return dict(placement, M=R @ placement["M"],
+                shift=centre + R @ (np.asarray(placement["shift"]) - centre) + np.asarray(q[3:6], float),
+                lineup=[float(v) for v in q[:6]])
+
+
+def place(model, box):
+    """Where a photo sits in his room, for every tool: the anchor as approved; each other photo fitted to his box at
+    its labelled angle, then lined up by its marks where that was kept (tools/lineup.py; owner 2026-12-16: "Line
+    them up")."""
+    if model["key"] == "anchor":
+        return anchor_placement(model)
+    pl = fit_to_box(model, box)
+    q = lineup_moves().get(model["key"])
+    return pl if q is None else moved(pl, q, np.asarray(box["centre_cm"]))
 
 
 def room(model, placement):
@@ -741,7 +788,7 @@ def build(keys=None):
     placements, models = {}, {}
     for i, k in enumerate(keys):
         model = load(k)
-        pl = anchor_placement(model) if k == "anchor" else fit_to_box(model, box)
+        pl = place(model, box)
         r[i], rgb[i], cos[i] = on_grid(model, pl, centre)
         placements[k] = pl
         models[k] = dict(seen_pixels=int(model["seen"].sum()), his_pixels=int(model["mask"].sum()))

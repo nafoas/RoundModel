@@ -803,6 +803,34 @@ excuse and was withdrawn.)
   This builds his surface from the photos' measured pixels, as the anchor's visible depth already does
   ("Depth: only what each photo sees"); masks still only pick which pixels are him (rule 1's ban on tracing or
   extruding outlines holds).
+- **Line them up: each photo turned and shifted by his marks; built, NOT APPLIED, back to the owner** (owner,
+  2026-12-16: "Line them up and show me what is wrong with the peets", after `tools/registration_check.py` showed 08,
+  09 and 10's nose and eyes 31-47 deg from the front photo's). Built as `tools/lineup.py` ->
+  `data/scene/overlay/lineup.json`; every tool places a photo through `pixel_models.place`, which uses the line-up only
+  once lineup.json says `"applied": true`. It does not: the owner decides first.
+  - **How a photo is lined up:** it is fitted to his box at its labelled angle as before. Then one rigid move (a turn
+    about his box centre and a shift; his size stays the box's) puts its nose, mouth and eyes on the front photo's.
+    The photos with fewer face marks are also placed by his ear bases, measured on the photos already lined up by
+    his face.
+  - **Kept only if his body agrees too:** after the move, the photo's surface must lie on the surface of the photos
+    placed before it at least as closely as at its box fit (median gap where both see him head-on). The marks do
+    not control this check. 17 fails it (12.9 -> 25.2 mm): in 17 he holds his head differently. The other eight pass.
+  - **Built on, it made holes** (first pass, 2026-12-16): 16% of his surface uncovered (1.75% before); his
+    underside 59% holes. Lined up by its face, 10 turns 49 deg, and its belly and both peet soles leave his
+    underside: he is mid-roll in 10, so his face and his belly cannot both be lined up with one move. His back is
+    22% holes: 04, 06 and 05 are placed by his ear bases, which 08 and 09 put 4.8 cm (left) and 6.3 cm (right)
+    apart. The front photo's check stayed exact; the colour at the seams improved (median dE 3.2 -> 2.9, mean 8.1 ->
+    5.9); the distance at the seams stayed the same (0.75 -> 0.74 mm median). The build was put back to the
+    committed placements.
+  - **The photos from above and from underneath were taken at a slant:** 09 turns 47 deg and 10 turns 49 deg from
+    their labels.
+  - **Still uncertain:**
+    - His ear bases come only from 08 and 09, which disagree as above.
+    - 09's face marks still land 1.6-2.7 cm off: seen from above, its eyes come out 4.0 cm apart against 5.8 cm in
+      the front photo, because only their tops show.
+    - 04's right ear is only 167 px.
+  - **Tried first and dropped:** letting the marks also resize him (no better, and his size is his biology), and
+    turning only the labelled angle and fitting his outline to his box again (worse for every photo).
 - **Was open (Q47, answered above):** with the models' cameras his approved width and his approved height cannot
   both hold: at 15.5 cm wide, the top of his head is 16.7 cm (MoGe-2) or 18.3 cm (Depth Pro) up, not 12.7.
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models
@@ -1360,6 +1388,24 @@ excuse and was withdrawn.)
    `fill_coarse` filled cells with no measured neighbour with 0 and kept it; 10 sees the model's holes underneath.
    Now it fills ring by ring from measured cells only; a test checks it never makes up a value. The front's approved
    recolouring used the same helper but was not hit: every one of its pixels relit exactly, which a 0 would break.
+62. **My first line-up scored well on 17 while moving its body the wrong way** (found by me, 2026-12-16).
+   - What happened: fitted to its nose, mouth and eyes, 17's marks landed within 0.4-0.8 cm of the front photo's,
+     which looked like success. Compared on something the marks do not control, its surface moved from 12.9 mm to
+     25.2 mm off the front photo's: he holds his head differently in 17, and a rigid move can match his face or his
+     body, not both.
+   - The same first try also let the marks resize him (17 by -7%) and drag 09 5 cm.
+   - Cause: I fitted a few points and judged the fit by those same points (rule 8).
+   - Fix: a body check the marks do not control, and a line-up is kept only if it passes. His size is no longer
+     fitted. All nine photos were re-checked by it: 17 fails, the other eight pass.
+   - Rule: anything fitted to a few marks is checked on something those marks do not control before it is used.
+63. **My body check passed 10, and the build then lost his underside** (found by me, 2026-12-16).
+   - What happened: lined up by its face, 10's surface agreed better with the photos placed before it (18.9 -> 10.2
+     mm). Built on, his underside went from 10% holes to 59%: 10's belly and peet soles had turned away from it.
+   - Cause: the check compared only where both photos see him. It never asked whether a photo still covers what
+     only it sees, which for 10 is his whole underside.
+   - Fix: put back; the line-up is a proposal until the owner decides.
+   - Rule: a change to where a photo sits is judged by the build itself (holes, what each photo covers, the seams),
+     not only by a proxy.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

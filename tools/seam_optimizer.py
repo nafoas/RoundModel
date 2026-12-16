@@ -503,7 +503,7 @@ def main(argv) -> int:
     models, placements = {}, {}
     for k in keys:
         models[k] = px.load(k)
-        placements[k] = px.anchor_placement(models[k]) if k == "anchor" else px.fit_to_box(models[k], box)
+        placements[k] = px.place(models[k], box)
     centre = np.asarray(box["centre_cm"])
     rough = {k: splat_photo(px.room(models[k], placements[k]), models[k], centre) for k in keys}
     r0 = ref_composite(keys, rough)
