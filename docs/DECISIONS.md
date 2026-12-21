@@ -831,6 +831,36 @@ excuse and was withdrawn.)
     - 04's right ear is only 167 px.
   - **Tried first and dropped:** letting the marks also resize him (no better, and his size is his biology), and
     turning only the labelled angle and fitting his outline to his box again (worse for every photo).
+- **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
+  2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
+  illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny
+  area of his peets in the Fullbright Bnuy version. That way, they will be exactly the same distance from each other
+  before and after ... Then, see if that helps his underside angle."). Built as `tools/peets_shift.py` ->
+  `data/scene/light/peets_shift.json`, `docs/images/light/peets_shift.png`; the shifted Fullbright is kept apart
+  (`.cache/l3_anchor_peets_shifted.npz`), the approved one is unchanged.
+  - **How:** each peet on its own (two parts, like his ears). The mean colour (sRGB, per channel) of its white fur
+    minus his forehead's, in the photo and in the Fullbright; the difference of the two is added to every pixel of
+    the peet, so each peet is exactly the photo's distance from his forehead and every hair and mark keeps its exact
+    distance to every other. It fades out beyond the peet over 0.3 cm (0.15 cm left a hard dark line along the top of
+    his left peet). Relit, he is still the photo exactly.
+  - **Spot by spot (Sensitive Bnuy Area):** his peets' fur: shifted (what was asked). The marks on his peets (1,023
+    and 813 px): shifted with the fur, so each keeps its exact distance to the fur it sits in (left out, a mark would
+    come out paler than its fur). His outermost 4 px (1,064 and 1,027) and the flagged odd pixels (82 and 42):
+    shifted with their peet for the same reason. 342 pixels (the darkest gaps between hairs, the marks' cores and the
+    gaps at the underfluff tuft) would go below black: set just above black, so their detail is lost. Beyond his
+    peets the fade darkens 42,131 px of his undercarriage and underfluff tuft, within about 0.9 cm.
+  - **What it does** (first pass): his peets land exactly at the photo's distance from his forehead. But against the
+    fur right around them (within 1 cm) the Fullbright had kept them where the photo has them, within 5 levels
+    (right peet +25 against the photo's +20; left +8 against +3): the Fullbright brightened his whole lower half
+    with them, not his peets more than the rest. Shifted, they come out darker than the fur round them (right -15,
+    left -38), where the photo has them lighter; his left peet turns blue-grey (b* -5.7 against his forehead) with a
+    dark band along its top. **His underside (10):** both peets together, the Fullbright was 7 levels from 10's
+    peets against its own white (L* +3.6); shifted, 49 (L* -18.9). His right peet alone: 29 -> 24 (L* from +11.9,
+    too bright, to -8.8, too dark). It does not help his underside angle.
+  - **What 10 does show:** where his peets are most directly lit (10, light 0.80), they are L* 9.8 below his white
+    and b* 2.7 creamier. The front photos' Fullbrights put his peets at his white's brightness or above (front right
+    peet +2.1, 08 +0.3, 07 +1.0; front left -15.5, 03 -6.9), and his right peet has 3,875 px past full white (shown
+    flat white): the shiny spot. 10 sees his soles; the front photo sees his toes, so they may differ for real.
 - **Was open (Q47, answered above):** with the models' cameras his approved width and his approved height cannot
   both hold: at 15.5 cm wide, the top of his head is 16.7 cm (MoGe-2) or 18.3 cm (Depth Pro) up, not 12.7.
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models

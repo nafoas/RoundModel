@@ -2488,3 +2488,70 @@ check.py output (if applicable), and the next step.
   covering what only they see (08, 09, 03, 07; checked by the build's holes before it is used), and keep 17, 10 and
   the back photos placed by their bodies. Then the Fullbright's light round his peets (wrong 1), then the shared
   colour again.
+
+## 2026-12-21 — Session 12, continued: his peets kept at the photo's distance from his forehead (built, NOT APPLIED: it does not help his underside) — FIRST PASS
+
+- **Asked** (owner, 2026-12-18): "Measure the RGB difference between his shiny peets from his front angle, and
+  another angle in direct illumination- his forehead, or something, from the same immutable anchor bnuy image ...
+  apply that to the too shiny area of his peets in the Fullbright Bnuy version ... Then, see if that helps his
+  underside angle." Plan said first (lesson 59): measure on the front photo, shift the Fullbright's peets so the same
+  difference holds, keep every hair, then compare with the photo from underneath.
+- **Photos used:** the front photo (`data/photos/anchor_front.webp`) for the shift; 10 (from underneath), 07, 08
+  and 03 to compare his peets. Only real photos.
+- **Built:** `tools/peets_shift.py` -> `data/scene/light/peets_shift.json`, `docs/images/light/peets_shift.png`,
+  `.cache/l3_anchor_peets_shifted.npz` (the shifted Fullbright and its light, kept apart). The approved Fullbright
+  (`.cache/l3_first_look_anchor.npz`) is unchanged and nothing reads the shifted one.
+  - Each peet on its own: the mean colour (sRGB, per channel) of its white fur minus his forehead's, in the photo and
+    in the Fullbright. Their difference is added to every pixel of the peet: its fur, the marks on it, its outermost
+    4 px, its flagged pixels. So the peet is exactly the photo's distance from his forehead, and every hair and mark
+    keeps its exact distance to every other. Spot-by-spot reasons are in DECISIONS.
+  - The Fullbright is carried past white for this: his right peet has 3,875 px past full white, and clipping them
+    would lose their hairs.
+  - The shift fades out beyond the peet over 0.3 cm. 0.15 cm was tried first and left a hard dark line along the top
+    of his left peet (looked at 2x).
+  - Checks: his forehead is unchanged, and every pixel beyond the fade is unchanged. Relit, he is the photo exactly
+    (637,497 of 637,497 px). 342 px would go below black and are set just above it (the darkest gaps between hairs,
+    the marks' cores, and gaps at the underfluff tuft).
+
+  | Against his forehead (R/G/B, sRGB levels) | Photo | Fullbright now | Added | With the shift |
+  |---|---|---|---|---|
+  | his right peet | -50 / -50 / -55 | +10 / +6 / -13 | -60 / -56 / -42 | -50 / -50 / -55 |
+  | his left peet | -113 / -104 / -96 | -44 / -41 / -50 | -69 / -63 / -46 | -113 / -104 / -96 |
+
+  | Against the fur within 1 cm of it | Photo | Fullbright now | With the shift |
+  |---|---|---|---|
+  | his right peet | +20 / +17 / +6 | +25 / +21 / +6 | -15 / -16 / -22 |
+  | his left peet | +3 / +2 / -9 | +8 / +4 / -11 | -38 / -38 / -41 |
+
+  - **What that means:** the Fullbright did not brighten his peets more than the fur around them. It brightened his
+    whole lower half (the light there is 0.38-0.43 of his forehead's). Brought back to the photo's distance from his
+    forehead, his peets come out darker than the fur around them, where the photo has them lighter. At full size:
+    his right peet looks like the photo's but with a dark smudge toward the underfluff tuft. His left peet turns
+    blue-grey (b* -5.7 against his forehead: the blanket's blue comes back with the per-channel difference), with
+    a dark band along its top.
+- **His underside (10):** each photo's peets against its own white (the front: his forehead; the others: where their
+  light on him is brightest), L* and b*:
+
+  | | Photo | Fullbright |
+  |---|---|---|
+  | front, right peet | -18.6, +2.7 | +2.1, +9.8 (with the shift -18.6, +2.7) |
+  | front, left peet | -40.4, -5.7 | -15.5, +4.6 (with the shift -40.4, -5.7) |
+  | 10 (his soles, light 0.80) | -15.7, +1.5 | -9.8, +2.7 |
+  | 07 | -10.2, +3.7 | +1.0, +6.4 |
+  | 08 | -24.2, -0.9 | +0.3, +7.3 |
+  | 03 | -33.4, -5.0 | -6.9, +7.0 |
+
+  - Front against underneath, both peets together: 7 levels apart now (L* +3.6), 49 with the shift (L* -18.9). His
+    right peet alone: 29 -> 24, but from too bright (L* +11.9) to too dark (-8.8). His left peet: 17 -> 77.
+    **It does not help his underside angle.**
+  - What 10 does say: where his peets are most directly lit, they are L* 9.8 below his white. The front photos'
+    Fullbrights put them at his white or above (front right peet +2.1, 08 +0.3, 07 +1.0), and the shiny spot is the
+    3,875 px past white on his right peet. 10 sees his soles and the front photo his toes, so they may really differ.
+- **Noticed, not part of this step:** photo 10's mask of him has a sawtooth edge that takes in dark pixels from
+  the blanket (seen in the full-size crop of his peet from underneath). Masks only measure, but those pixels reach
+  10's colour at his very edge. For the holes / edges step.
+- **Asked the owner** (`docs/images/review/2026-12-21_peets_shift.png`): (a) keep the Fullbright as approved, (b) use
+  the shift, or (c) not built yet: put the front's peets where 10 has them against his white (right peet down about
+  12 L*, its past-white spot with it; left peet up about 6).
+- Tests: `tests/test_peets_shift.py` (6). Full suite: 157 passed. check.py: does not exist.
+- **Next:** the owner's choice for his peets; the line-up question from 2026-12-16 is still open.
