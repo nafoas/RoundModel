@@ -76,3 +76,11 @@ def test_below_black_is_counted_and_set_just_above_black():
     A2, below, _ = ps.shifted(A, [(w, (-200.0, -200.0, -200.0))])
     assert below.all()
     assert np.allclose(A2, ps.FLOOR)
+
+
+def test_toward_puts_the_peet_as_far_from_his_white_as_the_other_photos_peets_are():
+    under = dict(peet_srgb=[195.4, 180.7, 167.9], white_srgb=[219.7, 208.3, 199.5])     # 10's, in its Fullbright
+    peet, white = np.array([214.5, 204.5, 185.0]), np.array([204.5, 198.3, 197.5])
+    o = ps.toward(peet, white, under)
+    d_under = ps.lab_of(under["peet_srgb"]) - ps.lab_of(under["white_srgb"])
+    assert np.allclose(ps.lab_of(peet + o) - ps.lab_of(white), d_under, atol=1e-3)

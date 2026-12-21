@@ -2555,3 +2555,44 @@ check.py output (if applicable), and the next step.
   12 L*, its past-white spot with it; left peet up about 6).
 - Tests: `tests/test_peets_shift.py` (6). Full suite: 157 passed. check.py: does not exist.
 - **Next:** the owner's choice for his peets; the line-up question from 2026-12-16 is still open.
+
+## 2026-12-21 — Session 12, continued: his front peets matched to the underside (built, NOT APPLIED) — FIRST PASS
+
+- **Asked** (owner, 2026-12-21): "Match the underside", option (c) of the sheet above. Plan said first (lesson 59):
+  give each front peet the same colour difference from his forehead (L*, a*, b*) that 10's peets have from its own
+  white in its Fullbright, with the same shift (every hair kept, 0.3 cm fade), kept apart from the approved
+  Fullbright.
+- **Photos used:** the front photo (`data/photos/anchor_front.webp`) and 10 (`data/photos/by_angle/10_underneath/`).
+- **Built:** `python tools/peets_shift.py underside` -> `data/scene/light/peets_underside.json`,
+  `docs/images/light/peets_underside.png`, `.cache/l3_anchor_peets_underside.npz`. Not read by anything; the
+  approved Fullbright is unchanged. `tools/peets_shift.py` gained `toward()` (the Lab target) and the two modes.
+  Re-running the first mode gave the same numbers (its json only gained a* and the mode's name).
+- **10's peets against its white** (its Fullbright): L* -9.8, a* +0.6, b* +2.7.
+
+  | | Added (R/G/B) | Against his forehead L*, a*, b* | Past white | Against the fur within 1 cm |
+  |---|---|---|---|---|
+  | right peet, now | | +2.1, -, +9.8 | 3,875 | +25 / +21 / +6 (photo +20 / +17 / +6) |
+  | right peet, matched | -34 / -34 / -19 | -9.8, +0.6, +2.6 | 49 | +3 / -1 / -7 |
+  | right peet, both moved together | -8 / -11 / -1 | -1.5, +1.1, +5.2 | 2,199 | +20 / +13 / +5 |
+  | left peet, now | | -15.5, -, +4.6 | 142 | +8 / +4 / -11 (photo +3 / +2 / -9) |
+  | left peet, matched | +21 / +13 / +19 | -9.8, +0.6, +2.6 | 214 | +21 / +13 / +1 |
+  | left peet, both moved together | -8 / -11 / -1 | -19.3, +0.1, -0.3 | 128 | +2 / -4 / -12 |
+
+  - Matched, both peets agree with 10 (0.3 levels apart; they were 29 and 17). His right peet's glow is gone. Relit,
+    he is the photo exactly (637,497 of 637,497 px); nothing goes below black; his forehead and everything beyond
+    the fade are unchanged. The fade reaches 39,677 px of his undercarriage and underfluff tuft.
+  - **What it costs** (looked at full size and 2x):
+    - Both peets now share one mean colour: the difference between his cream peet and his grey peet is gone (each
+      keeps its own detail).
+    - Against his belly they swap: his right peet is no longer lighter than it, and his left peet now is.
+    - A faint lavender-pink comes in above his left peet where the shift fades out (within 0.3 cm, a* 0.1 -> 3.2,
+      b* -1.9 -> -3.5; his forehead is a* 2.1).
+    - 214 px of his left peet's bottom rim are past white.
+  - **Beside it for comparison, both peets moved together:** one offset for both, so the two together are where
+    10's are. It keeps the difference between them and their place against his belly, but his right peet keeps
+    most of its glow.
+- **Asked the owner** (`docs/images/review/2026-12-21_peets_underside.png`): use the match as it is, or move both
+  peets together?
+- Tests: `tests/test_peets_shift.py` (7). Full suite: 158 passed. check.py: does not exist.
+- **Next:** the owner's choice. Nothing uses either result until then; the line-up question (2026-12-16) is still
+  open.

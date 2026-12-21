@@ -24,8 +24,15 @@ Then each photo that shows his peets: its peets against its own white (the ancho
 their light on him is brightest, light_fit "its brightest light"), in the photo and in its Fullbright, to see whether
 the front's peets now agree better with the photo from underneath (10).
 
+Then (owner, 2026-12-21, "Match the underside", after seeing that the photo's distance does not help it): each front
+peet moved, the same way, to where the photo from underneath (10) has his peets against its white in its Fullbright
+(the L*, a*, b* difference); both peets moved together beside it for comparison (it keeps the difference between his
+two peets).
+
 Usage: python tools/peets_shift.py -> data/scene/light/peets_shift.json, docs/images/light/peets_shift.png,
 .cache/l3_anchor_peets_shifted.npz
+       python tools/peets_shift.py underside -> data/scene/light/peets_underside.json,
+docs/images/light/peets_underside.png, .cache/l3_anchor_peets_underside.npz
 """
 from __future__ import annotations
 
@@ -107,10 +114,29 @@ def against(img, peet, white):
     lp, lw = lab_of(P), lab_of(W)
     r1 = lambda v: round(float(v), 1)
     return dict(peet_srgb=[r1(v) for v in P], white_srgb=[r1(v) for v in W], peet_minus_white=[r1(v) for v in P - W],
-                L_minus_white=r1(lp[0] - lw[0]), b_minus_white=r1(lp[2] - lw[2]), peet_lab=[r1(v) for v in lp])
+                L_minus_white=r1(lp[0] - lw[0]), a_minus_white=r1(lp[1] - lw[1]), b_minus_white=r1(lp[2] - lw[2]),
+                peet_lab=[r1(v) for v in lp])
 
 
-def anchor():
+def toward(peet_mean, white_mean, under):
+    """The offset (sRGB, per channel) that puts a peet's mean colour as far from its white, in L*, a* and b*, as
+    another photo's peets are from that photo's own white (`under`: its `against`)."""
+    from skimage import color
+    d = lab_of(under["peet_srgb"]) - lab_of(under["white_srgb"])
+    target = color.lab2rgb((lab_of(white_mean) + d)[None, None])[0, 0] * 255.0
+    return target - np.asarray(peet_mean, float)
+
+
+TO = {"photo": "each peet at the photo's distance from his forehead (owner, 2026-12-18)",
+      "underside": "each peet as far from his forehead (L*, a*, b*) as 10's peets are from its white, in their "
+                   "Fullbrights (owner, 2026-12-21: \"Match the underside\")",
+      "underside together": "both peets moved by one offset that puts the two together where 10's peets are (for "
+                            "comparison: keeps the difference between his two peets)"}
+
+
+def anchor(to="photo", under=None):
+    """The shifted Fullbright. to: TO's keys; under: the underside photo's peets against its white (`against`), for
+    the "underside" ones."""
     S = F.surface("anchor")
     m, cpp = S["m"], S["cm_per_px"]
     him, rgb = m["mask"], m["rgb"].astype(float)
@@ -121,9 +147,17 @@ def anchor():
     fur = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)
     fh = F.forehead(el, fur)
     peets, wo, rep = {}, [], {}
+    both = fur & np.isin(reg, tuple(F.PEETS.values())) & him
+    together = toward(fb[both].mean(0), fb[fh].mean(0), under) if to == "underside together" else None
     for name, r in F.PEETS.items():
         p = him & (reg == r)
         d_photo, d_fb, o = offset(rgb, fb, p & fur, fh)
+        if to == "underside":
+            o = toward(fb[p & fur].mean(0), fb[fh].mean(0), under)
+        elif to == "underside together":
+            o = together
+        elif to != "photo":
+            raise ValueError(f"to: one of {list(TO)}, not {to!r}")
         w = fade(p, him, cpp)
         wo.append((w, o))
         peets[name] = dict(peet=p, fur=p & fur, w=w)
@@ -151,7 +185,7 @@ def anchor():
                 shifted=[round(float(v), 1) for v in fb2[pf].mean(0) - fb2[ring].mean(0)]))
     beyond = touched & ~np.any([pz["peet"] for pz in peets.values()], 0)
     rep_all = dict(
-        peets=rep, fade_cm=FADE_CM,
+        to=TO[to], peets=rep, fade_cm=FADE_CM,
         his_pixels_changed=int(touched.sum()),
         changed_beyond_his_peets=dict(pixels=int(beyond.sum()),
                                       regions={light.REGION_NAMES.get(int(k), str(int(k))): int(n)
@@ -160,11 +194,10 @@ def anchor():
         relit_identical_to_the_photo=int(((back == m["rgb"]).all(-1) & him).sum()), pixels_of_him=int(him.sum()),
         forehead_unchanged=bool(np.array_equal(A2[fh], A[fh])),
         unchanged_beyond_the_fade=bool(np.array_equal(A2[~touched], A[~touched])))
-    both = np.any([pz["fur"] for pz in peets.values()], 0)
     sides = dict(photo=rgb, fullbright=fb, shifted=fb2)
     vs = {nm: {**{pn: against(img, pz["fur"], fh) for pn, pz in peets.items()}, "both peets": against(img, both, fh)}
           for nm, img in sides.items()}
-    return dict(S=S, A=A, A2=A2, L2=L2, below=below, touched=touched, peets=peets, fh=fh, rep=rep_all, vs=vs)
+    return dict(S=S, A=A, A2=A2, L2=L2, below=below, touched=touched, peets=peets, fh=fh, rep=rep_all, vs=vs, to=to)
 
 
 ELEMENTS = {light.FUR: "fur", light.EDGE: "edge (his outermost px)", light.HOCK: "the marks on his peets",
@@ -207,12 +240,17 @@ def show(srgb, him):
     return np.where(him[..., None], np.clip(np.round(srgb), 0, 255), 255).astype(np.uint8)
 
 
-def picture(R, others, path):
+LABEL = {"photo": "with the shift (first pass)", "underside": "matched to the underside (first pass)",
+         "underside together": "both peets moved together (comparison)"}
+
+
+def picture(R, others, path, alt=None):
+    """alt: a second shifted Fullbright to compare (anchor()'s result), shown at full size and in the swatches."""
     import review_sheet as rs
     S = R["S"]
     him, rgb = S["m"]["mask"], S["m"]["rgb"]
     panels = [show(rgb, him), show(srgb_ext(R["A"]), him), show(srgb_ext(R["A2"]), him)]
-    names = ["the photo (him only)", "the Fullbright now (approved)", "the Fullbright with the shift (first pass)"]
+    names = ["the photo (him only)", "the Fullbright now (approved)", f"the Fullbright {LABEL[R['to']]}"]
     marks = panels[2].copy()
     edge = R["touched"] & ~ndi.binary_erosion(R["touched"], iterations=2)
     for pz in R["peets"].values():
@@ -247,27 +285,33 @@ def picture(R, others, path):
     on_peets = np.any([pz["peet"] for pz in R["peets"].values()], 0)
     shiny[on_peets & (R["A"] > 1).any(-1)] = (255, 150, 0)
     rows.append(strip([shiny, marks], ["the Fullbright now: orange = past full white (shown flat white)",
-                                       "with the shift: red peets, blue fade's reach, magenta below black"], CROP, 1, "Where it is past white, and where the shift "
-                                                                       "goes (full size)"))
+                                       f"{LABEL[R['to']].split(' (')[0]}: red peets, blue fade, orange past white"
+                                       + (", magenta below black" if (R["below"] & him).any() else "")], CROP, 1,
+                      "Where it is past white, and where the shift goes (full size)"))
+    if alt is not None:
+        rows.append(strip([show(srgb_ext(alt["A2"]), him)], [f"the Fullbright, {LABEL[alt['to']]}"], CROP, 1,
+                          "For comparison (full size)"))
     sw = Image.new("RGB", (1790, 300), "white")
     d = ImageDraw.Draw(sw)
     d.text((4, 4), "Each photo's peets (left square) beside its own white (right square), mean colours; L*, b*: the peets "
                    "minus the white. The anchor: each peet, his forehead. The others: their peets, where their light is "
                    "brightest.",
            fill=(0, 0, 0), font=f15)
-    items = [(f"anchor {side}, {pn.split()[1]}", R["vs"][key][pn]) for pn in F.PEETS
-             for side, key in (("photo", "photo"), ("Fullbright now", "fullbright"), ("with the shift", "shifted"))]
+    states = [("photo", R, "photo"), ("Fullbright now", R, "fullbright"), (LABEL[R["to"]].split(" (")[0], R, "shifted")]
+    if alt is not None:
+        states.append((LABEL[alt["to"]].split(" (")[0], alt, "shifted"))
+    items = [(f"{pn.split()[1]}: {side}", RR["vs"][key][pn]) for pn in F.PEETS for side, RR, key in states]
     for k, o in others.items():
         items += [(f"{k} photo", o["vs"]["photo"]), (f"{k} Fullbright", o["vs"]["fullbright"])]
     x, y = 4, 34
     for label, v in items:
-        if x + 240 > sw.width:
+        if x + 280 > sw.width:
             x, y = 4, y + 130
         d.rectangle((x, y, x + 60, y + 60), fill=tuple(int(c) for c in np.clip(v["peet_srgb"], 0, 255)))
         d.rectangle((x + 62, y, x + 122, y + 60), fill=tuple(int(c) for c in np.clip(v["white_srgb"], 0, 255)))
         d.text((x, y + 64), label, fill=(0, 0, 0), font=f15)
         d.text((x, y + 84), f"L* {v['L_minus_white']:+.1f}, b* {v['b_minus_white']:+.1f}", fill=(0, 0, 0), font=f15)
-        x += 250
+        x += 290
     rows.append(sw.crop((0, 0, sw.width, y + 110)))
     u = others.get(UNDERSIDE)
     if u is not None:
@@ -292,13 +336,16 @@ def picture(R, others, path):
 
 
 def main(argv=()) -> int:
-    R = anchor()
+    to = argv[0] if argv else "photo"
     others = {}
     for k in OTHERS:
         o = other(k)
         if o is not None:
             others[k] = o
     under = others[UNDERSIDE]["vs"]["fullbright"]
+    if to == "underside":
+        return main_underside(others, under)
+    R = anchor()
     compare = {}
     for pn in (*F.PEETS, "both peets"):
         compare[pn] = dict(fullbright_now=gap(R["vs"]["fullbright"][pn], under),
@@ -319,6 +366,36 @@ def main(argv=()) -> int:
     np.savez_compressed(OUT_CACHE, true=R["A2"].astype(np.float32), light=R["L2"].astype(np.float32))
     picture(R, others, OUT_IMG)
     print(json.dumps(dict(anchor=R["rep"], front_against_underneath=compare), indent=1))
+    return 0
+
+
+def main_underside(others, under):
+    """Owner, 2026-12-21 ("Match the underside"): each front peet as far from his forehead as 10's peets are from its
+    white, in their Fullbrights; both peets moved together beside it for comparison."""
+    R = anchor("underside", under)
+    R2 = anchor("underside together", under)
+    compare = {}
+    for pn in (*F.PEETS, "both peets"):
+        compare[pn] = dict(fullbright_now=gap(R["vs"]["fullbright"][pn], under),
+                           matched=gap(R["vs"]["shifted"][pn], under),
+                           both_moved_together=gap(R2["vs"]["shifted"][pn], under))
+    doc = dict(
+        about="His peets on the front photo's Fullbright matched to the photo from underneath (owner, 2026-12-21: "
+              "\"Match the underside\", after tools/peets_shift.py): " + TO["underside"] + ". Same shift as "
+              "peets_shift.json (every pixel of a peet moved by one offset, fading out over FADE_CM beyond it).",
+        status="first pass, NOT applied: the approved Fullbright is unchanged; not yet verified by the owner",
+        photos=dict(anchor=px.PHOTOS["anchor"]["path"], underside=px.PHOTOS[UNDERSIDE]["path"]),
+        underside_peets_against_its_white=under,
+        matched=R["rep"], matched_against_his_forehead=R["vs"],
+        both_moved_together=R2["rep"], both_moved_together_against_his_forehead=R2["vs"]["shifted"],
+        front_against_underneath=dict(
+            about="the front's peets against his forehead minus 10's peets against its own white (Fullbrights). "
+                  "srgb: mean of the three channels' differences, 0-255; L, b: L*, b*. 0 = they agree.", **compare))
+    (ROOT / "data/scene/light/peets_underside.json").write_text(json.dumps(doc, indent=1))
+    np.savez_compressed(px.CACHE / "l3_anchor_peets_underside.npz", true=R["A2"].astype(np.float32),
+                        light=R["L2"].astype(np.float32))
+    picture(R, {UNDERSIDE: others[UNDERSIDE]}, F.IMG / "peets_underside.png", alt=R2)
+    print(json.dumps(dict(matched=R["rep"], both_moved_together=R2["rep"], front_against_underneath=compare), indent=1))
     return 0
 
 

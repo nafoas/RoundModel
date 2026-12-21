@@ -861,6 +861,28 @@ excuse and was withdrawn.)
     and b* 2.7 creamier. The front photos' Fullbrights put his peets at his white's brightness or above (front right
     peet +2.1, 08 +0.3, 07 +1.0; front left -15.5, 03 -6.9), and his right peet has 3,875 px past full white (shown
     flat white): the shiny spot. 10 sees his soles; the front photo sees his toes, so they may differ for real.
+- **His front peets matched to the underside: built, NOT APPLIED, back to the owner** (owner, 2026-12-21: "Match the
+  underside", option (c) of the sheet above: put the front's peets where 10 has them against his white). Built as
+  `python tools/peets_shift.py underside` -> `data/scene/light/peets_underside.json`,
+  `docs/images/light/peets_underside.png`; kept apart in `.cache/l3_anchor_peets_underside.npz`.
+  - **How:** the same shift as above (every pixel of a peet moved by one offset, fading out over 0.3 cm). Each peet's
+    offset now puts its mean colour as far from his forehead, in L*, a* and b*, as 10's peets are from 10's own
+    white in its Fullbright (L* -9.8, a* +0.6, b* +2.7). Lab, not RGB: the two photos' whites are not the same
+    colour (10's is warmer and brighter), and the option asked was put in L* and b*.
+  - **What it does** (first pass): both peets now agree with 10 (0.3 levels apart, from 29 and 17). His right peet's
+    past-white spot goes (3,875 -> 49 px) and the glow with it. Nothing goes below black. Right peet added
+    -34/-34/-19, left +21/+13/+19.
+  - **What it costs:**
+    - Both peets now have the same mean colour, so the difference between his cream peet (right) and grey peet
+      (left) is gone; each keeps its own detail.
+    - Against the fur around them, they swap: his right peet goes from lighter than his belly (photo +20 levels) to
+      about even (+3); his left peet goes from about even (+3) to lighter (+21).
+    - A faint lavender-pink comes in above his left peet, where the shift fades into his undercarriage: within 0.3 cm
+      a* 0.1 -> 3.2, b* -1.9 -> -3.5 (his forehead is a* 2.1).
+    - His left peet's bottom rim has 214 px past white (142 before).
+  - **Shown beside it for comparison:** both peets moved by one offset that puts the two together where 10's are.
+    It keeps the difference between them and each one's place against the fur round it (right +20/+13/+5 against
+    the photo's +20/+17/+6), but his right peet keeps most of its glow (2,199 px past white).
 - **Was open (Q47, answered above):** with the models' cameras his approved width and his approved height cannot
   both hold: at 15.5 cm wide, the top of his head is 16.7 cm (MoGe-2) or 18.3 cm (Depth Pro) up, not 12.7.
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models

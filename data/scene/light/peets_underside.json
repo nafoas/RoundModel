@@ -1,0 +1,641 @@
+{
+ "about": "His peets on the front photo's Fullbright matched to the photo from underneath (owner, 2026-12-21: \"Match the underside\", after tools/peets_shift.py): each peet as far from his forehead (L*, a*, b*) as 10's peets are from its white, in their Fullbrights (owner, 2026-12-21: \"Match the underside\"). Same shift as peets_shift.json (every pixel of a peet moved by one offset, fading out over FADE_CM beyond it).",
+ "status": "first pass, NOT applied: the approved Fullbright is unchanged; not yet verified by the owner",
+ "photos": {
+  "anchor": "data/photos/anchor_front.webp",
+  "underside": "data/photos/by_angle/10_underneath/10_bottom_up.webp"
+ },
+ "underside_peets_against_its_white": {
+  "peet_srgb": [
+   195.4,
+   180.7,
+   167.9
+  ],
+  "white_srgb": [
+   219.7,
+   208.3,
+   199.5
+  ],
+  "peet_minus_white": [
+   -24.2,
+   -27.5,
+   -31.6
+  ],
+  "L_minus_white": -9.8,
+  "a_minus_white": 0.6,
+  "b_minus_white": 2.7,
+  "peet_lab": [
+   74.5,
+   3.1,
+   8.5
+  ]
+ },
+ "matched": {
+  "to": "each peet as far from his forehead (L*, a*, b*) as 10's peets are from its white, in their Fullbrights (owner, 2026-12-21: \"Match the underside\")",
+  "peets": {
+   "his right peet": {
+    "pixels": 18826,
+    "white_fur_pixels": 16657,
+    "elements_shifted": {
+     "fur": 16657,
+     "edge (his outermost px)": 1064,
+     "flagged dark": 69,
+     "flagged bright": 13,
+     "the marks on his peets": 1023
+    },
+    "photo_minus_forehead": [
+     -50.1,
+     -49.6,
+     -54.8
+    ],
+    "fullbright_minus_forehead": [
+     9.9,
+     6.2,
+     -12.5
+    ],
+    "offset_added": [
+     -33.6,
+     -33.5,
+     -19.0
+    ],
+    "fullbright_past_full_white_before": 3875,
+    "after_minus_forehead": [
+     -23.7,
+     -27.3,
+     -31.5
+    ],
+    "past_full_white_after": 49,
+    "below_black": 0,
+    "against_his_fur_within_1cm": {
+     "photo": [
+      20.3,
+      17.1,
+      5.8
+     ],
+     "fullbright": [
+      25.4,
+      21.0,
+      6.1
+     ],
+     "shifted": [
+      2.9,
+      -1.4,
+      -6.5
+     ]
+    }
+   },
+   "his left peet": {
+    "pixels": 16917,
+    "white_fur_pixels": 15035,
+    "elements_shifted": {
+     "fur": 15035,
+     "edge (his outermost px)": 1027,
+     "flagged dark": 18,
+     "flagged bright": 24,
+     "the marks on his peets": 813
+    },
+    "photo_minus_forehead": [
+     -113.1,
+     -103.8,
+     -95.8
+    ],
+    "fullbright_minus_forehead": [
+     -44.3,
+     -40.5,
+     -50.2
+    ],
+    "offset_added": [
+     20.6,
+     13.2,
+     18.7
+    ],
+    "fullbright_past_full_white_before": 142,
+    "after_minus_forehead": [
+     -23.7,
+     -27.3,
+     -31.5
+    ],
+    "past_full_white_after": 214,
+    "below_black": 0,
+    "against_his_fur_within_1cm": {
+     "photo": [
+      3.4,
+      1.5,
+      -8.7
+     ],
+     "fullbright": [
+      7.7,
+      4.1,
+      -11.0
+     ],
+     "shifted": [
+      21.4,
+      12.9,
+      1.4
+     ]
+    }
+   }
+  },
+  "fade_cm": 0.3,
+  "his_pixels_changed": 75420,
+  "changed_beyond_his_peets": {
+   "pixels": 39677,
+   "regions": {
+    "0": 28,
+    "undercarriage": 34485,
+    "underfluff tuft": 5164
+   }
+  },
+  "below_black_set_just_above": 0,
+  "relit_identical_to_the_photo": 637497,
+  "pixels_of_him": 637497,
+  "forehead_unchanged": true,
+  "unchanged_beyond_the_fade": true
+ },
+ "matched_against_his_forehead": {
+  "photo": {
+   "his right peet": {
+    "peet_srgb": [
+     154.6,
+     148.9,
+     142.8
+    ],
+    "white_srgb": [
+     204.7,
+     198.5,
+     197.6
+    ],
+    "peet_minus_white": [
+     -50.1,
+     -49.6,
+     -54.8
+    ],
+    "L_minus_white": -18.6,
+    "a_minus_white": -1.0,
+    "b_minus_white": 2.7,
+    "peet_lab": [
+     62.0,
+     1.0,
+     3.9
+    ]
+   },
+   "his left peet": {
+    "peet_srgb": [
+     91.6,
+     94.7,
+     101.8
+    ],
+    "white_srgb": [
+     204.7,
+     198.5,
+     197.6
+    ],
+    "peet_minus_white": [
+     -113.1,
+     -103.8,
+     -95.8
+    ],
+    "L_minus_white": -40.4,
+    "a_minus_white": -1.6,
+    "b_minus_white": -5.7,
+    "peet_lab": [
+     40.1,
+     0.4,
+     -4.5
+    ]
+   },
+   "both peets": {
+    "peet_srgb": [
+     124.7,
+     123.2,
+     123.4
+    ],
+    "white_srgb": [
+     204.7,
+     198.5,
+     197.6
+    ],
+    "peet_minus_white": [
+     -80.0,
+     -75.3,
+     -74.3
+    ],
+    "L_minus_white": -28.7,
+    "a_minus_white": -1.4,
+    "b_minus_white": -1.1,
+    "peet_lab": [
+     51.8,
+     0.6,
+     0.1
+    ]
+   }
+  },
+  "fullbright": {
+   "his right peet": {
+    "peet_srgb": [
+     214.5,
+     204.5,
+     185.0
+    ],
+    "white_srgb": [
+     204.5,
+     198.3,
+     197.5
+    ],
+    "peet_minus_white": [
+     9.9,
+     6.2,
+     -12.5
+    ],
+    "L_minus_white": 2.1,
+    "a_minus_white": -1.8,
+    "b_minus_white": 9.8,
+    "peet_lab": [
+     82.5,
+     0.2,
+     10.9
+    ]
+   },
+   "his left peet": {
+    "peet_srgb": [
+     160.2,
+     157.8,
+     147.4
+    ],
+    "white_srgb": [
+     204.5,
+     198.3,
+     197.5
+    ],
+    "peet_minus_white": [
+     -44.3,
+     -40.5,
+     -50.2
+    ],
+    "L_minus_white": -15.5,
+    "a_minus_white": -3.0,
+    "b_minus_white": 4.6,
+    "peet_lab": [
+     65.0,
+     -1.0,
+     5.7
+    ]
+   },
+   "both peets": {
+    "peet_srgb": [
+     188.7,
+     182.3,
+     167.2
+    ],
+    "white_srgb": [
+     204.5,
+     198.3,
+     197.5
+    ],
+    "peet_minus_white": [
+     -15.8,
+     -16.0,
+     -30.4
+    ],
+    "L_minus_white": -6.2,
+    "a_minus_white": -2.4,
+    "b_minus_white": 7.4,
+    "peet_lab": [
+     74.3,
+     -0.4,
+     8.5
+    ]
+   }
+  },
+  "shifted": {
+   "his right peet": {
+    "peet_srgb": [
+     180.8,
+     171.0,
+     166.0
+    ],
+    "white_srgb": [
+     204.5,
+     198.3,
+     197.5
+    ],
+    "peet_minus_white": [
+     -23.7,
+     -27.3,
+     -31.5
+    ],
+    "L_minus_white": -9.8,
+    "a_minus_white": 0.6,
+    "b_minus_white": 2.6,
+    "peet_lab": [
+     70.6,
+     2.6,
+     3.8
+    ]
+   },
+   "his left peet": {
+    "peet_srgb": [
+     180.8,
+     171.0,
+     166.0
+    ],
+    "white_srgb": [
+     204.5,
+     198.3,
+     197.5
+    ],
+    "peet_minus_white": [
+     -23.7,
+     -27.3,
+     -31.5
+    ],
+    "L_minus_white": -9.8,
+    "a_minus_white": 0.6,
+    "b_minus_white": 2.6,
+    "peet_lab": [
+     70.6,
+     2.6,
+     3.8
+    ]
+   },
+   "both peets": {
+    "peet_srgb": [
+     180.8,
+     171.0,
+     166.0
+    ],
+    "white_srgb": [
+     204.5,
+     198.3,
+     197.5
+    ],
+    "peet_minus_white": [
+     -23.7,
+     -27.3,
+     -31.5
+    ],
+    "L_minus_white": -9.8,
+    "a_minus_white": 0.6,
+    "b_minus_white": 2.6,
+    "peet_lab": [
+     70.6,
+     2.6,
+     3.8
+    ]
+   }
+  }
+ },
+ "both_moved_together": {
+  "to": "both peets moved by one offset that puts the two together where 10's peets are (for comparison: keeps the difference between his two peets)",
+  "peets": {
+   "his right peet": {
+    "pixels": 18826,
+    "white_fur_pixels": 16657,
+    "elements_shifted": {
+     "fur": 16657,
+     "edge (his outermost px)": 1064,
+     "flagged dark": 69,
+     "flagged bright": 13,
+     "the marks on his peets": 1023
+    },
+    "photo_minus_forehead": [
+     -50.1,
+     -49.6,
+     -54.8
+    ],
+    "fullbright_minus_forehead": [
+     9.9,
+     6.2,
+     -12.5
+    ],
+    "offset_added": [
+     -7.9,
+     -11.4,
+     -1.1
+    ],
+    "fullbright_past_full_white_before": 3875,
+    "after_minus_forehead": [
+     2.0,
+     -5.2,
+     -13.6
+    ],
+    "past_full_white_after": 2199,
+    "below_black": 0,
+    "against_his_fur_within_1cm": {
+     "photo": [
+      20.3,
+      17.1,
+      5.8
+     ],
+     "fullbright": [
+      25.4,
+      21.0,
+      6.1
+     ],
+     "shifted": [
+      20.1,
+      13.4,
+      5.4
+     ]
+    }
+   },
+   "his left peet": {
+    "pixels": 16917,
+    "white_fur_pixels": 15035,
+    "elements_shifted": {
+     "fur": 15035,
+     "edge (his outermost px)": 1027,
+     "flagged dark": 18,
+     "flagged bright": 24,
+     "the marks on his peets": 813
+    },
+    "photo_minus_forehead": [
+     -113.1,
+     -103.8,
+     -95.8
+    ],
+    "fullbright_minus_forehead": [
+     -44.3,
+     -40.5,
+     -50.2
+    ],
+    "offset_added": [
+     -7.9,
+     -11.4,
+     -1.1
+    ],
+    "fullbright_past_full_white_before": 142,
+    "after_minus_forehead": [
+     -52.2,
+     -51.9,
+     -51.3
+    ],
+    "past_full_white_after": 128,
+    "below_black": 0,
+    "against_his_fur_within_1cm": {
+     "photo": [
+      3.4,
+      1.5,
+      -8.7
+     ],
+     "fullbright": [
+      7.7,
+      4.1,
+      -11.0
+     ],
+     "shifted": [
+      2.4,
+      -3.5,
+      -11.8
+     ]
+    }
+   }
+  },
+  "fade_cm": 0.3,
+  "his_pixels_changed": 73131,
+  "changed_beyond_his_peets": {
+   "pixels": 37388,
+   "regions": {
+    "0": 28,
+    "undercarriage": 32171,
+    "underfluff tuft": 5189
+   }
+  },
+  "below_black_set_just_above": 0,
+  "relit_identical_to_the_photo": 637497,
+  "pixels_of_him": 637497,
+  "forehead_unchanged": true,
+  "unchanged_beyond_the_fade": true
+ },
+ "both_moved_together_against_his_forehead": {
+  "his right peet": {
+   "peet_srgb": [
+    206.6,
+    193.1,
+    183.9
+   ],
+   "white_srgb": [
+    204.5,
+    198.3,
+    197.5
+   ],
+   "peet_minus_white": [
+    2.0,
+    -5.2,
+    -13.6
+   ],
+   "L_minus_white": -1.5,
+   "a_minus_white": 1.1,
+   "b_minus_white": 5.2,
+   "peet_lab": [
+    79.0,
+    3.1,
+    6.3
+   ]
+  },
+  "his left peet": {
+   "peet_srgb": [
+    152.3,
+    146.4,
+    146.3
+   ],
+   "white_srgb": [
+    204.5,
+    198.3,
+    197.5
+   ],
+   "peet_minus_white": [
+    -52.2,
+    -51.9,
+    -51.3
+   ],
+   "L_minus_white": -19.3,
+   "a_minus_white": 0.1,
+   "b_minus_white": -0.3,
+   "peet_lab": [
+    61.2,
+    2.1,
+    0.9
+   ]
+  },
+  "both peets": {
+   "peet_srgb": [
+    180.8,
+    171.0,
+    166.0
+   ],
+   "white_srgb": [
+    204.5,
+    198.3,
+    197.5
+   ],
+   "peet_minus_white": [
+    -23.7,
+    -27.3,
+    -31.5
+   ],
+   "L_minus_white": -9.8,
+   "a_minus_white": 0.6,
+   "b_minus_white": 2.6,
+   "peet_lab": [
+    70.6,
+    2.6,
+    3.8
+   ]
+  }
+ },
+ "front_against_underneath": {
+  "about": "the front's peets against his forehead minus 10's peets against its own white (Fullbrights). srgb: mean of the three channels' differences, 0-255; L, b: L*, b*. 0 = they agree.",
+  "his right peet": {
+   "fullbright_now": {
+    "srgb": 29.0,
+    "L": 11.9,
+    "b": 7.1
+   },
+   "matched": {
+    "srgb": 0.3,
+    "L": 0.0,
+    "b": -0.1
+   },
+   "both_moved_together": {
+    "srgb": 22.2,
+    "L": 8.3,
+    "b": 2.5
+   }
+  },
+  "his left peet": {
+   "fullbright_now": {
+    "srgb": 17.2,
+    "L": -5.7,
+    "b": 1.9
+   },
+   "matched": {
+    "srgb": 0.3,
+    "L": 0.0,
+    "b": -0.1
+   },
+   "both_moved_together": {
+    "srgb": 24.0,
+    "L": -9.5,
+    "b": -3.0
+   }
+  },
+  "both peets": {
+   "fullbright_now": {
+    "srgb": 7.0,
+    "L": 3.6,
+    "b": 4.7
+   },
+   "matched": {
+    "srgb": 0.3,
+    "L": 0.0,
+    "b": -0.1
+   },
+   "both_moved_together": {
+    "srgb": 0.3,
+    "L": 0.0,
+    "b": -0.1
+   }
+  }
+ }
+}
