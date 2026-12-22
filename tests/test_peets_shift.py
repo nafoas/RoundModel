@@ -117,3 +117,27 @@ def test_in_proportion_keeps_the_match_and_every_mark_in_proportion():
     ratio = lambda X: X[mark].mean(0) / X[ring].mean(0)                             # per channel
     assert np.allclose(ratio(A2), ratio(A))                                         # the mark as dark as before
     assert (ratio(flat) < ratio(A) - 0.02).all()                                    # a flat offset darkens it
+
+
+def test_a_shorter_colour_fade_changes_only_what_is_beyond_the_peet():
+    """The preview of 2026-12-22 (the peet's colour fading out faster than its brightness): on the peet nothing
+    differs; just beyond it, its brightness change is the same and only its colour change is less."""
+    rng = np.random.default_rng(5)
+    H, W = 60, 80
+    him = np.zeros((H, W), bool)
+    him[5:55, 5:75] = True
+    peet = np.zeros((H, W), bool)
+    peet[30:50, 10:40] = True
+    A = np.where(him[..., None], 0.5 + 0.1 * rng.random((H, W, 3)), 1.0)
+    w = ps.fade(peet, him, 0.05)
+    o = np.array([20.0, 13.0, 19.0])
+    pz = {"his left peet": dict(fur=peet, peet=peet)}
+    same, _, g = ps.in_proportion(A, [(w, o)], pz)
+    short, _, _ = ps.in_proportion(A, [(w, o)], pz, him, 0.05, 0.1)
+    assert np.allclose(short[peet], same[peet])
+    near = him & ~peet & (ndi.distance_transform_edt(~peet) == 3)
+    luma = np.array([0.2126, 0.7152, 0.0722])
+    b = lambda X: np.log(X[near] / A[near]) @ luma
+    assert np.allclose(b(short), b(same))                                           # the same brightness change
+    tint = lambda X: np.log(X[near] / A[near]) - b(X)[:, None]
+    assert (np.abs(tint(short)) < np.abs(tint(same))).all()                         # less of its colour

@@ -109,14 +109,16 @@ def shifted(A, weight_offsets):
     return A2, below, touched
 
 
-def in_proportion(A, weight_offsets, peets):
+def in_proportion(A, weight_offsets, peets, him=None, cm_per_px=None, tint_fade_cm=None):
     """His peets changed in proportion, the way a light changes them (owner, 2026-12-22: "Holistically change his
     marks, don't blanket change them"): each peet's colour multiplied, per channel, by one gain, so its white fur's
     mean sRGB is exactly where the flat offset puts it (the same match), while every mark and hair keeps its
     proportion to the fur around it (as in the photo; a flat offset made the darkest parts of his right peet darker
     than the photo shows, and of his left peet lighter). Beyond each peet the gain fades out the same way (its
-    logarithm times the fade weight), over the same pixels the flat offset reaches. Returns the new colour (linear),
-    where it changed, and each peet's gain."""
+    logarithm times the fade weight), over the same pixels the flat offset reaches. tint_fade_cm (with him and
+    cm_per_px): the gain's colour (its tint: the gain over its brightness) fades out beyond each peet over this instead,
+    its brightness still over FADE_CM; on the peet nothing differs. Returns the new colour (linear), where it changed,
+    and each peet's gain."""
     from scipy.optimize import brentq
     add = np.zeros(A.shape)
     logG = np.zeros(A.shape)
@@ -128,7 +130,12 @@ def in_proportion(A, weight_offsets, peets):
                                     xtol=1e-12)) for c in range(3)])
         gains[name] = g
         add = add + w[..., None] * np.asarray(o, float)
-        logG = logG + w[..., None] * np.log(g)
+        if tint_fade_cm is None:
+            logG = logG + w[..., None] * np.log(g)
+        else:
+            lb = float(np.log(g) @ F.LUMA)                                # its brightness
+            wt = fade(pz["peet"], him, cm_per_px, tint_fade_cm)
+            logG = logG + w[..., None] * lb + wt[..., None] * (np.log(g) - lb)
     touched = (np.abs(add) >= 0.01).any(-1)          # the same pixels the flat offset changes
     A2 = A.copy()
     A2[touched] = A[touched] * np.exp(logG[touched])

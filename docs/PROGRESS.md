@@ -2694,3 +2694,16 @@ check.py output (if applicable), and the next step.
 - **Still there, from the match itself (12-21), told to the owner:** a faint lavender tint within about 3 mm above
   his left peet, where its colour change fades into the blue-grey fur: a*, b* 0.2, -1.8 before the match -> 3.2,
   -3.9 now (flat: 3.3, -3.3; his forehead a* 2.0). Asked whether to fade only the lightness there, not the colour.
+
+## 2026-12-22 — the lavender above his left peet, compared (owner: "if you could show me a comparison")
+
+- **Owner, 2026-12-22:** "It seems fine. The lavender is very faint, if you could show me a comparison that would be
+  fine. Is it 1:1 still the anchor bnuy still?" Yes: lit by the front photo's light, 637,497 of 637,497 px are the
+  anchor; the anchor file is unchanged.
+- **Photos used:** the front photo.
+- **Compared, not applied:** before the match, now, and a preview with the peet's colour fading out over 1 mm (its
+  brightness still over 3 mm; `peets_shift.in_proportion(..., tint_fade_cm=0.1)`). The preview leaves his peets
+  exactly as they are (largest change 0.0) and the anchor 1:1, but it squeezes the lavender into a thin pink line
+  along the top of each peet, a harsher edge. Picture: `docs/images/light/peets_lavender.png`. Recommended: leave it.
+- Tests: 161 passed (the new one: the shorter colour fade changes only what is beyond the peet). check.py: does not
+  exist.

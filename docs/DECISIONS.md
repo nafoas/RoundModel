@@ -900,6 +900,14 @@ excuse and was withdrawn.)
   - Past full white: his right peet 21 px (flat 49), his left 236 (flat 214; 142 before the match), on its bottom rim.
   - The anchor stays exact: 637,497 of 637,497 px, by the Fullbright's light and by the light the model carries.
   - Picture: `docs/images/light/peets_in_proportion.png`.
+  - Owner, 2026-12-22: "It seems fine. The lavender is very faint, if you could show me a comparison that would be
+    fine. Is it 1:1 still the anchor bnuy still?" (Yes: 637,497 of 637,497 px.)
+  - The lavender just above his left peet, compared (`docs/images/light/peets_lavender.png`, a preview, NOT applied:
+    `in_proportion(..., tint_fade_cm=0.1)`, the peet's colour fading out over 1 mm, its brightness over 3 mm). Seen
+    at 2x with his colours made 4x stronger: it does not take the lavender away, it squeezes it into a thin pink line
+    along the top of each peet, a harsher edge than now. Why: his peets now have the belly-up photo's slightly pinker
+    cream, and blending pink-cream into the blue-grey fur above passes through lavender. 1-3 mm above his left peet,
+    a* 3.0 now -> 0.8 (0.1 before the match); within 1 mm, 3.7 -> 3.2. Recommended to the owner: leave it as it is.
 - **The front photo's light carries the shadow under him as it really was** (owner, 2026-12-22: "I want you to fix
   this, but keep in mind that the anchor needs to stay the exact same. This is simply a correction in how you viewed
   the lighting, before. No changes to his color"). His colour is untouched (the match stays). The front photo's light,
