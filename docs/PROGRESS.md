@@ -2730,3 +2730,9 @@ check.py output (if applicable), and the next step.
   one of them is identical to before the match (reports and pictures byte for byte; the Fullbright report gains two
   labels). The front photo's own 12-number light gives the anchor 1:1 with no correction (637,497 of 637,497 px).
   Picture: `docs/images/light/peets_rolled_back.png`. Tests: 161 passed. check.py: does not exist.
+- **Approved** (owner, 2026-12-22): "Yes, this is good. I'm happy with it." Then asked where the Fullbright Bnuy
+  stands as a whole ("Remember what I said about how he is a living being without one consistent white, but slight
+  variation, and what matters is that there isn't color banding"). Answered: the front's Fullbright and his relight
+  are approved; the other photos' Fullbrights and his world are first passes not yet reviewed; the shared colour
+  (what keeps photos from banding where they meet) and the face recolouring wait on the line-up; holes underneath
+  open; the 3D build does not use the Fullbright yet. Asked again the 12-16 line-up question.

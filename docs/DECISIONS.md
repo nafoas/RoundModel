@@ -883,6 +883,7 @@ excuse and was withdrawn.)
   exactly (0.0), the shadow under him is the 12 numbers' own (no correction), and the model gives back the anchor
   1:1. The match, in proportion and flat, and the shadow mechanism stay in the tools, unused (lesson 66). The entries
   below are kept as the record.
+  - **Approved** (owner, 2026-12-22): "Yes, this is good. I'm happy with it."
 - **His peets matched in proportion, not by one flat amount** (owner, 2026-12-22: "Holistically change his marks,
   don't blanket change them"). Each peet's colour is multiplied, per channel, by one gain, the way a light changes
   it, instead of one flat amount added to every pixel (`peets_shift.in_proportion`, `matched_to_the_underside(how="in
