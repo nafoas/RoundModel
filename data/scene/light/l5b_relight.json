@@ -5,7 +5,9 @@
  "photo_light": {
   "relit_identical_to_the_photo": 637497,
   "pixels_of_him": 637497,
-  "relit_by_its_12_numbers_as_the_model_carries_them_identical": 576732,
+  "relit_by_its_light_as_the_model_carries_it_identical": 637497,
+  "carried_as": "its 12 numbers, and the shadow under him as it really was (his peets)",
+  "relit_by_its_12_numbers_alone_identical": 576732,
   "of_pixels_light_taken_out": 637497
  },
  "photo_light_left_in_his_true_colour": {
@@ -19,7 +21,7 @@
   }
  },
  "lights": {
-  "the photo's own 12-number light": {
+  "the photo's own light": {
    "fur_past_full_white": 0,
    "zones_lightness_lit": {
     "forehead": 81.2,
@@ -29,24 +31,24 @@
     "middle of chest": 46.5,
     "his right side": 76.3,
     "his left side": 59.7,
-    "his peets": 47.4,
+    "his peets": 46.1,
     "his ears' fur": 82.2
    },
    "zones_lightness_of_the_light_alone": {
-    "forehead": 93.7,
-    "muzzle": 86.1,
-    "cheeks": 89.2,
-    "top of chest": 67.1,
-    "middle of chest": 62.0,
-    "his right side": 89.4,
-    "his left side": 72.1,
-    "his peets": 66.5,
-    "his ears' fur": 97.4
+    "forehead": 70.1,
+    "muzzle": 64.1,
+    "cheeks": 66.5,
+    "top of chest": 49.2,
+    "middle of chest": 45.2,
+    "his right side": 66.7,
+    "his left side": 53.1,
+    "his peets": 59.3,
+    "his ears' fur": 73.0
    },
-   "zones_lit_follow_the_light": 0.979,
-   "lit_follows_the_light_over_1cm": 0.968,
+   "zones_lit_follow_the_light": 0.895,
+   "lit_follows_the_light_over_1cm": 0.967,
    "brightest_zone": "his ears' fur",
-   "darkest_zone": "middle of chest",
+   "darkest_zone": "his peets",
    "brightest_zone_of_the_light": "his ears' fur",
    "darkest_zone_of_the_light": "middle of chest"
   },

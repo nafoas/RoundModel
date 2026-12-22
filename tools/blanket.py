@@ -700,10 +700,10 @@ def edge_matte(rgb, him, sigma_px=8.0, reg=None):
     return alpha, hair, band
 
 
-def exposure(T, params):
-    """relight's camera exposure for this light (the k it applied)."""
-    lit, L = F.relight(T, params)
-    L0 = F.gentle_light(params, T["S"], T["el"]) * T["to_light"]
+def exposure(T, params, shadow=None):
+    """relight's camera exposure for this light (the k it applied); shadow: the photo's own light only (relight)."""
+    lit, L = F.relight(T, params, shadow)
+    L0 = F.gentle_light(params, T["S"], T["el"]) * T["to_light"] * (1.0 if shadow is None else shadow)
     fur = T["S"]["m"]["mask"] & (T["el"] == light.FUR)
     return lit, float(np.median((L[fur] / np.maximum(L0[fur], 1e-9)).ravel()))
 
@@ -735,11 +735,13 @@ def world(sizes=0.5):
                blanket_pixels_in_the_picture=int(geo["hit"].sum()), lights={})
     tiles = []
     for name in WORLD_LIGHTS:
+        shadow = None
         if name == "the photo's own light":
-            p = T["params"]                                           # as fitted: relit, him exactly the photo
+            p = T["params"]                                           # as fitted, and the shadow under him as it
+            shadow = T["shadow_under_him"]                            # really was: relit, him exactly the photo
         else:
             p = in_his_world(F.STUDIO[name])
-        lit, k = exposure(T, p)
+        lit, k = exposure(T, p, shadow)
         lit_edge = np.where(band[..., None], hair * lit / np.maximum(I, 1e-4), lit)   # the hair, lit as he is there
         img = render(T, lit_edge, k, p, surf, geo, sky_open, matte=(a_edge, band))
         srgb = np.clip(np.round(light.to_srgb(np.clip(img, 0, 1))), 0, 255).astype(np.uint8)

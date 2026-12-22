@@ -876,6 +876,19 @@ excuse and was withdrawn.)
     colour at his peets) still gives the photo exactly.
   - **Owner, 2026-12-22:** the correction I recommended (option a, the front photo's light alone) is not a coherent
     model of him; withdrawn (lesson 65). The owner had approved this step without my having explained it plainly.
+- **The front photo's light carries the shadow under him as it really was** (owner, 2026-12-22: "I want you to fix
+  this, but keep in mind that the anchor needs to stay the exact same. This is simply a correction in how you viewed
+  the lighting, before. No changes to his color"). His colour is untouched (the match stays). The front photo's light,
+  as the model carries it, is its 12 numbers times the shadow under him as it really was: the photo over his colour,
+  where the match changed him (75,420 px), 1 everywhere else (`true_colour()["shadow_under_him"]`, kept in the
+  anchor's Fullbright cache; `relight(T, params, shadow)`, used for the photo's own light only, in the relight check
+  and his world). Against the old guess the light there is x 1.46 on his right peet, x 0.82 on his left. Relit by
+  it, the model is the anchor exactly again (637,497 of 637,497 px).
+  - Found (to the owner): on his right peet that light has faint hair streaks and brighter spots where his fur is
+    darkest (on his marks x 2.04 against x 1.45 on the fur round them). Real light does not follow his hairs. It is
+    there because the match moved each peet by one fixed amount, which made his right peet's marks and darker hairs
+    darker than the photo shows, and the light makes up for it. Fixing it would change his marks' colour: the
+    owner's call.
 - **His front peets matched to the underside: built, then back to the owner** (owner, 2026-12-21: "Match the
   underside", option (c) of the sheet above: put the front's peets where 10 has them against his white). Built as
   `python tools/peets_shift.py underside` -> `data/scene/light/peets_underside.json`,

@@ -180,6 +180,32 @@ def test_relit_he_is_bright_where_a_new_light_falls():
     assert np.allclose(L[mask], L[mask][0]) and np.allclose(lit[mask] / A[mask], lit[mask][0] / A[mask][0])
 
 
+def test_the_photos_shadow_under_him_only_changes_its_own_light_there():
+    """The photo's own light carries the shadow under him as it really was (owner, 2026-12-22): where the shadow is
+    given, the light is that much more or less, exactly; everywhere else, and with no shadow, nothing changes."""
+    import light
+    H, W, r = 140, 140, 60.0
+    yy, xx = np.mgrid[:H, :W]
+    nx, ny = (xx - 70) / r, -(yy - 70) / r
+    mask = nx ** 2 + ny ** 2 < 0.95
+    N = np.zeros((H, W, 3))
+    N[..., 0], N[..., 1] = nx, ny
+    N[..., 2] = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))
+    S = dict(m=dict(rgb=np.full((H, W, 3), 150, np.uint8), mask=mask, inner=ndi.distance_transform_edt(mask),
+                    measured=mask), N=N, X=N * 6.0, cam=np.array([0.0, 0.0, 100.0]), good=mask, cm_per_px=0.1)
+    T = dict(S=S, el=np.where(mask, light.FUR, 0), true=np.full((H, W, 3), 0.5), to_light=np.ones(3))
+    p = F.studio(60, 0)
+    patch = mask & (ny < -0.6)                                                               # under him
+    shadow = np.ones((H, W, 3))
+    shadow[patch] = (1.45, 1.48, 1.27)
+    lit0, L0 = F.relight(T, p)
+    lit1, L1 = F.relight(T, p, shadow)
+    k = (L1 / L0)[mask & ~patch]
+    assert np.allclose(k, k.flat[0])                                                         # only the exposure
+    assert np.allclose((L1 / L0)[patch] / k.flat[0], (1.45, 1.48, 1.27))
+    assert np.array_equal(F.relight(T, p, np.ones((H, W, 3)))[0], lit0)
+
+
 def test_the_light_follows_the_way_each_part_faces():
     """The light follows his shape (SHAPE_CM), not a blur across the picture: two slopes side by side (a ridge), one
     facing his left and one his right, under a light from his left: the one facing it is lit, the other is not,

@@ -2644,3 +2644,25 @@ check.py output (if applicable), and the next step.
 - **Owner, 2026-12-22:** "they WERE in dim light, since they were UNDER him, but in the belly up photo, they
   weren't." So the match (his peets' colour from 10, where they are in the light) stands, and what is wrong is the
   shadow under him in the front photo's light (lesson 65). Asked: keep the match and fix that shadow?
+
+## 2026-12-22 — the shadow under him in the front photo's light (owner: "This is simply a correction in how you viewed the lighting")
+
+- **Asked** (owner, 2026-12-22): "I want you to fix this, but keep in mind that the anchor needs to stay the exact
+  same. This is simply a correction in how you viewed the lighting, before. No changes to his color". Plan said
+  first: his colour stays as it is (with the match); only the front photo's light changes, to the real shadow under
+  him, so the model lit by it gives back the anchor exactly.
+- **Photos used:** the front photo only (his peets' colour from 10 is unchanged).
+- **Done:** `true_colour()` returns `shadow_under_him`: the photo's light where the match changed him, as it really
+  was (the photo over his colour), against the 12 numbers' guess; 1 everywhere else. `relight(T, params, shadow)`
+  takes it for the photo's own light (the relight check, his world). Kept in `.cache/l3_first_look_anchor.npz`.
+  - Against the old guess: his right peet's light x 1.46 (lighter shadow), his left peet's x 0.82 (deeper).
+  - Checked: his colour unchanged (max difference 0.0); the anchor file unchanged (sha256 8f25fa0c...); lit by the
+    front photo's light as the model carries it, 637,497 of 637,497 px are the anchor (before this: 576,732), the
+    largest difference 0. Fullbright pictures byte-identical; other lights' pictures unchanged.
+  - Picture: `docs/images/light/peets_shadow_under_him.png`.
+- **Found, to the owner:** on his right peet the real light has faint hair streaks and brighter spots where his fur
+  is darkest (his marks need x 2.04 against x 1.45 on the fur round them). Real light does not follow hairs. Cause:
+  the match moved each peet by one fixed amount, which made his right peet's marks and darker hairs darker than the
+  photo shows; the light makes up for it. The fix would change his marks' colour, so it is the owner's call.
+- His world under the photo's own light: 605,868 of 605,868 px from 10 px in are the photo (before this: 552,404).
+- Tests: 159 passed. check.py: does not exist.

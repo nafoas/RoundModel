@@ -682,13 +682,16 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
     A = I.copy()
     A[out] = I[out] / np.maximum(Lc[out], 1e-6)                       # his true colour (linear)
     peets_changed = np.zeros(him.shape, bool)
+    shadow = np.ones(rgb.shape)
     if peets is not None and key == "anchor" and ref_name.startswith("his forehead's colour"):
         if peets != PEETS_MATCH:
             raise ValueError(f"peets: {PEETS_MATCH!r} or None, not {peets!r}")
         import peets_shift
         A, peets_changed, _ = peets_shift.matched_to_the_underside(A, S, el)
         Lc = Lc.copy()
+        before = Lc[peets_changed]
         Lc[peets_changed] = I[peets_changed] / A[peets_changed]       # the photo over his peets: relit, the photo
+        shadow[peets_changed] = Lc[peets_changed] / before            # the shadow under him as it really was
     back = rgb.copy()
     back[out] = np.round(light.to_srgb(A[out] * Lc[out])).astype(np.uint8)
     same = (back == rgb).all(-1) & him
@@ -701,15 +704,22 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
         ref_photo = np.exp(np.log(np.maximum(I[fh], 1e-4)).mean(0))
     ref_L = float(light.lab(light.to_srgb(ref)[None, None])[0, 0, 0])
     lum = Lc[out] @ LUMA
+    reg = np.load(CACHE / "l0_anchor_elements.npz")["reg"] if peets_changed.any() else None
     return dict(S=S, el=el, out=out, light=Lc, base_light=white * L, correction=C, true=A, back=back, white=ref,
                 white_photo=ref_photo, to_light=white / (white if reference is None else np.asarray(reference)),
-                params=p, report=dict(
+                params=p, shadow_under_him=shadow, report=dict(
         pixels_light_taken_out=int(out.sum()), pixels_of_him=int(him.sum()),
         relit_identical_to_the_photo=int(same.sum()),
         only_the_fitted_light_taken_out=not correct,
         his_white_from=ref_name,
         his_peets=(PEETS_MATCH if peets_changed.any() else "only the light taken out"),
         pixels_changed_by_the_peets_match=int(peets_changed.sum()),
+        the_photos_shadow_under_him=None if reg is None else dict(
+            about="the photo's light where his peets were matched, as it really was (the photo over his matched "
+                  "colour), against the 12 numbers' guess: x 1 is the guess",
+            pixels=int(peets_changed.sum()),
+            **{nm: round(float(np.median((shadow @ LUMA)[peets_changed & (reg == r)])), 3)
+               for nm, r in (("his right peet", 6), ("his left peet", 8))}),
         his_white_srgb=[int(round(v)) for v in light.to_srgb(ref)],
         his_white_lab=[round(float(v), 1) for v in light.lab(light.to_srgb(ref)[None, None])[0, 0]],
         true_colour_fur_srgb_median=[int(round(v)) for v in np.median(light.to_srgb(A[fur]), 0)],
@@ -877,15 +887,20 @@ STUDIO = {"even, from all around": None,
 RELIGHT_PERCENTILE = 98             # exposed like a camera: his white fur's brightness at this percentile at the photo's
 
 
-def relight(T, params):
+def relight(T, params, shadow=None):
     """His true colour (true_colour's T) lit by a light: 12 numbers (NAMES), or None for one even white light from
     all around. The light as the model will carry it (gentle_light: the same smoothing the photo's light was taken
     out with), in the photo's colour scale (T["to_light"]), then exposed like a camera (RELIGHT_PERCENTILE). Returns
-    his colour lit (linear) and the light."""
+    his colour lit (linear) and the light.
+    shadow: for the photo's own light only, the shadow under him as it really was in that photo
+    (T["shadow_under_him"], owner 2026-12-22: "This is simply a correction in how you viewed the lighting"): with
+    it, the anchor's own light gives the anchor back exactly."""
     S, el = T["S"], T["el"]
     m = S["m"]
     him = m["mask"]
     L = np.ones(m["rgb"].shape) if params is None else gentle_light(params, S, el) * T["to_light"]
+    if shadow is not None:
+        L = L * shadow
     lit = T["true"] * L
     fur = him & (el == light.FUR) & (m["inner"] > light.EDGE_PX)
     k = np.percentile(light.to_linear(m["rgb"])[fur] @ LUMA, RELIGHT_PERCENTILE) / \
@@ -1004,7 +1019,8 @@ def main(argv) -> int:
     if argv and argv[0] == "fullbright":                              # his true colour, the Fullbright Bnuy (L3)
         T = true_colour("anchor")
         fullbright_pictures(T, IMG / "l3_first_look_anchor.png", IMG / "l3_first_look_anchor_crops.png")
-        np.savez_compressed(CACHE / "l3_first_look_anchor.npz", true=T["true"].astype(np.float32), out=T["out"])
+        np.savez_compressed(CACHE / "l3_first_look_anchor.npz", true=T["true"].astype(np.float32), out=T["out"],
+                            shadow_under_him=T["shadow_under_him"].astype(np.float32))
         m = T["S"]["m"]
         cpp = T["S"]["cm_per_px"]
         fur = m["mask"] & (T["el"] == light.FUR) & (m["inner"] > light.EDGE_PX)
@@ -1036,7 +1052,9 @@ def main(argv) -> int:
                    status="fifth pass (2026-12-15: the light follows his shape at 2 cm; purely subtractive), approved by "
                           "the owner 2026-12-15 (\"okay, I like this\"), with his forehead's brightness (the owner's "
                           "choice: \"the one where he is actually fullbright\"); his peets matched to the photo from "
-                          "underneath (owner, 2026-12-22: \"Use the match\"; tools/peets_shift.py)", anchor=rep)
+                          "underneath (owner, 2026-12-22: \"Use the match\"; tools/peets_shift.py), the photo's light there with the "
+                          "shadow under him as it really was (owner, 2026-12-22: \"This is simply a correction in how "
+                          "you viewed the lighting\")", anchor=rep)
         (OUT / "l3_first_look.json").write_text(json.dumps(doc, indent=1))
         print(json.dumps(rep, indent=1))
         return 0
@@ -1097,11 +1115,14 @@ def main(argv) -> int:
                                 "pixels_of_him": T["report"]["pixels_of_him"]},
                    photo_light_left_in_his_true_colour=photo_light_left_in(T), lights={})
         diff = np.abs(T["back"].astype(int) - rgb.astype(int)).max(-1)
-        own, own_L = relight(T, T["params"])
-        rep["lights"]["the photo's own 12-number light"] = relight_checks(T, own, own_L)
+        own, own_L = relight(T, T["params"], T["shadow_under_him"])
+        rep["lights"]["the photo's own light"] = relight_checks(T, own, own_L)
         own_srgb = np.round(light.to_srgb(own)).astype(np.uint8)
-        rep["photo_light"]["relit_by_its_12_numbers_as_the_model_carries_them_identical"] = int(
+        rep["photo_light"]["relit_by_its_light_as_the_model_carries_it_identical"] = int(
             ((own_srgb == rgb).all(-1) & T["out"]).sum())
+        rep["photo_light"]["carried_as"] = "its 12 numbers, and the shadow under him as it really was (his peets)"
+        alone = np.round(light.to_srgb(relight(T, T["params"])[0])).astype(np.uint8)
+        rep["photo_light"]["relit_by_its_12_numbers_alone_identical"] = int(((alone == rgb).all(-1) & T["out"]).sum())
         rep["photo_light"]["of_pixels_light_taken_out"] = int(T["out"].sum())
         relight_sheet([("the photo", np.where(him[..., None], rgb, 255)[box]),
                        ("his true colour x the photo's light", np.where(him[..., None], T["back"], 255)[box]),

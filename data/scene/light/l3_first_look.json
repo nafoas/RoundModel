@@ -1,6 +1,6 @@
 {
  "about": "L3 on the anchor (tools/light_fit.py fullbright): his true colour, the Fullbright Bnuy: the photo divided by one gentle light, every pixel of him; relit, the photo again.",
- "status": "fifth pass (2026-12-15: the light follows his shape at 2 cm; purely subtractive), approved by the owner 2026-12-15 (\"okay, I like this\"), with his forehead's brightness (the owner's choice: \"the one where he is actually fullbright\")",
+ "status": "fifth pass (2026-12-15: the light follows his shape at 2 cm; purely subtractive), approved by the owner 2026-12-15 (\"okay, I like this\"), with his forehead's brightness (the owner's choice: \"the one where he is actually fullbright\"); his peets matched to the photo from underneath (owner, 2026-12-22: \"Use the match\"; tools/peets_shift.py), the photo's light there with the shadow under him as it really was (owner, 2026-12-22: \"This is simply a correction in how you viewed the lighting\")",
  "anchor": {
   "pixels_light_taken_out": 637497,
   "pixels_of_him": 637497,
@@ -9,6 +9,12 @@
   "his_white_from": "his forehead's colour, his forehead's brightness",
   "his_peets": "matched to the underside",
   "pixels_changed_by_the_peets_match": 75420,
+  "the_photos_shadow_under_him": {
+   "about": "the photo's light where his peets were matched, as it really was (the photo over his matched colour), against the 12 numbers' guess: x 1 is the guess",
+   "pixels": 75420,
+   "his right peet": 1.457,
+   "his left peet": 0.818
+  },
   "his_white_srgb": [
    204,
    198,
