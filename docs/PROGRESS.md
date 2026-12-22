@@ -2641,3 +2641,6 @@ check.py output (if applicable), and the next step.
   right under one light only is not him. Withdrawn (lesson 65). The owner also said my explanations in this step were
   too long and technical to follow, so their "Match the underside" and "Use the match" were not clear decisions.
   Nothing else changed. Asked: undo the match, back to the Fullbright approved on 2026-12-15?
+- **Owner, 2026-12-22:** "they WERE in dim light, since they were UNDER him, but in the belly up photo, they
+  weren't." So the match (his peets' colour from 10, where they are in the light) stands, and what is wrong is the
+  shadow under him in the front photo's light (lesson 65). Asked: keep the match and fix that shadow?

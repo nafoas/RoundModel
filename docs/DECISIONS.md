@@ -1502,6 +1502,11 @@ excuse and was withdrawn.)
      plain explanation.
    - Rule: he has one colour, the same under every light. A fix that holds under one light only is not offered.
      Each choice is put to the owner in a few plain sentences about what he will look like.
+   - Then (owner, 2026-12-22): "they WERE in dim light, since they were UNDER him, but in the belly up photo, they
+     weren't. Is it that hard to understand?" So his peets' colour comes from the photo where they are in the light
+     (10), and the front photo has them in the shadow under him. What is wrong is how that shadow is made in the
+     front photo's light: too dark and too blue at his right peet, not dark enough at his left. I also agreed too
+     fast when the owner objected to (a), instead of saying plainly that (a) was a clumsy way of fixing that shadow.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
