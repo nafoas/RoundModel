@@ -861,7 +861,20 @@ excuse and was withdrawn.)
     and b* 2.7 creamier. The front photos' Fullbrights put his peets at his white's brightness or above (front right
     peet +2.1, 08 +0.3, 07 +1.0; front left -15.5, 03 -6.9), and his right peet has 3,875 px past full white (shown
     flat white): the shiny spot. 10 sees his soles; the front photo sees his toes, so they may differ for real.
-- **His front peets matched to the underside: built, NOT APPLIED, back to the owner** (owner, 2026-12-21: "Match the
+- **His front peets matched to the underside: APPLIED** (owner, 2026-12-22: "Use the match", over moving both peets
+  together). The Fullbright Bnuy's peets are now this match: `light_fit.true_colour("anchor")` ends with
+  `peets_shift.matched_to_the_underside()` (`peets=PEETS_MATCH`; `peets=None` gives the Fullbright with only the
+  light taken out, which both peets_shift modes start from). The light at the matched pixels is the photo over
+  them, so relit he is still the photo exactly. The target is the one measured on 2026-12-21 and kept in
+  `data/scene/light/peets_underside.json`; re-measuring it is a separate step. Rerun on it: the Fullbright, his
+  relight under other lights, his world on the blanket, the shared colour (still not to be used), his peets'
+  measures.
+  - **Found after applying (lesson 64), back to the owner:** lit by the front photo's own light as the model
+    carries it (its 12 numbers), his peets no longer look like the photo: his right peet lavender-grey instead of
+    cream (L* -9.3, b* -5.2), his left peet lighter (+3.8); 53,445 px off by more than 2 levels, at most 26.
+    Picture: `docs/images/light/peets_match_relit.png`. Only the Fullbright's own light (the photo over the new
+    colour at his peets) still gives the photo exactly.
+- **His front peets matched to the underside: built, then back to the owner** (owner, 2026-12-21: "Match the
   underside", option (c) of the sheet above: put the front's peets where 10 has them against his white). Built as
   `python tools/peets_shift.py underside` -> `data/scene/light/peets_underside.json`,
   `docs/images/light/peets_underside.png`; kept apart in `.cache/l3_anchor_peets_underside.npz`.
@@ -1458,6 +1471,20 @@ excuse and was withdrawn.)
    - Fix: put back; the line-up is a proposal until the owner decides.
    - Rule: a change to where a photo sits is judged by the build itself (holes, what each photo covers, the seams),
      not only by a proxy.
+64. **I offered the peet match without checking him under the photo's own light as the model carries it** (found
+    by me, 2026-12-22, after the owner chose it).
+   - What happened: the match changes his true colour at his peets. The Fullbright's own light was made to fit (the
+     photo over the new colour), so "relit, the photo exactly" still held. But the model carries the photo's light
+     as its 12 numbers, and lit by those his peets no longer look like the photo: his right peet comes out
+     lavender-grey instead of cream (L* -9.3, b* -5.2), his left peet lighter (+3.8). 53,445 px are off by more
+     than 2 levels (at most 26), where none were before. That breaks the Fullbright's first rule (owner,
+     2026-12-08: "when the lighting conditions of the photo are recreated, it looks the same as it does in the
+     normal anchor").
+   - Cause: I checked "relit, the photo" with the light I had just adjusted, not with the light the model will
+     carry. The L5b relight check, which uses the carried light, only ran after it was applied.
+   - Fix: shown to the owner with the choice of how to carry the light at his peets (not decided by me).
+   - Rule: a change to his true colour is checked under the photo's light as the model carries it, before it is
+     offered.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

@@ -11,29 +11,29 @@
    "p95": 6.5
   },
   "after": {
-   "median": 0.64,
-   "p95": 2.03
+   "median": 0.66,
+   "p95": 2.27
   }
  },
  "pairs_median_before_after_cells": {
   "anchor-17": [
    3.75,
-   0.49,
+   0.52,
    515
   ],
   "anchor-08": [
    3.37,
-   1.43,
+   1.42,
    204
   ],
   "anchor-03": [
    1.51,
-   0.62,
+   0.56,
    49
   ],
   "anchor-07": [
    2.02,
-   0.43,
+   0.44,
    73
   ],
   "anchor-09": [
@@ -43,7 +43,7 @@
   ],
   "anchor-10": [
    5.06,
-   0.99,
+   1.59,
    337
   ],
   "17-08": [
@@ -153,7 +153,7 @@
   ]
  },
  "each_photo_from_the_shared_colour_dE_ab": {
-  "anchor": 0.56,
+  "anchor": 0.76,
   "17": 0.84,
   "08": 0.73,
   "03": 0.23,
@@ -195,32 +195,32 @@
     ]
    },
    "brightness_change_percent": [
-    -0.255,
-    0.014,
-    0.277
+    -0.254,
+    0.016,
+    0.353
    ],
    "white_fur_lab_before_after": [
     [
-     76.3,
-     1.7,
-     0.4
+     76.2,
+     1.9,
+     0.1
     ],
     [
-     76.3,
-     2.4,
-     2.3
+     76.2,
+     2.6,
+     2.1
     ]
    ],
    "broad_colour_change_dE_per_cm": {
     "fullbright": {
      "p95": 15.45,
-     "p99": 19.36,
-     "max": 24.56
+     "p99": 19.34,
+     "max": 24.74
     },
     "recoloured": {
-     "p95": 15.28,
-     "p99": 19.26,
-     "max": 23.97
+     "p95": 15.31,
+     "p99": 19.25,
+     "max": 24.19
     },
     "the_recolouring_alone": {
      "p95": 2.16,
@@ -301,16 +301,16 @@
     },
     "his peets' marks": {
      "photo": {
-      "L": 47.3,
-      "chroma": 6.4,
-      "b": 6.2,
-      "L_against_the_fur_around_it": -19.2
+      "L": 43.1,
+      "chroma": 7.8,
+      "b": 2.8,
+      "L_against_the_fur_around_it": -23.8
      },
      "true colour": {
-      "L": 47.4,
-      "chroma": 7.8,
-      "b": 7.7,
-      "L_against_the_fur_around_it": -19.2
+      "L": 43.2,
+      "chroma": 9.1,
+      "b": 5.5,
+      "L_against_the_fur_around_it": -23.8
      }
     }
    }

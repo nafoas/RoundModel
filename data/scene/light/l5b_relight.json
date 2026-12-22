@@ -5,7 +5,7 @@
  "photo_light": {
   "relit_identical_to_the_photo": 637497,
   "pixels_of_him": 637497,
-  "relit_by_its_12_numbers_as_the_model_carries_them_identical": 637497,
+  "relit_by_its_12_numbers_as_the_model_carries_them_identical": 576732,
   "of_pixels_light_taken_out": 637497
  },
  "photo_light_left_in_his_true_colour": {
@@ -14,8 +14,8 @@
    "broader than 3 cm": 0.994
   },
   "true colour": {
-   "1-3 cm": 0.421,
-   "broader than 3 cm": 0.851
+   "1-3 cm": 0.414,
+   "broader than 3 cm": 0.852
   }
  },
  "lights": {
@@ -29,7 +29,7 @@
     "middle of chest": 46.5,
     "his right side": 76.3,
     "his left side": 59.7,
-    "his peets": 46.1,
+    "his peets": 47.4,
     "his ears' fur": 82.2
    },
    "zones_lightness_of_the_light_alone": {
@@ -43,10 +43,10 @@
     "his peets": 66.5,
     "his ears' fur": 97.4
    },
-   "zones_lit_follow_the_light": 0.978,
-   "lit_follows_the_light_over_1cm": 0.964,
+   "zones_lit_follow_the_light": 0.979,
+   "lit_follows_the_light_over_1cm": 0.968,
    "brightest_zone": "his ears' fur",
-   "darkest_zone": "his peets",
+   "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "his ears' fur",
    "darkest_zone_of_the_light": "middle of chest"
   },
@@ -60,7 +60,7 @@
     "middle of chest": 49.8,
     "his right side": 79.6,
     "his left side": 62.7,
-    "his peets": 49.9,
+    "his peets": 51.2,
     "his ears' fur": 79.1
    },
    "zones_lightness_of_the_light_alone": {
@@ -74,8 +74,8 @@
     "his peets": 69.5,
     "his ears' fur": 92.4
    },
-   "zones_lit_follow_the_light": 0.972,
-   "lit_follows_the_light_over_1cm": 0.957,
+   "zones_lit_follow_the_light": 0.973,
+   "lit_follows_the_light_over_1cm": 0.961,
    "brightest_zone": "his right side",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "his right side",
@@ -84,15 +84,15 @@
   "photo 08's light": {
    "fur_past_full_white": 0,
    "zones_lightness_lit": {
-    "forehead": 80.2,
-    "muzzle": 69.5,
-    "cheeks": 69.4,
-    "top of chest": 49.4,
-    "middle of chest": 54.0,
-    "his right side": 79.3,
-    "his left side": 55.9,
-    "his peets": 54.2,
-    "his ears' fur": 80.5
+    "forehead": 80.7,
+    "muzzle": 69.9,
+    "cheeks": 69.8,
+    "top of chest": 49.7,
+    "middle of chest": 54.3,
+    "his right side": 79.8,
+    "his left side": 56.3,
+    "his peets": 55.8,
+    "his ears' fur": 81.0
    },
    "zones_lightness_of_the_light_alone": {
     "forehead": 92.4,
@@ -105,8 +105,8 @@
     "his peets": 77.8,
     "his ears' fur": 95.9
    },
-   "zones_lit_follow_the_light": 0.932,
-   "lit_follows_the_light_over_1cm": 0.935,
+   "zones_lit_follow_the_light": 0.936,
+   "lit_follows_the_light_over_1cm": 0.938,
    "brightest_zone": "his ears' fur",
    "darkest_zone": "top of chest",
    "brightest_zone_of_the_light": "his ears' fur",
@@ -122,7 +122,7 @@
     "middle of chest": 48.3,
     "his right side": 66.4,
     "his left side": 66.6,
-    "his peets": 49.8,
+    "his peets": 50.2,
     "his ears' fur": 82.4
    },
    "zones_lightness_of_the_light_alone": {
@@ -136,8 +136,8 @@
     "his peets": 68.1,
     "his ears' fur": 99.6
    },
-   "zones_lit_follow_the_light": 0.976,
-   "lit_follows_the_light_over_1cm": 0.941,
+   "zones_lit_follow_the_light": 0.975,
+   "lit_follows_the_light_over_1cm": 0.952,
    "brightest_zone": "forehead",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "his ears' fur",
@@ -168,7 +168,7 @@
     "his ears' fur": 98.9
    },
    "zones_lit_follow_the_light": 0.966,
-   "lit_follows_the_light_over_1cm": 0.922,
+   "lit_follows_the_light_over_1cm": 0.936,
    "brightest_zone": "forehead",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "his ears' fur",
@@ -184,7 +184,7 @@
     "middle of chest": 46.3,
     "his right side": 69.7,
     "his left side": 65.0,
-    "his peets": 48.0,
+    "his peets": 48.5,
     "his ears' fur": 82.5
    },
    "zones_lightness_of_the_light_alone": {
@@ -198,25 +198,25 @@
     "his peets": 64.9,
     "his ears' fur": 98.6
    },
-   "zones_lit_follow_the_light": 0.981,
-   "lit_follows_the_light_over_1cm": 0.952,
+   "zones_lit_follow_the_light": 0.98,
+   "lit_follows_the_light_over_1cm": 0.962,
    "brightest_zone": "his ears' fur",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "his ears' fur",
    "darkest_zone_of_the_light": "middle of chest"
   },
   "photo 10's light": {
-   "fur_past_full_white": 3270,
+   "fur_past_full_white": 13,
    "zones_lightness_lit": {
-    "forehead": 69.1,
-    "muzzle": 65.5,
-    "cheeks": 64.6,
-    "top of chest": 58.7,
-    "middle of chest": 65.7,
-    "his right side": 76.3,
-    "his left side": 62.9,
-    "his peets": 66.8,
-    "his ears' fur": 68.1
+    "forehead": 71.1,
+    "muzzle": 67.4,
+    "cheeks": 66.4,
+    "top of chest": 60.4,
+    "middle of chest": 67.6,
+    "his right side": 78.4,
+    "his left side": 64.7,
+    "his peets": 69.5,
+    "his ears' fur": 70.0
    },
    "zones_lightness_of_the_light_alone": {
     "forehead": 87.3,
@@ -229,8 +229,8 @@
     "his peets": 98.2,
     "his ears' fur": 88.1
    },
-   "zones_lit_follow_the_light": 0.392,
-   "lit_follows_the_light_over_1cm": 0.671,
+   "zones_lit_follow_the_light": 0.414,
+   "lit_follows_the_light_over_1cm": 0.658,
    "brightest_zone": "his right side",
    "darkest_zone": "top of chest",
    "brightest_zone_of_the_light": "his right side",
@@ -246,7 +246,7 @@
     "middle of chest": 47.2,
     "his right side": 65.7,
     "his left side": 66.2,
-    "his peets": 48.7,
+    "his peets": 49.1,
     "his ears' fur": 82.2
    },
    "zones_lightness_of_the_light_alone": {
@@ -260,8 +260,8 @@
     "his peets": 66.8,
     "his ears' fur": 99.9
    },
-   "zones_lit_follow_the_light": 0.978,
-   "lit_follows_the_light_over_1cm": 0.947,
+   "zones_lit_follow_the_light": 0.977,
+   "lit_follows_the_light_over_1cm": 0.956,
    "brightest_zone": "forehead",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "his ears' fur",
@@ -277,7 +277,7 @@
     "middle of chest": 50.9,
     "his right side": 54.9,
     "his left side": 75.5,
-    "his peets": 53.1,
+    "his peets": 52.4,
     "his ears' fur": 79.2
    },
    "zones_lightness_of_the_light_alone": {
@@ -291,8 +291,8 @@
     "his peets": 65.0,
     "his ears' fur": 95.4
    },
-   "zones_lit_follow_the_light": 0.944,
-   "lit_follows_the_light_over_1cm": 0.93,
+   "zones_lit_follow_the_light": 0.947,
+   "lit_follows_the_light_over_1cm": 0.942,
    "brightest_zone": "forehead",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "forehead",
@@ -308,7 +308,7 @@
     "middle of chest": 43.6,
     "his right side": 59.2,
     "his left side": 74.1,
-    "his peets": 45.2,
+    "his peets": 45.5,
     "his ears' fur": 78.8
    },
    "zones_lightness_of_the_light_alone": {
@@ -323,24 +323,24 @@
     "his ears' fur": 93.7
    },
    "zones_lit_follow_the_light": 0.984,
-   "lit_follows_the_light_over_1cm": 0.959,
+   "lit_follows_the_light_over_1cm": 0.967,
    "brightest_zone": "forehead",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "forehead",
    "darkest_zone_of_the_light": "middle of chest"
   },
   "even, from all around": {
-   "fur_past_full_white": 2295,
+   "fur_past_full_white": 0,
    "zones_lightness_lit": {
-    "forehead": 79.0,
-    "muzzle": 73.5,
-    "cheeks": 74.5,
-    "top of chest": 64.0,
-    "middle of chest": 68.7,
-    "his right side": 77.2,
-    "his left side": 76.7,
-    "his peets": 70.2,
-    "his ears' fur": 77.2
+    "forehead": 80.5,
+    "muzzle": 74.9,
+    "cheeks": 75.9,
+    "top of chest": 65.3,
+    "middle of chest": 70.1,
+    "his right side": 78.7,
+    "his left side": 78.2,
+    "his peets": 72.0,
+    "his ears' fur": 78.7
    },
    "zones_lightness_of_the_light_alone": {
     "forehead": 100.0,
@@ -363,15 +363,15 @@
   "from the front": {
    "fur_past_full_white": 0,
    "zones_lightness_lit": {
-    "forehead": 82.8,
-    "muzzle": 75.1,
-    "cheeks": 74.9,
-    "top of chest": 58.3,
-    "middle of chest": 60.8,
-    "his right side": 71.5,
-    "his left side": 71.6,
-    "his peets": 62.8,
-    "his ears' fur": 81.0
+    "forehead": 83.5,
+    "muzzle": 75.7,
+    "cheeks": 75.5,
+    "top of chest": 58.8,
+    "middle of chest": 61.3,
+    "his right side": 72.1,
+    "his left side": 72.2,
+    "his peets": 63.7,
+    "his ears' fur": 81.7
    },
    "zones_lightness_of_the_light_alone": {
     "forehead": 99.6,
@@ -384,8 +384,8 @@
     "his peets": 85.2,
     "his ears' fur": 99.5
    },
-   "zones_lit_follow_the_light": 0.897,
-   "lit_follows_the_light_over_1cm": 0.776,
+   "zones_lit_follow_the_light": 0.895,
+   "lit_follows_the_light_over_1cm": 0.809,
    "brightest_zone": "forehead",
    "darkest_zone": "top of chest",
    "brightest_zone_of_the_light": "forehead",
@@ -401,7 +401,7 @@
     "middle of chest": 28.0,
     "his right side": 55.2,
     "his left side": 57.3,
-    "his peets": 28.2,
+    "his peets": 28.6,
     "his ears' fur": 82.4
    },
    "zones_lightness_of_the_light_alone": {
@@ -416,7 +416,7 @@
     "his ears' fur": 99.6
    },
    "zones_lit_follow_the_light": 0.992,
-   "lit_follows_the_light_over_1cm": 0.985,
+   "lit_follows_the_light_over_1cm": 0.988,
    "brightest_zone": "forehead",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "his ears' fur",
@@ -432,7 +432,7 @@
     "middle of chest": 44.9,
     "his right side": 38.8,
     "his left side": 80.4,
-    "his peets": 43.6,
+    "his peets": 40.0,
     "his ears' fur": 65.8
    },
    "zones_lightness_of_the_light_alone": {
@@ -446,8 +446,8 @@
     "his peets": 47.9,
     "his ears' fur": 76.5
    },
-   "zones_lit_follow_the_light": 0.909,
-   "lit_follows_the_light_over_1cm": 0.969,
+   "zones_lit_follow_the_light": 0.923,
+   "lit_follows_the_light_over_1cm": 0.973,
    "brightest_zone": "his left side",
    "darkest_zone": "his right side",
    "brightest_zone_of_the_light": "his left side",
@@ -456,15 +456,15 @@
   "from his right": {
    "fur_past_full_white": 0,
    "zones_lightness_lit": {
-    "forehead": 66.3,
-    "muzzle": 56.3,
-    "cheeks": 63.7,
-    "top of chest": 36.4,
-    "middle of chest": 42.3,
-    "his right side": 80.3,
-    "his left side": 37.3,
-    "his peets": 43.5,
-    "his ears' fur": 62.8
+    "forehead": 66.4,
+    "muzzle": 56.4,
+    "cheeks": 63.8,
+    "top of chest": 36.5,
+    "middle of chest": 42.4,
+    "his right side": 80.4,
+    "his left side": 37.4,
+    "his peets": 42.7,
+    "his ears' fur": 62.9
    },
    "zones_lightness_of_the_light_alone": {
     "forehead": 74.7,
@@ -477,7 +477,7 @@
     "his peets": 71.6,
     "his ears' fur": 81.8
    },
-   "zones_lit_follow_the_light": 0.918,
+   "zones_lit_follow_the_light": 0.913,
    "lit_follows_the_light_over_1cm": 0.976,
    "brightest_zone": "his right side",
    "darkest_zone": "top of chest",
@@ -494,7 +494,7 @@
     "middle of chest": 49.2,
     "his right side": 63.9,
     "his left side": 63.6,
-    "his peets": 50.8,
+    "his peets": 51.1,
     "his ears' fur": 84.1
    },
    "zones_lightness_of_the_light_alone": {
@@ -509,24 +509,24 @@
     "his ears' fur": 100.0
    },
    "zones_lit_follow_the_light": 0.973,
-   "lit_follows_the_light_over_1cm": 0.917,
+   "lit_follows_the_light_over_1cm": 0.931,
    "brightest_zone": "his ears' fur",
    "darkest_zone": "top of chest",
    "brightest_zone_of_the_light": "his ears' fur",
    "darkest_zone_of_the_light": "middle of chest"
   },
   "from below": {
-   "fur_past_full_white": 3694,
+   "fur_past_full_white": 73,
    "zones_lightness_lit": {
-    "forehead": 48.8,
-    "muzzle": 57.3,
-    "cheeks": 56.0,
-    "top of chest": 62.3,
-    "middle of chest": 70.2,
-    "his right side": 68.9,
-    "his left side": 69.1,
-    "his peets": 71.6,
-    "his ears' fur": 45.6
+    "forehead": 50.6,
+    "muzzle": 59.3,
+    "cheeks": 58.0,
+    "top of chest": 64.5,
+    "middle of chest": 72.6,
+    "his right side": 71.2,
+    "his left side": 71.5,
+    "his peets": 74.4,
+    "his ears' fur": 47.3
    },
    "zones_lightness_of_the_light_alone": {
     "forehead": 61.3,
@@ -539,8 +539,8 @@
     "his peets": 98.9,
     "his ears' fur": 58.5
    },
-   "zones_lit_follow_the_light": 0.93,
-   "lit_follows_the_light_over_1cm": 0.902,
+   "zones_lit_follow_the_light": 0.931,
+   "lit_follows_the_light_over_1cm": 0.911,
    "brightest_zone": "his peets",
    "darkest_zone": "his ears' fur",
    "brightest_zone_of_the_light": "middle of chest",
@@ -556,7 +556,7 @@
     "middle of chest": 50.3,
     "his right side": 54.4,
     "his left side": 74.2,
-    "his peets": 52.9,
+    "his peets": 52.4,
     "his ears' fur": 79.9
    },
    "zones_lightness_of_the_light_alone": {
@@ -570,8 +570,8 @@
     "his peets": 65.4,
     "his ears' fur": 96.4
    },
-   "zones_lit_follow_the_light": 0.951,
-   "lit_follows_the_light_over_1cm": 0.928,
+   "zones_lit_follow_the_light": 0.953,
+   "lit_follows_the_light_over_1cm": 0.939,
    "brightest_zone": "forehead",
    "darkest_zone": "middle of chest",
    "brightest_zone_of_the_light": "forehead",
@@ -587,7 +587,7 @@
     "middle of chest": 54.3,
     "his right side": 72.2,
     "his left side": 66.5,
-    "his peets": 55.8,
+    "his peets": 56.4,
     "his ears' fur": 82.3
    },
    "zones_lightness_of_the_light_alone": {
@@ -601,8 +601,8 @@
     "his peets": 76.1,
     "his ears' fur": 99.8
    },
-   "zones_lit_follow_the_light": 0.962,
-   "lit_follows_the_light_over_1cm": 0.909,
+   "zones_lit_follow_the_light": 0.961,
+   "lit_follows_the_light_over_1cm": 0.922,
    "brightest_zone": "forehead",
    "darkest_zone": "top of chest",
    "brightest_zone_of_the_light": "his ears' fur",

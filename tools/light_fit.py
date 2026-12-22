@@ -403,6 +403,9 @@ BRIGHTNESS = "his forehead's"       # his true colour's overall brightness, one 
                                     # forehead. The other: "the photo's" (the light averages 1 over his white fur).
                                     # Either way it changes no difference between any two parts of him.
 LUMA = np.array([0.2126, 0.7152, 0.0722])                             # linear light's brightness from its RGB
+PEETS_MATCH = "matched to the underside"   # his peets on the anchor's Fullbright (owner, 2026-12-22: "Use the match"):
+                                           # each as far from his forehead as the photo from underneath (10) has his
+                                           # peets from its white (tools/peets_shift.py; true_colour's peets)
 HEAD_REGION = 1                     # the anchor's approved head (light.REGION_NAMES): where his white as he looks
                                     # is measured
 
@@ -616,7 +619,7 @@ def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth
 
 
 def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything=True, bright_cm=BRIGHT_CM,
-                colour_cm=COLOUR_CM, smooth_light=True, correct=False, shape_cm=SHAPE_CM):
+                colour_cm=COLOUR_CM, smooth_light=True, correct=False, shape_cm=SHAPE_CM, peets=PEETS_MATCH):
     """His true colour from one photo, pixel by pixel: the photo divided by that photo's light (linear light, per
     channel), every hair kept; and the photo again from it (true colour x the same light).
     Only the light comes out (owner, 2026-12-15: "purely subtractive"): the fitted 12-number light, read off the way
@@ -636,7 +639,11 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
     everything: the same smooth light comes out of every pixel of him, the parts kept as the photo included (what is
     not touched, whiskers and wisps, the 4 px edge), so their look against the fur around them stays the photo's
     (owner, 2026-12-13: "Yes, all of them"). False: only his fur.
-    correct: also take every broad leftover out as light (not used: it flattens his layers, lesson 55)."""
+    correct: also take every broad leftover out as light (not used: it flattens his layers, lesson 55).
+    peets: on the anchor with his forehead as the reference, his peets after the light is out (PEETS_MATCH: the
+    owner's choice, 2026-12-22, "Use the match": each peet as far from his forehead as the photo from underneath
+    has his peets from its white, peets_shift.matched_to_the_underside); the light there is then the photo over
+    them, so relit he is still the photo. None: only the light taken out."""
     p = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
     white = np.asarray(json.loads((OUT / "l0.json").read_text())["his_white"]["his_white"]["linear"], float)
     S = surface(key)
@@ -674,6 +681,14 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
         Lc = Lc * (white / np.asarray(reference, float))
     A = I.copy()
     A[out] = I[out] / np.maximum(Lc[out], 1e-6)                       # his true colour (linear)
+    peets_changed = np.zeros(him.shape, bool)
+    if peets is not None and key == "anchor" and ref_name.startswith("his forehead's colour"):
+        if peets != PEETS_MATCH:
+            raise ValueError(f"peets: {PEETS_MATCH!r} or None, not {peets!r}")
+        import peets_shift
+        A, peets_changed, _ = peets_shift.matched_to_the_underside(A, S, el)
+        Lc = Lc.copy()
+        Lc[peets_changed] = I[peets_changed] / A[peets_changed]       # the photo over his peets: relit, the photo
     back = rgb.copy()
     back[out] = np.round(light.to_srgb(A[out] * Lc[out])).astype(np.uint8)
     same = (back == rgb).all(-1) & him
@@ -693,6 +708,8 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
         relit_identical_to_the_photo=int(same.sum()),
         only_the_fitted_light_taken_out=not correct,
         his_white_from=ref_name,
+        his_peets=(PEETS_MATCH if peets_changed.any() else "only the light taken out"),
+        pixels_changed_by_the_peets_match=int(peets_changed.sum()),
         his_white_srgb=[int(round(v)) for v in light.to_srgb(ref)],
         his_white_lab=[round(float(v), 1) for v in light.lab(light.to_srgb(ref)[None, None])[0, 0]],
         true_colour_fur_srgb_median=[int(round(v)) for v in np.median(light.to_srgb(A[fur]), 0)],
@@ -1018,7 +1035,8 @@ def main(argv) -> int:
                          "photo divided by one gentle light, every pixel of him; relit, the photo again.",
                    status="fifth pass (2026-12-15: the light follows his shape at 2 cm; purely subtractive), approved by "
                           "the owner 2026-12-15 (\"okay, I like this\"), with his forehead's brightness (the owner's "
-                          "choice: \"the one where he is actually fullbright\")", anchor=rep)
+                          "choice: \"the one where he is actually fullbright\"); his peets matched to the photo from "
+                          "underneath (owner, 2026-12-22: \"Use the match\"; tools/peets_shift.py)", anchor=rep)
         (OUT / "l3_first_look.json").write_text(json.dumps(doc, indent=1))
         print(json.dumps(rep, indent=1))
         return 0

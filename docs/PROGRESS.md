@@ -2596,3 +2596,43 @@ check.py output (if applicable), and the next step.
 - Tests: `tests/test_peets_shift.py` (7). Full suite: 158 passed. check.py: does not exist.
 - **Next:** the owner's choice. Nothing uses either result until then; the line-up question (2026-12-16) is still
   open.
+
+## 2026-12-22 — Session 12, continued: the peet match applied to the Fullbright Bnuy (owner: "Use the match"), and what it does under the photo's own light
+
+- **Asked** (owner, 2026-12-22): "Use the match". Plan said first (lesson 59): make the match part of the front
+  photo's Fullbright itself, so every tool that reads his true colour gets it, with his light updated so relit he
+  is still the photo exactly; then rerun what reads it.
+- **Photos used:** the front photo; 10 (from underneath) through the target measured on 2026-12-21.
+- **Done:** `light_fit.true_colour("anchor")` now ends with `peets_shift.matched_to_the_underside()`
+  (`peets=PEETS_MATCH`; `peets=None` is the Fullbright with only the light taken out, which `peets_shift.py` starts
+  from). The target comes from `data/scene/light/peets_underside.json`.
+  - Checked: with `peets=None` it equals the old Fullbright exactly. With the match it equals the result the owner
+    chose (to 2e-7). 75,420 px changed, the light unchanged everywhere else, his forehead's white unchanged
+    (sRGB 204, 198, 197). Relit with the Fullbright's own light: 637,497 of 637,497 px are the photo.
+  - Fullbright report: fur past full white 3,723 -> 2 px; fur far brighter than his white 11,028 -> 3,965 px. His
+    right peet L* 85.8 -> 74.0, b* 12.0 -> 5.6; his left peet L* 65.8 -> 71.5, b* 5.3 -> 3.3; the rest of his
+    white fur unchanged (L* 76.3).
+  - **The marks on his peets stand out more:** L* -23.9 against the fur around them (before -19.2, the photo
+    -12.9). Each keeps its exact sRGB distance to its fur, but a darker peet in sRGB deepens its marks in L*.
+  - Rerun on it: `light_fit.py fullbright`, `light_fit.py relight` (L5b), `blanket.py world`, `recolour.py all`
+    (the shared colour, still not to be used), `peets_colour.py`, and both `peets_shift.py` modes (same numbers;
+    their pictures now say "only the light taken out" for the Fullbright they start from).
+- **Found after applying (lesson 64):** lit by the front photo's own light as the model carries it (its 12
+  numbers), his peets no longer look like the photo. Before the match, all 637,497 px did; now 576,732 do, and
+  53,445 are off by more than 2 levels (at most 26).
+  - His right peet comes out lavender-grey instead of the photo's cream (mean sRGB 130/124/128 against
+    155/149/143; L* -9.3, b* -5.2).
+  - His left peet comes out lighter and bluer (104/103/115 against 92/95/102; L* +3.8).
+  - Picture: `docs/images/light/peets_match_relit.png`. This breaks the Fullbright's first rule (owner, 2026-12-08:
+    "when the lighting conditions of the photo are recreated, it looks the same as it does in the normal anchor").
+  - What the match says about the photo's light (`peets_colour.py`, the Fullbright's own light): at his peets it
+    is 0.67 of his forehead's and nearly white (blue/red 1.06), where the light fit says 0.43 and blue (1.28). How
+    much creamier his peets are than the white next to them: 6.5 in the Fullbright (10.8 before; the photo 8.4),
+    3.4 in the shared colour (8.5 before).
+  - A bug of mine on the way: splitting `peets_shift.py` into a reusable part left one name undefined, and its
+    reruns failed; fixed and rerun.
+- **Asked the owner** (`docs/images/review/2026-12-22_peets_match_relit.png`): how the light at his peets should be
+  carried. (a) The front photo's light keeps a correction at his peets (the photo over the matched colour, which the
+  Fullbright already has), so recreating the photo's light gives the photo exactly; other lights use the matched
+  colour as it is. (b) Leave it: under the photo's light his peets look as above. (c) Undo the match.
+- Tests: 158 passed. check.py: does not exist.
