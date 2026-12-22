@@ -27,8 +27,10 @@ the front's peets now agree better with the photo from underneath (10).
 Then (owner, 2026-12-21, "Match the underside", after seeing that the photo's distance does not help it): each front
 peet moved, the same way, to where the photo from underneath (10) has his peets against its white in its Fullbright
 (the L*, a*, b* difference); both peets moved together beside it for comparison (it keeps the difference between his
-two peets). APPLIED (owner, 2026-12-22: "Use the match"): light_fit.true_colour("anchor") ends with
-matched_to_the_underside(), so the Fullbright Bnuy's peets are the match, and its light is the photo over them. Both
+two peets). Applied on 2026-12-22 (owner: "Use the match"), then ROLLED BACK the same day (owner: "The creaminess is
+gone. You can clearly see the cream peets in both his front and belly up images. They are a bit creamier. Truthfully,
+I prefer how it was before"): light_fit.true_colour("anchor") no longer calls matched_to_the_underside() (its peets
+default is None); it does only with peets=light_fit.PEETS_MATCH. Both
 modes here start from the Fullbright with only the light taken out (true_colour(..., peets=None)), and show the match
 as first built, by one flat offset. What is applied now changes each peet in proportion instead (in_proportion;
 owner, 2026-12-22: "Holistically change his marks, don't blanket change them"): the same mean colour for each peet,

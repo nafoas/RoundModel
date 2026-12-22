@@ -403,9 +403,10 @@ BRIGHTNESS = "his forehead's"       # his true colour's overall brightness, one 
                                     # forehead. The other: "the photo's" (the light averages 1 over his white fur).
                                     # Either way it changes no difference between any two parts of him.
 LUMA = np.array([0.2126, 0.7152, 0.0722])                             # linear light's brightness from its RGB
-PEETS_MATCH = "matched to the underside"   # his peets on the anchor's Fullbright (owner, 2026-12-22: "Use the match"):
-                                           # each as far from his forehead as the photo from underneath (10) has his
-                                           # peets from its white (tools/peets_shift.py; true_colour's peets)
+PEETS_MATCH = "matched to the underside"   # his peets on the anchor's Fullbright matched to the photo from underneath
+                                           # (10): tools/peets_shift.py. NOT used: rolled back (owner, 2026-12-22: "The
+                                           # creaminess is gone ... I prefer how it was before"); true_colour's peets
+PEETS = None                               # his peets as used: only the light taken out, his own cream kept
 HEAD_REGION = 1                     # the anchor's approved head (light.REGION_NAMES): where his white as he looks
                                     # is measured
 
@@ -619,7 +620,7 @@ def gentle_light(params, S, el, bright_cm=BRIGHT_CM, colour_cm=COLOUR_CM, smooth
 
 
 def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything=True, bright_cm=BRIGHT_CM,
-                colour_cm=COLOUR_CM, smooth_light=True, correct=False, shape_cm=SHAPE_CM, peets=PEETS_MATCH):
+                colour_cm=COLOUR_CM, smooth_light=True, correct=False, shape_cm=SHAPE_CM, peets=PEETS):
     """His true colour from one photo, pixel by pixel: the photo divided by that photo's light (linear light, per
     channel), every hair kept; and the photo again from it (true colour x the same light).
     Only the light comes out (owner, 2026-12-15: "purely subtractive"): the fitted 12-number light, read off the way
@@ -640,11 +641,12 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
     not touched, whiskers and wisps, the 4 px edge), so their look against the fur around them stays the photo's
     (owner, 2026-12-13: "Yes, all of them"). False: only his fur.
     correct: also take every broad leftover out as light (not used: it flattens his layers, lesson 55).
-    peets: on the anchor with his forehead as the reference, his peets after the light is out (PEETS_MATCH: the
-    owner's choice, 2026-12-22, "Use the match": each peet as far from his forehead as the photo from underneath
-    has his peets from its white, peets_shift.matched_to_the_underside, each peet changed in proportion: owner,
-    2026-12-22, "Holistically change his marks, don't blanket change them"); the light there is then the photo over
-    them, so relit he is still the photo. None: only the light taken out."""
+    peets: on the anchor with his forehead as the reference, his peets after the light is out. None (PEETS, used):
+    only the light taken out, his peets' own cream kept (owner, 2026-12-22, rolled back to before the match: "The
+    creaminess is gone. You can clearly see the cream peets in both his front and belly up images ... I prefer how it
+    was before"). PEETS_MATCH (not used): each peet as far from his forehead as the photo from underneath has his
+    peets from its white (peets_shift.matched_to_the_underside, in proportion); the light there is then the photo over
+    them (shadow_under_him), so relit he is still the photo."""
     p = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
     white = np.asarray(json.loads((OUT / "l0.json").read_text())["his_white"]["his_white"]["linear"], float)
     S = surface(key)
@@ -1052,10 +1054,9 @@ def main(argv) -> int:
                          "photo divided by one gentle light, every pixel of him; relit, the photo again.",
                    status="fifth pass (2026-12-15: the light follows his shape at 2 cm; purely subtractive), approved by "
                           "the owner 2026-12-15 (\"okay, I like this\"), with his forehead's brightness (the owner's "
-                          "choice: \"the one where he is actually fullbright\"); his peets matched to the photo from "
-                          "underneath (owner, 2026-12-22: \"Use the match\"; tools/peets_shift.py), the photo's light there with the "
-                          "shadow under him as it really was (owner, 2026-12-22: \"This is simply a correction in how "
-                          "you viewed the lighting\")", anchor=rep)
+                          "choice: \"the one where he is actually fullbright\"); his peets with only the light taken out, "
+                          "their own cream kept (the match to the photo from underneath, used on 2026-12-22, rolled back "
+                          "the same day, owner: \"I prefer how it was before\")", anchor=rep)
         (OUT / "l3_first_look.json").write_text(json.dumps(doc, indent=1))
         print(json.dumps(rep, indent=1))
         return 0
@@ -1121,7 +1122,8 @@ def main(argv) -> int:
         own_srgb = np.round(light.to_srgb(own)).astype(np.uint8)
         rep["photo_light"]["relit_by_its_light_as_the_model_carries_it_identical"] = int(
             ((own_srgb == rgb).all(-1) & T["out"]).sum())
-        rep["photo_light"]["carried_as"] = "its 12 numbers, and the shadow under him as it really was (his peets)"
+        rep["photo_light"]["carried_as"] = ("its 12 numbers" if not np.any(T["shadow_under_him"] != 1) else
+                                            "its 12 numbers, and the shadow under him as it really was (his peets)")
         alone = np.round(light.to_srgb(relight(T, T["params"])[0])).astype(np.uint8)
         rep["photo_light"]["relit_by_its_12_numbers_alone_identical"] = int(((alone == rgb).all(-1) & T["out"]).sum())
         rep["photo_light"]["of_pixels_light_taken_out"] = int(T["out"].sum())

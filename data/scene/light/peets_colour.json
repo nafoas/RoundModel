@@ -21,20 +21,20 @@
      "peets_creamier_by": 8.4
     },
     "Fullbright": {
-     "peets": 4.4,
+     "peets": 9.1,
      "white_next_to_them": -1.7,
-     "peets_creamier_by": 6.1
+     "peets_creamier_by": 10.8
     },
     "shared colour": {
-     "peets": 4.6,
+     "peets": 9.7,
      "white_next_to_them": 1.2,
-     "peets_creamier_by": 3.4
+     "peets_creamier_by": 8.5
     }
    },
    "light_taken_out": {
     "peets": {
-     "brightness": 0.62,
-     "blue_over_red": 1.11
+     "brightness": 0.43,
+     "blue_over_red": 1.28
     },
     "white_next_to_them": {
      "brightness": 0.38,

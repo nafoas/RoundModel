@@ -2707,3 +2707,26 @@ check.py output (if applicable), and the next step.
   along the top of each peet, a harsher edge. Picture: `docs/images/light/peets_lavender.png`. Recommended: leave it.
 - Tests: 161 passed (the new one: the shorter colour fade changes only what is beyond the peet). check.py: does not
   exist.
+
+## 2026-12-22 — rolled back to before the match (owner: "I prefer how it was before")
+
+- **Asked** (owner, 2026-12-22): "look at the anchor bnuy image. Look at the cream peet, and the other peet too-
+  they're not the same color as the rest of him. Shadow aside. The creaminess is gone. You can clearly see the cream
+  peets in both his front and belly up images. They are a bit creamier. Truthfully, I prefer how it was before. Can
+  you roll back to there? In the "before the match" step?" Plan said first: the Fullbright from before the match
+  again (only the light taken out), the match kept in the tool unused, everything that reads it rerun, the anchor 1:1.
+- **Photos used:** the front photo; 10 (from underneath) only to find the cause.
+- **Done:** `light_fit.true_colour`'s peets default is None again (`light_fit.PEETS`). Checked: his colour equals the
+  Fullbright from before the match exactly (largest difference 0.0); the shadow under him is the 12 numbers' own (no
+  correction); lit by the front photo's light the model is the anchor 1:1 (637,497 of 637,497 px).
+- **Cause (lesson 66):** 10's own white is warm (b* 5.7 in the photo; the front's forehead 1.2), so his peets
+  measured only a little creamier than it (b* +2.7 in its Fullbright); carried onto the front's neutral forehead
+  white, his peets lost their cream. The match also went against the owner's words of 2026-12-15 ("Cream peet is
+  actually cream ... his peets are lighter"), which I did not hold it against.
+- A slip of mine: in the "in proportion" step I reran `peets_colour.py` before `recolour.py all`, so its
+  shared-colour peet numbers in that commit came from the shared colour before it. Superseded now; this time it is
+  rerun after the shared colour.
+- Rerun on it: the Fullbright, the relight, his world, the shared colour (on hold), then his peets' measures. Every
+  one of them is identical to before the match (reports and pictures byte for byte; the Fullbright report gains two
+  labels). The front photo's own 12-number light gives the anchor 1:1 with no correction (637,497 of 637,497 px).
+  Picture: `docs/images/light/peets_rolled_back.png`. Tests: 161 passed. check.py: does not exist.

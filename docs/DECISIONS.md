@@ -876,6 +876,13 @@ excuse and was withdrawn.)
     colour at his peets) still gives the photo exactly.
   - **Owner, 2026-12-22:** the correction I recommended (option a, the front photo's light alone) is not a coherent
     model of him; withdrawn (lesson 65). The owner had approved this step without my having explained it plainly.
+- **ROLLED BACK: his peets are the Fullbright from before the match** (owner, 2026-12-22: "The creaminess is gone. You
+  can clearly see the cream peets in both his front and belly up images. They are a bit creamier. Truthfully, I
+  prefer how it was before. Can you roll back to there? In the "before the match" step?"). `true_colour("anchor")`
+  takes only the light out again (peets=None, `light_fit.PEETS`); his colour equals the one from before the match
+  exactly (0.0), the shadow under him is the 12 numbers' own (no correction), and the model gives back the anchor
+  1:1. The match, in proportion and flat, and the shadow mechanism stay in the tools, unused (lesson 66). The entries
+  below are kept as the record.
 - **His peets matched in proportion, not by one flat amount** (owner, 2026-12-22: "Holistically change his marks,
   don't blanket change them"). Each peet's colour is multiplied, per channel, by one gain, the way a light changes
   it, instead of one flat amount added to every pixel (`peets_shift.in_proportion`, `matched_to_the_underside(how="in
@@ -1553,6 +1560,24 @@ excuse and was withdrawn.)
      (10), and the front photo has them in the shadow under him. What is wrong is how that shadow is made in the
      front photo's light: too dark and too blue at his right peet, not dark enough at his left. I also agreed too
      fast when the owner objected to (a), instead of saying plainly that (a) was a clumsy way of fixing that shadow.
+66. **The peet match took his cream away** (found by the owner, 2026-12-22: "look at the anchor bnuy image. Look at
+    the cream peet, and the other peet too- they're not the same color as the rest of him. Shadow aside. The
+    creaminess is gone. You can clearly see the cream peets in both his front and belly up images. They are a bit
+    creamier. Truthfully, I prefer how it was before. Can you roll back to there?").
+   - What happened: the match put both front peets where photo 10 has its peets against its own white: L* -9.8,
+     a* +0.6, b* +2.7, i.e. darker than his white and barely cream. Both came out one colour, close to his white.
+   - Cause: 10's white (where its light is brightest) is itself warm (b* 5.7 in the photo; the front's forehead 1.2),
+     so the cream measured against it was small (b* +1.5 in the photo, +2.7 in its Fullbright; against the white
+     right next to them +3.4). Put onto the front's neutral forehead white, his peets lost their cream. And I did
+     not hold the match against the owner's own words (2026-12-15: "Cream peet is actually cream. Like, his peets
+     are lighter. That's something found in all rabbits."), which it contradicted (darker, less cream).
+   - Fix: rolled back to before the match (true_colour's peets: None); the match stays in the tool, unused.
+   - Same cause, re-checked: only peets_shift measured against another photo's white. The shared colour (on hold)
+     mixes every photo's colour, 10's included: when it is redone (task 20), his peets' cream is to be judged
+     against the white right next to them in each photo and shown to the owner.
+   - Rule: a change to his peets is checked against the owner's words about them (cream, lighter) before it is
+     offered, and a difference measured against one photo's white is not carried onto another's without checking
+     both whites are the same colour.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
