@@ -2736,3 +2736,39 @@ check.py output (if applicable), and the next step.
   are approved; the other photos' Fullbrights and his world are first passes not yet reviewed; the shared colour
   (what keeps photos from banding where they meet) and the face recolouring wait on the line-up; holes underneath
   open; the 3D build does not use the Fullbright yet. Asked again the 12-16 line-up question.
+
+## 2026-12-22 — Session 12, continued: 08, 09, 03 and 07 lined up (built, NOT APPLIED: parts of him landed in the wrong place) — FIRST PASS
+
+- **Asked** (owner, 2026-12-22): "Line those four up" (08, 09, 03, 07 by his face; 17, 10 and the back photos kept
+  where their bodies place them). Plan said in one line: apply the line-up to those four only, then judge it by the
+  build itself before anything uses it.
+- **Photos used:** all ten real photos (the anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05). Expressions: not used.
+- **Done:**
+  - `tools/lineup.py`: `USE` = the owner's four; the others are no longer lined up. `pixel_models.lineup_moves`
+    uses a move only for a photo in lineup.json's `"applied_to"` whose body agreed. Test:
+    `test_only_the_photos_the_owner_chose_are_lined_up`.
+  - The line-up for the four is the same as on 12-16 (08's nose 6.3 -> 0.1 cm from the front photo's; 09's marks
+    still 1.6-2.6 cm off), and all four pass the body check.
+  - The full build on it, then on two smaller sets to find what caused what:
+
+  | Lined up | Holes: all / underneath / top / back (%) | Seams: median mm, median dE | In the wrong place (by looking) |
+  |---|---|---|---|
+  | none (as committed) | 1.75 / 9.99 / 1.70 / 0.06 | 0.75, 3.21 | — |
+  | 08, 09, 03, 07 | 1.99 / 12.05 / 0.56 / 0.67 | 0.95, 3.42 | 09: a strip off his head past his back, and his eye (the front photo's edge) on his back; 08: an ear sticking straight back |
+  | 08, 03, 07 | 1.94 / 12.17 / 0.34 / 0.44 | 0.68, 2.88 | 08's ear sticking back |
+  | 03, 07 | 1.86 / 11.53 / 0.55 / 0.39 | 0.90, 3.50 | nothing new |
+
+  - The front photo stayed exact in every build (637,497 of 637,497 pixels).
+  - Pictures: `docs/images/overlay/lineup_builds.png` (his left, back, top; problems circled),
+    `docs/images/overlay/lineup_builds_ears.png` (his ears, 2x). Checked at full size.
+- **Cause** (lesson 67): one rigid move per photo cannot match both his face and his body where he turned his head.
+  The plan (`docs/MORE_PHOTOS.md` section 3) places his head first, then each ear and peet, then bends his body
+  gently; the line-up skipped that. The numbers (holes, seams, the body check) did not show it; looking did.
+- **Put back:** lineup.json `"applied": false`; the build re-run from the committed placements (stage A reused).
+  It came out identical to the commit (`optimized.json`, every build picture, and the build cache byte for byte).
+  Nothing else was re-run: the shared colour and the other photos' Fullbrights still use the committed placements.
+- **Asked the owner** (`docs/images/review/2026-12-22_lineup.png`): build it the plan's way next (his head by his
+  face, each ear and peet by its own marks, his body bent gently to agree), or keep the photos where their bodies
+  place them for now?
+- Tests: 162 passed. check.py: does not exist.
+- **Next:** the owner's answer. The shared colour (task 20) still waits on the photos lining up.

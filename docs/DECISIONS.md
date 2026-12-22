@@ -831,6 +831,21 @@ excuse and was withdrawn.)
     - 04's right ear is only 167 px.
   - **Tried first and dropped:** letting the marks also resize him (no better, and his size is his biology), and
     turning only the labelled angle and fitting his outline to his box again (worse for every photo).
+  - **The owner chose four, then it was built and NOT APPLIED** (owner, 2026-12-22: "Line those four up": 08, 09,
+    03, 07, with 17, 10 and the back photos kept where their bodies place them). Built on (the full build), all four
+    put parts of him in the wrong place, which the numbers did not show (holes 1.75% -> 1.99%):
+    - 09 (turned 47 deg and shifted 5.6 cm by marks it barely shows from above: nose 62 px, mouth 128 px, only the
+      tops of his eyes) leaves a long strip of itself off his head and past his back, and no longer covers the back
+      of his head, where the front photo's edge then shows his eye, on his back.
+    - 08 (turned 36 deg): one of his ears sticks straight back from his head, about 2 cm.
+    - Without 09 (08, 03, 07): 08's ear stays. 03 and 07 alone: nothing in the wrong place, but they were only 2-3
+      cm off, and the seams came out a little looser (median 0.75 -> 0.90 mm, dE 3.2 -> 3.5).
+    - Pictures: `docs/images/overlay/lineup_builds.png` (his left, back, top) and `lineup_builds_ears.png` (2x).
+    - Cause: one rigid move for a whole photo cannot match both his face and his body where he turned his head
+      between photos. The plan's way (`docs/MORE_PHOTOS.md` section 3, "rigid parts first") is his head first by his
+      face, then each ear and peet by their own marks, then his body bent gently to agree. The line-up skipped that.
+    - Put back: lineup.json `"applied": false`; the build re-run from the committed placements is identical to the
+      commit. Back to the owner (lesson 67).
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny
@@ -1579,6 +1594,20 @@ excuse and was withdrawn.)
    - Rule: a change to his peets is checked against the owner's words about them (cream, lighter) before it is
      offered, and a difference measured against one photo's white is not carried onto another's without checking
      both whites are the same colour.
+67. **The line-up of the four put his eye on his back and an ear sticking back, and the numbers did not show it**
+    (found by me, 2026-12-22, looking at the build's views at full size after the owner chose the four).
+   - What happened: the holes went 1.75% -> 1.99% and the four photos sat much closer on the front photo's surface
+     (08: 69,936 -> 1,856 cells too far off to use). But 09 left a strip of itself off his head and the front
+     photo's eye showed on his back, and one of 08's ears stuck straight back.
+   - Cause: each photo is moved as one rigid piece. Where he turned his head, putting his face in place puts the rest
+     of that photo wrong. The body check and the seam numbers compare only where photos overlap, seen head-on, so a
+     piece sticking out or an eye in the wrong place does not count against them.
+   - Same cause, re-checked: the 2026-12-16 line-up (all nine) was judged by its holes and put back without looking
+     for parts in the wrong place; it is not used. Nothing else was re-run on the four: the shared colour and the
+     other photos' Fullbrights still use the committed placements.
+   - Fix: not applied; back to the owner with the pictures.
+   - Rule: after any change to where a photo sits, look at the build from every side at full size for parts of him
+     in the wrong place (eyes, ears, peets, strips sticking out) before reading any number.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

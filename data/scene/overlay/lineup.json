@@ -1,8 +1,15 @@
 {
- "about": "Line the photos up on the model by his nose, mouth, eyes and ear bases (owner, 2026-12-16: \"Line them up\").",
+ "about": "Line the photos up on the model by his nose, mouth, eyes and ear bases (owner, 2026-12-16: \"Line them up\"; used\nfor 08, 09, 03 and 07 only, owner 2026-12-22: \"Line those four up\").",
  "status": "first pass, not yet verified by the owner",
  "applied": false,
- "not_applied_because": "a proposal for the owner (2026-12-16): built on, it left 16% of his surface uncovered (1.75% before): lined up by his face, 10's belly and peets leave his underside (59% of it a hole), because he is mid-roll in 10; and the back photos, placed by his ear bases, which 08 and 09 put 4.8-6.3 cm apart, leave 22% of his back uncovered",
+ "applied_to": [
+  "08",
+  "09",
+  "03",
+  "07"
+ ],
+ "chosen_by_the_owner": "2026-12-22: \"Line those four up\" (08, 09, 03, 07); the others keep the place their body gives them. All lined up (2026-12-16) left 16% of his surface uncovered (1.75% before): 10, lined up by its face, leaves his underside (he is mid-roll in it), and 04, 06, 05, placed by his ear bases (08 and 09 put them 4.8-6.3 cm apart), leave his back",
+ "not_applied_because": "built on (2026-12-22, docs/images/overlay/lineup_builds.png), the four put parts of him in the wrong place: 09 (turned 47 deg, shifted 5.6 cm by marks it barely shows from above) leaves a long strip off his head and the front photo's eye on his back; 08 (turned 36 deg) one of his ears sticking straight back. Without 09, 08's ear stays; 03 and 07 alone are clean but were only 2-3 cm off, and the seams came out a little looser. Cause: one rigid move per photo cannot match both his face and his body when he turned his head; the plan's way (docs/MORE_PHOTOS.md section 3) is his head first, then each ear and peet, then his body bent gently",
  "settings": {
   "mark_cm": 0.5,
   "turn_deg": 45.0,
@@ -99,6 +106,7 @@
     "eye_right"
    ],
    "kept": false,
+   "chosen_by_the_owner": false,
    "move": [
     -0.34541,
     0.04559,
@@ -155,6 +163,7 @@
     "eye_left"
    ],
    "kept": true,
+   "chosen_by_the_owner": true,
    "move": [
     -0.1042,
     -0.6131,
@@ -220,6 +229,7 @@
     "eye_right"
    ],
    "kept": true,
+   "chosen_by_the_owner": true,
    "move": [
     0.82052,
     0.04133,
@@ -274,7 +284,8 @@
     "nose",
     "mouth"
    ],
-   "kept": true,
+   "kept": false,
+   "chosen_by_the_owner": false,
    "move": [
     -0.85401,
     -0.08051,
@@ -318,10 +329,10 @@
      4.1
     ],
     "now": [
-     3.2,
-     3.7,
-     3.9,
-     4.7
+     5.3,
+     8.2,
+     8.9,
+     4.1
     ]
    }
   },
@@ -332,6 +343,7 @@
     "ear_right"
    ],
    "kept": true,
+   "chosen_by_the_owner": true,
    "move": [
     0.14821,
     -0.18372,
@@ -348,10 +360,10 @@
    ],
    "shift_mm": 5.9,
    "body_gap_to_the_photos_placed_before_mm": {
-    "box_fit": 11.2,
-    "box_fit_cells": 76820,
-    "lined_up": 8.5,
-    "lined_up_cells": 126651
+    "box_fit": 13.7,
+    "box_fit_cells": 90066,
+    "lined_up": 8.6,
+    "lined_up_cells": 126259
    },
    "marks": {
     "eye_right": {
@@ -385,6 +397,7 @@
     "ear_left"
    ],
    "kept": true,
+   "chosen_by_the_owner": true,
    "move": [
     0.09387,
     -0.15365,
@@ -401,10 +414,10 @@
    ],
    "shift_mm": 7.7,
    "body_gap_to_the_photos_placed_before_mm": {
-    "box_fit": 10.5,
-    "box_fit_cells": 79376,
-    "lined_up": 6.5,
-    "lined_up_cells": 127750
+    "box_fit": 12.3,
+    "box_fit_cells": 100057,
+    "lined_up": 6.7,
+    "lined_up_cells": 131480
    },
    "marks": {
     "eye_left": {
@@ -438,7 +451,8 @@
     "ear_left",
     "ear_right"
    ],
-   "kept": true,
+   "kept": false,
+   "chosen_by_the_owner": false,
    "move": [
     0.48955,
     -0.51467,
@@ -455,8 +469,8 @@
    ],
    "shift_mm": 21.1,
    "body_gap_to_the_photos_placed_before_mm": {
-    "box_fit": 8.9,
-    "box_fit_cells": 76976,
+    "box_fit": 10.6,
+    "box_fit_cells": 87675,
     "lined_up": 7.8,
     "lined_up_cells": 50611
    },
@@ -487,7 +501,8 @@
     "ear_left",
     "ear_right"
    ],
-   "kept": true,
+   "kept": false,
+   "chosen_by_the_owner": false,
    "move": [
     0.31283,
     0.10477,
@@ -504,10 +519,10 @@
    ],
    "shift_mm": 16.2,
    "body_gap_to_the_photos_placed_before_mm": {
-    "box_fit": 17.6,
-    "box_fit_cells": 96489,
-    "lined_up": 12.5,
-    "lined_up_cells": 123792
+    "box_fit": 14.0,
+    "box_fit_cells": 98154,
+    "lined_up": 9.6,
+    "lined_up_cells": 94657
    },
    "marks": {
     "ear_left": {
@@ -530,7 +545,8 @@
     "ear_left",
     "ear_right"
    ],
-   "kept": true,
+   "kept": false,
+   "chosen_by_the_owner": false,
    "move": [
     0.46683,
     -0.21473,
@@ -547,10 +563,10 @@
    ],
    "shift_mm": 6.1,
    "body_gap_to_the_photos_placed_before_mm": {
-    "box_fit": 15.0,
-    "box_fit_cells": 82411,
-    "lined_up": 11.5,
-    "lined_up_cells": 123816
+    "box_fit": 6.2,
+    "box_fit_cells": 108841,
+    "lined_up": 14.7,
+    "lined_up_cells": 106339
    },
    "marks": {
     "ear_left": {
@@ -889,9 +905,9 @@
      2.173
     ],
     "now": [
-     0.253,
-     9.368,
-     5.638
+     1.039,
+     3.431,
+     2.173
     ]
    },
    "mouth": {
@@ -901,9 +917,9 @@
      0.892
     ],
     "now": [
-     0.307,
-     8.596,
-     4.582
+     1.041,
+     3.761,
+     0.892
     ]
    }
   },
@@ -915,9 +931,9 @@
      2.337
     ],
     "now": [
-     -3.266,
-     13.086,
-     2.191
+     -0.798,
+     13.742,
+     2.337
     ]
    },
    "ear_left": {
@@ -927,9 +943,9 @@
      -3.253
     ],
     "now": [
-     1.364,
-     14.649,
-     -1.112
+     1.176,
+     13.937,
+     -3.253
     ]
    },
    "ear_right": {
@@ -939,9 +955,9 @@
      -5.668
     ],
     "now": [
-     0.169,
-     15.045,
-     -4.977
+     -1.511,
+     12.203,
+     -5.668
     ]
    }
   },
@@ -953,9 +969,9 @@
      -3.46
     ],
     "now": [
-     2.55,
-     14.476,
-     -1.925
+     3.261,
+     12.723,
+     -3.46
     ]
    },
    "ear_right": {
@@ -965,9 +981,9 @@
      -4.682
     ],
     "now": [
-     -1.363,
-     15.084,
-     -2.572
+     -0.446,
+     13.571,
+     -4.682
     ]
    }
   },
@@ -979,9 +995,9 @@
      -5.466
     ],
     "now": [
-     2.339,
-     14.95,
-     -1.997
+     2.18,
+     14.252,
+     -5.466
     ]
    },
    "ear_right": {
@@ -991,9 +1007,9 @@
      -5.221
     ],
     "now": [
-     -0.941,
-     15.184,
-     -2.401
+     -1.145,
+     14.317,
+     -5.221
     ]
    }
   }

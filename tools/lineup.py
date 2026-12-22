@@ -1,4 +1,5 @@
-"""Line the photos up on the model by his nose, mouth, eyes and ear bases (owner, 2026-12-16: "Line them up").
+"""Line the photos up on the model by his nose, mouth, eyes and ear bases (owner, 2026-12-16: "Line them up"; used
+for 08, 09, 03 and 07 only, owner 2026-12-22: "Line those four up").
 
 Found 2026-12-15 (tools/registration_check.py): each photo is placed by its labelled angle and his outline fitted
 to his box (pixel_models.fit_to_box; owner's method of 2026-12-04, no landmarks), and that put 08, 09 and 10's nose
@@ -54,6 +55,10 @@ FACE = ("nose", "mouth", "eye_left", "eye_right")
 EARS = ("ear_left", "ear_right")
 WEIGHT = {"nose": 1.0, "mouth": 1.0, "eye_left": 1.0, "eye_right": 1.0, "ear_left": 0.5, "ear_right": 0.5}
 MARK_CM = 0.5          # how closely a mark is asked to land (sigma): his marks are a few mm across
+USE = ("08", "09", "03", "07")   # the photos lined up (owner, 2026-12-22: "Line those four up"): the rest keep the
+                                 # place their body gives them (17: its body disagrees; 10: lined up by its face, it
+                                 # leaves his underside, he is mid-roll in it; 04, 06, 05: by his ear bases, which
+                                 # 08 and 09 put 4.8-6.3 cm apart, they leave his back)
 TURN_DEG = 45.0        # the move's own cost, each as much as one mark MARK_CM off: a 45 deg turn (his round body
 SHIFT_CM = 1.0         # cannot tell how he is turned; his marks can), a 1 cm shift (his box set where he is)
 HEAD_ON = 0.5          # the body check: cells both photos see at least this head-on (cos)
@@ -197,14 +202,15 @@ def main(argv=()) -> int:
         lined = px.moved(boxpl[k], q, centre)
         g_box, g_line = grid(k, boxpl[k]), grid(k, lined)
         (d0, n0), (d1, n1) = gap(g_box, placed), gap(g_line, placed)
-        keep = bool(names) and d1 is not None and (d0 is None or d1 <= d0)
+        keep = k in USE and bool(names) and d1 is not None and (d0 is None or d1 <= d0)
         kept[k] = keep
         pls[k] = lined if keep else boxpl[k]
         placed.append(g_line if keep else g_box)
         lined_marks = at(marks[k], lined)
         after[k] = lined_marks if keep else dict(before[k])
         rep[k] = dict(
-            photo=px.PHOTOS[k]["path"], placed_by=names, kept=keep, move=[round(float(v), 5) for v in q],
+            photo=px.PHOTOS[k]["path"], placed_by=names, kept=keep, chosen_by_the_owner=k in USE,
+            move=[round(float(v), 5) for v in q],
             turn_deg=round(float(np.degrees(np.linalg.norm(q[:3]))), 1),
             turn_axis=[round(float(v), 3) for v in q[:3] / max(np.linalg.norm(q[:3]), 1e-12)],
             shift_mm=round(float(np.linalg.norm(q[3:6])) * 10, 1),
@@ -241,11 +247,20 @@ def main(argv=()) -> int:
         rep[k]["peet_marks_to_the_nearest_front_photo_peet_mark_cm"] = dict(box_fit=dist(boxpl[k]), now=dist(pls[k]))
     doc = dict(about=__doc__.split("\n\n")[0], status="first pass, not yet verified by the owner",
                applied=False,
-               not_applied_because="a proposal for the owner (2026-12-16): built on, it left 16% of his surface "
-                                   "uncovered (1.75% before): lined up by his face, 10's belly and peets leave his "
-                                   "underside (59% of it a hole), because he is mid-roll in 10; and the back photos, "
-                                   "placed by his ear bases, which 08 and 09 put 4.8-6.3 cm apart, leave 22% of "
-                                   "his back uncovered",
+               applied_to=[k for k in USE if kept.get(k)],
+               chosen_by_the_owner="2026-12-22: \"Line those four up\" (08, 09, 03, 07); the others keep the place "
+                                   "their body gives them. All lined up (2026-12-16) left 16% of his surface "
+                                   "uncovered (1.75% before): 10, lined up by its face, leaves his underside (he is "
+                                   "mid-roll in it), and 04, 06, 05, placed by his ear bases (08 and 09 put them "
+                                   "4.8-6.3 cm apart), leave his back",
+               not_applied_because="built on (2026-12-22, docs/images/overlay/lineup_builds.png), the four put parts "
+                                   "of him in the wrong place: 09 (turned 47 deg, shifted 5.6 cm by marks it barely "
+                                   "shows from above) leaves a long strip off his head and the front photo's eye on "
+                                   "his back; 08 (turned 36 deg) one of his ears sticking straight back. Without 09, "
+                                   "08's ear stays; 03 and 07 alone are clean but were only 2-3 cm off, and the seams "
+                                   "came out a little looser. Cause: one rigid move per photo cannot match both his "
+                                   "face and his body when he turned his head; the plan's way (docs/MORE_PHOTOS.md "
+                                   "section 3) is his head first, then each ear and peet, then his body bent gently",
                settings=dict(mark_cm=MARK_CM, turn_deg=TURN_DEG, shift_cm=SHIFT_CM, head_on_cos=HEAD_ON,
                              min_cells=MIN_CELLS, inner_px=INNER_PX, ear_base_share=EAR_BASE_SHARE, weights=WEIGHT),
                front_photo_marks={n: [round(float(v), 2) for v in p] for n, p in before["anchor"].items()},

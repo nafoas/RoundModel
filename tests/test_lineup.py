@@ -80,3 +80,20 @@ def test_too_little_overlap_is_nothing_to_check_against():
     r = np.full((10, 10), 7.0); c = np.full((10, 10), 0.9)
     d, n = L.gap((r, c), [(r.copy(), c.copy())])
     assert n == 100 and d is None                                  # fewer than MIN_CELLS
+
+
+def test_only_the_photos_the_owner_chose_are_lined_up(tmp_path, monkeypatch):
+    """Owner, 2026-12-22: "Line those four up" (08, 09, 03, 07): a photo's move is used only if it is in "applied_to"
+    and its body agreed ("kept"); every other photo keeps the place its body gives it."""
+    move = [0.1, 0.0, 0.0, 0.5, 0.0, 0.0]
+    doc = dict(applied=True, applied_to=["08", "03"],
+               photos={"08": dict(kept=True, move=move), "03": dict(kept=False, move=move),
+                       "10": dict(kept=True, move=move)})
+    path = tmp_path / "lineup.json"
+    path.write_text(__import__("json").dumps(doc))
+    monkeypatch.setattr(px, "LINEUP", path)
+    assert list(px.lineup_moves()) == ["08"]
+    doc["applied"] = False
+    path.write_text(__import__("json").dumps(doc))
+    assert px.lineup_moves() == {}
+    assert set(L.USE) == {"08", "09", "03", "07"}

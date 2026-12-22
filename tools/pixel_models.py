@@ -368,14 +368,16 @@ LINEUP = OUT / "lineup.json"
 
 def lineup_moves():
     """Each photo's line-up move kept by tools/lineup.py: 6 numbers (a turn as a rotation vector, a shift in cm) about
-    his box centre. Empty until the owner has decided to use it (lineup.json "applied"; 2026-12-16 it is not: lined
-    up by his face, 10's belly and peets leave his underside, he is mid-roll in it), and for a photo not kept."""
+    his box centre. Only where the owner has decided to use it (lineup.json "applied" and "applied_to": 08, 09, 03
+    and 07, owner 2026-12-22: "Line those four up"; the rest keep the place their body gives them) and the photo's
+    body agreed ("kept")."""
     if not LINEUP.exists():
         return {}
     doc = json.loads(LINEUP.read_text())
     if not doc.get("applied"):
         return {}
-    return {k: np.asarray(v["move"], float) for k, v in doc["photos"].items() if v.get("kept")}
+    use = set(doc.get("applied_to", []))
+    return {k: np.asarray(v["move"], float) for k, v in doc["photos"].items() if v.get("kept") and k in use}
 
 
 def moved(placement, q, centre):
