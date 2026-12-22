@@ -2636,3 +2636,8 @@ check.py output (if applicable), and the next step.
   Fullbright already has), so recreating the photo's light gives the photo exactly; other lights use the matched
   colour as it is. (b) Leave it: under the photo's light his peets look as above. (c) Undo the match.
 - Tests: 158 passed. check.py: does not exist.
+
+- **Owner, 2026-12-22, on the question above:** option (a) is not a coherent model of him: one colour that looks
+  right under one light only is not him. Withdrawn (lesson 65). The owner also said my explanations in this step were
+  too long and technical to follow, so their "Match the underside" and "Use the match" were not clear decisions.
+  Nothing else changed. Asked: undo the match, back to the Fullbright approved on 2026-12-15?

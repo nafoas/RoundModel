@@ -874,6 +874,8 @@ excuse and was withdrawn.)
     cream (L* -9.3, b* -5.2), his left peet lighter (+3.8); 53,445 px off by more than 2 levels, at most 26.
     Picture: `docs/images/light/peets_match_relit.png`. Only the Fullbright's own light (the photo over the new
     colour at his peets) still gives the photo exactly.
+  - **Owner, 2026-12-22:** the correction I recommended (option a, the front photo's light alone) is not a coherent
+    model of him; withdrawn (lesson 65). The owner had approved this step without my having explained it plainly.
 - **His front peets matched to the underside: built, then back to the owner** (owner, 2026-12-21: "Match the
   underside", option (c) of the sheet above: put the front's peets where 10 has them against his white). Built as
   `python tools/peets_shift.py underside` -> `data/scene/light/peets_underside.json`,
@@ -1485,6 +1487,21 @@ excuse and was withdrawn.)
    - Fix: shown to the owner with the choice of how to carry the light at his peets (not decided by me).
    - Rule: a change to his true colour is checked under the photo's light as the model carries it, before it is
      offered.
+65. **I recommended a correction that only works under the front photo's light, and my explanations were too long
+    and too technical for the owner to follow** (owner, 2026-12-22: "If it specifically changes to be the anchor in
+    specifically this light, but no other light, that's no longer a coherent model depicting an actual living
+    creature independent of context ... you are just giving very opaque and verbose explanations as to what is
+    wrong, that I truthfully haven't fully understood").
+   - What happened: after the peet match, I recommended keeping a correction at his peets for the front photo's
+     light alone, so the model would give back the anchor there. That is a patch that hides the problem under one
+     light (rule 8). The owner's "Match the underside" and "Use the match" were given without my having made the
+     choices clear.
+   - Cause: I explained the light's workings instead of what each choice does to him, and I offered a fix for the
+     symptom (his peets under one light) instead of its cause.
+   - Fix: option (a) withdrawn. The two approvals of this step are not treated as decided until the owner has a
+     plain explanation.
+   - Rule: he has one colour, the same under every light. A fix that holds under one light only is not offered.
+     Each choice is put to the owner in a few plain sentences about what he will look like.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
