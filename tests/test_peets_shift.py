@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -84,3 +85,35 @@ def test_toward_puts_the_peet_as_far_from_his_white_as_the_other_photos_peets_ar
     o = ps.toward(peet, white, under)
     d_under = ps.lab_of(under["peet_srgb"]) - ps.lab_of(under["white_srgb"])
     assert np.allclose(ps.lab_of(peet + o) - ps.lab_of(white), d_under, atol=1e-3)
+
+
+def test_in_proportion_keeps_the_match_and_every_mark_in_proportion():
+    """Changed in proportion (owner, 2026-12-22: "Holistically change his marks, don't blanket change them"): each
+    peet's white fur has exactly the mean the flat offset gives it, every pixel of the peet (its marks too) keeps its
+    proportion to every other, the fade beyond it is a gain too, and nothing beyond the fade changes."""
+    rng = np.random.default_rng(3)
+    H, W = 60, 80
+    him = np.zeros((H, W), bool)
+    him[5:55, 5:75] = True
+    peet = np.zeros((H, W), bool)
+    peet[30:50, 10:40] = True
+    A = np.where(him[..., None], 0.6 + 0.1 * rng.random((H, W, 3)), 1.0)
+    A[38:42, 20:24] = 0.12                                                          # a dark mark on the peet
+    fur = peet.copy()
+    fur[38:42, 20:24] = False
+    w = ps.fade(peet, him, 0.05)
+    o = np.array([-30.0, -28.0, -15.0])
+    A2, touched, gains = ps.in_proportion(A, [(w, o)], {"his right peet": dict(fur=fur, peet=peet)})
+    assert np.allclose(ps.srgb_ext(A2[fur]).mean(0), ps.srgb_ext(A[fur]).mean(0) + o, atol=1e-6)
+    r = A2[peet] / A[peet]
+    assert np.allclose(r, r[0])                                                     # one gain over the whole peet
+    beyond = touched & ~peet
+    assert beyond.any() and np.all((A2[beyond] < A[beyond]) | np.isclose(A2[beyond], A[beyond]))
+    assert np.array_equal(A2[~touched], A[~touched])
+    flat, _, _ = ps.shifted(A, [(w, o)])
+    mark = np.zeros((H, W), bool)
+    mark[38:42, 20:24] = True
+    ring = peet & ~mark & (ndi.distance_transform_edt(~mark) <= 4)
+    ratio = lambda X: X[mark].mean(0) / X[ring].mean(0)                             # per channel
+    assert np.allclose(ratio(A2), ratio(A))                                         # the mark as dark as before
+    assert (ratio(flat) < ratio(A) - 0.02).all()                                    # a flat offset darkens it

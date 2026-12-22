@@ -876,6 +876,30 @@ excuse and was withdrawn.)
     colour at his peets) still gives the photo exactly.
   - **Owner, 2026-12-22:** the correction I recommended (option a, the front photo's light alone) is not a coherent
     model of him; withdrawn (lesson 65). The owner had approved this step without my having explained it plainly.
+- **His peets matched in proportion, not by one flat amount** (owner, 2026-12-22: "Holistically change his marks,
+  don't blanket change them"). Each peet's colour is multiplied, per channel, by one gain, the way a light changes
+  it, instead of one flat amount added to every pixel (`peets_shift.in_proportion`, `matched_to_the_underside(how="in
+  proportion")`, what `true_colour("anchor")` now applies). Each peet's white fur keeps exactly the match's mean
+  (sRGB 180.8, 171.0, 166.0); gains: his right peet x 0.68, 0.67, 0.79 (R, G, B), his left x 1.31, 1.19, 1.30; the
+  same 75,420 px, faded the same way beyond each peet.
+  - Mark by mark (Sensitive Bnuy Area; how dark each mark is against the white fur 3-12 px round it on the same peet,
+    in proportion). Reason for every one: a mark is his, and how dark it is against the fur right next to it is the
+    same in any light, so each keeps the photo's proportion; the flat amount had made his right peet's marks darker
+    than the photo and his left peet's lighter.
+    - his right peet, mark at x 434, y 1185 (161 px): photo x 0.718, flat x 0.652, now x 0.723.
+    - his right peet, mark at x 444, y 1205 (401 px): photo x 0.542, flat x 0.429, now x 0.548.
+    - his right peet, mark at x 312, y 1210 (267 px): photo x 0.679, flat x 0.632, now x 0.678.
+    - his right peet, mark at x 407, y 1219 (194 px): photo x 0.67, flat x 0.598, now x 0.675.
+    - his left peet, mark at x 682, y 1218 (286 px): photo x 0.566, flat x 0.592, now x 0.566.
+    - his left peet, mark at x 768, y 1220 (240 px): photo x 0.627, flat x 0.652, now x 0.625.
+    - his left peet, mark at x 591, y 1223 (287 px): photo x 0.431, flat x 0.471, now x 0.428.
+  - His hairs (their fine pattern, finer than 1 mm): right peet 0.102 now as in the photo (flat 0.129); left 0.134 as
+    in the photo (flat 0.122).
+  - The shadow under him is now clean inside each peet (the photo's light guessed, times one number per peet);
+    the hair streaks are gone (fine pattern 0.059 -> 0.024, the rest where each peet's change fades out).
+  - Past full white: his right peet 21 px (flat 49), his left 236 (flat 214; 142 before the match), on its bottom rim.
+  - The anchor stays exact: 637,497 of 637,497 px, by the Fullbright's light and by the light the model carries.
+  - Picture: `docs/images/light/peets_in_proportion.png`.
 - **The front photo's light carries the shadow under him as it really was** (owner, 2026-12-22: "I want you to fix
   this, but keep in mind that the anchor needs to stay the exact same. This is simply a correction in how you viewed
   the lighting, before. No changes to his color"). His colour is untouched (the match stays). The front photo's light,
@@ -888,7 +912,8 @@ excuse and was withdrawn.)
     darkest (on his marks x 2.04 against x 1.45 on the fur round them). Real light does not follow his hairs. It is
     there because the match moved each peet by one fixed amount, which made his right peet's marks and darker hairs
     darker than the photo shows, and the light makes up for it. Fixing it would change his marks' colour: the
-    owner's call.
+    owner's call. Resolved (owner, 2026-12-22: "Holistically change his marks, don't blanket change them"): his
+    peets matched in proportion (the entry above).
 - **His front peets matched to the underside: built, then back to the owner** (owner, 2026-12-21: "Match the
   underside", option (c) of the sheet above: put the front's peets where 10 has them against his white). Built as
   `python tools/peets_shift.py underside` -> `data/scene/light/peets_underside.json`,

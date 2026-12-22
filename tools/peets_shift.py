@@ -29,7 +29,10 @@ peet moved, the same way, to where the photo from underneath (10) has his peets 
 (the L*, a*, b* difference); both peets moved together beside it for comparison (it keeps the difference between his
 two peets). APPLIED (owner, 2026-12-22: "Use the match"): light_fit.true_colour("anchor") ends with
 matched_to_the_underside(), so the Fullbright Bnuy's peets are the match, and its light is the photo over them. Both
-modes here start from the Fullbright with only the light taken out (true_colour(..., peets=None)).
+modes here start from the Fullbright with only the light taken out (true_colour(..., peets=None)), and show the match
+as first built, by one flat offset. What is applied now changes each peet in proportion instead (in_proportion;
+owner, 2026-12-22: "Holistically change his marks, don't blanket change them"): the same mean colour for each peet,
+every mark and hair kept in proportion to the fur around it, so the shadow under him comes out clean.
 
 Usage: python tools/peets_shift.py -> data/scene/light/peets_shift.json, docs/images/light/peets_shift.png,
 .cache/l3_anchor_peets_shifted.npz
@@ -106,6 +109,32 @@ def shifted(A, weight_offsets):
     return A2, below, touched
 
 
+def in_proportion(A, weight_offsets, peets):
+    """His peets changed in proportion, the way a light changes them (owner, 2026-12-22: "Holistically change his
+    marks, don't blanket change them"): each peet's colour multiplied, per channel, by one gain, so its white fur's
+    mean sRGB is exactly where the flat offset puts it (the same match), while every mark and hair keeps its
+    proportion to the fur around it (as in the photo; a flat offset made the darkest parts of his right peet darker
+    than the photo shows, and of his left peet lighter). Beyond each peet the gain fades out the same way (its
+    logarithm times the fade weight), over the same pixels the flat offset reaches. Returns the new colour (linear),
+    where it changed, and each peet's gain."""
+    from scipy.optimize import brentq
+    add = np.zeros(A.shape)
+    logG = np.zeros(A.shape)
+    gains = {}
+    for (w, o), (name, pz) in zip(weight_offsets, peets.items()):
+        v = A[pz["fur"]]
+        target = srgb_ext(v).mean(0) + np.asarray(o, float)
+        g = np.array([np.exp(brentq(lambda lg: srgb_ext(v[:, c] * np.exp(lg)).mean() - target[c], -4.0, 4.0,
+                                    xtol=1e-12)) for c in range(3)])
+        gains[name] = g
+        add = add + w[..., None] * np.asarray(o, float)
+        logG = logG + w[..., None] * np.log(g)
+    touched = (np.abs(add) >= 0.01).any(-1)          # the same pixels the flat offset changes
+    A2 = A.copy()
+    A2[touched] = A[touched] * np.exp(logG[touched])
+    return A2, touched, gains
+
+
 def lab_of(srgb):
     return light.lab(np.clip(np.asarray(srgb, float), 0, 255)[None, None])[0, 0]
 
@@ -164,16 +193,28 @@ def plan(A, rgb, him, el, reg, inner, cpp, to, under=None):
 UNDERSIDE_JSON = ROOT / "data/scene/light/peets_underside.json"
 
 
-def matched_to_the_underside(A, S, el):
+MATCH_HOW = ("in proportion", "flat")
+
+
+def matched_to_the_underside(A, S, el, how="in proportion"):
     """His peets on the front photo's Fullbright, as the owner chose (2026-12-22, "Use the match"): each peet as far
     from his forehead (L*, a*, b*) as 10's peets are from its white in its Fullbright (measured by `python
     tools/peets_shift.py underside`, kept in UNDERSIDE_JSON). A: the Fullbright with only the light taken out
-    (linear). Returns the new colour (linear), where it changed and where it would have gone below black."""
+    (linear). how: "in proportion" (in_proportion; owner, 2026-12-22: "Holistically change his marks, don't blanket
+    change them") or "flat" (one offset added to every pixel: as first applied on 2026-12-22, and as `underside`
+    still shows it). Returns the new colour (linear), where it changed and where it would have gone below black."""
     under = json.loads(UNDERSIDE_JSON.read_text())["underside_peets_against_its_white"]
     m = S["m"]
     reg = np.load(px.CACHE / "l0_anchor_elements.npz")["reg"]
-    wo, *_ = plan(A, m["rgb"].astype(float), m["mask"], el, reg, m["inner"], S["cm_per_px"], "underside", under)
-    A2, below, touched = shifted(A, wo)
+    wo, peets, *_ = plan(A, m["rgb"].astype(float), m["mask"], el, reg, m["inner"], S["cm_per_px"], "underside",
+                         under)
+    if how == "flat":
+        A2, below, touched = shifted(A, wo)
+    elif how == "in proportion":
+        A2, touched, _ = in_proportion(A, wo, peets)
+        below = np.zeros(touched.shape, bool)
+    else:
+        raise ValueError(f"how: one of {MATCH_HOW}, not {how!r}")
     return A2, touched, below
 
 

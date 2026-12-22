@@ -2666,3 +2666,31 @@ check.py output (if applicable), and the next step.
   photo shows; the light makes up for it. The fix would change his marks' colour, so it is the owner's call.
 - His world under the photo's own light: 605,868 of 605,868 px from 10 px in are the photo (before this: 552,404).
 - Tests: 159 passed. check.py: does not exist.
+
+## 2026-12-22 — his peets matched in proportion (owner: "Holistically change his marks, don't blanket change them")
+
+- **Asked** (owner, 2026-12-22): "Holistically change his marks, don't blanket change them". Plan said first: change
+  each peet in proportion, the way light does, instead of by one flat amount, so every mark and hair keeps the same
+  darkness against the fur around it as in the photo; each peet's overall colour stays the match's; the anchor stays
+  exact.
+- **Photos used:** the front photo (his peets' target colour from 10 is unchanged).
+- **Done:** `peets_shift.in_proportion()`: each peet multiplied, per channel, by one gain that puts its white fur's
+  mean exactly where the flat offset put it; faded beyond the peet the same way. `true_colour("anchor")` now applies
+  it (`matched_to_the_underside(how="in proportion")`; `how="flat"` keeps the first version, and `peets_shift.py
+  underside` still shows it).
+  - Each peet's mean colour: the same as the match (sRGB 180.8, 171.0, 166.0).
+  - Every mark, one by one (7: 4 on his right peet, 3 on his left), is now as dark against the fur round it as in the
+    photo, within 0.006 (the flat amount was off by up to 0.11). The list, with reasons:
+    `docs/DECISIONS.md`, "His peets matched in proportion".
+  - His hairs' fine pattern: as in the photo on both peets (the flat amount had changed it).
+  - In lightness (L*) his peet marks stand 22.8 below the fur round them (flat 23.9; before the match 19.2; the photo
+    12.9): the photo's proportion at a brighter level, since his peets are out of the photo's shadow.
+  - The shadow under him: clean inside each peet; the hair streaks are gone.
+  - The anchor: 637,497 of 637,497 px, by the Fullbright's light and by the light the model carries.
+  - Past full white: right peet 21 px (flat 49), left 236 (flat 214), on its bottom rim.
+  - Picture: `docs/images/light/peets_in_proportion.png`.
+- Rerun on it: the Fullbright, the relight (the anchor 637,497 of 637,497), his world (605,868 of 605,868 from 10 px
+  in), his peets' measures, the shared colour (still on hold). Tests: 160 passed. check.py: does not exist.
+- **Still there, from the match itself (12-21), told to the owner:** a faint lavender tint within about 3 mm above
+  his left peet, where its colour change fades into the blue-grey fur: a*, b* 0.2, -1.8 before the match -> 3.2,
+  -3.9 now (flat: 3.3, -3.3; his forehead a* 2.0). Asked whether to fade only the lightness there, not the colour.

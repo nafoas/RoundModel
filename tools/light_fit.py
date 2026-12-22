@@ -642,7 +642,8 @@ def true_colour(key, reference="his forehead", brightness=BRIGHTNESS, everything
     correct: also take every broad leftover out as light (not used: it flattens his layers, lesson 55).
     peets: on the anchor with his forehead as the reference, his peets after the light is out (PEETS_MATCH: the
     owner's choice, 2026-12-22, "Use the match": each peet as far from his forehead as the photo from underneath
-    has his peets from its white, peets_shift.matched_to_the_underside); the light there is then the photo over
+    has his peets from its white, peets_shift.matched_to_the_underside, each peet changed in proportion: owner,
+    2026-12-22, "Holistically change his marks, don't blanket change them"); the light there is then the photo over
     them, so relit he is still the photo. None: only the light taken out."""
     p = np.asarray(list(json.loads((OUT / "l2.json").read_text())["photos"][key]["light"].values()), float)
     white = np.asarray(json.loads((OUT / "l0.json").read_text())["his_white"]["his_white"]["linear"], float)
