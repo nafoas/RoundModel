@@ -2896,3 +2896,28 @@ what depth added up to that 1:1 master bnuy, but no changes to it, even a pixel.
   again before applying?
 - check.py: does not exist.
 - **Next:** the owner's answer; the peets wait for the owner's idea.
+
+## 2026-12-23 — Session 12, continued: his ears tidied (one fixed, one tried and undone; NOT applied) — FIRST PASS
+
+Owner: "yes, as long as the anchor is the same".
+
+- **Photos used:** the front photo (anchor), 03 (his right ear), 07 (his left ear); all ten real photos in the trial
+  builds. Expressions: not used.
+- **Done:**
+  - Fixed (1): 03's right ear lowered as one piece (0.98 cm) to meet the front photo's ear top; from his right it is
+    a whole ear with a round top. `ear_depth.compute` settles the lowering with the front ear's top (`TOP_Q`,
+    `FIT_ROUNDS`); `side_ear` takes it (`lowered_cm` in `ear_depth.json`). The base ramp is off (`RAMP` 0).
+  - (3) the flat plates from the top: the real cause is the front photo's ear as a flat sheet copying the side
+    ear's front edge back to his round ear tip (35 / 26 deg back over the ear itself), plus small patches of 10.
+    My first cause (the ramp) was wrong.
+  - Tried for (3) and (4): each ear as one curved shell (`ear_depth.shell`, `front_across`, `front_inside`). From
+    the top better; from both sides his ears torn, and the pink inside showing from behind. Worse: undone (`SHELL`
+    off).
+  - Still there: (2) notches at the back of the ear bases, (3) the plates, (4) the line from behind.
+  - Trial builds: front photo exact each time (637,497 of 637,497 identical). Gaps 1.83% -> 1.88% (tidied).
+    Pictures: `docs/images/overlay/ear_tidy_steps.png`, `ear_tidy_plates.png`, `ear_tidy_shell_pieces.png`.
+  - Correction and lesson 70: the "8 and 10 deg" lean was measured over the ear plus the fur below it.
+  - Put back: the committed build restored; `ear_depth.npz` "applied" 0. Tests: 175 passed.
+- **Asked the owner** (`docs/images/review/2026-12-23_ear_tidy.png`).
+- check.py: does not exist.
+- **Next:** the owner's answer; the peets wait for the owner's idea.

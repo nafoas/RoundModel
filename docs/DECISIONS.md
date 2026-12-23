@@ -943,6 +943,32 @@ excuse and was withdrawn.)
       flat cream plates with straight edges (the change grows in from its base, so the base keeps part of its old
       fanned-out depth); (4) from behind, 03's ear is seen edge-on as a thin dark-edged line down his right ear.
       Asked the owner (`docs/images/review/2026-12-23_ear_sides.png`).
+    - Owner, 2026-12-23: "yes, as long as the anchor is the same". Tidied, one at a time (trial builds; the front
+      photo exact in each, 637,497 of 637,497 identical; `docs/images/overlay/ear_tidy_steps.png`: first pass /
+      tidied / curved shell):
+      - (1) Fixed: 03's right ear lowered as one piece (0.98 cm, its shape and look kept) until its top meets the
+        front photo's ear top, so the front photo's outline no longer cuts it. From his right it is now a whole ear
+        with a round top. 07's left ear was already no taller: not moved.
+      - (3) My first cause was wrong. I took away the base ramp (the change now reaches the whole ear, from the
+        base's own depth): the plates stayed. Real cause, found by colouring who makes each spot from the top
+        (`ear_tidy_plates.png`): the plates are the front photo's ear itself, a flat sheet that copies the side
+        ear's front edge at each height, and that edge curves back about 1.2 cm toward his round ear tip (35 deg back
+        over the ear's own height on his right, 26 deg on his left), so seen from the top the sheet lies like a
+        plate. Photo 10's patches beside the ears add small cream plates too.
+      - Correction: I wrote "8 and 10 deg back" before. That was measured over the ear plus the fur below it
+        (3.6 cm); over the ear itself it is 35 and 26 deg (lesson 70).
+      - (3) and (4) tried together: each ear as one curved shell, open to his side (03 and 07 see the pink inside
+        from the side; the front photo sees the white outside), the front photo's pixels on its front half and
+        03's/07's on its inside, all still sliding only along their own lines of sight. From the top the plates were
+        gone and each ear looked like a curved ear (`ear_tidy_shell_pieces.png`). But from both sides his ears were
+        torn into pieces, and from behind the pink inside showed: both photos' pixels now sat on the same front half,
+        so the front photo's white fur came through 03's and 07's pink, the build pulled pieces of the side ears in
+        behind the front photo's ear, and no photo kept for his ears sees their backs. Worse: undone (`SHELL` off in
+        `tools/ear_depth.py`; stop if a fix makes it worse).
+      - (2) the notches at the back of the ear bases and (4) the line from behind: still there.
+      - Gaps 1.83% (first pass) -> 1.88% (tidied). NOT applied (switch off; `ear_depth.npz` "applied" 0; the
+        committed build restored).
+      - Asked the owner (`docs/images/review/2026-12-23_ear_tidy.png`).
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny
@@ -1724,6 +1750,15 @@ excuse and was withdrawn.)
      and after; nothing else was changed in this step.
    - Rule: before changing a part, look at who makes it from every side (the owner views), and say what will fill in
      where the change moves it.
+70. **I reported an ear's lean measured over more than the ear** (found by me, 2026-12-23, while tidying his ears).
+   - What happened: I told the owner his ears' front edges lean "8 and 10 deg back". Over the ear itself they lean 35
+     and 26 deg; the 8 and 10 came from a line fitted over the ear plus 2 cm of fur below it.
+   - Cause: the lean was fitted over every height the side photo's ear points covered, not the heights of the ear.
+     It also hid the real cause of the flat plates seen from the top, so I first named the wrong one.
+   - Same cause, re-checked: the other numbers in that report (how far each pixel moved, the front-to-back depth,
+     the heights) are read over the ear's own pixels; the lean is now also reported over the front photo's ear
+     heights (`front_edge_lean_over_its_ear_deg` in `ear_depth.json`).
+   - Rule: a number that describes a part is measured over that part only, and said with what it was measured over.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

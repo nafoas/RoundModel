@@ -750,13 +750,15 @@ def main(argv) -> int:
     side_X, rep_s = {}, {}
     if kept_ears and "--side-ears" in argv:                       # trial (owner 2026-12-23), not the default yet
         import ear_depth
-        bases = {s_: tuple(v["base_room_cm"]) for s_, v in
-                 json.loads(ear_depth.OUT.with_suffix(".json").read_text())["ears"].items()}
+        made = json.loads(ear_depth.OUT.with_suffix(".json").read_text())["ears"]
+        bases = {s_: tuple(v["base_room_cm"]) for s_, v in made.items()}
+        lowers = {s_: float(v.get("lowered_cm", 0.0)) for s_, v in made.items()}
         for k, ears in kept_ears.items():
             Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
                       .reshape(models[k]["P"].shape), bends.get(k), centre)
             for side, sel in ears.items():
-                Xe, rep_s[f"{k} {side}"] = ear_depth.side_ear(k, side, sel, models["anchor"], centre, box, bases[side])
+                Xe, rep_s[f"{k} {side}"] = ear_depth.side_ear(k, side, sel, models["anchor"], centre, box, bases[side],
+                                                                lowers[side])
                 Xk[sel] = Xe[sel]
             side_X[k] = Xk
             grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])

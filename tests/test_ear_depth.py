@@ -46,9 +46,9 @@ def test_a_ray_that_cannot_reach_the_edge_keeps_its_depth():
     assert np.array_equal(t[~ok], t0[~ok])
 
 
-def test_the_change_is_nothing_at_the_base_and_whole_up_the_ear():
+def test_the_smooth_step_rises_from_nothing_to_whole():
     assert ed.smoothstep(np.array([0.0]))[0] == 0.0
-    assert ed.smoothstep(np.array([1.0 / ed.RAMP * ed.RAMP]))[0] == 1.0
+    assert ed.smoothstep(np.array([1.0]))[0] == 1.0
     w = ed.smoothstep(np.linspace(0, 1, 50))
     assert (np.diff(w) >= 0).all()
 

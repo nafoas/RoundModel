@@ -12,21 +12,37 @@
   "bin_cm": 0.1,
   "smooth_bins": 2.0,
   "base_rows": 0.15,
-  "ramp": 0.3
+  "ramp": 0.0,
+  "top_q": 0.99
  },
  "ears": {
   "ear_right": {
    "photo": "03",
    "pixels": 29247,
    "room_heights_cm": [
-    14.95,
-    18.55
+    13.97,
+    17.57
    ],
+   "top_cm": 17.64,
+   "lowered_cm": 0.978,
    "lean_deg_back": {
     "front_edge": 7.8,
     "middle": 6.2
    },
    "front_to_back_cm": 2.02,
+   "front_photo_ear_top_cm": 17.64,
+   "front_edge_lean_over_its_ear_deg": 34.7,
+   "shell_half_depth_at_base_cm": 1.13,
+   "across_cm": {
+    "outer": [
+     -2.92,
+     -2.13
+    ],
+    "inner": [
+     -2.34,
+     -0.56
+    ]
+   },
    "front_pixels": 8446,
    "solved_share": 1.0,
    "base_room_cm": [
@@ -34,9 +50,9 @@
     -1.37
    ],
    "moved_along_sight_cm": {
-    "median": 1.81,
-    "p95": 3.09,
-    "max": 3.58
+    "median": 1.46,
+    "p95": 2.74,
+    "max": 3.21
    }
   },
   "ear_left": {
@@ -46,11 +62,26 @@
     14.06,
     17.76
    ],
+   "top_cm": 17.8,
+   "lowered_cm": 0.0,
    "lean_deg_back": {
     "front_edge": 9.7,
     "middle": 10.2
    },
    "front_to_back_cm": 2.05,
+   "front_photo_ear_top_cm": 18.06,
+   "front_edge_lean_over_its_ear_deg": 26.2,
+   "shell_half_depth_at_base_cm": 1.1,
+   "across_cm": {
+    "outer": [
+     2.71,
+     3.18
+    ],
+    "inner": [
+     1.12,
+     2.56
+    ]
+   },
    "front_pixels": 7733,
    "solved_share": 1.0,
    "base_room_cm": [
@@ -58,9 +89,9 @@
     -3.18
    ],
    "moved_along_sight_cm": {
-    "median": 0.78,
-    "p95": 1.2,
-    "max": 2.09
+    "median": 0.81,
+    "p95": 1.33,
+    "max": 3.15
    }
   }
  }
