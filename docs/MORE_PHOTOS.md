@@ -195,3 +195,32 @@ anchor, or why not). Done so far: the belly-up photo (2026-12-04); how to place 
 ## Precedent
 Research that builds animals which move between shots keeps one fixed body shape and fits a few pose numbers
 and a camera per image or frame: SMAL ("3D Menagerie", CVPR 2017), BANMo (CVPR 2022), RAC (CVPR 2023).
+
+## Pinned: his ears, what is left (owner, 2026-12-23: "ok. this is decent enough for now. Put them in the model, tentatively. Pin any remaining problems somewhere")
+Kept for now: the combined version (`docs/images/review/2026-12-23_ear_combined.png`). His ears are made from the
+fewest photos (the front photo, 03 for his right ear, 07 for his left). 03's and 07's ears are placed by his face, and
+03's is lowered to the front photo's ear top. The front photo's ear is curved where it stands free and flat where it
+meets his head. The front stays exact (637,497 of 637,497). **In his model, tentatively** (`ear_depth.npz`
+"applied" 1; the build takes his ears this way by itself while it is applied). To take them out again:
+`python tools/ear_depth.py` (without `--apply`), then `python tools/seam_optimizer.py --reuse-a`.
+Settings in `tools/ear_depth.py`; the story in DECISIONS (2026-12-23, his ears).
+
+Left to come back to:
+1. **Tentative**: the owner may still change his ears. What reads his model and was made before (the shared colour,
+   `recolour.py`; the most directly lit map, `most_direct_light.py`; the checks `registration_check.py` and
+   `lineup.py`) sees the new ears the next time it runs; none of those is in his model yet. Tools that load the front
+   photo's depth (`pixel_models.load("anchor")`) now get the ears' new depth; his box does not (it keeps the
+   approved depth).
+2. **Notches at the back of each ear's base**, seen from the sides: small gaps between 03's and 07's ear bases and
+   his head. Not looked into yet; likely the same as the holes (3D build fix 2).
+3. **A thin line down his right ear, seen from behind**: 03's ear is a flat sheet there, seen edge-on. No photo kept
+   for his ears sees their backs. Curving 03's and 07's ears tore them from the sides and showed the pink inside
+   from behind (tried, undone: `SHELL_SIDE`).
+4. **From the top, a pale area at each ear's base**, with some straight edge left where the ear meets his head. The
+   curve stops there, because curving it carved his head. It is the front photo's ear seen from above (a leaning ear
+   shows from above), but a real ear's base would be rounder.
+5. **From his left, a thin dark streak** at the base of his far (right) ear.
+6. **Photo 10's small cream patches** beside his ears, seen from the top.
+7. **Holes between his ears and his forehead**, seen from the top: there before this work (3D build fix 2, holes).
+Also open in the 3D build: fix 2 (holes), one shared colour for him from every photo, the line-up by his face (built,
+not applied), and the gentle body bend (built, not applied).

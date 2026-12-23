@@ -717,6 +717,16 @@ def load_bends():
     return {k: z[k] for k in z.files if k in lined}
 
 
+def ears_applied():
+    """His ears as the owner kept them (2026-12-23, tentatively): the fewest photos (front photo, 03, 07), 03's and
+    07's ears placed for the model, the front photo's ear depth from them. On when `ear_depth.npz` says "applied"
+    (tools/ear_depth.py --apply); without it, `--fewest-ears` and `--side-ears` still turn them on for a trial."""
+    import ear_depth
+    if not ear_depth.OUT.exists():
+        return False
+    return bool(int(np.load(ear_depth.OUT)["applied"]))
+
+
 def main(argv) -> int:
     box = px.his_box()
     keys = list(px.PHOTOS)
@@ -726,7 +736,8 @@ def main(argv) -> int:
         placements[k] = px.place(models[k], box)
     centre = np.asarray(box["centre_cm"])
     kept_ears = None
-    if "--fewest-ears" in argv:                                   # trial (owner 2026-12-23), not the default yet
+    ears_in = ears_applied()                                      # owner 2026-12-23: "Put them in the model, tentatively"
+    if "--fewest-ears" in argv or ears_in:
         kept_ears, rep_e = fewest_for_ears(keys, models, placements, centre)
         print(f"  ears: {rep_e}", flush=True)
     rough = {k: splat_photo(px.room(models[k], placements[k]), models[k], centre) for k in keys}
@@ -748,7 +759,7 @@ def main(argv) -> int:
     ra = ref_composite(keys, grids)
     score_a = seam_score(ra[3], ra[0], ra[2])
     side_X, rep_s = {}, {}
-    if kept_ears and "--side-ears" in argv:                       # trial (owner 2026-12-23), not the default yet
+    if kept_ears and ("--side-ears" in argv or ears_in):
         import ear_depth
         made = json.loads(ear_depth.OUT.with_suffix(".json").read_text())["ears"]
         bases = {s_: tuple(v["base_room_cm"]) for s_, v in made.items()}

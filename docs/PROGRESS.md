@@ -2965,3 +2965,25 @@ Owner: "try finding a synthesis that gives the benefits of both, while still bei
 - **Next:** the owner's answer; still there: notches at the ear bases, the line down his right ear from behind; then
   applying his ears, with the owner's OK; the peets wait for the owner's idea.
 
+## 2026-12-23 — Session 12, continued: his ears in his model, tentatively; remaining problems pinned; back to the peets
+
+Owner: "ok. this is decent enough for now. Put them in the model, tentatively. Pin any remaining problems somewhere,
+and can we circle back to the peets? I have a few issues with them that are pretty big".
+
+- **Photos used:** the front photo (anchor), 03 (his right ear), 07 (his left ear); all ten real photos in the build.
+  Expressions: not used.
+- **Done:**
+  - Applied, tentatively: `python tools/ear_depth.py --apply` ("applied" 1). `seam_optimizer.ears_applied`: the build
+    takes his ears this way by itself while it is applied (`--fewest-ears`, `--side-ears` only for trials now).
+  - His model rebuilt (`python tools/seam_optimizer.py --reuse-a`): the front photo exact (637,497 of 637,497);
+    identical to the combined trial (model and all 14 pictures); gaps 1.88%.
+  - Pinned: MORE_PHOTOS, "Pinned: his ears, what is left" (7 items; how to take the ears out again; what reads the
+    model and will see the new ears when next run).
+  - A first try at this reply was cut off when the session restarted; it had written "not applied" in DECISIONS and
+    MORE_PHOTOS from an earlier reading. Corrected.
+  - His peets as they are in his model now, from the front, underneath and both sides, 2x:
+    `docs/images/overlay/peets_now.png`, for the owner's issues.
+  - Tests: 177 passed.
+- check.py: does not exist.
+- **Next:** the owner's issues with the peets (and their own idea for them); nothing changed on the peets yet.
+

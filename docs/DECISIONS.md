@@ -1002,6 +1002,14 @@ excuse and was withdrawn.)
       - From his right and from behind: as tidied (the notches and the line down his right ear still there).
       - NOT applied (`ear_depth.npz` "applied" 0; the committed build restored). Asked the owner
         (`docs/images/review/2026-12-23_ear_combined.png`).
+    - Owner, 2026-12-23: "ok. this is decent enough for now. Put them in the model, tentatively. Pin any remaining
+      problems somewhere, and can we circle back to the peets?" **Applied, tentatively**: `ear_depth.npz` "applied"
+      1, and the build now takes his ears that way by itself whenever it is applied (`seam_optimizer.ears_applied`;
+      the `--fewest-ears` and `--side-ears` switches are only for trials now). His model rebuilt with them
+      (the front photo exact, 637,497 of 637,497; the model identical to the combined trial, all 14 pictures the same; gaps 1.88%). To take them out again: `python tools/ear_depth.py` (without `--apply`), then
+      `python tools/seam_optimizer.py --reuse-a`. What is left is pinned in MORE_PHOTOS ("Pinned: his ears, what is
+      left"). (A first try at this reply, cut off when the session restarted, had written "not applied" here from
+      an earlier reading; corrected.)
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny
