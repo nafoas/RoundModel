@@ -26,8 +26,9 @@ How, for each ear (his right from 03, his left from 07):
   - each front-photo ear pixel is moved along its line of sight to where its forward/back position matches the
     front edge at its height, starting from the base's own Z, so the ear stays joined to his head (no ramp: a ramp
     kept the base's old fanned-out depth). This flat sheet, following the front edge back to his rounded ear tip
-    (it leans back about 34 and 26 degrees over the ear's own height), is the flat plate seen from the top. One
-    curved shell for both ears (SHELL) took the plates away but tore his ears seen from the sides: off.
+    (it leans back about 35 and 26 degrees over the ear's own height), is the flat plate seen from the top. So
+    (SHELL_FRONT) the front photo's ear goes onto the front half of a curved shell instead, 03's and 07's ears left
+    flat out at its outer edge (SHELL_SIDE, putting them on the shell too, tore his ears seen from the sides: off).
 The ear across its width follows the same edge (one front view and one side view cannot measure its cup): smooth,
 gentle, no added detail. Measuring only: nothing of any photo is traced or cut out to make his shape.
 
@@ -58,8 +59,10 @@ BASE_ROWS = 0.15        # the ear's base: its lowest rows in the front picture, 
 RAMP = 0.0              # no ramp (owner 2026-12-23, tidy): a ramp from the base kept the base's old fanned-out depth,
                         # flat plates from the top; the whole ear follows the front edge (from its base Z, so joined)
 TOP_Q = 0.99            # an ear's top: this quantile of its heights
-SHELL = False           # both ears on one curved shell (see shell): tried 2026-12-23, made his ears worse from the
-                        # sides (torn into pieces, the pink inside showing from behind); off
+SHELL_FRONT = True      # the front photo's ear on the front half of a curved shell (see shell), owner 2026-12-23
+                        # ("Would this change the anchor bnuy? If no, then go ahead"): trial, NOT applied
+SHELL_SIDE = False      # 03's and 07's ears on the same shell: tried 2026-12-23, made his ears worse from the sides
+                        # (torn into pieces, the pink inside showing from behind); off
 FIT_ROUNDS = 4          # rounds to settle the side ear's lowering against the front ear's top
 
 
@@ -193,7 +196,7 @@ def side_ear(k, side, sel, master, centre, box, base, lower=0.0):
     as one piece so its front edge meets the front photo's ear at its base (and lowered `lower` cm, so it is no
     taller than the front photo's ear, which decides his outline; see compute), then each pixel slides along its own
     line of sight (it keeps its look from its own camera) to where the front photo's ear reaches out to his side at
-    its height (with SHELL, onto the ear's shell instead; off). Returns room points (H, W, 3; NaN off the ear) and a
+    its height (with SHELL_SIDE, onto the ear's shell instead; off). Returns room points (H, W, 3; NaN off the ear) and a
     report."""
     import pixel_models as px
     lu = json.loads(px.LINEUP.read_text())
@@ -207,7 +210,7 @@ def side_ear(k, side, sel, master, centre, box, base, lower=0.0):
     dz = float(zb - np.interp(yb, y, zf))
     X = X + np.array([0.0, 0.0, dz]); C = C + np.array([0.0, 0.0, dz])   # the camera moves with it: the same look
     ya, xo, xi = front_outline_across(master, side, centre)
-    if SHELL:
+    if SHELL_SIDE:
         _, x_of = shell(side, y, zf, zk, ya, xo, xi, dz)         # its profile moved with it
     else:
         x_of = lambda Y, Z: np.interp(Y, ya, xo)                 # out to where the front photo's ear reaches
@@ -260,7 +263,7 @@ def compute():
             y, zf, zk, rep = side_profile(SIDES[side], side, centre, box, lower, back=True)
             dz = float(zb - np.interp(yb, y, zf))
             ya, xo, xi = front_across((C + t[:, None] * U)[inside], side)     # across, at its depth so far
-            if SHELL:
+            if SHELL_FRONT:
                 z_of, _ = shell(side, y, zf, zk, ya, xo, xi, dz)
                 t1, ok = slide(C, U, t0, lambda Q: Q[:, 2] - z_of(Q[:, 1], Q[:, 0]))
             else:

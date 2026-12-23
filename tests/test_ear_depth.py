@@ -67,3 +67,15 @@ def test_a_side_photo_s_ear_slides_along_its_own_sight_to_the_front_photo_s_ear(
     assert np.abs(X[:, 0] - np.interp(X[:, 1], ya, xa)).max() < 1e-6
     d0, d1 = U, (X - C) / np.linalg.norm(X - C, axis=1)[:, None]
     assert np.abs(d0 - d1).max() < 1e-9                           # the same pixel from its own camera
+
+
+def test_the_ear_shell_runs_from_the_front_rim_round_the_inner_edge_to_the_back_rim():
+    # his right ear (outer edge -X): at every height outer edge X -3, inner edge X -1, front edge Z 0, back edge Z -2
+    y = np.linspace(15.0, 18.0, 31)
+    zf, zk = np.zeros_like(y), np.full_like(y, -2.0)
+    xo, xi = np.full_like(y, -3.0), np.full_like(y, -1.0)
+    z_of, x_of = ed.shell("ear_right", y, zf, zk, y, xo, xi, 0.5)      # moved 0.5 cm forward
+    Y = np.full(3, 16.0)
+    assert np.allclose(z_of(Y, np.array([-3.0, -1.0, -2.0])), [0.5, -0.5, -0.5 + np.sqrt(0.75)])
+    assert np.allclose(x_of(Y, np.array([0.5, -0.5, -1.5])), [-3.0, -1.0, -3.0])
+

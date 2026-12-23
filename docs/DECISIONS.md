@@ -969,6 +969,22 @@ excuse and was withdrawn.)
       - Gaps 1.83% (first pass) -> 1.88% (tidied). NOT applied (switch off; `ear_depth.npz` "applied" 0; the
         committed build restored).
       - Asked the owner (`docs/images/review/2026-12-23_ear_tidy.png`).
+    - Owner, 2026-12-23: "Would this change the anchor bnuy? If no, then go ahead. It all has to line up to ensure 1:1
+      consistency with the anchor front bnuy". It does not: each front-photo ear pixel only slides along its own line
+      of sight, so from the front camera it stays on the same pixel with the same colour; only how far back it sits
+      changes. Built (`SHELL_FRONT` on, `SHELL_SIDE` off): the front photo's ear on the front half of the curved
+      shell, 03's and 07's ears left flat at its outer edge as tidied. Trial build: the front photo exact (637,497 of
+      637,497 identical). Compared with the tidied build (`docs/images/overlay/ear_front_shell_steps.png`, zoomed
+      `ear_front_shell_zoom.png`):
+      - From the top: each ear's straight-edged plate is now a curved scoop, more like an ear seen from above. Still
+        a pale area there (a leaning ear shows from above), not gone.
+      - From his left: his far (right) ear shows white fur where 03's darker colours showed through before; that
+        side of his right ear is its white outside. One small dark jagged bit is left there.
+      - From his right and from behind: unchanged (the notches and the line down his right ear still there).
+      - Cost: the holes between his ears and forehead seen from the top are slightly bigger (about 0.2 cm² more;
+        `ear_front_shell_holes.png`); gaps 1.88% -> 1.91%.
+      - Mixed, so not chosen by me: left on as the trial setting, NOT applied (`ear_depth.npz` "applied" 0; the
+        committed build restored). Asked the owner (`docs/images/review/2026-12-23_ear_front_shell.png`).
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny

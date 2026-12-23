@@ -2921,3 +2921,27 @@ Owner: "yes, as long as the anchor is the same".
 - **Asked the owner** (`docs/images/review/2026-12-23_ear_tidy.png`).
 - check.py: does not exist.
 - **Next:** the owner's answer; the peets wait for the owner's idea.
+
+## 2026-12-23 — Session 12, continued: the front photo's ear on a curved shell (trial, NOT applied) — FIRST PASS
+
+Owner: "Would this change the anchor bnuy? If no, then go ahead. It all has to line up to ensure 1:1 consistency
+with the anchor front bnuy". Answer: no (each pixel only slides along its own line of sight).
+
+- **Photos used:** the front photo (anchor), 03 (his right ear), 07 (his left ear); all ten real photos in the trial
+  build. Expressions: not used.
+- **Done:**
+  - `ear_depth.py`: `SHELL_FRONT` (on: the front photo's ear on the shell's front half) and `SHELL_SIDE` (off: 03's
+    and 07's ears on the shell tore his ears from the sides). Test: the shell runs from the front rim round the
+    inner edge to the back rim.
+  - Trial build: front photo exact (637,497 of 637,497). From the top the plates are curved scoops, not straight-edged
+    cards; from his left his far ear is white fur, not dark. From his right and behind unchanged. Holes between his
+    ears and forehead from the top slightly bigger; gaps 1.88% -> 1.91%. Pictures:
+    `docs/images/overlay/ear_front_shell_steps.png`, `ear_front_shell_zoom.png`, `ear_front_shell_holes.png`,
+    `ear_front_shell_pieces.png`.
+  - Put back: the committed build restored; `ear_depth.npz` "applied" 0. Tests: 176 passed.
+- **Asked the owner** (`docs/images/review/2026-12-23_ear_front_shell.png`): keep the curved front ear, or go back to
+  the tidied flat one?
+- check.py: does not exist.
+- **Next:** the owner's answer; still there: notches at the ear bases, the line down his right ear from behind; the
+  peets wait for the owner's idea.
+

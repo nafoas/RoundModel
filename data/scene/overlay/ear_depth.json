@@ -20,18 +20,18 @@
    "photo": "03",
    "pixels": 29247,
    "room_heights_cm": [
-    13.97,
-    17.57
+    13.98,
+    17.58
    ],
-   "top_cm": 17.64,
-   "lowered_cm": 0.978,
+   "top_cm": 17.65,
+   "lowered_cm": 0.975,
    "lean_deg_back": {
     "front_edge": 7.8,
     "middle": 6.2
    },
    "front_to_back_cm": 2.02,
-   "front_photo_ear_top_cm": 17.64,
-   "front_edge_lean_over_its_ear_deg": 34.7,
+   "front_photo_ear_top_cm": 17.65,
+   "front_edge_lean_over_its_ear_deg": 34.5,
    "shell_half_depth_at_base_cm": 1.13,
    "across_cm": {
     "outer": [
@@ -39,8 +39,8 @@
      -2.13
     ],
     "inner": [
-     -2.34,
-     -0.56
+     -2.45,
+     -0.58
     ]
    },
    "front_pixels": 8446,
@@ -50,9 +50,9 @@
     -1.37
    ],
    "moved_along_sight_cm": {
-    "median": 1.46,
-    "p95": 2.74,
-    "max": 3.21
+    "median": 1.42,
+    "p95": 2.48,
+    "max": 3.11
    }
   },
   "ear_left": {
@@ -69,8 +69,8 @@
     "middle": 10.2
    },
    "front_to_back_cm": 2.05,
-   "front_photo_ear_top_cm": 18.06,
-   "front_edge_lean_over_its_ear_deg": 26.2,
+   "front_photo_ear_top_cm": 18.08,
+   "front_edge_lean_over_its_ear_deg": 26.3,
    "shell_half_depth_at_base_cm": 1.1,
    "across_cm": {
     "outer": [
@@ -78,8 +78,8 @@
      3.18
     ],
     "inner": [
-     1.12,
-     2.56
+     1.13,
+     2.68
     ]
    },
    "front_pixels": 7733,
@@ -89,9 +89,9 @@
     -3.18
    ],
    "moved_along_sight_cm": {
-    "median": 0.81,
-    "p95": 1.33,
-    "max": 3.15
+    "median": 1.05,
+    "p95": 2.07,
+    "max": 4.26
    }
   }
  }
