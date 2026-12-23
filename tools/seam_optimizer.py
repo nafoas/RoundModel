@@ -58,6 +58,12 @@ NEAR_SEAM_DEG = 10.0              # stage A compares the overlap within 10 deg o
 FADE_DEG = 10.0                   # stage B fades to nothing 10 deg into the lower-ranked photo's area
 SMOOTH_SEAM_CELLS = dict(r=6, colour=12)    # the leftover at a seam, smoothed along it (cells; colour: texture out)
 MAX_SAMPLES = 40000
+# His body, bent gently (docs/MORE_PHOTOS.md section 3, step 3; owner 2026-12-22: "Build the plan's way"): only the
+# photos lined up by his face (their camera from his face, tools/lineup.py) get a bend, after their stage A move.
+BEND_HEAD_ON = 0.5                # agreement asked only where both see him at least this head-on (cos), as lineup.py
+BEND_LENGTH_CM = 3.0              # how gently: the bend changes over about this much of his surface (his head is ~6)
+BEND_STEP_PX = 6                  # the bend is solved on every 6th pixel and spread smoothly between them
+BEND_MAX_CM = 4.0                 # farther apart than this is not the same surface (an ear against his head): not used
 IDENTITY = dict(L_below=55.0, C_above=14.0, grow_cells=2)   # his marks, eyes, grey / cream peets, pink nose / ears
 
 
@@ -149,7 +155,8 @@ def describe(q):
 def stage_a(models, placements, box):
     centre = np.asarray(box["centre_cm"])
     keys = list(models)
-    grids, moves, report = {}, {}, {}
+    grids, moves, report, bends = {}, {}, {}, {}
+    to_bend = set(px.lineup_moves())                              # the photos lined up by his face
     for k in keys:
         m, pl = models[k], placements[k]
         Xg = px.room(m, pl)
@@ -172,9 +179,108 @@ def stage_a(models, placements, box):
             print(f"  A {k}: {describe(q)}  overlap {before['median_distance_mm']} -> {after['median_distance_mm']} mm,"
                   f" dE {before['median_colour_dE']} -> {after['median_colour_dE']}", flush=True)
         moves[k] = q
-        grids[k] = splat_photo(move(Xg.reshape(-1, 3), q, centre).reshape(Xg.shape), m, centre,
-                               gain=q[7:10])
-    return grids, moves, report
+        Xq = move(Xg.reshape(-1, 3), q, centre).reshape(Xg.shape)
+        if k in to_bend:
+            done = [j for j in grids]
+            ref = ref_composite(done, grids)
+            d, rep_b = bend_body(Xq, m, ref[0], owner_cos(done, grids), centre)
+            bends[k] = d.astype(np.float32)
+            Xq = bent(Xq, d, centre)
+            report[k]["body_bend"] = rep_b
+            print(f"  bend {k}: {rep_b}", flush=True)
+        grids[k] = splat_photo(Xq, m, centre, gain=q[7:10])
+    return grids, moves, report, bends
+
+
+def owner_cos(keys, grids):
+    """How head-on the photo that owns each cell saw it (the composite's own head-on-ness)."""
+    r = np.stack([grids[k][0] for k in keys]); cos = np.stack([grids[k][2] for k in keys])
+    own = px.owners(keys, r, cos)
+    c = np.take_along_axis(np.nan_to_num(cos), np.clip(own, 0, None)[None], 0)[0]
+    return np.where(own >= 0, c, np.nan)
+
+
+def bend_body(Xg, m, ref_r, ref_cos, centre):
+    """The gentlest bend of a photo's body that makes it agree with the photos placed before it (the plan's step 3):
+    one distance in or out along each pixel's direction from his centre, as smooth as it can be (least change from
+    one place to the next over BEND_LENGTH_CM) while matching, where both see him head-on, the distance the photos
+    placed before give there. Where nothing placed before sees him, the bend carries on smoothly from where they do.
+    Returns (H, W) cm (NaN off him) and a report. Ears and peets out of his outline are not asked to agree (thin;
+    they go with the body)."""
+    H, W = m["seen"].shape
+    r, row, col = px.to_cells(Xg, centre)
+    R, C = ref_r.shape
+    ri = np.clip(np.round(np.nan_to_num(row)).astype(int), 0, R - 1)
+    ci = np.clip(np.round(np.nan_to_num(col)).astype(int), 0, C - 1)
+    rr, rc = ref_r[ri, ci], ref_cos[ri, ci]
+    e = rr - r
+    data = m["seen"] & np.isfinite(e) & (m["cos"] > BEND_HEAD_ON) & (rc > BEND_HEAD_ON) & (np.abs(e) < BEND_MAX_CM) \
+        & ~m["sticking_out"]
+    S = BEND_STEP_PX
+    on = ndi.binary_dilation(m["seen"], iterations=S) & np.isfinite(Xg).all(-1)
+    gy, gx = np.arange(0, H + S, S), np.arange(0, W + S, S)
+    nodes = np.zeros((len(gy), len(gx)), bool)
+    yy, xx = np.nonzero(on)
+    nodes[yy // S, xx // S] = True
+    nodes[np.minimum(yy // S + 1, len(gy) - 1), xx // S] = True
+    nodes[yy // S, np.minimum(xx // S + 1, len(gx) - 1)] = True
+    nodes[np.minimum(yy // S + 1, len(gy) - 1), np.minimum(xx // S + 1, len(gx) - 1)] = True
+    idx = -np.ones(nodes.shape, int); idx[nodes] = np.arange(nodes.sum()); n = int(nodes.sum())
+    # each node's data: the mean disagreement of the pixels next to it, weighted by how many there are
+    dy, dx = np.nonzero(data)
+    fy, fx = dy / S, dx / S
+    y0, x0 = np.floor(fy).astype(int), np.floor(fx).astype(int)
+    ty, tx = fy - y0, fx - x0
+    num = np.zeros(n); den = np.zeros(n)
+    for oy, ox, w in ((0, 0, (1 - ty) * (1 - tx)), (1, 0, ty * (1 - tx)), (0, 1, (1 - ty) * tx), (1, 1, ty * tx)):
+        j = idx[y0 + oy, x0 + ox]
+        np.add.at(num, j, w * e[dy, dx]); np.add.at(den, j, w)
+    wd = np.minimum(den / (S * S), 1.0)
+    ebar = np.where(den > 0, num / np.maximum(den, 1e-12), 0.0)
+    # how far apart neighbouring nodes are on him (cm): the photo's own scale
+    both = (m["seen"][S:, :] & m["seen"][:-S, :])[::S]
+    step = np.nanmedian(np.linalg.norm(Xg[S:, :] - Xg[:-S, :], axis=-1)[::S][both])
+    lam = (BEND_LENGTH_CM / step) ** 2
+    rows_, cols_ = [], []
+    for a, b in ((idx[:, :-1], idx[:, 1:]), (idx[:-1, :], idx[1:, :])):
+        ok = (a >= 0) & (b >= 0)
+        rows_.append(a[ok]); cols_.append(b[ok])
+    i_, j_ = np.concatenate(rows_), np.concatenate(cols_)
+    deg = np.bincount(i_, minlength=n) + np.bincount(j_, minlength=n)
+    L = sparse.coo_matrix((np.r_[-np.ones(len(i_)), -np.ones(len(i_))], (np.r_[i_, j_], np.r_[j_, i_])), shape=(n, n))
+    A = sparse.diags(wd + 1e-6 + lam * deg) + lam * L
+    d_nodes = spsolve(A.tocsc(), wd * ebar)
+    grid = np.full(nodes.shape, np.nan); grid[nodes] = d_nodes
+    # spread to every pixel, bilinear between the nodes
+    yy, xx = np.mgrid[0:H, 0:W]
+    fy, fx = yy / S, xx / S
+    y0, x0 = np.floor(fy).astype(int), np.floor(fx).astype(int)
+    ty, tx = fy - y0, fx - x0
+    g = np.nan_to_num(grid)
+    has = nodes.astype(float)
+    num = sum(w * g[y0 + oy, x0 + ox] * has[y0 + oy, x0 + ox]
+              for oy, ox, w in ((0, 0, (1 - ty) * (1 - tx)), (1, 0, ty * (1 - tx)), (0, 1, (1 - ty) * tx), (1, 1, ty * tx)))
+    den = sum(w * has[y0 + oy, x0 + ox]
+              for oy, ox, w in ((0, 0, (1 - ty) * (1 - tx)), (1, 0, ty * (1 - tx)), (0, 1, (1 - ty) * tx), (1, 1, ty * tx)))
+    d = np.where(m["seen"] & (den > 0), num / np.maximum(den, 1e-12), np.nan)
+    after = e - d
+    rep = dict(pixels_compared=int(data.sum()), share_of_its_pixels_compared=round(float(data.sum() / m["seen"].sum()), 3),
+               disagreement_mm_median=dict(before=round(float(np.median(np.abs(e[data]))) * 10, 2) if data.any() else None,
+                                           after=round(float(np.median(np.abs(after[data]))) * 10, 2) if data.any() else None),
+               bend_mm=dict(median=round(float(np.nanmedian(np.abs(d))) * 10, 2),
+                            p95=round(float(np.nanpercentile(np.abs(d), 95)) * 10, 2),
+                            max=round(float(np.nanmax(np.abs(d))) * 10, 2)),
+               node_step_cm=round(float(step), 3))
+    return d, rep
+
+
+def bent(Xg, d, centre):
+    """A photo's points with its body's bend: each moved in or out along its direction from his centre."""
+    if d is None:
+        return Xg
+    u = Xg - centre
+    u = u / np.maximum(np.linalg.norm(u, axis=-1, keepdims=True), 1e-12)
+    return Xg + np.nan_to_num(d)[..., None] * u
 
 
 def splat_photo(Xg, m, centre, gain=None):
@@ -365,17 +471,53 @@ def harmonic(free, fixed, values, region, wh):
 
 
 # ---------------------------------------------------------------------------------------------- run
-def conform_all(keys, models, placements, moves, grids, centre):
+def bend_grid(Xg, m, d, centre):
+    """A photo's body bend on the grid of directions from his centre (cm, + out): the mean bend of its pixels in each
+    cell, and every other cell given its nearest cell's bend (the bend is smooth, and carries on past its edge)."""
+    R, C = px.grid_shape()
+    ok = m["seen"] & np.isfinite(d) & np.all(np.isfinite(Xg), axis=-1)
+    _, row, col = px.to_cells(Xg[ok], centre)
+    ri = np.clip(np.round(row).astype(int), 0, R - 1); ci = np.clip(np.round(col).astype(int), 0, C - 1) % C
+    s = np.zeros((R, C)); n = np.zeros((R, C))
+    np.add.at(s, (ri, ci), d[ok]); np.add.at(n, (ri, ci), 1)
+    g = np.where(n > 0, s / np.maximum(n, 1), np.nan)
+    if not np.isfinite(g).any():
+        return np.zeros((R, C))
+    idx = ndi.distance_transform_edt(~np.isfinite(g), return_distances=False, return_indices=True)
+    return g[idx[0], idx[1]]
+
+
+def unbent_test(test, g, centre):
+    """A photo's outline test that follows its body bend: a room point is taken back along its direction from his
+    centre by the bend there, to where it was before the bend, and tested from the photo's own camera there."""
+    R, C = g.shape
+    c = np.asarray(centre)
+
+    def t(X):
+        r, row, col = px.to_cells(X, c)
+        ri = np.clip(np.round(np.nan_to_num(row)).astype(int), 0, R - 1)
+        ci = np.clip(np.round(np.nan_to_num(col)).astype(int), 0, C - 1) % C
+        u = (X - c) / np.maximum(r, 1e-12)[:, None]
+        return test(c + np.maximum(r - g[ri, ci], 0.0)[:, None] * u)
+    return t
+
+
+def conform_all(keys, models, placements, moves, grids, centre, bends=None):
     """Each lower photo conformed to every photo ranked above it (owner, 2026-12-07: "only make the one next to it
     conform to it"): seen from each higher photo's camera it must stay inside his outline there, and for the master
-    also behind his surface; and above the floor. Photos of equal rank do not limit each other."""
+    also behind his surface; and above the floor. Photos of equal rank do not limit each other. A higher photo whose
+    body was bent (MORE_PHOTOS section 3) is tested with its outline bent the same way."""
     ranks = {k: px.PHOTOS[k]["rank"] for k in keys}
+    bends = bends or {}
     limits, tests, report = {}, {}, {}
     for j in keys:
         if not any(ranks[k] > ranks[j] for k in keys):
             continue
         proj = px.camera_of(models[j], placements[j], None if j == "anchor" else moves[j], centre)
         tests[j] = px.inside_test(models[j], proj, behind_surface=(j == "anchor"))
+        if j != "anchor" and bends.get(j) is not None:
+            Xq = move(px.room(models[j], placements[j]).reshape(-1, 3), moves[j], centre).reshape(models[j]["P"].shape)
+            tests[j] = unbent_test(tests[j], bend_grid(Xq, models[j], bends[j], centre), centre)
         limits[j] = px.limit_grid(tests[j], centre)
         print(f"  limit from {j}: median {np.median(limits[j]):.2f} cm", flush=True)
     dy = px.cell_dirs()[..., 1]
@@ -497,6 +639,22 @@ def seam_score(own, rr, LL):
     return px.seams(own, rr, cc)[0]
 
 
+BENDS = px.CACHE / "stage_a_bends.npz"
+
+
+def save_bends(bends):
+    np.savez_compressed(BENDS, **bends) if bends else (BENDS.unlink() if BENDS.exists() else None)
+
+
+def load_bends():
+    """Each bent photo's body bend (H, W, cm), as stage A computed it; none for the photos not bent."""
+    if not BENDS.exists():
+        return {}
+    z = np.load(BENDS)
+    lined = px.lineup_moves()                                     # a bend belongs to a photo lined up by his face
+    return {k: z[k] for k in z.files if k in lined}
+
+
 def main(argv) -> int:
     box = px.his_box()
     keys = list(px.PHOTOS)
@@ -513,14 +671,17 @@ def main(argv) -> int:
         saved = json.loads(cache.read_text())
         moves = {k: np.array(v) for k, v in saved["moves"].items()}
         rep_a = saved["report"]
-        grids = {k: splat_photo(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
-                                .reshape(models[k]["P"].shape), models[k], centre, gain=moves[k][7:10]) for k in keys}
+        bends = load_bends()
+        grids = {k: splat_photo(bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
+                                     .reshape(models[k]["P"].shape), bends.get(k), centre),
+                                models[k], centre, gain=moves[k][7:10]) for k in keys}
     else:
-        grids, moves, rep_a = stage_a(models, placements, box)
+        grids, moves, rep_a, bends = stage_a(models, placements, box)
         cache.write_text(json.dumps(dict(moves={k: v.tolist() for k, v in moves.items()}, report=rep_a)))
+        save_bends(bends)
     ra = ref_composite(keys, grids)
     score_a = seam_score(ra[3], ra[0], ra[2])
-    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre)
+    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends)
     grids, rep_f = unfloat(keys, grids)
     rc = ref_composite(keys, grids)
     score_c = seam_score(rc[3], rc[0], rc[2])

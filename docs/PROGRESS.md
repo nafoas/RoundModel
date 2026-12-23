@@ -2772,3 +2772,51 @@ check.py output (if applicable), and the next step.
   place them for now?
 - Tests: 162 passed. check.py: does not exist.
 - **Next:** the owner's answer. The shared colour (task 20) still waits on the photos lining up.
+
+## 2026-12-23 — Session 12, continued: the plan's way (head, ears, peets, body), built, NOT APPLIED — FIRST PASS
+
+Owner, 2026-12-22: "Build the plan's way" (`docs/MORE_PHOTOS.md` section 3: his head first, then each ear and peet,
+then his body bent gently).
+
+- **Photos used:** all ten real photos (the anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05); lined up by his face for
+  this build: 08, 03, 07. Expressions: not used.
+- **Done:**
+  - Step 1, his head: the line-up for 08, 03 and 07. 09 stays where its body places it (lined up, it put a strip
+    off his head and a dark mark on his back: 12-22).
+  - Step 2, his ears: `tools/parts.py` measures each lined-up photo's ears (base, tip, the turn to the front photo's
+    lean) -> `data/scene/overlay/parts.json`. **Not applied:** the front photo cannot say how far back he leans
+    his ears (its model: 63 and 34 deg back, from guessed depth); the side photos show them nearly upright (03: 3 deg
+    forward, 07: 8 deg back). Owner's call. Picture: `docs/images/overlay/ear_lean.png`.
+  - His peets: not placed on their own (only "probably his hocks" marks, 2-6 cm off: too unsure). They go with
+    his body.
+  - Step 3, his body: `seam_optimizer.bend_body` (each lined-up photo bent in or out along the direction from his
+    centre: the gentlest smooth bend that agrees with the photos placed before it, where both see him head-on),
+    `bent`, `bend_grid`, `unbent_test` (its outline test bends with it), saved in `.cache/stage_a_bends.npz`; also
+    used by `light_fit.surface` and `light.photo_points`. Bends are used only for photos the line-up is applied to.
+  - Tests: `tests/test_parts.py` (the ear turn keeps the ear's shape and its base; the bend agrees where compared and
+    carries on smoothly; the outline test bends with the photo).
+- **Results** (each step against the one before, lesson 68):
+
+  | Build | Holes: all / underneath / top (%) | Seams: mm, dE | Pieces thrown away: 08 / 03 / 07 / 10 |
+  |---|---|---|---|
+  | before (as committed) | 1.75 / 9.99 / 1.70 | 0.75, 3.21 | 69,936 / 25,665 / 51,749 / 19,124 |
+  | 08, 03, 07 lined up only | 1.94 / 12.17 / 0.34 | 0.68, 2.88 | 1,856 / 10,214 / 22,685 / 30,489 |
+  | lined up + body bent | 2.17 / 13.40 / 0.67 | 0.67, 2.87 | 2,955 / 2,813 / 824 / 34,650 |
+
+  - The bend itself: 08 1.51 -> 1.17 mm where compared (bend median 1.1 mm, max 3.6 mm); 03 8.0 -> 5.8 mm (max
+    4.6 mm); 07 9.0 -> 2.2 mm (median 7.0 mm, max 8.9 mm). Smooth (bend maps checked).
+  - The front photo stayed exact in every build (637,497 of 637,497 pixels).
+  - By looking at full size, every side: the line-up takes the dark mark off his back and adds a pale cream patch
+    between his ears; 08's ear still sticks straight back (waits on the ear answer); **a bite out of the edge of his
+    right (cream) peet from underneath**, with or without the bend. Cause: photo 10 (his underneath) is not lined
+    up; its stage A move follows the moved photos (shift 3.2 -> 7.5 mm), and its peet lands partly outside 08's
+    outline and is cut. A Sensitive Bnuy Area made worse: stopped, nothing applied.
+  - First try of the bend had the outline tests unbent; making them bend with the photo changed little (photo 10
+    thrown away 36,678 -> 34,650): the underneath holes come from photo 10's move, not the outline tests.
+- **Put back:** lineup.json as committed (`"applied": false`); the build cache restored and re-run from the
+  committed placements (stage A reused).
+- **Asked the owner** (`docs/images/review/2026-12-23_plans_way_1.png`, `_2.png`): should his home ears stand nearly
+  upright, as the side photos show?
+- Tests: 168 passed. check.py: does not exist.
+- **Next:** the owner's answer on his ears, then turn the lined-up photos' ears to it; fix how photo 10 follows the
+  moved photos (the peet bite) before anything is applied. The shared colour (task 20) still waits.

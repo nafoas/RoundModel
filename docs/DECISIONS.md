@@ -846,6 +846,41 @@ excuse and was withdrawn.)
       face, then each ear and peet by their own marks, then his body bent gently to agree. The line-up skipped that.
     - Put back: lineup.json `"applied": false`; the build re-run from the committed placements is identical to the
       commit. Back to the owner (lesson 67).
+  - **The plan's way, built: NOT APPLIED, back to the owner** (owner, 2026-12-22: "Build the plan's way", answering
+    "Build it your plan's way next, with his head, then his ears and peets, then his body bent gently?").
+    - Step 1, his head: the line-up by his face, for 08, 03 and 07. 09 stays where its body places it (lined up, it
+      put a strip off his head and a dark mark on his back).
+    - Step 2, his ears (`tools/parts.py`, measuring only): before turning anything, found that the front photo
+      cannot say how far back he leans his ears. Its model puts them 63 deg (his right) and 34 deg (his left) back,
+      but that lean is its depth along its own line of sight, which is guessed. The side photos see the lean
+      directly and show them nearly upright (03: his right ear 3 deg forward; 07: his left 8 deg back). Turning every
+      photo's ears to the front photo's lean would tip the side views' good ears back, so nothing was turned: how he
+      holds his ears is the owner's call (owner-guided). Either way the front photo stays exact: from its camera only
+      the depth would change. Picture: `docs/images/overlay/ear_lean.png`.
+    - His peets: not placed on their own. The only marks on them in these photos are "probably his hocks", 2-6 cm
+      from the front photo's: too unsure to place a peet by (when unsure, leave it). They move with his body.
+    - Step 3, his body (`seam_optimizer.bend_body`): each lined-up photo bent in or out along the direction from his
+      centre, the gentlest bend (a smooth membrane, 3 cm stiffness) that makes it agree with the photos placed before
+      it where both see him head-on (residuals under 4 cm, not sticking out). Its outline test bends with it.
+    - Result, each step against the step before (lesson 68):
+
+    | Build | Holes: all / underneath / top (%) | Seams: mm, dE | Pieces thrown away: 08 / 03 / 07 / 10 |
+    |---|---|---|---|
+    | before (as committed) | 1.75 / 9.99 / 1.70 | 0.75, 3.21 | 69,936 / 25,665 / 51,749 / 19,124 |
+    | 08, 03, 07 lined up only | 1.94 / 12.17 / 0.34 | 0.68, 2.88 | 1,856 / 10,214 / 22,685 / 30,489 |
+    | lined up + body bent | 2.17 / 13.40 / 0.67 | 0.67, 2.87 | 2,955 / 2,813 / 824 / 34,650 |
+
+    - By looking at full size, every side: the line-up takes the dark mark off his back and adds a pale cream patch
+      between his ears; 08's ear still sticks straight back (waits on the ear answer); a bite out of the edge of his
+      right (cream) peet from underneath, with or without the bend. Its cause: photo 10 (his underneath) is not lined
+      up, and its stage A move follows the moved photos (shift 3.2 -> 7.5 mm), so its peet lands partly outside
+      08's outline and is cut. A Sensitive Bnuy Area made worse: stopped, nothing applied.
+    - The bend helps the side photos agree (07 9.0 -> 2.2 mm, 03 8.0 -> 5.8 mm where compared) but opens holes on top
+      and underneath: not a clear win yet.
+    - Put back: lineup.json as committed (`"applied": false`); bends are used only for photos the line-up is applied
+      to, so nothing changes until it is; the rebuild from the committed placements was checked identical.
+    - Pictures: `docs/images/overlay/plans_way_sides.png`, `plans_way_back_top.png`, `plans_way_top_under.png`,
+      `plans_way_peets_under.png`; sheet `docs/images/review/2026-12-23_plans_way_1.png` and `_2.png`.
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny
@@ -1608,6 +1643,15 @@ excuse and was withdrawn.)
    - Fix: not applied; back to the owner with the pictures.
    - Rule: after any change to where a photo sits, look at the build from every side at full size for parts of him
      in the wrong place (eyes, ears, peets, strips sticking out) before reading any number.
+68. **I nearly credited the body bend with what the line-up did** (found by me, 2026-12-23, before sending).
+   - What happened: I compared the bent build with the committed one and wrote that the bend cut 08's thrown-away
+     pieces from 69,936 to 2,955 and took the dark mark off his back. Both came from the line-up (step 1); with the
+     bend added, 08's count went up (1,856 -> 2,955).
+   - Cause: comparing the end of several steps with the start, and putting every difference on the last step.
+   - Same cause, re-checked: every number and picture on the 12-23 sheet now has a "lined up only" row or column; the
+     peet bite and the cream patch between his ears also come from the line-up, not the bend.
+   - Rule: when steps are stacked, show each step against the one before it (before / step 1 / step 1 + 2), never
+     only the end against the start.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

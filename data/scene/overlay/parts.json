@@ -1,0 +1,198 @@
+{
+ "about": "His rigid parts first, then his body (docs/MORE_PHOTOS.md section 3, \"rigid parts first\"; owner, 2026-12-22:\n\"Build the plan's way\").",
+ "status": "measured only, NOT applied: the front photo's ear lean is uncertain (owner to decide)",
+ "settings": {
+  "base_share": 0.2,
+  "tip_share": 0.2,
+  "ramp": 0.3,
+  "grow_px": 4
+ },
+ "home_ears": {
+  "ear_right": {
+   "base": [
+    -1.401,
+    16.404,
+    -1.695
+   ],
+   "tip": [
+    -2.122,
+    17.562,
+    -4.007
+   ],
+   "length_cm": 2.68
+  },
+  "ear_left": {
+   "base": [
+    1.956,
+    16.557,
+    -2.322
+   ],
+   "tip": [
+    2.42,
+    17.644,
+    -3.059
+   ],
+   "length_cm": 1.39
+  }
+ },
+ "photos": {
+  "08": {
+   "ear_left": {
+    "base": [
+     2.971,
+     15.487,
+     -2.858
+    ],
+    "tip": [
+     2.521,
+     17.713,
+     -4.262
+    ],
+    "turn": [
+     -0.03224,
+     -0.27619,
+     -0.42758
+    ],
+    "turned_deg": 29.2,
+    "length_cm": 2.67,
+    "base_from_home_base_cm": 1.57,
+    "pixels": 11781,
+    "moved_cm": {
+     "median": 0.96,
+     "max": 1.84
+    }
+   },
+   "ear_right": {
+    "base": [
+     -1.435,
+     16.823,
+     -4.293
+    ],
+    "tip": [
+     -1.788,
+     18.507,
+     -6.705
+    ],
+    "turn": [
+     -0.13957,
+     0.11663,
+     0.10192
+    ],
+    "turned_deg": 11.9,
+    "length_cm": 2.96,
+    "base_from_home_base_cm": 2.63,
+    "pixels": 7421,
+    "moved_cm": {
+     "median": 0.43,
+     "max": 0.87
+    }
+   }
+  },
+  "09": {
+   "ear_left": {
+    "base": [
+     1.77,
+     13.696,
+     -0.297
+    ],
+    "tip": [
+     1.304,
+     15.023,
+     0.655
+    ],
+    "turn": [
+     -1.1753,
+     0.05694,
+     -0.65589
+    ],
+    "turned_deg": 77.2,
+    "length_cm": 1.7,
+    "base_from_home_base_cm": 3.51,
+    "pixels": 23331,
+    "moved_cm": {
+     "median": 1.94,
+     "max": 2.54
+    }
+   },
+   "ear_right": {
+    "base": [
+     -1.317,
+     13.7,
+     0.165
+    ],
+    "tip": [
+     -1.208,
+     14.948,
+     0.31
+    ],
+    "turn": [
+     -1.19438,
+     0.05741,
+     0.40112
+    ],
+    "turned_deg": 72.3,
+    "length_cm": 1.26,
+    "base_from_home_base_cm": 3.28,
+    "pixels": 16384,
+    "moved_cm": {
+     "median": 1.09,
+     "max": 1.72
+    }
+   }
+  },
+  "03": {
+   "ear_right": {
+    "base": [
+     -1.262,
+     15.327,
+     -2.532
+    ],
+    "tip": [
+     -0.407,
+     18.099,
+     -2.402
+    ],
+    "turn": [
+     -1.12018,
+     0.32149,
+     0.51023
+    ],
+    "turned_deg": 72.9,
+    "length_cm": 2.9,
+    "base_from_home_base_cm": 1.37,
+    "pixels": 33031,
+    "moved_cm": {
+     "median": 2.03,
+     "max": 4.71
+    }
+   }
+  },
+  "07": {
+   "ear_left": {
+    "base": [
+     2.267,
+     14.464,
+     -2.908
+    ],
+    "tip": [
+     2.098,
+     17.412,
+     -3.341
+    ],
+    "turn": [
+     -0.43488,
+     -0.08298,
+     -0.39612
+    ],
+    "turned_deg": 34.0,
+    "length_cm": 2.98,
+    "base_from_home_base_cm": 2.2,
+    "pixels": 27010,
+    "moved_cm": {
+     "median": 1.07,
+     "max": 2.24
+    }
+   }
+  }
+ }
+}

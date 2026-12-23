@@ -78,6 +78,7 @@ def surface(key):
         q = np.asarray(moves[key][:7], float)
         X = so.move(X.reshape(-1, 3), q, centre).reshape(X.shape)
         cam = so.move(cam[None], q, centre)[0]
+    X = so.bent(X, so.load_bends().get(key), centre)              # its body's gentle bend, if it is lined up
     ok = m["measured"] & np.isfinite(X).all(-1)
     step = np.linalg.norm(X[:, 1:] - X[:, :-1], axis=-1)[ok[:, 1:] & ok[:, :-1]]
     cm_per_px = float(np.median(step))

@@ -992,6 +992,7 @@ def photo_points(key, box, centre, moves):
     seen = m["seen"]
     if key != "anchor" and key in moves:
         X = so.move(X.reshape(-1, 3), np.asarray(moves[key][:7], float), centre).reshape(X.shape)
+    X = so.bent(X, so.load_bends().get(key), centre)              # its body's gentle bend, if it is lined up
     gy = np.zeros_like(X); gx = np.zeros_like(X)
     both_y = seen[2:] & seen[:-2]; both_x = seen[:, 2:] & seen[:, :-2]
     gy[1:-1][both_y] = (X[2:][both_y] - X[:-2][both_y]) / 2
