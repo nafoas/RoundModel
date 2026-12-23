@@ -51,3 +51,19 @@ def test_the_change_is_nothing_at_the_base_and_whole_up_the_ear():
     assert ed.smoothstep(np.array([1.0 / ed.RAMP * ed.RAMP]))[0] == 1.0
     w = ed.smoothstep(np.linspace(0, 1, 50))
     assert (np.diff(w) >= 0).all()
+
+
+def test_a_side_photo_s_ear_slides_along_its_own_sight_to_the_front_photo_s_ear():
+    rng = np.random.default_rng(3)
+    C = np.array([-30.0, 16.0, -1.0])                             # a camera on his right side
+    P = np.c_[rng.uniform(-6, -1, 100), rng.uniform(15, 18.5, 100), rng.uniform(-3, -1, 100)]
+    t0 = np.linalg.norm(P - C, axis=1)
+    U = (P - C) / t0[:, None]
+    ya = np.arange(15.0, 18.6, 0.1)
+    xa = -2.2 - 0.2 * (ya - 15.0)                                 # how far out the front photo's ear reaches
+    t, ok = ed.slide(C, U, t0, lambda Q: Q[:, 0] - np.interp(Q[:, 1], ya, xa))
+    assert ok.all()
+    X = C + t[:, None] * U
+    assert np.abs(X[:, 0] - np.interp(X[:, 1], ya, xa)).max() < 1e-6
+    d0, d1 = U, (X - C) / np.linalg.norm(X - C, axis=1)[:, None]
+    assert np.abs(d0 - d1).max() < 1e-9                           # the same pixel from its own camera

@@ -925,6 +925,24 @@ excuse and was withdrawn.)
       the side ears are still much wider and taller than the front photo's ear. Each photo measures its ear well in
       one direction only. Stopped (rule 5; the precision protocol: stop if a fix makes it worse) and asked the
       owner (`docs/images/review/2026-12-23_ear_depth.png`).
+    - Owner, 2026-12-23: "Yes, as long as it all adds up to a 1:1 pixel adherence to the master front bnuy angle.
+      You can reinterpret what depth added up to that 1:1 master bnuy, but no changes to it, even a pixel."
+      Built (`ear_depth.side_ear`, build switch `--side-ears` with `--fewest-ears`): 03's right ear and 07's left
+      ear placed by his face (their line-up moves, the ears only), moved front to back as one piece so the ear's
+      front edge meets the front photo's ear at its base (03: 0.3 cm, 07: 1.1 cm), then each ear pixel slid only
+      along its own camera's line of sight (its look from its own camera kept) to where the front photo's ear
+      reaches out to his side at its height, 0.5 mm inside its outline (03: median 1.9 cm; 07: 1.1 cm). The front
+      photo's ear keeps the depth from 03 and 07.
+    - Trial build: the front photo exact (637,497 of 637,497 identical). From both sides his ears are now whole,
+      upright ears with 03's and 07's own look, and the front photo's ear meets their front edge
+      (`docs/images/overlay/ear_sides_steps.png`: as committed / last try / now; `ear_sides_pieces.png`). Gaps
+      1.75% -> 1.83% of his surface. NOT applied yet (switch off; `ear_depth.npz` "applied" 0).
+    - Still wrong, close up (`ear_sides_zoom.png`): (1) his right ear's top is cut flat: in 03 it reaches about
+      0.5 cm higher than the front photo's ear, and the front photo decides his outline; (2) a small notch at the
+      back of each ear's base, seen from the sides; (3) from the top, the base of the front photo's ear lies as
+      flat cream plates with straight edges (the change grows in from its base, so the base keeps part of its old
+      fanned-out depth); (4) from behind, 03's ear is seen edge-on as a thin dark-edged line down his right ear.
+      Asked the owner (`docs/images/review/2026-12-23_ear_sides.png`).
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny

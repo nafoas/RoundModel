@@ -537,13 +537,14 @@ def fewest_for_ears(keys, models, placements, centre, sources=EAR_SOURCES):
     return kept, report
 
 
-def ear_cells(kept, models, placements, moves, centre, grow=2):
-    """The grid cells of each kept side-photo ear (after its move): there only the front photo (and the floor) may
-    limit it, not the photos whose ears were left out."""
+def ear_cells(kept, models, placements, moves, centre, grow=2, Xs=None):
+    """The grid cells of each kept side-photo ear (after its move, or where `Xs` puts it): there only the front photo
+    (and the floor) may limit it, not the photos whose ears were left out."""
     R, C = px.grid_shape()
     out = {}
     for k, ears in kept.items():
-        X = move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre).reshape(models[k]["P"].shape)
+        X = Xs[k] if Xs and k in Xs else \
+            move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre).reshape(models[k]["P"].shape)
         g = np.zeros((R, C), bool)
         for sel in ears.values():
             ok = sel & np.all(np.isfinite(X), axis=-1)
@@ -746,7 +747,21 @@ def main(argv) -> int:
         save_bends(bends)
     ra = ref_composite(keys, grids)
     score_a = seam_score(ra[3], ra[0], ra[2])
-    free = ear_cells(kept_ears, models, placements, moves, centre) if kept_ears else None
+    side_X, rep_s = {}, {}
+    if kept_ears and "--side-ears" in argv:                       # trial (owner 2026-12-23), not the default yet
+        import ear_depth
+        bases = {s_: tuple(v["base_room_cm"]) for s_, v in
+                 json.loads(ear_depth.OUT.with_suffix(".json").read_text())["ears"].items()}
+        for k, ears in kept_ears.items():
+            Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
+                      .reshape(models[k]["P"].shape), bends.get(k), centre)
+            for side, sel in ears.items():
+                Xe, rep_s[f"{k} {side}"] = ear_depth.side_ear(k, side, sel, models["anchor"], centre, box, bases[side])
+                Xk[sel] = Xe[sel]
+            side_X[k] = Xk
+            grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
+        print(f"  side ears: {rep_s}", flush=True)
+    free = ear_cells(kept_ears, models, placements, moves, centre, Xs=side_X) if kept_ears else None
     grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends, free)
     grids, rep_f = unfloat(keys, grids)
     rc = ref_composite(keys, grids)
@@ -785,6 +800,7 @@ def main(argv) -> int:
                                 "from the PNG)", **check),
         seams=dict(rough_placement=score0, after_stage_A=score_a, after_conforming=score_c, after_stage_B=score_b),
         stage_A=rep_a, conforming=rep_c, exact_check=rep_g, nothing_floats=rep_f, stage_B=rep_b,
+        **(dict(side_ears=rep_s) if rep_s else {}),
         shares=shares(keys, own))
     (px.OUT / "optimized.json").write_text(json.dumps(doc, indent=1))
     np.savez_compressed(px.CACHE / "optimized.npz", keys=np.array(keys), own=own, r=rB, lab=LB, dR=dR, dL=dL,

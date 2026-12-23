@@ -2873,3 +2873,26 @@ Owner: "yes, but no changing his anchor, and it all still needs to 1:1 agree wit
   (placed onto it by his face)?
 - check.py: does not exist.
 - **Next:** the owner's answer; the peets wait for the owner's idea.
+
+## 2026-12-23 — Session 12, continued: 03's and 07's ears placed for the model (trial, NOT applied) — FIRST PASS
+
+Owner: "Yes, as long as it all adds up to a 1:1 pixel adherence to the master front bnuy angle. You can reinterpret
+what depth added up to that 1:1 master bnuy, but no changes to it, even a pixel."
+
+- **Photos used:** the front photo (anchor), 03 (his right ear), 07 (his left ear); all ten real photos in the trial
+  build. Expressions: not used.
+- **Done:**
+  - `ear_depth.side_ear`: 03's and 07's ears placed by his face (ears only), moved front to back to meet the front
+    photo's ear base, each pixel slid along its own camera's line of sight to the front photo's ear outline across.
+    `ear_depth.slide` (a general slide along lines of sight; `solve` uses it), `front_outline_across`. Build switch
+    `--side-ears` (with `--fewest-ears`; the front photo's ear depth applied). Test: the slide keeps each pixel on
+    its own line of sight and lands on the outline.
+  - Trial build: front photo exact (637,497 of 637,497). Whole upright ears from both sides, with 03's and 07's own
+    look. Gaps 1.75% -> 1.83%. Left: right ear's top cut flat; notches at the back of the ear bases; flat cream
+    plates at the ear bases from the top; a thin line down his right ear from behind. Pictures:
+    `docs/images/overlay/ear_sides_steps.png`, `ear_sides_pieces.png`, `ear_sides_zoom.png`.
+  - Put back: the committed build restored; `ear_depth.npz` "applied" 0. Tests: 175 passed.
+- **Asked the owner** (`docs/images/review/2026-12-23_ear_sides.png`): tidy the four leftovers, then show every side
+  again before applying?
+- check.py: does not exist.
+- **Next:** the owner's answer; the peets wait for the owner's idea.
