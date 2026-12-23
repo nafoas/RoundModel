@@ -904,6 +904,27 @@ excuse and was withdrawn.)
       and the head under it compete (09's head takes 15-21% of the ear's spots).
     - Not applied (a trial switch, off). Asked the owner (`docs/images/review/2026-12-23_ears.png`): may the front
       photo's ear pixels keep exactly their look from the front, and take only their depth from 03 and 07?
+    - Owner, 2026-12-23: "yes, but no changing his anchor, and it all still needs to 1:1 agree with the anchor
+      exactly". Built (`tools/ear_depth.py`): each front-photo ear pixel slides only along its own line of sight, to
+      the ear's front edge as 03 (his right ear) and 07 (his left) see it, followed from the front photo's own ear
+      base (8 and 10 deg back; moved a median 1.8 and 0.8 cm). A separate file, applied when the front photo loads;
+      the photo and its approved depth untouched; his box kept on the approved depth. A first version put the pixels
+      in the middle of the side photo's ear: a flat sheet that the side ear's front half would hide; caught on the
+      side plot, before building (`docs/images/overlay/ear_depth_side.png`).
+    - Trial build (fewest photos + this): the front photo exact (637,497 of 637,497 identical), but **his ears
+      worse from the sides**: almost gone, a few thin lines and dots above his head; from the top the ear area
+      smaller with a new hole (`ear_depth_steps.png`: as committed / step 1 / step 1 + 2). NOT applied
+      (`ear_depth.npz` "applied" 0; the committed build restored, the front photo loads exactly as approved).
+    - Cause: from the sides, his ears in the model were never 03's or 07's: they were the front photo's own streaked
+      ear (`ear_depth_owners.png`). Stood up, it is seen edge-on. 03's and 07's ears are not there to fill it:
+      placed by his body, they land about 2 cm too far out and 1.3-1.6 cm too low (from the front camera, 0% of
+      either lands on the front photo's ear; 9% and 18% inside his outline), so the build pulls them into his head.
+      Placed by his face (the line-up, not applied), 07's lands 100% inside his outline (35% on the ear), 03's 57%.
+    - And: each side photo's ear has the same problem across the other way (`ear_depth_pieces.png`): seen from the
+      front, 03's ear is a long slanting wedge (its own depth guessed), and moved onto the front photo's ear base
+      the side ears are still much wider and taller than the front photo's ear. Each photo measures its ear well in
+      one direction only. Stopped (rule 5; the precision protocol: stop if a fix makes it worse) and asked the
+      owner (`docs/images/review/2026-12-23_ear_depth.png`).
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny
@@ -1675,6 +1696,16 @@ excuse and was withdrawn.)
      peet bite and the cream patch between his ears also come from the line-up, not the bend.
    - Rule: when steps are stacked, show each step against the one before it (before / step 1 / step 1 + 2), never
      only the end against the start.
+69. **I changed a part without first checking who makes it from every side** (found by me, 2026-12-23).
+   - What happened: I stood the front photo's ears up, expecting 03's and 07's ears to show from the sides. From the
+     sides his ears nearly vanished: the side photos' ears had never been there; what showed was the front photo's
+     own streaked ear, now seen edge-on.
+   - Cause: I read "who owns the ear" from counts over the ear's directions, not from the side views themselves; the
+     counts mixed front, top and back.
+   - Same cause, re-checked: the who-makes-each-spot views for his ears from every side are now on the sheet, before
+     and after; nothing else was changed in this step.
+   - Rule: before changing a part, look at who makes it from every side (the owner views), and say what will fill in
+     where the change moves it.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

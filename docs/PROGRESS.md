@@ -2847,3 +2847,29 @@ the fewest possible number of camera angles that can flesh out his little ears".
 - Tests: 170 passed. The normal build re-run with the new code: identical to the commit (byte for byte).
   check.py: does not exist.
 - **Next:** the owner's answer on the ear depth; then the peets with the owner's idea.
+
+## 2026-12-23 — Session 12, continued: the front photo's ear depth from 03 and 07 (tried, NOT applied) — FIRST PASS
+
+Owner: "yes, but no changing his anchor, and it all still needs to 1:1 agree with the anchor exactly".
+
+- **Photos used:** the front photo (anchor), 03 (his right ear) and 07 (his left ear) for the ear depth; all ten
+  real photos in the trial build. Expressions: not used.
+- **Done:**
+  - `tools/ear_depth.py`: each front-photo ear pixel slides only along its own line of sight, to the ear's front
+    edge as 03 and 07 see it (8 and 10 deg back), from the front photo's own ear base. `pixel_models.load` applies it
+    only when `ear_depth.npz` says "applied"; `his_box` always uses the approved depth. Tests: `test_ear_depth.py`.
+  - Trial build (fewest photos for his ears + the ear depth): front photo exact (637,497 of 637,497 identical), but
+    his ears WORSE from the sides (nearly gone) and from the top (smaller, a new hole). Pictures:
+    `docs/images/overlay/ear_depth_steps.png`, `ear_depth_owners.png`, `ear_depth_pieces.png`, `ear_depth_side.png`.
+  - Cause: his ears seen from the sides were the front photo's own streaked ear; 03's and 07's ears were never
+    there (placed by his body, about 2 cm too far out and 1.3-1.6 cm too low; pulled into his head). And each side
+    photo's ear is guessed across the other way (03's is a wedge from the front).
+  - Put back: `ear_depth.npz` "applied" 0; the committed build restored; the front photo loads exactly as
+    approved (checked: identical).
+  - Lesson 69 (check who makes a part from every side before changing it).
+  - Tests: 174 passed.
+- **Asked the owner** (`docs/images/review/2026-12-23_ear_depth.png`): may 03's and 07's ear pixels, in return, keep
+  their look from their own cameras and take only how far out to his side they sit from the front photo's ear
+  (placed onto it by his face)?
+- check.py: does not exist.
+- **Next:** the owner's answer; the peets wait for the owner's idea.

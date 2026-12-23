@@ -130,9 +130,14 @@ def disk(r):
 
 
 # ---------------------------------------------------------------------------------------------- one photo
-def load(key):
+EAR_DEPTH = OUT / "ear_depth.npz"
+
+
+def load(key, ear_depth=True):
     """A photo's own pixel model before it is placed: camera-frame points (H, W, 3, cm, its own units), colours,
-    the pixels of him, the ones it really sees, and how head-on it sees each (cos of the viewing angle)."""
+    the pixels of him, the ones it really sees, and how head-on it sees each (cos of the viewing angle).
+    The anchor's ear pixels slide along their own lines of sight to the depth its side photos give (tools/ear_depth.py,
+    owner 2026-12-23), where that is applied: from its own camera nothing changes."""
     cfg = PHOTOS[key]
     rgb = np.asarray(Image.open(ROOT / cfg["path"]).convert("RGB"))
     m = pm.run_moge2(cfg["path"])
@@ -155,6 +160,10 @@ def load(key):
         # the photo). Its outermost pixels blend into the removed background, so their measured distance is not his:
         # each stays on its own line of sight, at the depth of the nearest pixel 4 px or more inside his outline.
         P = fill_edge(P, mask, (inner > EDGE_PX) & np.isfinite(P[..., 0]), lens)
+        if ear_depth and EAR_DEPTH.exists():
+            z = np.load(EAR_DEPTH)
+            if int(z["applied"]):
+                P = P * z["factor"][..., None]                   # along each pixel's own line of sight only
         seen = mask & np.isfinite(P[..., 0])
         cover, colour = edge_cover(rgb, mask)                    # his colour from anywhere else: no white in it
     else:
@@ -417,7 +426,7 @@ def profile_ratio(key):
 
 
 def his_box():
-    anchor = load("anchor")
+    anchor = load("anchor", ear_depth=False)                    # the approved box: his ears' depth never moves it
     pl = anchor_placement(anchor)
     X = room(anchor, pl)[anchor["measured"]]                    # as before the master kept every pixel
     ratios = {k: profile_ratio(k) for k in PROFILES}

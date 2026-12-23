@@ -1,0 +1,67 @@
+{
+ "about": "His ears' depth in the front photo, from the side photos (owner, 2026-12-23: \"yes, but no changing his anchor, and\nit all still needs to 1:1 agree with the anchor exactly\").",
+ "applied": false,
+ "status": "first pass, not yet verified by the owner",
+ "sides": {
+  "ear_right": "03",
+  "ear_left": "07"
+ },
+ "settings": {
+  "good_cos": 0.5,
+  "front_q": 0.9,
+  "bin_cm": 0.1,
+  "smooth_bins": 2.0,
+  "base_rows": 0.15,
+  "ramp": 0.3
+ },
+ "ears": {
+  "ear_right": {
+   "photo": "03",
+   "pixels": 29247,
+   "room_heights_cm": [
+    14.95,
+    18.55
+   ],
+   "lean_deg_back": {
+    "front_edge": 7.8,
+    "middle": 6.2
+   },
+   "front_to_back_cm": 2.02,
+   "front_pixels": 8446,
+   "solved_share": 1.0,
+   "base_room_cm": [
+    16.03,
+    -1.37
+   ],
+   "moved_along_sight_cm": {
+    "median": 1.81,
+    "p95": 3.09,
+    "max": 3.58
+   }
+  },
+  "ear_left": {
+   "photo": "07",
+   "pixels": 23873,
+   "room_heights_cm": [
+    14.06,
+    17.76
+   ],
+   "lean_deg_back": {
+    "front_edge": 9.7,
+    "middle": 10.2
+   },
+   "front_to_back_cm": 2.05,
+   "front_pixels": 7733,
+   "solved_share": 1.0,
+   "base_room_cm": [
+    16.4,
+    -3.18
+   ],
+   "moved_along_sight_cm": {
+    "median": 0.78,
+    "p95": 1.2,
+    "max": 2.09
+   }
+  }
+ }
+}
