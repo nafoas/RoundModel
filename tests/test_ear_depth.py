@@ -79,3 +79,14 @@ def test_the_ear_shell_runs_from_the_front_rim_round_the_inner_edge_to_the_back_
     assert np.allclose(z_of(Y, np.array([-3.0, -1.0, -2.0])), [0.5, -0.5, -0.5 + np.sqrt(0.75)])
     assert np.allclose(x_of(Y, np.array([0.5, -0.5, -1.5])), [-3.0, -1.0, -3.0])
 
+
+def test_the_ear_shell_s_front_half_is_flat_where_it_does_not_grow_and_whole_where_it_does():
+    y = np.linspace(15.0, 18.0, 31)
+    zf, zk = np.zeros_like(y), np.full_like(y, -2.0)
+    xo, xi = np.full_like(y, -3.0), np.full_like(y, -1.0)
+    grow = lambda Y: np.where(Y < 16.5, 0.0, 1.0)
+    z_of, _ = ed.shell("ear_right", y, zf, zk, y, xo, xi, 0.0, grow)
+    X = np.array([-3.0, -2.0, -1.0])
+    assert np.allclose(z_of(np.full(3, 16.0), X), 0.0)                                  # flat at the front edge
+    assert np.allclose(z_of(np.full(3, 17.0), X), [0.0, -1.0 + np.sqrt(0.75), -1.0])     # the whole curve
+

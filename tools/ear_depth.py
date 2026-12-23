@@ -27,8 +27,9 @@ How, for each ear (his right from 03, his left from 07):
     front edge at its height, starting from the base's own Z, so the ear stays joined to his head (no ramp: a ramp
     kept the base's old fanned-out depth). This flat sheet, following the front edge back to his rounded ear tip
     (it leans back about 35 and 26 degrees over the ear's own height), is the flat plate seen from the top. So
-    (SHELL_FRONT) the front photo's ear goes onto the front half of a curved shell instead, 03's and 07's ears left
-    flat out at its outer edge (SHELL_SIDE, putting them on the shell too, tore his ears seen from the sides: off).
+    (SHELL_FRONT) the front photo's ear goes onto the front half of a curved shell instead, growing in from
+    CURVE_FROM to CURVE_FULL of its height (where it meets his head, the curve carved his head), 03's and 07's ears
+    left flat out at its outer edge (SHELL_SIDE, putting them on the shell too, tore his ears seen from the sides: off).
 The ear across its width follows the same edge (one front view and one side view cannot measure its cup): smooth,
 gentle, no added detail. Measuring only: nothing of any photo is traced or cut out to make his shape.
 
@@ -61,6 +62,9 @@ RAMP = 0.0              # no ramp (owner 2026-12-23, tidy): a ramp from the base
 TOP_Q = 0.99            # an ear's top: this quantile of its heights
 SHELL_FRONT = True      # the front photo's ear on the front half of a curved shell (see shell), owner 2026-12-23
                         # ("Would this change the anchor bnuy? If no, then go ahead"): trial, NOT applied
+CURVE_FROM = 0.35       # the front ear's curve grows in from this share of its height (none below: where his ear
+CURVE_FULL = 0.75       # meets his head, curving it carved his head, holes) to all of it at this share (owner
+                        # 2026-12-23: "a synthesis that gives the benefits of both")
 SHELL_SIDE = False      # 03's and 07's ears on the same shell: tried 2026-12-23, made his ears worse from the sides
                         # (torn into pieces, the pink inside showing from behind); off
 FIT_ROUNDS = 4          # rounds to settle the side ear's lowering against the front ear's top
@@ -151,11 +155,13 @@ def front_across(F, side):
     return y, sm(xo) - out * INSET_CM, sm(xi)
 
 
-def shell(side, y, zf, zk, ya, xo, xi, dz):
+def shell(side, y, zf, zk, ya, xo, xi, dz, grow=None):
     """His ear as one curved shell, open to his side (03 and 07 see the pink inside from the side; the front photo
     sees the white outside): at each height a half ellipse from the front rim (outer edge, front edge) round the
     inner edge (half way back) to the back rim (outer edge, back edge). Its width across from the front photo, its
-    depth front to back from the side photo (moved dz). Returns (z_of(Y, X) for the front half, x_of(Y, Z))."""
+    depth front to back from the side photo (moved dz). With grow (a weight per height, 0 to 1) the front half is
+    that much curved: 0 is the flat sheet at the front edge, 1 the whole curve. Returns (z_of(Y, X) for the front
+    half, x_of(Y, Z))."""
     def at(Y):
         f, k = np.interp(Y, y, zf) + dz, np.interp(Y, y, zk) + dz
         o, i = np.interp(Y, ya, xo), np.interp(Y, ya, xi)
@@ -163,7 +169,8 @@ def shell(side, y, zf, zk, ya, xo, xi, dz):
     def z_of(Y, X):
         zm, b, o, i = at(Y)
         u = np.clip((X - o) / np.where(np.abs(i - o) < 1e-3, 1e-3, i - o), 0.0, 1.0)
-        return zm + b * np.sqrt(1.0 - u * u)
+        g = 1.0 if grow is None else grow(Y)
+        return zm + b - g * b * (1.0 - np.sqrt(1.0 - u * u))          # zm + b is the front edge
     def x_of(Y, Z):
         zm, b, o, i = at(Y)
         w = np.clip((Z - zm) / b, -1.0, 1.0)
@@ -264,7 +271,9 @@ def compute():
             dz = float(zb - np.interp(yb, y, zf))
             ya, xo, xi = front_across((C + t[:, None] * U)[inside], side)     # across, at its depth so far
             if SHELL_FRONT:
-                z_of, _ = shell(side, y, zf, zk, ya, xo, xi, dz)
+                y_lo, y_hi = np.quantile((C + t[:, None] * U)[:, 1], [0.02, 0.98])
+                grow = lambda Y: smoothstep(((Y - y_lo) / (y_hi - y_lo) - CURVE_FROM) / (CURVE_FULL - CURVE_FROM))
+                z_of, _ = shell(side, y, zf, zk, ya, xo, xi, dz, grow)
                 t1, ok = slide(C, U, t0, lambda Q: Q[:, 2] - z_of(Q[:, 1], Q[:, 0]))
             else:
                 t1, ok = solve(C, U, t0, (yb, zb), y, zf)

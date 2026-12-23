@@ -985,6 +985,23 @@ excuse and was withdrawn.)
         `ear_front_shell_holes.png`); gaps 1.88% -> 1.91%.
       - Mixed, so not chosen by me: left on as the trial setting, NOT applied (`ear_depth.npz` "applied" 0; the
         committed build restored). Asked the owner (`docs/images/review/2026-12-23_ear_front_shell.png`).
+    - Owner, 2026-12-23: "try finding a synthesis that gives the benefits of both, while still being 1:1 anchor bnuy
+      from the front". Cause of the cost first: the 745 spots that went empty were all at his right ear's base
+      (16.2-16.6 cm up, the lowest 17-39% of that ear, on its inner side), and 705 of them had been made by the front
+      photo's own ear pixels. The curve took the inner base back about 1.1 cm; nothing may stand in front of a front
+      photo pixel from its camera, so his head there was cut back by as much, leaving holes. Built: the curve grows in
+      from 35% of each ear's height to all of it at 75% (`CURVE_FROM`, `CURVE_FULL`), the ear flat as tidied below,
+      where it meets his head. Trial build (`docs/images/overlay/ear_combined_steps.png`: tidied / curved all the
+      way / combined; `ear_combined_zoom.png`, 4x):
+      - The front photo exact (637,497 of 637,497 identical).
+      - Holes as tidied: gaps 1.88% (curved all the way 1.91%); the empty area between his ears and forehead seen
+        from the top 2,659 px, the same as tidied (3,146 curved all the way).
+      - From the top: his left ear's plate curves on its inner side where the ear stands free; near its base some
+        straight edge stays. In between the two.
+      - From his left: his far ear mostly white fur, as curved all the way; a thin dark streak shows at its base.
+      - From his right and from behind: as tidied (the notches and the line down his right ear still there).
+      - NOT applied (`ear_depth.npz` "applied" 0; the committed build restored). Asked the owner
+        (`docs/images/review/2026-12-23_ear_combined.png`).
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny

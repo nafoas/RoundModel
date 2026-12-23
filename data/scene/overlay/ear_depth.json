@@ -39,8 +39,8 @@
      -2.13
     ],
     "inner": [
-     -2.45,
-     -0.58
+     -2.34,
+     -0.55
     ]
    },
    "front_pixels": 8446,
@@ -50,8 +50,8 @@
     -1.37
    ],
    "moved_along_sight_cm": {
-    "median": 1.42,
-    "p95": 2.48,
+    "median": 1.41,
+    "p95": 2.52,
     "max": 3.11
    }
   },
@@ -70,7 +70,7 @@
    },
    "front_to_back_cm": 2.05,
    "front_photo_ear_top_cm": 18.08,
-   "front_edge_lean_over_its_ear_deg": 26.3,
+   "front_edge_lean_over_its_ear_deg": 26.1,
    "shell_half_depth_at_base_cm": 1.1,
    "across_cm": {
     "outer": [
@@ -78,8 +78,8 @@
      3.18
     ],
     "inner": [
-     1.13,
-     2.68
+     1.11,
+     2.56
     ]
    },
    "front_pixels": 7733,
@@ -89,9 +89,9 @@
     -3.18
    ],
    "moved_along_sight_cm": {
-    "median": 1.05,
-    "p95": 2.07,
-    "max": 4.26
+    "median": 0.88,
+    "p95": 1.37,
+    "max": 3.15
    }
   }
  }

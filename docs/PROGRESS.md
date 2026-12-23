@@ -2945,3 +2945,23 @@ with the anchor front bnuy". Answer: no (each pixel only slides along its own li
 - **Next:** the owner's answer; still there: notches at the ear bases, the line down his right ear from behind; the
   peets wait for the owner's idea.
 
+## 2026-12-23 — Session 12, continued: his ears, the curve combined with the flat base (trial, NOT applied) — FIRST PASS
+
+Owner: "try finding a synthesis that gives the benefits of both, while still being 1:1 anchor bnuy from the front".
+
+- **Photos used:** the front photo (anchor), 03 (his right ear), 07 (his left ear); all ten real photos in the trial
+  build. Expressions: not used.
+- **Done:**
+  - Cause of the extra holes: the curve took the front photo's inner ear base about 1.1 cm back, so his head in front
+    of it was cut away (745 new empty spots, all at his right ear's base; 705 had been the front photo's own).
+  - `ear_depth.shell(..., grow)`, `CURVE_FROM` 0.35, `CURVE_FULL` 0.75: no curve where the ear meets his head, all of
+    it from three quarters up. Test: flat where it does not grow, the whole curve where it does.
+  - Trial build: front photo exact (637,497 of 637,497). Gaps 1.88% (as tidied; curved all the way 1.91%). From the
+    top the plate curves where the ear stands free; from his left the far ear mostly white. Pictures:
+    `docs/images/overlay/ear_combined_steps.png`, `ear_combined_zoom.png`.
+  - Put back: the committed build restored; `ear_depth.npz` "applied" 0. Tests: 177 passed.
+- **Asked the owner** (`docs/images/review/2026-12-23_ear_combined.png`): keep the combined version for his ears?
+- check.py: does not exist.
+- **Next:** the owner's answer; still there: notches at the ear bases, the line down his right ear from behind; then
+  applying his ears, with the owner's OK; the peets wait for the owner's idea.
+
