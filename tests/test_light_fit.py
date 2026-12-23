@@ -271,3 +271,23 @@ def test_the_marks_check_skips_a_mark_this_photo_does_not_show():
     key = "his eyes with their rings (one mark where not split)"
     assert key in out and "his eyes" not in out and "his nose" not in out
     assert out[key]["photo"]["L_against_the_fur_around_it"] < -50
+
+
+def test_the_light_reads_the_front_photos_surface_without_the_ears_depth(monkeypatch):
+    """Found 2026-12-23: the ears' depth from 03 and 07 (for his 3D model) moved the light read on his forehead and
+    dimmed the approved Fullbright by about 1%. The light and the Fullbright read the surface they were approved on."""
+    import pytest
+    import pixel_models as px
+    import light_fit as F
+    seen = {}
+
+    class Stop(Exception):
+        pass
+
+    def fake(key, ear_depth=True):
+        seen["args"] = (key, ear_depth)
+        raise Stop
+    monkeypatch.setattr(px, "load", fake)
+    with pytest.raises(Stop):
+        F.surface("anchor")
+    assert seen["args"] == ("anchor", False)

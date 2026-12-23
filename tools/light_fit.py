@@ -63,10 +63,14 @@ EXPECTED_TILT_DEG = 33.0            # the anchor's main light, measured 2026-11-
 # ---------------------------------------------------------------------------------------------- L1
 def surface(key):
     """One photo's own surface in the room, per pixel: points X, normals N (smoothed over about 1 cm, facing its
-    camera), how head-on its camera sees each (cos), and where the normal can be trusted."""
+    camera), how head-on its camera sees each (cos), and where the normal can be trusted.
+    The front photo: its surface as the light was fitted and the Fullbright approved on, without the ears' depth
+    from 03 and 07 (tools/ear_depth.py). That depth is for his 3D model only. Here it moved the light read on his
+    forehead, which sets his brightness, and so dimmed his whole approved Fullbright by about 1% (found 2026-12-23,
+    building his model as the Fullbright Bnuy; owner: no change to the front photo's bnuy, not even a pixel)."""
     import pixel_models as px
     import seam_optimizer as so
-    m = px.load(key)
+    m = px.load(key, ear_depth=False)
     box = px.his_box()
     centre = np.asarray(box["centre_cm"])
     pl = px.place(m, box)

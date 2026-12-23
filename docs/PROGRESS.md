@@ -2987,3 +2987,27 @@ and can we circle back to the peets? I have a few issues with them that are pret
 - check.py: does not exist.
 - **Next:** the owner's issues with the peets (and their own idea for them); nothing changed on the peets yet.
 
+## 2026-12-23 — Session 12, continued: his 3D model as the Fullbright Bnuy — FIRST PASS
+
+Owner: "could I see this model as Fullbright Bnuy? ... Could you make it so his 3D model is the fullbright bnuy
+version, both so we can bring the model up to date with the latest in bnuy advancements, but also so I can judge the
+peets better?"
+
+- **Photos used:** all ten real photos (anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05), each in its own Fullbright: the
+  front photo's approved one, the other nine's of 2026-12-15. Expressions: not used.
+- **Done:**
+  - `seam_optimizer.FULLBRIGHT` (on), `fullbright_of`, `fullbright_colours`, `fullbright_master`: each photo's
+    Fullbright on exactly the same surface, the same colour blend at the seams. `--pictures` redraws it too.
+  - Found and fixed: the ears' depth dimmed the front Fullbright by about 1% through the light fit;
+    `light_fit.surface` reads the front photo's surface without it (DECISIONS). Rebuilt.
+  - Checks: front photo relit by its own light 637,497 of 637,497 identical; his front view is the approved Fullbright
+    (623,799 of 623,802 away from the edge; 3 off by one level); same points as before, shares and gaps (1.88%)
+    unchanged; `master_check*.png` byte for byte the same.
+  - Pictures: `docs/images/overlay/fullbright_model_peets.png` (his peets from four sides, before and now, 2x),
+    `fullbright_model_sides.png` (every side, before and now); full size: `optimized_<side>_full.png`.
+  - Tests: three new (the Fullbright lands on the same cells; relit, the front is the photo; the light reads the
+    front photo without the ears' depth). Full suite: 180 passed.
+- **Asked the owner** (`docs/images/review/2026-12-23_fullbright_model.png`): their issues with his peets.
+- check.py: does not exist.
+- **Next:** the owner's peet issues (their own idea for the peets).
+

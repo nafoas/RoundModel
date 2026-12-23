@@ -1010,6 +1010,35 @@ excuse and was withdrawn.)
       `python tools/seam_optimizer.py --reuse-a`. What is left is pinned in MORE_PHOTOS ("Pinned: his ears, what is
       left"). (A first try at this reply, cut off when the session restarted, had written "not applied" here from
       an earlier reading; corrected.)
+- **His 3D model in the Fullbright Bnuy's colours** (owner, 2026-12-23: "could I see this model as Fullbright Bnuy?
+  His peets are very starkly different to the other parts of his little round body that are that low due to the other
+  ones being in shadow and the cream peets being light. Could you make it so his 3D model is the fullbright bnuy
+  version, both so we can bring the model up to date with the latest in bnuy advancements, but also so I can judge the
+  peets better?"). Plan, in one line (lesson 59): each photo's own Fullbright (only its light taken out) put on exactly
+  the same surface, not the shared colour (on hold until the photos line up).
+  - How (`seam_optimizer.FULLBRIGHT`, `fullbright_colours`): each photo's Fullbright is splatted by the very points its
+    own colour was (the same cells, the same pick in each); the cells the build left out stay out; then the same gentle
+    colour blend at the seams (stage B, colour only). His shape does not move (the same points; shares and gaps
+    1.88% the same). No white-balance gain: that was each photo's light, which the Fullbright takes out.
+  - The front photo: its approved Fullbright exactly (largest difference 0), its outermost pixels his hair without the
+    cut-out's white (the pale-rim fix) under the same light. Seen from the front camera his model is the approved
+    Fullbright (623,799 of the 623,802 pixels away from the edge identical, 3 off by one level: rounding). Relit by the
+    front photo's own light: the photo, 637,497 of 637,497 (the owner's check pictures unchanged, byte for byte).
+  - The other nine: their Fullbright of 2026-12-15 (first passes, not yet reviewed by the owner). Their only pixels with
+    nothing taken out are pure black ones in their eyes.
+  - **Found and fixed (rule 7):** the ears' depth (applied earlier the same day) also reached the light. The light
+    follows his shape (`light_fit.surface`), so the ears' new depth moved the light read on his forehead, which sets his
+    brightness: his whole front Fullbright came out about 1% darker (at most 2.5 levels of 255). The ear-depth step had
+    not checked who else reads the front photo's depth. Fix: the light and the Fullbright read the front photo's
+    surface as they were approved on (`px.load("anchor", ear_depth=False)` there; test). Checked every other place:
+    all light and colour tools go through `light_fit.surface`; the four that only place the front photo's pixels in
+    the room (`light.photo_points`, `most_direct_light`, `recolour`, `parts.home_ears`) rightly get the new ears.
+  - What it shows (full size): the shade on his sides, back and underneath is gone, so his white reads as one white.
+    Still there: the lavender on his lower chest (kept in the approved front Fullbright; the open navy question); a
+    thin pale yellowish line along the front photo's bottom edge, seen from underneath; 03's brown streaks from his
+    right; a grey band low on his left near the back; the patches at his ear bases from the top (pinned).
+  - Applied: his model's colour is now the Fullbright (`optimized.npz` "lab"; the photo-lit colours kept as
+    "lab_photo_light"; `FULLBRIGHT = False` builds the old way).
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny

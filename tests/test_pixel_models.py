@@ -367,3 +367,30 @@ def test_a_partly_white_pixel_is_laid_over_what_is_behind_it():
     model["P"] = model["P"] / scale                                        # inside_test scales the master's depth
     test = px.inside_test(model, lambda X: (lambda u, v, z: (u, v, z - 30.0 + 30.0))(*proj(X)), behind_surface=True)
     assert not test(behind + [0, 1e-3, 0])[0] and test(hidden + [0, 1e-3, 0])[0]
+
+
+def test_the_fullbright_lands_on_the_same_surface_as_the_photos_own_colour():
+    """Owner, 2026-12-23: his model as the Fullbright Bnuy. Swapping a photo's colour must not move a single cell: the
+    same cells, the same distance, and in each cell the colour of the same point (here: its colour turned inside out)."""
+    Xg, ok, rgb = _textured_sphere()
+    m = dict(rgb=rgb, colour=rgb, seen=ok, cos=np.ones(ok.shape), sticking_out=np.zeros(ok.shape, bool))
+    r1, g1, k1, f1 = so.splat_photo(Xg, m, np.zeros(3))
+    r2, g2, k2, f2 = so.splat_photo(Xg, dict(m, colour=255.0 - rgb), np.zeros(3))
+    have = np.isfinite(r1)
+    assert have.sum() > 1000
+    assert np.array_equal(have, np.isfinite(r2)) and np.array_equal(r1[have], r2[have])
+    assert np.array_equal(k1[have], k2[have])
+    assert np.allclose(g2[have], 255.0 - g1[have])
+
+
+def test_the_fullbright_front_relit_by_its_own_light_is_the_photo():
+    """The front photo's pixels in the Fullbright, relit by the light that was taken out, give back the photo."""
+    import light
+    rng = np.random.default_rng(3)
+    photo = rng.integers(0, 256, (20, 30, 3)).astype(float)
+    Lc = rng.uniform(0.3, 1.4, (20, 30, 3))
+    A = light.to_linear(photo) / Lc
+    master = dict(colour=photo, rgb=photo)
+    drawn, relit = so.fullbright_master(master, (A, Lc))
+    assert np.array_equal(np.rint(relit["colour"]), photo)
+    assert np.allclose(drawn["colour"], light.to_srgb(A))

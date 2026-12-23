@@ -717,6 +717,69 @@ def load_bends():
     return {k: z[k] for k in z.files if k in lined}
 
 
+FULLBRIGHT = True     # his model in the Fullbright Bnuy's colours (owner, 2026-12-23: "make it so his 3D model is the
+                      # fullbright bnuy version"); False: the photos' own colours, in their own light
+
+
+def fullbright_of(k, m):
+    """Photo k's Fullbright Bnuy (light_fit.true_colour: only the photo's light taken out, every hair kept), linear,
+    one value per pixel of the photo, and that light. The front photo: its approved Fullbright, computed afresh, with
+    its outermost pixels' hair (pixel_models.edge_cover: his hair without the cut-out's white) under the same light;
+    relit by that light it is the photo, pixel for pixel. The other photos: their Fullbright of 2026-12-15
+    (`python tools/light_fit.py others`, .cache/l3_true_<k>.npz)."""
+    import light
+    if k == "anchor":
+        import light_fit
+        T = light_fit.true_colour("anchor")
+        A, Lc = np.array(T["true"], float), np.array(T["light"], float)
+        band = m["cover"] < 1.0
+        A[band] = light.to_linear(np.asarray(m["colour"], float)[band]) / np.maximum(Lc[band], 1e-6)
+        cached = np.load(px.CACHE / "l3_first_look_anchor.npz")["true"]
+        same = ~band & m["mask"]
+        return A, Lc, dict(largest_difference_from_the_approved_fullbright=round(float(
+            np.abs(A[same] - cached[same]).max()), 6), edge_pixels_hair_only=int((band & m["mask"]).sum()))
+    z = np.load(px.CACHE / f"l3_true_{k}.npz")
+    A, Lc = z["true"].astype(float), z["light"].astype(float)
+    untouched = m["seen"] & np.all(A == light.to_linear(m["rgb"]), -1)
+    return A, Lc, dict(source=f".cache/l3_true_{k}.npz", seen_pixels_light_not_taken_out=int(untouched.sum()))
+
+
+def fullbright_colours(keys, models, placements, moves, bends, side_X, centre, grids, LB):
+    """His model's colour as the Fullbright Bnuy, on exactly the same surface: each photo's Fullbright splatted by
+    the same points as its own colour (the same cells, the same pick in each), the cells the build left out left out,
+    then the same gentle colour blend at the seams (stage B, its colour only). No gain: each photo's white balance
+    was its light, and that is what the Fullbright takes out."""
+    import light
+    fb, rep, fb_grids = {}, {}, {}
+    for k in keys:
+        A, Lc, rep[k] = fullbright_of(k, models[k])
+        fb[k] = (A, Lc)
+        rep[k]["seen_pixels_past_full_white"] = int((models[k]["seen"] & (A > 1.0).any(-1)).sum())
+        Xk = side_X.get(k)
+        if Xk is None:
+            Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
+                      .reshape(models[k]["P"].shape), bends.get(k), centre)
+        r, g, c, f = grids[k]
+        _, g_fb, _, _ = splat_photo(Xk, dict(models[k], colour=light.to_srgb(A)), centre)
+        fb_grids[k] = (r, np.where(np.isfinite(g[..., :1]) & np.isfinite(g_fb[..., :1]), g_fb, np.nan), c, f)
+        rep[k]["cells_with_colour_but_no_fullbright"] = int((np.isfinite(g[..., 0]) & ~np.isfinite(g_fb[..., 0])).sum())
+    print(f"  Fullbright: {rep}", flush=True)
+    print("  Fullbright colour blend at the seams:", flush=True)
+    _, _, LB_fb, _, _, rep_b = stage_b(keys, fb_grids)
+    LB_fb = np.where(np.isfinite(LB[..., :1]) & np.isfinite(LB_fb[..., :1]), LB_fb, np.nan)
+    rep_all = dict(per_photo=rep, colour_blend=rep_b,
+                   cells_left_without_colour=int((np.isfinite(LB[..., 0]) & ~np.isfinite(LB_fb[..., 0])).sum()))
+    return LB_fb, fb, rep_all
+
+
+def fullbright_master(master, fb_anchor):
+    """The front photo's own pixels in the Fullbright (for drawing his model), and the same relit by the front
+    photo's own light (for the owner's 1:1 check against the photo)."""
+    import light
+    A, Lc = fb_anchor
+    return dict(master, colour=light.to_srgb(A)), dict(master, colour=light.to_srgb(A * Lc))
+
+
 def ears_applied():
     """His ears as the owner kept them (2026-12-23, tentatively): the fewest photos (front photo, 03, 07), 03's and
     07's ears placed for the model, the front photo's ear depth from them. On when `ear_depth.npz` says "applied"
@@ -801,6 +864,16 @@ def main(argv) -> int:
     X_low, rgb_low = lower_points(own, rB, LB, centre)
     master_img, check = px.master_check(master, proj, X_low, rgb_low)
     print("  master check:", check, flush=True)
+    LB_photo, rep_fb, front_img, master_draw = LB, None, None, master
+    if FULLBRIGHT:
+        LB, fb, rep_fb = fullbright_colours(keys, models, placements, moves, bends, side_X, centre, grids, LB_photo)
+        master_draw, master_relit = fullbright_master(master, fb["anchor"])
+        X_fb, rgb_fb = lower_points(own, rB, LB, centre)
+        front_img, _ = px.master_check(master_draw, proj, X_fb, rgb_fb)
+        master_img, check_fb = px.master_check(master_relit, proj, X_fb, rgb_fb)
+        rep_fb["master_check_relit_by_the_front_photos_own_light"] = check_fb
+        rep_fb["the_same_points_as_the_photo_coloured_model"] = bool(np.array_equal(X_fb, X_low))
+        print("  master check, the Fullbright relit by the front photo's own light:", check_fb, flush=True)
     doc = dict(
         about="The seam optimizer (owner's method step 4, 2026-12-04): stage A one small move per photo, stage B a "
               "gentle blend on the lower-ranked side of each seam. Deterministic.",
@@ -814,17 +887,21 @@ def main(argv) -> int:
         seams=dict(rough_placement=score0, after_stage_A=score_a, after_conforming=score_c, after_stage_B=score_b),
         stage_A=rep_a, conforming=rep_c, exact_check=rep_g, nothing_floats=rep_f, stage_B=rep_b,
         **(dict(side_ears=rep_s) if rep_s else {}),
+        colour=("the Fullbright Bnuy (only each photo's light taken out; owner 2026-12-23)" if FULLBRIGHT
+                else "the photos' own colours, in their own light"),
+        **(dict(fullbright=rep_fb) if rep_fb else {}),
         shares=shares(keys, own))
     (px.OUT / "optimized.json").write_text(json.dumps(doc, indent=1))
     np.savez_compressed(px.CACHE / "optimized.npz", keys=np.array(keys), own=own, r=rB, lab=LB, dR=dR, dL=dL,
-                        r_rough=r0[0], lab_rough=r0[2], own_rough=r0[3], centre=centre)
-    pictures(keys, centre, master, proj, own, rB, LB, master_img)
+                        r_rough=r0[0], lab_rough=r0[2], own_rough=r0[3], centre=centre, lab_photo_light=LB_photo,
+                        fullbright=FULLBRIGHT)
+    pictures(keys, centre, master_draw, proj, own, rB, LB, master_img, front_img)
     seam_pictures()
     print(json.dumps(doc["seams"], indent=1))
     return 0
 
 
-def pictures(keys, centre, master, proj, own, rr, LL, master_img):
+def pictures(keys, centre, master, proj, own, rr, LL, master_img, front_img=None):
     """The model now: from the master's own camera (front), then his left, back, his right, top and underneath; top
     row in colour, bottom row by master photo. And the owner's check: the master photo with every pixel where the
     model differs from it tinted red, and anything of the model outside his outline tinted blue."""
@@ -878,8 +955,10 @@ def pictures(keys, centre, master, proj, own, rr, LL, master_img):
     tint[out] = (0.4 * tint[out] + 0.6 * np.array([0, 90, 255])).astype(np.uint8)
     model_view = np.where(shown[..., None], master_img, 255).astype(np.uint8)
     panel = np.hstack([photo[y0:y1, x0:x1], model_view[y0:y1, x0:x1], tint[y0:y1, x0:x1]])
-    Image.fromarray(panel).save(px.IMG / "master_check.png")
-    Image.fromarray(model_view[y0:y1, x0:x1]).save(px.IMG / "optimized_front_full.png")
+    Image.fromarray(panel).save(px.IMG / "master_check.png")      # with the Fullbright: relit by the photo's light
+    own_view = model_view if front_img is None else \
+        np.where(front_img.any(-1, keepdims=True), front_img, 255).astype(np.uint8)
+    Image.fromarray(own_view[y0:y1, x0:x1]).save(px.IMG / "optimized_front_full.png")
     # rule 6: every edge region at full resolution (each pixel drawn 2 x 2): photo | model | differences tinted on it
     ys, xs = np.nonzero(m)
     t0, t1, l0, l1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
@@ -943,8 +1022,15 @@ if __name__ == "__main__":
         master = px.load("anchor")
         proj = px.camera_of(master, px.anchor_placement(master))
         X_low, rgb_low = lower_points(z["own"], z["r"], z["lab"], z["centre"])
-        img, _ = px.master_check(master, proj, X_low, rgb_low)
-        pictures(list(z["keys"]), z["centre"], master, proj, z["own"], z["r"], z["lab"], img)
+        front = None
+        if "fullbright" in z.files and bool(z["fullbright"]):
+            A, Lc, _ = fullbright_of("anchor", master)
+            master, relit = fullbright_master(master, (A, Lc))
+            front, _ = px.master_check(master, proj, X_low, rgb_low)
+            img, _ = px.master_check(relit, proj, X_low, rgb_low)
+        else:
+            img, _ = px.master_check(master, proj, X_low, rgb_low)
+        pictures(list(z["keys"]), z["centre"], master, proj, z["own"], z["r"], z["lab"], img, front)
         seam_pictures()
         raise SystemExit(0)
     raise SystemExit(main(sys.argv[1:]))
