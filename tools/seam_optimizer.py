@@ -502,7 +502,58 @@ def unbent_test(test, g, centre):
     return t
 
 
-def conform_all(keys, models, placements, moves, grids, centre, bends=None):
+EAR_SOURCES = {"ear_right": ("anchor", "03"), "ear_left": ("anchor", "07")}
+"""Owner, 2026-12-23: "Sensitive Bnuy Areas should have as few masters as possible to avoid mangling them. Leave the
+parts of his ears governed by the anchor image entirely untouched, as always, but then do an audit and see the fewest
+possible number of camera angles that can flesh out his little ears." Audit (docs/DECISIONS.md, 2026-12-23): the front
+photo sees the inside of both ears; the one side photo that sees each ear whole and head-on (03 his right side, 07
+his left) adds most of the rest (90% and 81% of the ear in the build). Photos from behind or above only spread the ear
+wider; 08's and 04's ears are depth streaks along their own line of sight."""
+
+
+def ear_pixels(k, model, placement, centre):
+    """Photo k's ear pixels as {his side: (H, W) bool} (tools/parts.py: its ear elements, their rim included)."""
+    import parts
+    X = px.room(model, placement)
+    return {e["name"]: e["sel"] & model["seen"] for e in parts.ears(parts.elements(k), model["mask"], X, centre)}
+
+
+def fewest_for_ears(keys, models, placements, centre, sources=EAR_SOURCES):
+    """Each ear only from its sources: every other photo's ear pixels are left out (they supply nothing there; its
+    outline is kept). Changes `models` in place (a copy of each model it changes). Returns {photo: {side: pixels}} of
+    the ears kept, and a report."""
+    kept, report = {}, {}
+    for k in keys:
+        if k == "anchor":
+            continue
+        for side, sel in ear_pixels(k, models[k], placements[k], centre).items():
+            if k in sources.get(side, ()):
+                kept.setdefault(k, {})[side] = sel
+                report[f"{k} {side}"] = f"kept ({int(sel.sum())} pixels)"
+            else:
+                models[k] = dict(models[k])
+                models[k]["seen"] = models[k]["seen"] & ~sel
+                report[f"{k} {side}"] = f"left out ({int(sel.sum())} pixels)"
+    return kept, report
+
+
+def ear_cells(kept, models, placements, moves, centre, grow=2):
+    """The grid cells of each kept side-photo ear (after its move): there only the front photo (and the floor) may
+    limit it, not the photos whose ears were left out."""
+    R, C = px.grid_shape()
+    out = {}
+    for k, ears in kept.items():
+        X = move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre).reshape(models[k]["P"].shape)
+        g = np.zeros((R, C), bool)
+        for sel in ears.values():
+            ok = sel & np.all(np.isfinite(X), axis=-1)
+            _, row, col = px.to_cells(X[ok], centre)
+            g[np.clip(np.round(row).astype(int), 0, R - 1), np.round(col).astype(int) % C] = True
+        out[k] = ndi.binary_dilation(g, iterations=grow)
+    return out
+
+
+def conform_all(keys, models, placements, moves, grids, centre, bends=None, free=None):
     """Each lower photo conformed to every photo ranked above it (owner, 2026-12-07: "only make the one next to it
     conform to it"): seen from each higher photo's camera it must stay inside his outline there, and for the master
     also behind his surface; and above the floor. Photos of equal rank do not limit each other. A higher photo whose
@@ -528,6 +579,8 @@ def conform_all(keys, models, placements, moves, grids, centre, bends=None):
         if k == "anchor":
             continue
         lim = np.minimum.reduce([limits[j] for j in keys if ranks[j] < ranks[k]] + [floor])
+        if free and k in free:                                    # its ear: only the front photo limits it
+            lim = np.where(free[k], np.minimum(limits["anchor"], floor), lim)
         lim_of[k] = lim
         r, g, c, f = grids[k]
         r2, pull, drop = px.conform(r, lim)
@@ -543,7 +596,7 @@ def conform_all(keys, models, placements, moves, grids, centre, bends=None):
     return out, lim_of, tests, report
 
 
-def guard(keys, own, rr, tests, centre, step=0.01, reach=0.2):
+def guard(keys, own, rr, tests, centre, step=0.01, reach=0.2, free=None):
     """The exact check, point by point: the limits are traced in 0.5 mm steps, and between two steps a point can fall
     in a neighbouring pixel of a higher photo, of another depth (first run: one point of 08 showed 0.5 mm in front of
     the master's surface, one pixel). Each final point of a lower photo is tested against every photo ranked above
@@ -560,15 +613,23 @@ def guard(keys, own, rr, tests, centre, step=0.01, reach=0.2):
         idx = np.argwhere(m)
         d = D[m]
         r = out[m]
-        ok_all = lambda X: np.all([t(X) for t in higher], axis=0)      # noqa: E731
-        bad = ~ok_all(np.asarray(centre) + r[:, None] * d)
+        f_all = free[k][m] if free and k in free else np.zeros(len(r), bool)
+        front = [tests["anchor"]] if "anchor" in tests else []
+
+        def ok_all(X, f):                                         # in its kept ear: only the front photo
+            a = np.all([t(X) for t in higher], axis=0)
+            if not f.any():
+                return a
+            b = np.all([t(X) for t in front], axis=0) if front else np.ones(len(X), bool)
+            return np.where(f, b, a)
+        bad = ~ok_all(np.asarray(centre) + r[:, None] * d, f_all)
         failed = int(bad.sum())
         moved = np.zeros(len(r), bool)
         for n in range(1, int(round(reach / step)) + 1):
             if not bad.any():
                 break
             rt = r[bad] - n * step
-            good = ok_all(np.asarray(centre) + rt[:, None] * d[bad])
+            good = ok_all(np.asarray(centre) + rt[:, None] * d[bad], f_all[bad])
             b = np.flatnonzero(bad)[good]
             r[b] = rt[good]; moved[b] = True; bad[b] = False
         r[bad] = np.nan
@@ -663,6 +724,10 @@ def main(argv) -> int:
         models[k] = px.load(k)
         placements[k] = px.place(models[k], box)
     centre = np.asarray(box["centre_cm"])
+    kept_ears = None
+    if "--fewest-ears" in argv:                                   # trial (owner 2026-12-23), not the default yet
+        kept_ears, rep_e = fewest_for_ears(keys, models, placements, centre)
+        print(f"  ears: {rep_e}", flush=True)
     rough = {k: splat_photo(px.room(models[k], placements[k]), models[k], centre) for k in keys}
     r0 = ref_composite(keys, rough)
     score0 = seam_score(r0[3], r0[0], r0[2])
@@ -681,13 +746,14 @@ def main(argv) -> int:
         save_bends(bends)
     ra = ref_composite(keys, grids)
     score_a = seam_score(ra[3], ra[0], ra[2])
-    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends)
+    free = ear_cells(kept_ears, models, placements, moves, centre) if kept_ears else None
+    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends, free)
     grids, rep_f = unfloat(keys, grids)
     rc = ref_composite(keys, grids)
     score_c = seam_score(rc[3], rc[0], rc[2])
     own, rB, LB, dR, dL, rep_b = stage_b(keys, grids)
     rB = clip_to_limits(keys, own, rB, limits)                    # the blend may not push past a limit either
-    rB, rep_g = guard(keys, own, rB, tests, centre)               # every final point checked exactly
+    rB, rep_g = guard(keys, own, rB, tests, centre, free=free)    # every final point checked exactly
     own = np.where(np.isfinite(rB) | (own == 0), own, -1)
     LB = np.where(np.isfinite(rB)[..., None] | (own == 0)[..., None], LB, np.nan)
     left = px.floating(own, rB)                                   # and nothing may float afterwards

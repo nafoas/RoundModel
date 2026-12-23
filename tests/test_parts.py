@@ -85,3 +85,21 @@ def test_the_bend_grid_carries_the_bend_past_the_photo_s_edge():
     d = np.full(X.shape[:2], 0.3)
     g = so.bend_grid(X, m, d, CENTRE)
     assert g.shape == px.grid_shape() and np.allclose(g, 0.3)
+
+
+def test_each_ear_comes_from_the_front_photo_and_one_side_photo_only():
+    """Owner, 2026-12-23: "Sensitive Bnuy Areas should have as few masters as possible"."""
+    assert so.EAR_SOURCES == {"ear_right": ("anchor", "03"), "ear_left": ("anchor", "07")}
+
+
+def test_a_photo_s_ear_left_out_supplies_nothing_and_a_kept_one_is_kept(monkeypatch):
+    H = W = 6
+    seen = np.ones((H, W), bool)
+    ear = np.zeros((H, W), bool); ear[:2, :2] = True
+    models = {"anchor": dict(seen=seen.copy()), "03": dict(seen=seen.copy()), "08": dict(seen=seen.copy())}
+    monkeypatch.setattr(so, "ear_pixels", lambda k, m, pl, c: {"ear_right": ear})
+    kept, rep = so.fewest_for_ears(["anchor", "03", "08"], models, {k: None for k in models}, CENTRE)
+    assert set(kept) == {"03"} and kept["03"]["ear_right"] is ear
+    assert models["03"]["seen"].all()                                           # the source keeps its ear
+    assert not models["08"]["seen"][ear].any() and models["08"]["seen"][~ear].all()   # the other: only its ear goes
+    assert models["anchor"]["seen"].all()                                       # the front photo: untouched

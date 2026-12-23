@@ -2820,3 +2820,30 @@ then his body bent gently).
 - Tests: 168 passed. check.py: does not exist.
 - **Next:** the owner's answer on his ears, then turn the lined-up photos' ears to it; fix how photo 10 follows the
   moved photos (the peet bite) before anything is applied. The shared colour (task 20) still waits.
+
+## 2026-12-23 — Session 12, continued: his ears from the fewest photos (audit, NOT applied) — FIRST PASS
+
+Owner: "making a cohesive ear irrespective of how he is resting"; "sensitive Bnuy Areas should have as few masters
+as possible ... Leave the parts of his ears governed by the anchor image entirely untouched ... do an audit and see
+the fewest possible number of camera angles that can flesh out his little ears". The peets wait for the owner's idea.
+
+- **Photos used:** all ten real photos; placements as committed. Expressions: not used.
+- **Done:**
+  - Every photo's ears put in his room (as placed; turned; turned and moved onto the front photo's base): they never
+    make one ear. 08's and 04's ear pieces are depth streaks along their own line of sight (04's right ear 4.6 cm
+    long). Picture: `docs/images/overlay/ears_pieces.png`.
+  - Audit: fewest = the front photo + 03 (his right ear, 90% of today's ear) and the front photo + 07 (his left,
+    81%). Behind or above only spreads the ear.
+  - `seam_optimizer.EAR_SOURCES`, `ear_pixels`, `fewest_for_ears`, `ear_cells`; `conform_all` and `guard` take the
+    kept ears' cells (only the front photo limits them there). Behind `--fewest-ears`, off by default.
+  - Trial build with it: holes unchanged (1.75%), front photo exact (637,497 of 637,497), his ears barely change.
+    The front photo already makes most of each ear (54% right, 65% left), and its ear depth is guessed (leans them
+    63 and 34 deg back, frays the edges). Pictures: `ears_fewest.png`, `ears_owners.png`.
+  - Put back: the committed build restored; the normal build re-run with the new code (identical, below).
+  - Tests: `tests/test_parts.py` (the ear sources; a left-out ear supplies nothing, a kept one is kept, the front
+    photo untouched).
+- **Asked the owner** (`docs/images/review/2026-12-23_ears.png`): may the front photo's ear pixels keep exactly their
+  look from the front, and take only their depth from 03 and 07?
+- Tests: 170 passed. The normal build re-run with the new code: identical to the commit (byte for byte).
+  check.py: does not exist.
+- **Next:** the owner's answer on the ear depth; then the peets with the owner's idea.

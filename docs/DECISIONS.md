@@ -881,6 +881,29 @@ excuse and was withdrawn.)
       to, so nothing changes until it is; the rebuild from the committed placements was checked identical.
     - Pictures: `docs/images/overlay/plans_way_sides.png`, `plans_way_back_top.png`, `plans_way_top_under.png`,
       `plans_way_peets_under.png`; sheet `docs/images/review/2026-12-23_plans_way_1.png` and `_2.png`.
+  - **His ears: one cohesive ear, from the fewest photos** (owner, 2026-12-23, after the sheet above: "Sometimes he
+    holds his ears differently. The point is not in nitpicking that, it's in making a cohesive ear irrespective of how
+    he is resting"; then: "sensitive Bnuy Areas should have as few masters as possible to avoid mangling them. Leave
+    the parts of his ears governed by the anchor image entirely untouched, as always, but then do an audit and see
+    the fewest possible number of camera angles that can flesh out his little ears"). The peets wait for the owner's
+    own idea ("I have an entirely different idea for the peets").
+    - Tried first: every photo's ear turned (and moved) onto the front photo's ear. They never make one ear: 08's and
+      04's ear pieces are streaks pointing at their own cameras (04's right ear 4.6 cm long, 2.2 cm spread along its
+      line of sight; 08's 0.9-1.0 cm), so turning or moving them cannot fix their shape. The median distances
+      (1-8 mm after moving) hid this; the picture showed it (`docs/images/overlay/ears_pieces.png`).
+    - Audit: the fewest set is the front photo + 03 for his right ear (90% of the ear in the build) and the front
+      photo + 07 for his left (81%); the rest is mostly 08's streaky piece. Photos from behind (05, 06) or above (09)
+      only spread the ear wider. A first ranking by "directions covered" picked 04 first, because its streak covers
+      many directions (rule 8): not used.
+    - Built with only those (`seam_optimizer.EAR_SOURCES`, `--fewest-ears`: the other photos' ear pixels left out,
+      and in the kept side photo's ear only the front photo limits it). His ears barely change
+      (`ears_fewest.png`): the front photo already makes most of each ear (54% right, 65% left; from the sides 94-98%
+      of where its ear sits, `ears_owners.png`). What looks mangled from the sides is the front photo's own ear: one
+      front view cannot see an ear's depth, so it was guessed (leaning them 63 and 34 deg back, frayed edges).
+      Also: the model keeps one surface per direction from his centre, so where an ear stands over his head the ear
+      and the head under it compete (09's head takes 15-21% of the ear's spots).
+    - Not applied (a trial switch, off). Asked the owner (`docs/images/review/2026-12-23_ears.png`): may the front
+      photo's ear pixels keep exactly their look from the front, and take only their depth from 03 and 07?
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny
