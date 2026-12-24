@@ -1085,6 +1085,27 @@ excuse and was withdrawn.)
       owner it was a part that cannot change between photos).
     - The same cause probably reaches every photo but the front one: their depth puts their cameras 12-21 cm from
       his middle (17's about 2 cm from his face). Pinned in MORE_PHOTOS.
+  - **His peets made bigger: TRIAL, NOT APPLIED, it made him worse** (owner, 2026-12-24: "I say we shouldn't
+    overcomplicate it that much. Let's just try rescaling his little peets until they fit the rest of his anatomy,
+    then it will equal the same thing anyways"). `tools/peets_part.py`, `seam_optimizer --peets-trial`,
+    `data/scene/overlay/peets_part.json`, pictures `docs/images/overlay/2026-12-24_peets_trial_*.png`.
+    - Done as said in one line: only photo 10's peets made bigger (all of photo 10 would have made his belly 3 cm
+      wider than he is): its four peets (the outlines drawn by eye) 1.18x bigger, so his front peets are as far apart
+      as the front photo's (5.77 cm); the front pair then moved 3.45 cm forward and 1.09 cm toward his right, their
+      front ends at the front photo's; other photos' points where its peets now are dropped (fewest photos).
+    - The front photo stayed exact (637,497 of 637,497, in the photo's colours and in the Fullbright relit).
+    - Worse: cut away from photo 10's belly, the moved front peets no longer touched him, so the build's test that
+      every part touches the rest of him took most of them out (photo 10's points left out as floating: 72 before,
+      12,011 in the trial). His right front peet stayed and joined the front photo's; his left one mostly went. Their
+      old places were left as two oval holes, partly filled by 09. 17's streaks stayed (they sit just above where his
+      peets went). Stopped there (rule 5).
+    - Found on the way: it is not only photo 10's camera. Its front peets, its nose and its mouth all sit about the
+      same distance behind the front photo's (3.45, 3.12 and 3.77 cm) and toward his left (1.09, 0.66, 0.62 cm):
+      photo 10 as a whole is placed about 3.5 cm too far back, which is the gap between his two sets of front peets.
+      Its camera farther away moves its front peets forward only about 1.2 cm. (His head is tipped back in photo 10,
+      his nose 6 cm lower than when he sits, so the nose and mouth support this but do not prove it.)
+    - Also seen: from underneath, his back peets are drawn by photo 09, not 10, before the trial as well. Not yet
+      looked into.
   - Plan said back to the owner (lesson 59): move photo 10 so its front peets' soles sit under the front photo's front
     peets, their front ends together (no gap, one set), its belly and back peets coming with it as one piece, its
     size unchanged; the front photo untouched (it is ranked first: nothing may change it). Asked: keep 10's size, or

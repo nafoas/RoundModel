@@ -3053,3 +3053,24 @@ up photo is just incorrectly scaled, for some reason."
 - **Next (owner's go-ahead):** as a trial, photo 10's camera put farther away until its front peets are as far
   apart as the front photo's, then photo 10 lined up by its front peets under the front photo's; every side checked.
 
+## 2026-12-24 — Session 12, continued: his peets made bigger, TRIAL, NOT APPLIED (it made him worse)
+
+Owner: "Let's just try rescaling his little peets until they fit the rest of his anatomy, then it will equal the same
+thing anyways".
+
+- **Photos used:** photo 10 (his peets, nose, mouth) and the front photo (his front peets, nose, mouth); every photo's
+  points in the trial build. Expressions: not used.
+- **Done:** `tools/peets_part.py` and the build's `--peets-trial` switch: photo 10's four peets 1.18x bigger, its
+  front peets moved to the front photo's (3.45 cm forward, 1.09 toward his right), other photos' points where they
+  are dropped. His model saved before and put back exactly afterwards (byte for byte); the trial's own files kept
+  apart.
+- **Result:** the front photo exact (637,497 of 637,497). But the moved front peets no longer touched photo 10's
+  belly, so the floating test took most of them out (12,011 of photo 10's points, 72 before): his right front peet
+  joined the front photo's, his left one mostly went, and their old places were left as holes. Worse, so stopped.
+- **Found:** photo 10 as a whole sits about 3.5 cm too far back: its front peets, nose and mouth are all about that far
+  behind the front photo's (3.45, 3.12, 3.77 cm) and 0.6-1.1 cm toward his left. That is the gap.
+- Tests: the trial moves only photo 10's peets and fits them to the front photo's. Full suite: 183 passed.
+- check.py: does not exist.
+- **Next (owner's call):** move all of photo 10 forward by that much, with its peets made bigger where they are, so
+  nothing is cut away from him.
+

@@ -420,3 +420,24 @@ def test_putting_photo_10s_camera_farther_away_keeps_its_picture_exactly():
     v = K[1, 1] * P[..., 1] / P[..., 2] + K[1, 2]
     assert np.allclose(u[seen], xx[seen] + 0.5, atol=1e-6) and np.allclose(v[seen], yy[seen] + 0.5, atol=1e-6)
     assert f2 > px.load("10")["K"][0, 0] and cam > 40
+
+
+def test_the_peets_trial_moves_only_photo_10s_peets_and_fits_them_to_the_front_photos():
+    """Photo 10's peets made bigger by one size, the front pair moved to the front photo's (as far apart, their front
+    ends together), the back pair kept in place; nothing else in photo 10 moves."""
+    import peets_part as pp
+    box = px.his_box()
+    m, master = px.load("10"), px.load("anchor")
+    Xk = px.room(m, px.place(m, box))
+    X, sel, rep = pp.placed(Xk, m, master, px.anchor_placement(master))
+    same = ~sel & np.isfinite(Xk).all(-1)
+    assert np.array_equal(X[same], Xk[same])
+    assert abs(rep["photo10_front_peets_apart_cm"]["after"] - rep["front_photo_front_peets_apart_cm"]) < 0.01
+    p = rep["peets"]
+    fronts = [v["after"]["front_z"][0] for n, v in p.items() if "front" in n]
+    assert abs(np.mean(fronts) - np.mean(rep["front_photo_front_ends_z"])) < 0.01
+    backs = [v for n, v in p.items() if "back" in n]           # the back pair's middle stays (each moves apart)
+    assert np.allclose(np.mean([v["after"]["middle"] for v in backs], 0),
+                       np.mean([v["before"]["middle"] for v in backs], 0), atol=0.02)
+    for v in p.values():
+        assert abs(v["after"]["wide"][0] / v["before"]["wide"][0] - rep["size"]) < 0.02

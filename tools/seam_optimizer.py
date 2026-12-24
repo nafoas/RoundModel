@@ -837,6 +837,29 @@ def main(argv) -> int:
             side_X[k] = Xk
             grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         print(f"  side ears: {rep_s}", flush=True)
+    rep_p = None
+    if "--peets-trial" in argv:                                   # owner 2026-12-24: "try rescaling his little peets"
+        import peets_part                                         # TRIAL, NOT APPLIED: tools/peets_part.py
+        k = peets_part.KEY
+        Xk = side_X.get(k)
+        if Xk is None:
+            Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
+                      .reshape(models[k]["P"].shape), bends.get(k), centre)
+        Xk, sel, rep_p = peets_part.placed(Xk, models[k], models["anchor"], placements["anchor"])
+        side_X[k] = Xk
+        grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
+        peet_cells = np.isfinite(splat_photo(Xk, dict(models[k], seen=models[k]["seen"] & sel), centre)[0])
+        peet_cells = ndi.binary_dilation(peet_cells, iterations=2)
+        rep_p["other_photos_points_dropped_where_his_peets_are"] = {}
+        for k2 in keys:                                           # the fewest photos: the front photo and 10
+            if k2 in ("anchor", k):
+                continue
+            r2, c2, cos2, so2 = grids[k2]
+            drop = peet_cells & np.isfinite(r2)
+            rep_p["other_photos_points_dropped_where_his_peets_are"][k2] = int(drop.sum())
+            grids[k2] = (np.where(drop, np.nan, r2), np.where(drop[..., None], np.nan, c2),
+                         np.where(drop, np.nan, cos2), np.where(drop, np.nan, so2))
+        print(f"  peets trial: {rep_p}", flush=True)
     free = ear_cells(kept_ears, models, placements, moves, centre, Xs=side_X) if kept_ears else None
     grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends, free)
     grids, rep_f = unfloat(keys, grids)
@@ -887,6 +910,7 @@ def main(argv) -> int:
         seams=dict(rough_placement=score0, after_stage_A=score_a, after_conforming=score_c, after_stage_B=score_b),
         stage_A=rep_a, conforming=rep_c, exact_check=rep_g, nothing_floats=rep_f, stage_B=rep_b,
         **(dict(side_ears=rep_s) if rep_s else {}),
+        **(dict(peets_trial=rep_p) if rep_p else {}),
         colour=("the Fullbright Bnuy (only each photo's light taken out; owner 2026-12-23)" if FULLBRIGHT
                 else "the photos' own colours, in their own light"),
         **(dict(fullbright=rep_fb) if rep_fb else {}),
