@@ -221,10 +221,11 @@ Left to come back to:
 1. **Tentative**: the owner may still change it. What reads his model and was made before (`recolour.py`,
    `most_direct_light.py`, `registration_check.py`, `lineup.py`, the Bnuy Belly Audit's pictures) sees the new belly
    the next time it runs.
-2. **A hole beside his right back peet**, from underneath: photo 10's belly there moved forward with the move; its
-   stretched right back leg lands there and no other photo sees there. Smaller than before, still there.
-3. **Thin see-through slivers by his back peets** (along their inner edges, and beside his left one), and **a small
-   hole at his back end**, from underneath.
+2. **Holes beside both back peets**, from underneath: 2.44 cm2 by his right (photo 10's belly there moved forward
+   with the move; its stretched right back leg lands there; no other photo sees there) and 3.13 cm2 by his left (no
+   photo has anything there; photo 10 all round it). I first called the left one "thin slivers" (DECISIONS,
+   lesson 71). What leaves each hole empty: `data/scene/overlay/hole_causes.json`.
+3. **Thin slivers along his back peets' inner edges**, and **a small hole at his back end**, from underneath.
 4. **Streaks across the back half of each back peet**: photo 10's stretched back legs laid flat onto his outline,
    many points in one place. His back peets' soles are seen by no photo of him sitting (he sits on them).
 5. **From his left, a crease near his back**: photo 10 ends there with an edge where 06 takes over, its back leg

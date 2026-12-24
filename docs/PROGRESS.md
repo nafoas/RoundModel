@@ -3143,3 +3143,18 @@ Owner: "Apply tentatively".
   (`recolour.py`, `most_direct_light.py`, `registration_check.py`, `lineup.py`) sees the new belly next time it runs.
 - Tests: full suite 184 passed. check.py: does not exist.
 - **Next (owner's call):** the pinned holes (3D build fix 2), or something else.
+
+## 2026-12-24 — Session 12, continued: the owner's new rule (consistency first), and what leaves his holes empty
+
+- **The owner's new rule, agreed, not built yet** (DECISIONS, "Which photo makes which part of him: consistency
+  first"): each photo governs what it is best for, as whole pieces; gradual, lined-up blends only between photos that
+  govern neighbouring parts; the same sharpness, existing pixels moved or recoloured (new pixels only with the
+  owner's OK); the front photo 1:1, the others blend into it. The owner's third part, about holes, comes next.
+- **Measured what leaves each empty spot empty** (the normal build run with its steps recorded; his model put back
+  byte for byte): of 9.26 cm2 empty, 7.39 cm2 has no photo with anything there even before any trimming (beside
+  each back peet, at his ear bases), 1.28 cm2 was trimmed by a higher photo's outline or the floor, 0.58 cm2 removed
+  so nothing floats. `data/scene/overlay/hole_causes.json`, `docs/images/overlay/2026-12-24_hole_causes.png`.
+- **Corrected** (lesson 71): the hole beside his left back peet is 3.13 cm2, not "thin slivers"; trial 4's sheet
+  rebuilt with the correction. The sides I named from underneath were right (checked, lesson 30).
+- Photos used: none newly; his model as built from all of them. No code changed. check.py: does not exist.
+- **Next:** the owner's third part (holes), then build the new rule as a trial.

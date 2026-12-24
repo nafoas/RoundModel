@@ -1165,8 +1165,9 @@ excuse and was withdrawn.)
     - Empty cells underneath: 21,808 (his model now 32,074; trial 2 40,406; trial 3 44,435); everywhere 38,199 (now
       48,496). From underneath, photo 10 draws both back peets alone: his real soles, toes at the front.
     - The front photo exact (637,497 of 637,497, both colourings). 20 of photo 10's points left out as floating.
-    - Still wrong: a smaller hole beside his right back peet; thin see-through slivers along his back peets' inner
-      edges and beside his left one; a small hole at his back end; streaks across the back of each back peet (many
+    - Still wrong: holes beside both back peets, 2.44 cm2 by his right and 3.13 cm2 by his left (first reported as
+      "a smaller hole beside his right back peet" and "thin see-through slivers ... beside his left one": wrong,
+      lesson 71); thin slivers along his back peets' inner edges; a small hole at his back end; streaks across the back of each back peet (many
       points laid onto his outline); from his left, trial 2's crease near his back is back (photo 10 reaches back
       there again, its back leg laid flat onto his outline as a smooth patch) and the fold, partly a hole, is
       unchanged; from his right, hairline gaps along his side (as in trial 3); 17's streaks above his front peets.
@@ -1302,6 +1303,41 @@ excuse and was withdrawn.)
   both hold: at 15.5 cm wide, the top of his head is 16.7 cm (MoGe-2) or 18.3 cm (Depth Pro) up, not 12.7.
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models
   put them behind his nose (MoGe-2 5.7 cm, Depth Pro 13 cm).
+
+## Which photo makes which part of him: consistency first (owner, 2026-12-24; agreed, NOT BUILT YET)
+- Owner: "We optimize for consistency, not for closeness to the master. Photo 10 (belly) is obviously the main
+  authority for his little belly. Only photo 10 should go into it. Same for each photo and what they respectively
+  govern. Bleed and overlap should only really happen when they are two photos that govern similar sections of him,
+  like how his left side uses three cameras ... those blend into each other way better than some other areas,
+  suggesting that what really matters is consistency and a good blend between images."
+- Owner, on the edges between photos: "rather than there being hard cuts ... it's more of a gradual blending, and
+  there is actual care in making sure they genuinely line up" (the grain of his fur on his left, where the front
+  photo meets 08, is there on both sides but does not line up). "Trust what it actually looks like, not just the
+  numbers ... the final test is always if the little bnuy actually looks coherent." The blending "happens at the same
+  pixel resolution as everything else ... ideally ... with the same pixels that are already there, simply being
+  shifted or recolored, if new pixels absolutely have to be added, they can, but only with my approval." "The only
+  exception ... is the front anchor bnuy photo: that always has to be 1:1 identical each time. Things can only blend
+  *into* it to make them consistent *with it*, not the other way around."
+- Said back and agreed (owner: "Yes, that seems right"):
+  1. The front photo stays 1:1, always; the others are made to fit it, never the reverse.
+  2. No hard cuts between the other photos: where two meet, a band where they hand over gradually, made to line up
+     (fur grain, colour, shape).
+  3. The same sharpness everywhere: the band moves and recolours the pixels already there; every spot still shows
+     one real pixel from one photo, never two averaged (that would put two sets of strands at half strength over
+     each other). New pixels only with the owner's OK.
+  4. The final test is how he looks at full size; the numbers support it.
+  - Offered, the owner's call: the front photo's pixels may move along their own lines of sight (its depth, already
+    allowed) so its stretched streaks on his side lie better, without changing the front view.
+- Why (measured, `docs/images/overlay/2026-12-24_hole_causes.png` and the counts below): the old rule ranks the
+  photos by how near the front their camera is (front, 17, 08, then 03/07/09/10, then 04/06, then 05), and at each
+  spot the highest-ranked photo that sees it wins, even edge-on. 17 governs 8,234 spots in 59 pieces (biggest 3,121);
+  06 is in 362 pieces; 05, from straight behind, sees 167,702 spots and governs 11. Where photos meet, his surface
+  steps 0.3-0.6 mm on his left (front / 08 / 07 / 06, neighbours in camera order), 8-15 mm round photo 10, about
+  10 mm between 03 and 09; within one photo 0.05 mm.
+- The holes (before the owner's third part): 9.26 cm2 of his 778 cm2 are empty. 7.39 cm2: no photo has anything
+  there even before any trimming (biggest: beside his left back peet 3.12, beside his right 1.84, at his ear bases
+  1.10 and 0.71); 1.28 cm2: trimmed, past the outline of a photo ranked above it or below the floor (by 1.4-2.5 cm);
+  0.58 cm2: removed so nothing floats. `data/scene/overlay/hole_causes.json`.
 
 ## Photos and repo (2026-11-07)
 
@@ -1967,6 +2003,17 @@ excuse and was withdrawn.)
      the heights) are read over the ear's own pixels; the lean is now also reported over the front photo's ear
      heights (`front_edge_lean_over_its_ear_deg` in `ear_depth.json`).
    - Rule: a number that describes a part is measured over that part only, and said with what it was measured over.
+71. **I called a 3 cm2 hole "thin slivers"** (found by me, 2026-12-24, sorting his holes by cause).
+   - What happened: in trial 4 I told the owner there was "a smaller hole beside his right back peet" and "thin
+     see-through slivers" beside his left one. Measured by area, the one by his left is the bigger: 3.13 cm2, to 2.44.
+   - Cause: in the model picture his far side shows through that hole, so it looked filled (the same trap as lesson
+     69); in the red map I judged its size by eye and did not measure it. The red maps also draw only empty spots
+     that have a rough surface to draw them on; the rest show as white, like the background.
+   - Same cause, re-checked: every hole I named from underneath since trial 2, by area and by side. Trial 2's new
+     hole is by his right (right as said); trial 3's biggest (14.03 cm2) by his left; the sides I named were right
+     (checked with a feature that has a side, lesson 30: 03, his right, shows on the picture's left from below).
+   - Rule: say a hole's size from its measured area, not from how it looks; and in a hole map, white inside him can be
+     a hole too.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

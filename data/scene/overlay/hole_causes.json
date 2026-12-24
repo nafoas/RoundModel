@@ -1,0 +1,116 @@
+{
+ "about": "What leaves each empty spot of his model empty (2026-12-24, his model with photo 10 for his belly, before the owner's hole idea). Measured by running the normal build (seam_optimizer --reuse-a) with the grids recorded between its steps; his model put back byte for byte. A spot is one cell of the 720 x 1440 grid of directions from his middle; cells near straight up and straight down are tiny, so the areas (cm2, on his rough surface) are the fair measure. Picture: docs/images/overlay/2026-12-24_hole_causes.png.",
+ "by_cells": {
+  "empty_spots": 38199,
+  "no photo has anything there": {
+   "spots": 32199,
+   "underneath": 18865,
+   "in_tiny_gaps_under_50": 414
+  },
+  "trimmed: past the outline of a photo ranked higher, or below the floor": {
+   "spots": 1597,
+   "underneath": 600,
+   "in_tiny_gaps_under_50": 97
+  },
+  "removed as floating after the trimming": {
+   "spots": 3894,
+   "underneath": 2110,
+   "in_tiny_gaps_under_50": 161
+  },
+  "lost in the blend or the exact check": {
+   "spots": 0,
+   "underneath": 0,
+   "in_tiny_gaps_under_50": 0
+  },
+  "removed as floating at the end": {
+   "spots": 509,
+   "underneath": 233,
+   "in_tiny_gaps_under_50": 109
+  },
+  "trimmed_by_photo_then_by_what": {
+   "17": {
+    "anchor": 10,
+    "mm_past_median": 31.0
+   },
+   "03": {
+    "anchor": 57,
+    "mm_past_median": 15.7
+   },
+   "07": {
+    "08": 159,
+    "mm_past_median": 15.1
+   },
+   "09": {
+    "anchor": 274,
+    "08": 497,
+    "mm_past_median": 21.2
+   },
+   "04": {
+    "03": 600,
+    "mm_past_median": 14.3
+   }
+  },
+  "trimmed_mm_past_the_limit": {
+   "10%": 13.6,
+   "50%": 15.8,
+   "90%": 24.9
+  },
+  "no_photo_has_anything_there_where": {
+   "underneath": 18865,
+   "level_or_above": 13334
+  }
+ },
+ "by_area_cm2": {
+  "his_surface": 778.0,
+  "empty": 9.26,
+  "no_photo_has_anything_there_even_before_trimming": 7.39,
+  "trimmed_past_a_higher_photos_outline_or_below_the_floor": 1.28,
+  "cut_off_by_the_trimming_then_removed_as_floating": 0.23,
+  "removed_as_floating_at_the_end": 0.35
+ },
+ "no_photo_biggest_pieces_cm2": [
+  {
+   "cm2": 3.12,
+   "where": "underneath, beside his left back peet",
+   "photos_next_to_it": [
+    "10",
+    "07",
+    "06"
+   ]
+  },
+  {
+   "cm2": 1.84,
+   "where": "underneath, beside his right back peet",
+   "photos_next_to_it": [
+    "10",
+    "04"
+   ]
+  },
+  {
+   "cm2": 1.1,
+   "where": "top of his head, at his left ear's base",
+   "photos_next_to_it": [
+    "anchor",
+    "09",
+    "07",
+    "04",
+    "17"
+   ]
+  },
+  {
+   "cm2": 0.71,
+   "where": "top of his head, at his right ear's base",
+   "photos_next_to_it": [
+    "anchor",
+    "09",
+    "06"
+   ]
+  },
+  {
+   "cm2": 0.41,
+   "where": "the rest: 130 small pieces, mostly hairline gaps and right under him",
+   "photos_next_to_it": []
+  }
+ ],
+ "not_yet_known": "Why no photo has anything at those four places: under his back, no photo of him sitting sees there and photo 10 (belly up, back legs stretched) does not reach after its move; at his ear bases, possibly the ear pixels left out of 08 and 09 (his ears from the fewest photos) took the bases with them. Not checked yet."
+}
