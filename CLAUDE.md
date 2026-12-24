@@ -92,6 +92,10 @@ mark, write each reason down, and when unsure leave it not touched.
   each ear, each peet (left and right peets are separate parts, like the ears),
   fluff tufts, wisps, whiskers. Order: body outline → ears → peets → fluff →
   wisps → whiskers (last). Owner reviews each step. See `docs/STRAND_PLAN.md`.
+- **One photo per part, no ranks** (owner, 2026-12-24). The front photo stays
+  exactly as it is, always. Every other part of him comes from the one photo that
+  sees it best, as one whole piece, and neighbouring parts are made to agree where
+  they meet. Details: `docs/DECISIONS.md`, "One photo per part, no ranks".
 - **Gentle edges.** His edge is naturally furry. The body boundary is a smooth,
   gentle curve that must come out *less* jagged than the raw photo, never more.
   Only distinct tufts and strands are split off.

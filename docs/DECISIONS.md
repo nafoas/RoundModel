@@ -793,7 +793,8 @@ excuse and was withdrawn.)
     scaled by his height;
   - each photo: its measured surface (MoGe-2), turned to its LABELLED angle, scaled and moved to fit his box; no
     landmarks;
-  - one master per point: rank = how far the photo's angle is from the front (the anchor first and owns all it
+  - one master per point (REPLACED 2026-12-24: "One photo per part, no ranks"): rank = how far the photo's angle
+    is from the front (the anchor first and owns all it
     sees); a tie goes to the photo that sees that spot more head-on;
   - the optimizer: only the lower-ranked side of a seam moves (the anchor never moves); his identity parts (eyes and
     marks, ears, peets, nose, mouth) move only as a whole, never smudged or recoloured; a pixel that moves far or
@@ -1374,6 +1375,31 @@ excuse and was withdrawn.)
     and curls over (the 10 mm step between 03 and 09 measured above). From above, 1.65 cm2 of 03's inside shows
     where his right side should meet his back, and his belly's inside (photo 10) shows through the gap beside it.
     `docs/images/overlay/2026-12-24_step0b_whose_inside_{his_left,top}.png`.
+
+## One photo per part, no ranks (owner, 2026-12-24; replaces the rank rule)
+- Owner, after step 0b's cause was found (photo 03 never checked against the photos that see his back, because of
+  rank): "I think we should discard the rank rule. We optimize for consistency now, opting for one angle for each
+  section of him, no angle extending too far or being chopped up and mangled. An angle for his back, an angle for
+  his belly, etc. That is what I learned from this. Could you think of a better way to phrase this new wording for
+  the rule? Including that the anchor stays the same no matter what, of course". On the wording below: "yes, do all
+  of that and then just start right away".
+- **The rule:**
+  1. **The front photo never changes.** From its own camera he looks exactly like the front photo, pixel for pixel,
+     in every build. Everything else is fitted to it; it is never fitted to anything.
+  2. **One photo per part, no ranks.** Each other part of him (his back, his belly, his right side, his left side,
+     his top) comes from the one photo that sees it most squarely. No photo outranks another.
+  3. **Each part whole.** A photo's part is one clean piece. It doesn't reach into a neighbour's part or turn up in
+     scattered bits elsewhere. It isn't chopped up or bent out of shape to make room for another photo.
+  4. **Neighbours agree.** Where two parts meet, they are shaped to meet: the same surface, fur grain and colour,
+     handed over gradually. A disagreement is settled by making the two parts consistent, never by which photo wins.
+  5. **Already approved, unchanged:** his ears keep the front photo, 03 and 07; his peets keep the front photo and 10.
+- **What it replaces:** the rank by camera angle (2026-12-04, "one master per point"; 2026-12-07, "a lower photo
+  conforms to every photo ranked above it"). In the build, rank decided who makes each spot, which outlines a photo
+  had to stay inside, and the final exact check of every point; each now goes by this rule. The front photo's own
+  check stays exactly as it was (637,497 of 637,497, both colourings).
+- **What follows:** deciding which photo makes each part (the Regularizer's old step 2) moves into step 0b, first;
+  then each part is bent gently to meet its neighbours (photo 03 first); then the loose pieces. His left side
+  mirrored is a check for 03, not its target. `docs/REGULARIZER.md`.
 
 ## Photos and repo (2026-11-07)
 

@@ -33,7 +33,8 @@ Replaces precise placement from landmarks (§3-§5 below are kept as history; §
    surface uncovered (10 is mid-roll: lined up by its face, its belly leaves his underside). See DECISIONS, "Line
    them up".
    One photo per angle; the front photos besides the anchor add nothing the anchor does not see.
-3. **One master per point:** each spot on him belongs only to the highest-ranked photo that sees it (not edge-on);
+3. **One master per point** (REPLACED 2026-12-24 by "One photo per part, no ranks", DECISIONS): each spot on him
+   belonged only to the highest-ranked photo that sees it (not edge-on);
    rank = how far the photo's angle is from the front; the anchor first; a tie goes to the photo that sees that
    spot more head-on. Output: a map of who owns what, and the gaps.
 4. **The optimizer** (deterministic): moves only the lower-ranked side of each seam; the anchor never moves; his
@@ -61,7 +62,8 @@ ears and peets "an extension of this rule"; "any anatomy must connect to any oth
     how much of it is him and his hair's own colour. Laid back over the white from its own camera, they are the
     photo exactly; from anywhere else his edge is his fur (DECISIONS, "The master's edge, separated from the
     cut-out's white").
-- **A lower photo conforms to every photo ranked above it.** Seen from that photo's camera, it must stay inside his
+- **A lower photo conforms to every photo ranked above it** (the rank part REPLACED 2026-12-24 by "One photo per
+  part, no ranks", DECISIONS; the front photo's check is kept). Seen from that photo's camera, it must stay inside his
   outline (and, for the master, behind his surface, and never behind a pixel that is partly white: it would show
   through). Everything must also be above the floor. Photos of equal rank do not limit each other.
 - **How conforming is done:**

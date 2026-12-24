@@ -3247,3 +3247,14 @@ Owner: "Apply tentatively".
   exist.
 - **Next:** the fix: photo 03 bent gently (its pixels moved, nothing cut or added) to agree with his other photos;
   waiting for the owner's choice of what it should agree with.
+
+## 2026-12-24 — Session 12, continued: the rank rule replaced by "One photo per part, no ranks"
+
+- **Owner:** "I think we should discard the rank rule. We optimize for consistency now, opting for one angle for each
+  section of him, no angle extending too far or being chopped up and mangled." The wording I offered was approved:
+  the front photo never changes; each other part comes from the one photo that sees it most squarely, no ranks;
+  each part one whole piece; neighbours agree where they meet; his ears and peets keep their approved photos.
+- Written into CLAUDE.md (one line), DECISIONS ("One photo per part, no ranks", with the owner's words),
+  REGULARIZER (rule 2; step 0b now starts with which photo makes each part, then his shape, then the loose pieces)
+  and MORE_PHOTOS (the rank rules marked as replaced). Nothing in his model changed.
+- **Next, started now:** step 0b part 1, which photo makes each part, by the new rule.

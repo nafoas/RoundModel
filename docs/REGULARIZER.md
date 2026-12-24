@@ -1,4 +1,4 @@
-# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan approved; step 0 in his model tentatively; next, step 0b
+# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan approved; step 0 in his model tentatively; step 0b started
 
 The owner's name for this phase. It replaces the old rule for which photo makes which part of him, joins the photos
 with lined-up gradual blends, and fills his holes. Owner decisions and the measurements behind them: DECISIONS,
@@ -21,6 +21,17 @@ exception, "One pixel definition", the current plan pointing here).
 2. **Consistency, not closeness to the master.** "Photo 10 (belly) is obviously the main authority for his little
    belly. Only photo 10 should go into it. Same for each photo and what they respectively govern." Overlap only
    between photos that govern neighbouring parts (like his left side).
+   **One photo per part, no ranks** (owner, 2026-12-24, replacing the rank rule; DECISIONS): "I think we should
+   discard the rank rule. We optimize for consistency now, opting for one angle for each section of him, no angle
+   extending too far or being chopped up and mangled. An angle for his back, an angle for his belly, etc."
+   1. The front photo never changes: from its own camera he looks exactly like it, pixel for pixel, in every build;
+      everything else is fitted to it, never the reverse.
+   2. Each other part of him comes from the one photo that sees it most squarely. No photo outranks another.
+   3. Each part whole: one clean piece, not reaching into a neighbour's part, not in scattered bits, not chopped up
+      or bent out of shape to make room for another photo.
+   4. Neighbours agree where they meet (surface, fur grain, colour, handed over gradually); a disagreement is
+      settled by making the two consistent, never by which photo wins.
+   5. Already approved, unchanged: his ears keep the front photo, 03 and 07; his peets the front photo and 10.
 3. **Edges: gradual, lined up.** No hard cuts; the fur grain, colour and shape made to really line up. "Trust what it
    actually looks like, not just the numbers ... the final test is always if the little bnuy actually looks
    coherent."
@@ -56,9 +67,10 @@ exception, "One pixel definition", the current plan pointing here).
 **Owner's review of step 0 (2026-12-24):** approved, on two conditions: step 0b below comes before step 1, and
 every part of him ends at one definition. In the owner's words: DECISIONS, "Step 0 approved, on two conditions".
 
-**The order now:** 0 his pixel definition (in his model, tentatively); **0b his shape** (below); 1 the three maps;
-2 who makes what; 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review
-of him as a whole. Every step from here also keeps the definition rule below.
+**The order now:** 0 his pixel definition (in his model, tentatively); **0b which photo makes each part, then his
+shape, then the loose pieces** (below; "who makes what", the old step 2, moved here, owner 2026-12-24); 1 the three
+maps; 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review of him as a
+whole. Every step from here also keeps the definition rule below.
 
 ## Step 0b: his shape first (owner, 2026-12-24), before step 1 and before any smoothing
 
@@ -81,12 +93,17 @@ smoothing can begin." His right means HIS right (the owner).
   Every photo that sees his right-back puts it closer in (07 mirrored 5 mm, 05 7 mm, 04 17 mm, 09 21 mm). Nothing
   caught it: a photo was only checked against photos ranked above it (for 03: the front photo, 17 and 08, which do
   not see his back), and photos of equal rank (03, 07, 09, 10) never checked each other.
-- **Do:**
-  1. Find the cause first (where 03 sits against his back and top, and why it does not meet them), then fix it by
-     placing and fitting, as trial 4 did for photo 10: measuring and placing only, nothing traced or cut out.
-  2. His right ear comes from 03 (a Sensitive Bnuy Area, kept from the front photo, 03 and 07): it must come out as
+- **Do (by "One photo per part, no ranks"):**
+  1. **Which photo makes each part:** every spot the front camera does not see goes to the photo that sees it most
+     squarely; then the parts are made whole (one clean piece each, no scattered bits, borders where neighbouring
+     photos agree best). His ears and peets keep their approved photos. First result: the map of who makes what from
+     every side, for the owner.
+  2. **His shape:** each part bent gently to meet its neighbours where they join (its pixels moved in or out, nothing
+     cut or added; the front photo never moves). Photo 03 first: his right side, met by whichever photo makes his
+     back; his left side (07) mirrored as a check, not the target.
+  3. His right ear comes from 03 (a Sensitive Bnuy Area, kept from the front photo, 03 and 07): it must come out as
      approved, checked pixel by pixel; when unsure, leave it untouched and ask.
-  3. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,
+  4. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,
      and each place listed with its cause. Fix what is the same cause; list the rest for the owner.
 - **Loose pieces** ("weird dots of random photos that aren't connected, or other floating bits"): every piece of a
   photo that is separate from that photo's main part, by its surface (not by a picture), listed with its size, its
@@ -160,7 +177,8 @@ to fix them. It needs to have the same definition by the end of this."
    - his fur grain: which way the strands run in each small patch, from the photo that sees that patch most squarely;
    - his detail: strand width and sharpness in each part.
    These are the targets every blend and fill is checked against.
-3. **The new rule for who makes what:** each photo starts with the part of him it sees most squarely; the border
+3. **The new rule for who makes what** (moved into step 0b, owner 2026-12-24; now "One photo per part, no
+   ranks"): each photo starts with the part of him it sees most squarely; the border
    between two photos goes where they agree best (smallest step, same grain, same colour), with a price on every
    change of photo so the pieces come out whole. His Sensitive Bnuy Areas keep their photos (ears: the front, 03,
    07; peets: the front, 10). First result to show: the who-makes-what map from every side.
@@ -203,6 +221,6 @@ to fix them. It needs to have the same definition by the end of this."
     his holes is a new exception: suggest one line in CLAUDE.md in the owner's words (the look of the fur only, only
     for holes no photo of him sees, his shape, the owner's OK for each area), so a later session does not stop on
     it. The owner's call; not edited without their OK.
-13. **One step per session** (rule 9), each ending with a review sheet: 0 pixel definition; 0b his shape (owner,
-    2026-12-24); 1 the three maps; 2 who makes what; 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review of
+13. **One step per session** (rule 9), each ending with a review sheet: 0 pixel definition; 0b who makes what, his
+    shape, loose pieces (owner, 2026-12-24); 1 the three maps; (2 who makes what: moved into 0b); 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review of
     him as a whole.
