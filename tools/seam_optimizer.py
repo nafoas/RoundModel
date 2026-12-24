@@ -28,6 +28,8 @@ Usage: python tools/seam_optimizer.py [--reuse-a | --pictures]
        -> data/scene/overlay/optimized.json + docs/images/overlay/optimized_*.png (--reuse-a: stage A's moves from
           .cache/, as computed last time; it is deterministic, but stale once any photo's colours or placement
           change: run it without --reuse-a then)
+       --placed-only: every photo as placed, fitted to the front photo only (no ranks) -> .cache/placed_grids.npz
+       (step 0b), then stop.
        Also the other photos at one pixel size, the front photo's (Bnuy Anatomy Regularizer step 0, tools/
           fine_surface.py; in his model tentatively, owner 2026-12-24) -> .cache/optimized_fine.npz; his side
           pictures are drawn from it. --no-fine: as before (the build's grid only)
@@ -558,13 +560,14 @@ def ear_cells(kept, models, placements, moves, centre, grow=2, Xs=None):
     return out
 
 
-def conform_all(keys, models, placements, moves, grids, centre, bends=None, free=None, keep_on=None):
+def conform_all(keys, models, placements, moves, grids, centre, bends=None, free=None, keep_on=None, front_only=False):
     """Each lower photo conformed to every photo ranked above it (owner, 2026-12-07: "only make the one next to it
     conform to it"): seen from each higher photo's camera it must stay inside his outline there, and for the master
     also behind his surface; and above the floor. Photos of equal rank do not limit each other. A higher photo whose
     body was bent (MORE_PHOTOS section 3) is tested with its outline bent the same way. `keep_on`: cells where a
-    photo is never left out, only laid onto the limit (the belly trial: photo 10 on his underside)."""
-    ranks = {k: px.PHOTOS[k]["rank"] for k in keys}
+    photo is never left out, only laid onto the limit (the belly trial: photo 10 on his underside). `front_only`
+    ("One photo per part, no ranks", owner 2026-12-24): only the front photo (and the floor) limits the others."""
+    ranks = {k: (0 if k == "anchor" else 1) if front_only else px.PHOTOS[k]["rank"] for k in keys}
     bends = bends or {}
     limits, tests, report = {}, {}, {}
     for j in keys:
@@ -896,6 +899,25 @@ def main(argv) -> int:
                          np.where(drop, np.nan, cos2), np.where(drop, np.nan, so2))
         print(f"  peets trial: {rep_p}", flush=True)
     free = ear_cells(kept_ears, models, placements, moves, centre, Xs=side_X) if kept_ears else None
+    if "--placed-only" in argv:                                   # step 0b (owner, 2026-12-24: "One photo per part,
+        grids, _, _, rep_f = conform_all(keys, models, placements, moves, grids, centre, bends, free, keep_on,
+                                         front_only=True)         # no ranks"): every photo as placed, fitted to the
+        out = dict(keys=np.array(keys), centre=centre)            # front photo only (no trimming by rank), for
+        for k in keys:                                            # tools/who_makes_what.py
+            r_, c_, cos_, so_ = grids[k]
+            out.update({f"r_{k}": r_.astype(np.float32), f"cos_{k}": cos_.astype(np.float16),
+                        f"out_{k}": np.nan_to_num(so_) > 0.5, f"rgb_{k}": np.clip(np.nan_to_num(c_), 0, 255).astype(np.uint8)})
+        for k, f_ in (free or {}).items():
+            out[f"ear_{k}"] = f_
+        ea = ear_cells({"anchor": ear_pixels("anchor", models["anchor"], placements["anchor"], centre)}, models,
+                       placements, {"anchor": np.zeros(10)}, centre, Xs={"anchor": px.room(models["anchor"],
+                                                                                           placements["anchor"])})
+        out["ear_anchor"] = ea["anchor"]
+        if trial == "--belly-10-trial":
+            out["peets_10"] = peet_cells
+        np.savez_compressed(px.CACHE / "placed_grids.npz", **out)
+        print("  saved every photo as placed:", px.CACHE / "placed_grids.npz", flush=True)
+        return 0
     grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends, free, keep_on)
     grids, rep_f = unfloat(keys, grids)
     rc = ref_composite(keys, grids)

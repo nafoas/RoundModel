@@ -98,6 +98,17 @@ smoothing can begin." His right means HIS right (the owner).
      squarely; then the parts are made whole (one clean piece each, no scattered bits, borders where neighbouring
      photos agree best). His ears and peets keep their approved photos. First result: the map of who makes what from
      every side, for the owner.
+     **First pass (2026-12-24, `tools/who_makes_what.py`, `data/scene/overlay/who_makes_what.json`, sheet
+     `docs/images/review/2026-12-24_step0b_who_makes_what.png`; not in his model):** every photo placed as now,
+     fitted to the front photo only (`seam_optimizer.py --reuse-a --placed-only`); each spot to the photo that sees
+     it most squarely, a change of photo between neighbours costing more where their surfaces disagree; small stray
+     pieces handed to the photo around them. His ears kept exactly as now (photo and surface, nothing added); his
+     peets the front photo and 10. Result: 07 his left side, 06 his left-back, 05 the middle of his back, 04 his
+     right-back, 03 his right side only, 09 the top of his back, 10 his belly; 08 and 17 almost nothing (0.3 and
+     0.6 cm2, at his ears and the front photo's edge). Where parts meet, their surfaces are apart (median): 03 & 09
+     19 mm, 05 & 06 19 mm, 10 & front photo 10 mm, 04 & 05 9 mm, 03 & 04 9 mm, 04 & front photo 8 mm, 06 & 07
+     7 mm, 07 & 09 6 mm, 06 & 09 6 mm; 05's surface stands out behind him as a shell. That is what the next part
+     closes.
   2. **His shape:** each part bent gently to meet its neighbours where they join (its pixels moved in or out, nothing
      cut or added; the front photo never moves). Photo 03 first: his right side, met by whichever photo makes his
      back; his left side (07) mirrored as a check, not the target.

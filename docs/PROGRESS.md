@@ -3258,3 +3258,23 @@ Owner: "Apply tentatively".
   REGULARIZER (rule 2; step 0b now starts with which photo makes each part, then his shape, then the loose pieces)
   and MORE_PHOTOS (the rank rules marked as replaced). Nothing in his model changed.
 - **Next, started now:** step 0b part 1, which photo makes each part, by the new rule.
+
+## 2026-12-24 — Session 12, continued: step 0b part 1, which photo makes each part (first pass)
+
+- **Built:** `tools/who_makes_what.py` (tests: `tests/test_who_makes_what.py`), and `seam_optimizer.py
+  --placed-only` (every photo placed as now, fitted to the front photo only, saved to .cache/placed_grids.npz; the
+  build itself is unchanged). Each spot goes to the photo that sees it most squarely; a change of photo between
+  neighbouring spots costs more where their surfaces disagree; small stray pieces go to the photo around them.
+- **Kept:** the front photo's part (never changes); his ears exactly as now, photo and surface, nothing added (the
+  first run left them free and showed stray bits of 09 floating by his ears, and I had left out the front-photo
+  fit: both fixed before this result); his peets from the front photo and 10.
+- **Result** (sheet `docs/images/review/2026-12-24_step0b_who_makes_what.png`, report
+  `data/scene/overlay/who_makes_what.json`): 07 makes his left side, 06 his left-back, 05 the middle of his back,
+  04 his right-back, 03 his right side only, 09 the top of his back, 10 his belly; 08 and 17 almost nothing.
+  The parts' surfaces are apart where they meet (median): 03 & 09 19 mm, 05 & 06 19 mm, 10 & front photo 10 mm,
+  04 & 05 9 mm, 03 & 04 9 mm; photo 05 stands out behind him as a shell. Black (the inside showing) mostly at his
+  right shoulder, where 09 meets 03 and 04.
+- Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06, 05. Not in his model; his model files unchanged.
+  First pass, not yet verified. check.py: does not exist.
+- **Next:** part 2, his shape: each part bent gently to meet its neighbours (pixels moved only; the front photo
+  never moves), starting with 05 & 06, 03 & 09 and 03 & 04; then the same check from every side.
