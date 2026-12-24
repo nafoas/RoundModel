@@ -3174,3 +3174,29 @@ Owner: "Apply tentatively".
 - **CLAUDE.md updated** with the owner's OK: rule 1's second exception (other rabbits' fur, only in the
   Regularizer's hole filling; anywhere else, always ask first), "One pixel definition", current plan
   `docs/REGULARIZER.md`. Read over once more in full: consistent with the rest.
+
+## 2026-12-24 — Session 12, continued: Regularizer step 0, one pixel size over all of him (TRIAL)
+
+- **Built as a trial, not in his model**: `python tools/seam_optimizer.py --reuse-a --fine` (new
+  `tools/fine_surface.py`; his model itself is array-for-array unchanged; the trial adds `.cache/optimized_fine.npz`).
+  The other photos' colours were kept in the build's cells, 0.28-0.45 mm wide, one sample each; now on a grid 4x finer
+  each way (at most 0.13 mm on him), every photo pixel copied over the cells it covers, nothing mixed, nothing made up.
+  Photo 17 (0.10 mm) averaged down to 0.16 mm first. Same cells, same photo in each (624,865 build cells, none added).
+- **Results** (record: `data/scene/overlay/fine_surface.json`): the front photo exact, 637,497 of 637,497 in his photo
+  colours and in the Fullbright. Pixel size over the other photos' part of him, by area: at 0.16 mm 2.7% -> 13.3%,
+  0.18-0.24 mm 14.8% -> 46.2%, median 0.25 -> 0.19 mm. Through each photo's camera, inside its part, fine detail kept:
+  03 80% -> 98%, 07 87% -> 97%, 04 78% -> 98%, 09 94% -> 101%, 10 87% -> 100%, 08 88% -> 91% (17 too small; 06 not
+  comparable: it does not line up with its photo through its camera, before or after). Every point passed the
+  build's exact check (some moved in, up to 2 mm; none left out).
+- **Found and fixed before showing** (lesson 72): the first version closed the cracks along his back peets' inner
+  edges (it joined cells of one photo across depth jumps); the first pictures hid one hole and drew curtains across
+  steps between photos. Now a crack stays a crack, holes are painted red where the inside of his surface shows, and
+  both versions are drawn the same way.
+- **Still coarser than 0.16 mm** where the photo sees him at a slant (his left side from 08 and 07): step 2's job.
+- **Not as planned, the owner's call**: 09, 04, 05 (0.145-0.155 mm, within 10%) not averaged down.
+- Sheets: `docs/images/review/2026-12-24_step0_{1,2}.png` (six spots; each photo through its own camera) and
+  `2026-12-24_step0_sides_{1,2,3}.png` (every side at full size, before and after). First pass, not yet verified.
+- Photos used: all of his real photos (anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05), each where it already makes him.
+- Tests: `tests/test_fine_surface.py` (8). check.py: does not exist.
+- **Next (owner's call):** put step 0 in his model (the build makes the finer layer every time, and his pictures are
+  drawn from it), or change it first; then step 1, the three maps.

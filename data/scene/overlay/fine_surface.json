@@ -1,0 +1,354 @@
+{
+ "what": "Bnuy Anatomy Regularizer step 0 (owner, 2026-12-24): one pixel size over all of him, the front photo's. TRIAL (tools/seam_optimizer.py --reuse-a --fine), not in his model.",
+ "photos_used": "all of his real photos (anchor, 17, 08, 03, 07, 09, 10, 04, 06, 05), each where it already makes him",
+ "how": [
+  "the other photos' colours on a grid 4x finer each way than the build's (0.0625 deg: at most 0.13 mm on him)",
+  "each photo pixel as 3x3 points over its own footprint, its own colour; a fine cell takes its build cell's photo and, of that photo, its outermost point; a cell with no point of its own (the photo saw him at a slant, its pixel bigger than the cell) copies the photo's nearest point: nothing mixed, nothing made up",
+  "photos more than 10% finer than 0.16 mm averaged down to it first: only 17 (0.10 mm, by 1.58)",
+  "his surface between the build's cells: halfway toward neighbouring cells of the same photo on the same surface, never across a seam or a depth jump (a crack stays a crack); every point then checked exactly as the build checks its own",
+  "the build's seam recolouring (stage B) carried over as it was"
+ ],
+ "build_report": {
+  "fine_grid": [
+   2880,
+   5760
+  ],
+  "fine_cell_deg": 0.0625,
+  "points_per_photo_pixel": 9,
+  "target_mm": 0.16,
+  "photos": {
+   "17": {
+    "pixel_mm_where_seen_squarely": 0.101,
+    "averaged_down_by": 1.58,
+    "fine_cells": 131744,
+    "a_point_of_its_own_in_the_cell": 59832,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 71886,
+    "no_point_within_2_build_cells_its_build_cells_colour": 26
+   },
+   "08": {
+    "pixel_mm_where_seen_squarely": 0.171,
+    "averaged_down_by": null,
+    "fine_cells": 939760,
+    "a_point_of_its_own_in_the_cell": 490646,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 449080,
+    "no_point_within_2_build_cells_its_build_cells_colour": 34
+   },
+   "03": {
+    "pixel_mm_where_seen_squarely": 0.18,
+    "averaged_down_by": null,
+    "fine_cells": 1456912,
+    "a_point_of_its_own_in_the_cell": 1331025,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 124015,
+    "no_point_within_2_build_cells_its_build_cells_colour": 1872
+   },
+   "07": {
+    "pixel_mm_where_seen_squarely": 0.188,
+    "averaged_down_by": null,
+    "fine_cells": 678432,
+    "a_point_of_its_own_in_the_cell": 542190,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 135074,
+    "no_point_within_2_build_cells_its_build_cells_colour": 1168
+   },
+   "09": {
+    "pixel_mm_where_seen_squarely": 0.145,
+    "averaged_down_by": null,
+    "fine_cells": 3266320,
+    "a_point_of_its_own_in_the_cell": 1612257,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 1653780,
+    "no_point_within_2_build_cells_its_build_cells_colour": 283
+   },
+   "10": {
+    "pixel_mm_where_seen_squarely": 0.178,
+    "averaged_down_by": null,
+    "fine_cells": 2998016,
+    "a_point_of_its_own_in_the_cell": 1774739,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 1223277,
+    "no_point_within_2_build_cells_its_build_cells_colour": 0
+   },
+   "04": {
+    "pixel_mm_where_seen_squarely": 0.147,
+    "averaged_down_by": null,
+    "fine_cells": 247648,
+    "a_point_of_its_own_in_the_cell": 227720,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 19928,
+    "no_point_within_2_build_cells_its_build_cells_colour": 0
+   },
+   "06": {
+    "pixel_mm_where_seen_squarely": 0.164,
+    "averaged_down_by": null,
+    "fine_cells": 278832,
+    "a_point_of_its_own_in_the_cell": 261437,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 17118,
+    "no_point_within_2_build_cells_its_build_cells_colour": 277
+   },
+   "05": {
+    "pixel_mm_where_seen_squarely": 0.155,
+    "averaged_down_by": null,
+    "fine_cells": 176,
+    "a_point_of_its_own_in_the_cell": 4,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 172,
+    "no_point_within_2_build_cells_its_build_cells_colour": 0
+   }
+  },
+  "exact_check_per_point": {
+   "17": {
+    "points": 131744,
+    "failing_exact_check": 1824,
+    "moved_in": 1824,
+    "left_out": 0
+   },
+   "08": {
+    "points": 939760,
+    "failing_exact_check": 4004,
+    "moved_in": 4004,
+    "left_out": 0
+   },
+   "03": {
+    "points": 1456912,
+    "failing_exact_check": 3940,
+    "moved_in": 3940,
+    "left_out": 0
+   },
+   "07": {
+    "points": 678432,
+    "failing_exact_check": 3642,
+    "moved_in": 3642,
+    "left_out": 0
+   },
+   "09": {
+    "points": 3266320,
+    "failing_exact_check": 7909,
+    "moved_in": 7909,
+    "left_out": 0
+   },
+   "10": {
+    "points": 2998016,
+    "failing_exact_check": 4549,
+    "moved_in": 4549,
+    "left_out": 0
+   },
+   "04": {
+    "points": 247648,
+    "failing_exact_check": 2996,
+    "moved_in": 2996,
+    "left_out": 0
+   },
+   "06": {
+    "points": 278832,
+    "failing_exact_check": 1213,
+    "moved_in": 1213,
+    "left_out": 0
+   },
+   "05": {
+    "points": 176,
+    "failing_exact_check": 0,
+    "moved_in": 0,
+    "left_out": 0
+   }
+  },
+  "fine_points": 9997840,
+  "definition_by_area": {
+   "percent_of_their_area": {
+    "0.00-0.18 mm": 13.3,
+    "0.18-0.24 mm": 46.2,
+    "0.24-0.32 mm": 20.5,
+    "0.32-0.48 mm": 14.8,
+    "over 0.48 mm": 5.2,
+    "unknown": 0.0,
+    "median_mm": 0.193
+   },
+   "note": "0.16 mm is the front photo's; up to 10% over counts as the same"
+  },
+  "master_check_photo_colours": {
+   "his_pixels": 637497,
+   "identical_pixels": 637497,
+   "differing_pixels": 0,
+   "largest_difference": 0.0,
+   "model_showing_outside_his_outline": 0,
+   "his_pixels_left_empty": 0
+  },
+  "master_check_fullbright_relit_by_the_front_photos_own_light": {
+   "his_pixels": 637497,
+   "identical_pixels": 637497,
+   "differing_pixels": 0,
+   "largest_difference": 0.0,
+   "model_showing_outside_his_outline": 0,
+   "his_pixels_left_empty": 0
+  }
+ },
+ "same_cells": {
+  "build_cells_the_other_photos_make": 624865,
+  "all_16_fine_cells_kept": 624865,
+  "fine_cells_outside_them": 0,
+  "same_photo_in_each": true
+ },
+ "surface_vs_build_mm": {
+  "median": 0.018,
+  "p90": 0.082,
+  "p99": 0.241,
+  "p999": 0.47,
+  "max": 8.23,
+  "fine_cells_over_1mm": 599,
+  "of": 9997840
+ },
+ "pixel_size_by_area": {
+  "before": {
+   "0.00-0.18 mm": 2.7,
+   "0.18-0.24 mm": 14.8,
+   "0.24-0.32 mm": 18.7,
+   "0.32-0.48 mm": 58.6,
+   "over 0.48 mm": 5.2,
+   "median_mm": 0.253
+  },
+  "after": {
+   "0.00-0.18 mm": 13.3,
+   "0.18-0.24 mm": 46.2,
+   "0.24-0.32 mm": 20.5,
+   "0.32-0.48 mm": 14.8,
+   "over 0.48 mm": 5.2,
+   "median_mm": 0.193
+  },
+  "after_per_photo": {
+   "17": {
+    "area_cm2": 8.0,
+    "median_mm": 0.499,
+    "at_his_pixel_size_pct": 3.3
+   },
+   "08": {
+    "area_cm2": 56.8,
+    "median_mm": 0.322,
+    "at_his_pixel_size_pct": 0.1
+   },
+   "03": {
+    "area_cm2": 112.8,
+    "median_mm": 0.198,
+    "at_his_pixel_size_pct": 15.5
+   },
+   "07": {
+    "area_cm2": 56.7,
+    "median_mm": 0.255,
+    "at_his_pixel_size_pct": 0.1
+   },
+   "09": {
+    "area_cm2": 88.0,
+    "median_mm": 0.182,
+    "at_his_pixel_size_pct": 18.7
+   },
+   "10": {
+    "area_cm2": 88.0,
+    "median_mm": 0.185,
+    "at_his_pixel_size_pct": 9.2
+   },
+   "04": {
+    "area_cm2": 24.1,
+    "median_mm": 0.182,
+    "at_his_pixel_size_pct": 42.0
+   },
+   "06": {
+    "area_cm2": 28.3,
+    "median_mm": 0.193,
+    "at_his_pixel_size_pct": 31.1
+   },
+   "05": {
+    "area_cm2": 0.0,
+    "median_mm": 0.455,
+    "at_his_pixel_size_pct": 0.0
+   }
+  },
+  "note": "percent of the other photos' part of him by area; a spot's size is its stored cell's, or the photo pixel that made it if bigger; 0.16 mm is the front photo's, up to 10% over counts as it"
+ },
+ "through_each_photos_camera_inside_its_part": {
+  "values": {
+   "17": {
+    "inside_px": 66,
+    "before_share": 1.56,
+    "after_share": 1.49,
+    "off_before": 6.6,
+    "off_after": 6.2
+   },
+   "08": {
+    "inside_px": 46549,
+    "before_share": 0.88,
+    "after_share": 0.91,
+    "off_before": 5.7,
+    "off_after": 5.4
+   },
+   "03": {
+    "inside_px": 224550,
+    "before_share": 0.8,
+    "after_share": 0.98,
+    "off_before": 6.2,
+    "off_after": 6.0
+   },
+   "07": {
+    "inside_px": 74984,
+    "before_share": 0.87,
+    "after_share": 0.97,
+    "off_before": 12.6,
+    "off_after": 12.2
+   },
+   "09": {
+    "inside_px": 139168,
+    "before_share": 0.94,
+    "after_share": 1.01,
+    "off_before": 4.1,
+    "off_after": 4.1
+   },
+   "10": {
+    "inside_px": 135613,
+    "before_share": 0.87,
+    "after_share": 1.0,
+    "off_before": 2.9,
+    "off_after": 1.5
+   },
+   "04": {
+    "inside_px": 50390,
+    "before_share": 0.78,
+    "after_share": 0.98,
+    "off_before": 12.0,
+    "off_after": 11.9
+   },
+   "06": {
+    "inside_px": 59095,
+    "before_share": 1.0,
+    "after_share": 1.08,
+    "off_before": 17.6,
+    "off_after": 18.3
+   }
+  },
+  "note": "detail: mean brightness gradient, as a share of the photo's; off: mean colour difference (0-255), the build's seam recolouring in both. 17: only 66 pixels, too few. 06: does not line up with its photo through its camera (18 off in both), in 362 pieces: not comparable. 10: through its pixels as trial 4 placed them."
+ },
+ "hole_pixels_per_side_at_0_16mm": {
+  "values": {
+   "his left": {
+    "before": 42578,
+    "after": 37954
+   },
+   "his right": {
+    "before": 28023,
+    "after": 25162
+   },
+   "back": {
+    "before": 96610,
+    "after": 88721
+   },
+   "top": {
+    "before": 43733,
+    "after": 41301
+   },
+   "underneath": {
+    "before": 61657,
+    "after": 57845
+   }
+  },
+  "note": "red pixels: the inside of his surface showing (its outward side faces away). After is 6-11% less: the fine layer fills each build cell's own area to its edge, the old drawing stopped half a cell short at every crack; no cell added"
+ },
+ "found_and_fixed_on_the_way": [
+  "the first version joined neighbouring cells of one photo straight across depth jumps, closing cracks the build left (along his back peets' inner edges, pinned item 3): fixed, a crack stays a crack (lesson 72)",
+  "the first pictures hid a hole (beside his left back peet, you saw the inside of his far side, which looks like fur) and drew curtains across steps between photos: holes now painted red where his surface is seen from inside; both versions drawn the same way, each photo's surface on its own"
+ ],
+ "not_done": [
+  "photos 09 (0.145 mm), 04 (0.147), 05 (0.155) are within 10% of 0.16 mm and were not averaged down (the plan said they would be): the owner's call",
+  "where a photo sees him at a slant its pixels stay bigger than 0.16 mm (his left side from 08 and 07, 17's bits): step 2's job"
+ ]
+}

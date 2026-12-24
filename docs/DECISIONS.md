@@ -1304,7 +1304,7 @@ excuse and was withdrawn.)
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models
   put them behind his nose (MoGe-2 5.7 cm, Depth Pro 13 cm).
 
-## Which photo makes which part of him: consistency first (owner, 2026-12-24; the Bnuy Anatomy Regularizer, NOT BUILT YET)
+## Which photo makes which part of him: consistency first (owner, 2026-12-24; the Bnuy Anatomy Regularizer: step 0 a TRIAL, the rest not built yet)
 - Owner: "We optimize for consistency, not for closeness to the master. Photo 10 (belly) is obviously the main
   authority for his little belly. Only photo 10 should go into it. Same for each photo and what they respectively
   govern. Bleed and overlap should only really happen when they are two photos that govern similar sections of him,
@@ -2034,6 +2034,19 @@ excuse and was withdrawn.)
      (checked with a feature that has a side, lesson 30: 03, his right, shows on the picture's left from below).
    - Rule: say a hole's size from its measured area, not from how it looks; and in a hole map, white inside him can be
      a hole too.
+72. **My first step 0 closed cracks the build had left** (found by me, 2026-12-24, before showing it).
+   - What happened: the finer layer's surface was straight interpolation between the build's cells of one photo, so
+     across a depth jump it made a wall that was never there: the thin cracks along his back peets' inner edges
+     (pinned item 3) came out filled with copied fur. On the way, the pictures misled twice: a hole beside his left
+     back peet showed the inside of his far side, which looks like fur; and the old grid drew a "curtain" across
+     steps between two photos, so the new layer looked like it opened holes there.
+   - Cause: interpolating without the jump rule the drawing used; and judging "filled" from a picture without
+     tracing what drew each spot.
+   - Same cause, re-checked: the finer surface now uses the same slope-versus-jump rule (a jump stays a jump); the
+     cells it covers are exactly the build's (624,865, none added, the same photo in each); both versions drawn the
+     same way, each photo's surface on its own, with the inside of his surface painted red; the cracks are back.
+   - Rule: a step that is not about holes must leave every hole and crack as it was, checked by counting cells, not
+     by looking; and any spot that went from a hole to filled is traced to the points that draw it.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

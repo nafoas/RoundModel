@@ -1,4 +1,4 @@
-# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan approved, NOT STARTED
+# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan approved; step 0 built as a TRIAL, not in his model
 
 The owner's name for this phase. It replaces the old rule for which photo makes which part of him, joins the photos
 with lined-up gradual blends, and fills his holes. Owner decisions and the measurements behind them: DECISIONS,
@@ -68,6 +68,19 @@ exception, "One pixel definition", the current plan pointing here).
      part to the photo that sees it most squarely. Step 0 shows where detail still falls short.
    - Check: each part of him side by side with its photo at full size; the front still exact (637,497 of 637,497).
    Everything after this (blends, fills, other rabbits' fur) is measured against it, so it goes first.
+   - **Built as a trial (2026-12-24)**: `python tools/seam_optimizer.py --reuse-a --fine` (`tools/fine_surface.py`;
+     record `data/scene/overlay/fine_surface.json`; sheets `docs/images/review/2026-12-24_step0_*.png`). His model
+     itself is unchanged; the trial adds `.cache/optimized_fine.npz`. The other photos on a grid 4x finer each way
+     (at most 0.13 mm on him), each photo pixel copied over the cells it covers, nothing mixed; the same cells, the
+     same photo in each (624,865 build cells, none added); the front exact, both colourings. Pixel size over the
+     other photos' part of him, by area: at 0.16 mm (within 10%) 2.7% -> 13.3%, 0.18-0.24 mm 14.8% -> 46.2%,
+     0.32-0.48 mm 58.6% -> 14.8%, median 0.25 -> 0.19 mm. Through each photo's own camera, inside its part, the
+     share of the photo's fine detail kept: 03 80% -> 98%, 07 87% -> 97%, 04 78% -> 98%, 09 94% -> 101%, 10 87%
+     -> 100%, 08 88% -> 91%.
+   - **Changed from the plan, the owner's call:** 09 (0.145 mm), 04 (0.147) and 05 (0.155) are within 10% of 0.16 mm
+     and were not averaged down; only 17 (0.10) was. Photo 10's pixels are 0.178 mm now (trial 4 made all of photo
+     10 bigger), not 0.152 as measured before.
+   - Still coarser than 0.16 mm where the photo sees him at a slant (his left side from 08 and 07, 17's bits): step 2.
 2. **Three maps, measured from his real photos before anything changes:**
    - his average colour (Fullbright, light taken out, over his white fur only: not his eye marks, ear insides, nose
      or peets), and how his colour drifts gently over his body (creamier toward his peets, for example);

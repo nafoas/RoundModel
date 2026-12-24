@@ -28,6 +28,8 @@ Usage: python tools/seam_optimizer.py [--reuse-a | --pictures]
        -> data/scene/overlay/optimized.json + docs/images/overlay/optimized_*.png (--reuse-a: stage A's moves from
           .cache/, as computed last time; it is deterministic, but stale once any photo's colours or placement
           change: run it without --reuse-a then)
+       --fine: TRIAL (Bnuy Anatomy Regularizer step 0, owner 2026-12-24): also the other photos at one pixel size,
+          the front photo's (tools/fine_surface.py) -> .cache/optimized_fine.npz / .json; his model itself unchanged
 """
 from __future__ import annotations
 
@@ -772,11 +774,11 @@ def fullbright_colours(keys, models, placements, moves, bends, side_X, centre, g
         rep[k]["cells_with_colour_but_no_fullbright"] = int((np.isfinite(g[..., 0]) & ~np.isfinite(g_fb[..., 0])).sum())
     print(f"  Fullbright: {rep}", flush=True)
     print("  Fullbright colour blend at the seams:", flush=True)
-    _, _, LB_fb, _, _, rep_b = stage_b(keys, fb_grids)
+    _, _, LB_fb, _, dL_fb, rep_b = stage_b(keys, fb_grids)
     LB_fb = np.where(np.isfinite(LB[..., :1]) & np.isfinite(LB_fb[..., :1]), LB_fb, np.nan)
     rep_all = dict(per_photo=rep, colour_blend=rep_b,
                    cells_left_without_colour=int((np.isfinite(LB[..., 0]) & ~np.isfinite(LB_fb[..., 0])).sum()))
-    return LB_fb, fb, rep_all
+    return LB_fb, fb, rep_all, dL_fb
 
 
 def fullbright_master(master, fb_anchor):
@@ -921,7 +923,8 @@ def main(argv) -> int:
     print("  master check:", check, flush=True)
     LB_photo, rep_fb, front_img, master_draw = LB, None, None, master
     if FULLBRIGHT:
-        LB, fb, rep_fb = fullbright_colours(keys, models, placements, moves, bends, side_X, centre, grids, LB_photo)
+        LB, fb, rep_fb, dL_fb = fullbright_colours(keys, models, placements, moves, bends, side_X, centre, grids,
+                                                   LB_photo)
         master_draw, master_relit = fullbright_master(master, fb["anchor"])
         X_fb, rgb_fb = lower_points(own, rB, LB, centre)
         front_img, _ = px.master_check(master_draw, proj, X_fb, rgb_fb)
@@ -929,6 +932,23 @@ def main(argv) -> int:
         rep_fb["master_check_relit_by_the_front_photos_own_light"] = check_fb
         rep_fb["the_same_points_as_the_photo_coloured_model"] = bool(np.array_equal(X_fb, X_low))
         print("  master check, the Fullbright relit by the front photo's own light:", check_fb, flush=True)
+    if "--fine" in argv and FULLBRIGHT:                           # Regularizer step 0 (owner, 2026-12-24): one pixel
+        import fine_surface                                       # size over all of him, the front photo's. TRIAL
+        positions = {k: side_X[k] if k in side_X else
+                     bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
+                          .reshape(models[k]["P"].shape), bends.get(k), centre) for k in keys if k != "anchor"}
+        gains = {k: moves[k][7:10] for k in keys if k != "anchor"}
+        fine, rep_fine = fine_surface.build(keys, models, positions, gains, fb, own, rB, LB_photo, LB, dL, dL_fb,
+                                            centre, tests, free)
+        Xf, cf = fine_surface.points(fine, centre, "rgb_photo")
+        _, rep_fine["master_check_photo_colours"] = px.master_check(master, proj, Xf, cf)
+        Xf, cf = fine_surface.points(fine, centre, "rgb_fullbright")
+        _, rep_fine["master_check_fullbright_relit_by_the_front_photos_own_light"] = px.master_check(
+            master_relit, proj, Xf, cf)
+        print("  fine surface:", {k: v for k, v in rep_fine.items() if k != "photos"}, flush=True)
+        np.savez_compressed(px.CACHE / "optimized_fine.npz", centre=centre, keys=np.array(keys),
+                            **{k: v for k, v in fine.items() if k not in ("F", "SUB")}, F=fine["F"], SUB=fine["SUB"])
+        (px.CACHE / "optimized_fine.json").write_text(json.dumps(rep_fine, indent=1))
     doc = dict(
         about="The seam optimizer (owner's method step 4, 2026-12-04): stage A one small move per photo, stage B a "
               "gentle blend on the lower-ranked side of each seam. Deterministic.",
