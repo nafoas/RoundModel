@@ -838,15 +838,29 @@ def main(argv) -> int:
             grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         print(f"  side ears: {rep_s}", flush=True)
     rep_p = None
-    if "--peets-trial" in argv or "--whole-10-trial" in argv:     # owner 2026-12-24: "try rescaling his little peets",
-        import peets_part                                         # then "Move all of photo 10". TRIALS, NOT APPLIED
-        k = peets_part.KEY
+    trial = next((a for a in ("--peets-trial", "--whole-10-trial", "--whole-10-back-trial") if a in argv), None)
+    if trial:                                                     # owner 2026-12-24: "try rescaling his little peets",
+        import peets_part                                         # "Move all of photo 10", "Keep and fix the back".
+        k = peets_part.KEY                                        # TRIALS, NOT APPLIED
         Xk = side_X.get(k)
         if Xk is None:
             Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
                       .reshape(models[k]["P"].shape), bends.get(k), centre)
         Xk, sel, rep_p = peets_part.placed(Xk, models[k], models["anchor"], placements["anchor"],
-                                           how="whole" if "--whole-10-trial" in argv else "peets")
+                                           how="peets" if trial == "--peets-trial" else "whole")
+        if trial == "--whole-10-back-trial":
+            # His back peets from one photo, 09 (fewest masters for a Sensitive Bnuy Area): photo 10's are another
+            # pose (his back legs stretched out toward its camera, 1.4-2.2 cm past his outline and below the floor;
+            # the build left out most of them and laid the rest on him beside 09's). And other photos are dropped
+            # only where 10's own peets stay, his front peets (the second trial also dropped them under its back
+            # peets, which the build then left out: the hole at his right back peet).
+            back = np.zeros(sel.shape, bool)
+            for n, s in peets_part.selection(models[k]).items():
+                if "back" in n:
+                    back |= s
+            models[k] = dict(models[k], seen=models[k]["seen"] & ~back)
+            sel = sel & ~back
+            rep_p["photo_10s_back_peets_left_out_pixels"] = int(back.sum())
         side_X[k] = Xk
         grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         peet_cells = np.isfinite(splat_photo(Xk, dict(models[k], seen=models[k]["seen"] & sel), centre)[0])

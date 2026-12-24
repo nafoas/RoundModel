@@ -1105,7 +1105,8 @@ excuse and was withdrawn.)
       Its camera farther away moves its front peets forward only about 1.2 cm. (His head is tipped back in photo 10,
       his nose 6 cm lower than when he sits, so the nose and mouth support this but do not prove it.)
     - Also seen: from underneath, his back peets are drawn by photo 09, not 10, before the trial as well. Not yet
-      looked into.
+      looked into. **Wrong (corrected 2026-12-24, third trial below): they are holes, in his model too; through them
+      his far side shows, which 09 draws.**
   - **All of photo 10 moved: TRIAL, NOT APPLIED, better at the front, new problems at the back** (owner,
     2026-12-24: "Move all of photo 10"). `peets_part.placed(..., how="whole")`, `seam_optimizer --whole-10-trial`,
     `peets_part.json` ("second_trial_all_of_photo_10"), pictures `docs/images/overlay/2026-12-24_whole10_trial_*.png`.
@@ -1121,10 +1122,40 @@ excuse and was withdrawn.)
       0.42 across; his mouth 0.78 and 0.45.
     - Better: from underneath, one set of front peets, under the front photo's; the old ones 4 cm behind are gone; his
       belly runs on unbroken from them.
-    - Worse or still wrong: round his back peets, from underneath, 09 still draws them, and there is now a hole at his
+    - Worse or still wrong: round his back peets, from underneath, 09 still draws them (wrong: holes, see the third
+      trial), and there is now a hole at his
       right back peet and small holes at his back end; from his left, a fan-shaped fold in his underside that looks
       like his back peet sticking down (in photo 10 his back legs are stretched out toward the camera); on both sides
       a crease where photo 10 now ends, since it reaches less far back; 17's streaks are still above his front peets.
+  - **The back fixed: TRIAL, NOT APPLIED, smoother at his back but his back peets' holes bigger; stopped (rule 5)**
+    (owner, 2026-12-24: "Keep and fix the back"). `seam_optimizer --whole-10-back-trial`, `peets_part.json`
+    ("third_trial_the_back"), pictures `docs/images/overlay/2026-12-24_back10_*.png`.
+    - Kept trial 2's move exactly. Changed two things: other photos dropped only under his front peets (where photo
+      10's own peets stay); photo 10's back peets left out (another pose: his back legs stretched toward its camera,
+      1.4-2.2 cm past his outline and mostly below the floor; the build already left out about 85% of them).
+    - Not built: fading the move out toward his back (his front moved, photo 10's back end where it was). Between the
+      back of his front peets and photo 10's back end there are only 5.9 cm, so it stretched his fur 1.58x along him
+      (41% of it over 1.3x, 24% over 1.5x).
+    - Measured: moved forward, photo 10's chest and chin go 3 cm past his outline (about 90,000 of its points left out
+      there, 7,000 before; hidden behind the front photo). His body in photo 10 was in the right place; only his front
+      peets (front legs folded back, belly up) and his head (tipped back) were not. Behind his front peets photo 10
+      has 5.9 cm of his underside with his back legs across it; sitting, he has about 10.
+    - Better than trial 2: the creases near his back on both sides gone, with the hairline gaps along them; the small
+      holes at his back end gone.
+    - Worse: his back peets' holes bigger (his left one now a C shape).
+    - **Correction (my mistake):** from underneath, what I called photo 09 drawing his back peets (his model now and
+      trial 2) is two holes: 09 draws no cell underneath; through the holes his far side shows, which 09 draws. Cause:
+      I read the tint of what showed instead of counting which cells are filled (lesson 69). Now counted, and every
+      empty cell drawn in red on top of the model from underneath and both sides. Empty cells underneath (of
+      417,600): his model 32,074; trial 2 40,406; trial 3 44,435.
+    - Still wrong: the hole beside his right back peet (photo 10's belly there moved forward with the move; its
+      stretched right back leg lands there now and is left out; no other photo sees there); the fold on his left
+      (photo 10's belly dipping between its front peet and its stretched back leg; partly a hole too); thin arcs of
+      photo 10 round the holes (its back peets' outlines, drawn by eye in the audit, are a little small); 17's streaks
+      above his front peets; 830 of photo 10's points left out as floating (12 in trial 2).
+    - The front photo exact (637,497 of 637,497, both colourings).
+    - The owner's call: no photo of him sitting sees his back peets' soles (he sits on them); only photo 10 sees them,
+      in another pose. A hidden part of a Sensitive Bnuy Area.
   - Plan said back to the owner (lesson 59): move photo 10 so its front peets' soles sit under the front photo's front
     peets, their front ends together (no gap, one set), its belly and back peets coming with it as one piece, its
     size unchanged; the front photo untouched (it is ranked first: nothing may change it). Asked: keep 10's size, or

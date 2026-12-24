@@ -3092,3 +3092,23 @@ Owner: "Move all of photo 10".
 - **Next (owner's call):** keep this direction and work through the back (his back peets, the holes and creases), or
   not.
 
+## 2026-12-24 — Session 12, continued: the back of photo 10, TRIAL, NOT APPLIED, stopped (rule 5)
+
+Owner: "Keep and fix the back".
+
+- **Photos used:** photo 10 and the front photo; every photo in the trial build. Expressions: not used.
+- **Causes measured first:** photo 10 drawn alone, each point coloured by what the build does with it. Moved forward,
+  its chest and chin go 3 cm past his outline (hidden behind the front photo), and its back end stops 2 cm short of
+  where it met the other photos (the creases). Its back peets are 1.4-2.2 cm past his outline and below the floor (his
+  back legs stretched out), so the build leaves out about 85% of them. Fading the move out toward his back would
+  stretch his fur 1.58x along him: not built.
+- **Trial 3** (`seam_optimizer --whole-10-back-trial`): trial 2's move kept; others dropped only under his front
+  peets; photo 10's back peets left out. Better: the creases near his back and the small holes at his back end gone.
+  Worse: his back peets' holes bigger. His model saved and put back byte for byte.
+- **Correction:** what I called 09 drawing his back peets from underneath is two holes, in his model too (09 draws no
+  cell underneath; his far side shows through). Found by counting empty cells and drawing them in red on the model
+  (underneath: 32,074 now, 40,406 trial 2, 44,435 trial 3). DECISIONS corrected where I said it.
+- The front photo exact (637,497 of 637,497). Tests: full suite 184 passed. check.py: does not exist.
+- **Next (owner's call):** his back peets' soles are seen by no photo of him sitting; only photo 10 has them, in
+  another pose.
+

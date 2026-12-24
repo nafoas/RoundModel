@@ -450,5 +450,237 @@
    "along_him": "4.9%",
    "where": "in front of his front peets"
   }
+ },
+ "third_trial_the_back": {
+  "about": "TRIAL, NOT APPLIED (owner, 2026-12-24: \"Keep and fix the back\"): trial 2's move kept exactly; other photos dropped only under his front peets; photo 10's back peets left out (another pose: his back legs stretched toward its camera). The creases near his back and the small holes at his back end went; his back peets' holes got bigger. Stopped (rule 5).",
+  "trial": {
+   "how": "whole",
+   "size": 1.1822,
+   "front_photo_front_peets_apart_cm": 5.77,
+   "photo10_front_peets_apart_cm": {
+    "before": 4.88,
+    "after": 5.77
+   },
+   "front_peets_moved_cm": [
+    -1.07,
+    0.0,
+    2.99
+   ],
+   "all_of_photo_10_moved_cm": [
+    -1.07,
+    0.0,
+    2.99
+   ],
+   "fade_cm": 4.0,
+   "front_photo_front_ends_z": [
+    0.39,
+    0.55
+   ],
+   "peets": {
+    "front peet, image left (his right)": {
+     "before": {
+      "middle": [
+       -1.56,
+       0.23,
+       -4.63
+      ],
+      "front_z": [
+       -3.38
+      ],
+      "wide": [
+       2.17
+      ],
+      "long": [
+       2.48
+      ]
+     },
+     "after": {
+      "middle": [
+       -3.09,
+       0.32,
+       -1.21
+      ],
+      "front_z": [
+       0.26
+      ],
+      "wide": [
+       2.56
+      ],
+      "long": [
+       2.93
+      ]
+     },
+     "pixels": 26247
+    },
+    "front peet, image right (his left)": {
+     "before": {
+      "middle": [
+       3.32,
+       0.5,
+       -4.37
+      ],
+      "front_z": [
+       -3.04
+      ],
+      "wide": [
+       2.21
+      ],
+      "long": [
+       2.58
+      ]
+     },
+     "after": {
+      "middle": [
+       2.68,
+       0.65,
+       -0.9
+      ],
+      "front_z": [
+       0.67
+      ],
+      "wide": [
+       2.61
+      ],
+      "long": [
+       3.04
+      ]
+     },
+     "pixels": 26052
+    },
+    "back peet, image left (his right)": {
+     "before": {
+      "middle": [
+       -1.51,
+       -1.23,
+       -9.54
+      ],
+      "front_z": [
+       -7.71
+      ],
+      "wide": [
+       2.42
+      ],
+      "long": [
+       4.03
+      ]
+     },
+     "after": {
+      "middle": [
+       -3.03,
+       -1.4,
+       -7.01
+      ],
+      "front_z": [
+       -4.85
+      ],
+      "wide": [
+       2.86
+      ],
+      "long": [
+       4.76
+      ]
+     },
+     "pixels": 42240
+    },
+    "back peet, image right (his left)": {
+     "before": {
+      "middle": [
+       3.57,
+       -0.6,
+       -9.57
+      ],
+      "front_z": [
+       -7.65
+      ],
+      "wide": [
+       2.49
+      ],
+      "long": [
+       4.14
+      ]
+     },
+     "after": {
+      "middle": [
+       2.97,
+       -0.66,
+       -7.05
+      ],
+      "front_z": [
+       -4.78
+      ],
+      "wide": [
+       2.94
+      ],
+      "long": [
+       4.89
+      ]
+     },
+     "pixels": 44774
+    }
+   },
+   "photo_10s_back_peets_left_out_pixels": 87014,
+   "other_photos_points_dropped_where_his_peets_are": {
+    "17": 18246,
+    "08": 2692,
+    "03": 524,
+    "07": 1217,
+    "09": 0,
+    "04": 0,
+    "06": 0,
+    "05": 0
+   }
+  },
+  "master_check": [
+   "master check: {'his_pixels': 637497, 'identical_pixels': 637497, 'differing_pixels': 0, 'largest_difference': 0.0, 'model_showing_outside_his_outline': 0, 'his_pixels_left_empty': 0}",
+   "master check, the Fullbright relit by the front photo's own light: {'his_pixels': 637497, 'identical_pixels': 637497, 'differing_pixels': 0, 'largest_difference': 0.0, 'model_showing_outside_his_outline': 0, 'his_pixels_left_empty': 0}"
+  ],
+  "floating_in_3d_points": {
+   "17": 2,
+   "08": 26,
+   "03": 56,
+   "07": 24,
+   "09": 18,
+   "10": 830,
+   "04": 131
+  },
+  "empty_cells_underneath": {
+   "how": "cells of his model looking more than 0.3 down from his middle with no point",
+   "his_model_now": 32074,
+   "trial_2": 40406,
+   "trial_3": 44435,
+   "of_417600": true
+  },
+  "correction": "From underneath, what looked like photo 09 drawing his back peets (his model now and both trials) is two holes: 09 draws 0 cells underneath; through the holes his far side shows, which 09 draws.",
+  "photo_10_left_out_by_z_cm": {
+   "how": "photo 10's points past the outline the photos above it see (front photo, 17, 08, floor) by more than 1.3 cm",
+   "before": {
+    "-12..-10": 19350,
+    "-10..-8": 46472,
+    "-8..-6": 9009,
+    "2..4": 3752,
+    "4..6": 3437
+   },
+   "trial_2": {
+    "-10..-8": 7844,
+    "-8..-6": 30811,
+    "-6..-4": 24786,
+    "2..4": 38806,
+    "4..6": 51032
+   },
+   "found": "moved forward, its chest and chin go 3 cm past his outline (hidden behind the front photo): his body in photo 10 was in the right place; only his front peets (legs folded back) and head (tipped back) were not"
+  },
+  "not_built_move_faded_toward_his_back": {
+   "how": "front peets and all in front of them moved fully, none at photo 10's back end, even fall between; only his front peets made bigger (so the move is 3.45 cm)",
+   "fades_between_z": [
+    -11.97,
+    -6.05
+   ],
+   "stretch_along_him": 1.581,
+   "fur_pairs_down_photo_10_stretched": {
+    "over_1_3": "40.7%",
+    "over_1_5": "23.6%",
+    "quantile_99_5": 1.696
+   }
+  }
  }
 }
