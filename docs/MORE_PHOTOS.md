@@ -196,6 +196,16 @@ anchor, or why not). Done so far: the belly-up photo (2026-12-04); how to place 
 Research that builds animals which move between shots keeps one fixed body shape and fits a few pose numbers
 and a camera per image or frame: SMAL ("3D Menagerie", CVPR 2017), BANMo (CVPR 2022), RAC (CVPR 2023).
 
+## Pinned: the other photos' cameras are probably too close (found 2026-12-24, in the Bnuy Belly Audit)
+
+- Each photo's camera comes from its depth model's guess of its lens. Every photo but the front one has its camera
+  11.5-20.7 cm from his middle (17: 11.5, about 2 cm from his face; 03: 20.7; 10: 18.9); the front photo's (MoGe-2,
+  approved) is 33.4 cm. Too close a camera makes the parts nearest it too small, and the far parts too big, once his
+  outline is fitted to his box.
+- Shown on photo 10 (`tools/belly_audit.py`): its front peets 4.8 cm apart where the front photo's are 5.8; with its
+  camera farther away they agree. To check on each photo before trusting its sizes: where each part lands as its
+  camera moves back, against the front photo's.
+
 ## Pinned: his ears, what is left (owner, 2026-12-23: "ok. this is decent enough for now. Put them in the model, tentatively. Pin any remaining problems somewhere")
 Kept for now: the combined version (`docs/images/review/2026-12-23_ear_combined.png`). His ears are made from the
 fewest photos (the front photo, 03 for his right ear, 07 for his left). 03's and 07's ears are placed by his face, and

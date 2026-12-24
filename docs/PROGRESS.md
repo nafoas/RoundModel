@@ -3033,3 +3033,23 @@ three sets of peets ... The solution is to do a Bnuy Belly Audit ... Sound good?
 - check.py: does not exist.
 - **Next:** the owner's answer, then the line-up as a trial (not applied), every side checked.
 
+## 2026-12-24 — Session 12, continued: is photo 10 wrongly sized? (Bnuy Belly Audit, measuring only) — FIRST PASS
+
+Owner: "I'd argue that, since his front peets appear both closer and smaller in the bottom up photo, maybe the bottom
+up photo is just incorrectly scaled, for some reason."
+
+- **Photos used:** photo 10 and the front photo (his peets and nose); every photo's camera distance compared.
+  Expressions: not used.
+- **Found (nothing in him changed):** photo 10's size is set by stretching his outline to his box's width, so the
+  error is not in its size as a whole but in how close its camera is: 18.9 cm from his middle (about 10 cm from his
+  belly) against the front photo's 33.4 cm. Up that close the parts nearest the camera (his peets) come out too small
+  next to his outline. With its camera farther away, the picture unchanged from its own camera
+  (`belly_audit.camera_back`), his front peets come out 5.3 cm apart at the front photo's lens and 5.75-5.9 cm at
+  50-60 cm (the front photo: 5.77), about 2.4-2.6 cm wide. His nose hardly moves (1.03-1.13 against 1.41): in photo 10
+  it is about as far away as his outline, and a nose twitches, so it is a weak ruler.
+- The same cause probably reaches every other photo (cameras 11.5-20.7 cm from his middle): pinned in MORE_PHOTOS.
+- Tests: the camera move keeps photo 10's picture exactly. Full suite: 182 passed.
+- check.py: does not exist.
+- **Next (owner's go-ahead):** as a trial, photo 10's camera put farther away until its front peets are as far
+  apart as the front photo's, then photo 10 lined up by its front peets under the front photo's; every side checked.
+

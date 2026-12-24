@@ -1069,6 +1069,22 @@ excuse and was withdrawn.)
     depth is the front photo's guess along its own line of sight, so it may be reinterpreted with the front exact.
   - **They disagree on width:** 2.2 cm from below, 3.4-3.5 cm from the front (my outline in 10 is the peet itself;
     the front photo's takes in its fluff). Their spacing too: centres 4.9 cm apart in 10, 5.8 cm in the front photo.
+  - **Photo 10's size** (owner, 2026-12-24: "I'd argue that, since his front peets appear both closer and smaller in
+    the bottom up photo, maybe the bottom up photo is just incorrectly scaled, for some reason."). Checked, measuring
+    only (`tools/belly_audit.py`, "camera_distance_test" in `belly_audit.json`):
+    - Not the size of the picture as a whole: its outline is stretched to his box's width (15.5 cm), and that sets
+      its size. It is how close its camera is. Photo 10's depth puts its camera 18.9 cm from his middle, about 10 cm
+      from his belly; the front photo's camera is 33.4 cm from his middle. That close, the parts nearest the camera
+      (his peets) come out small next to his outline. In photo 10's pixels his front peets are about 0.21 of his
+      width, near the front photo's 0.25, which a camera 10 cm from him could not give: its camera was farther.
+    - Photo 10 with its camera farther away, the picture unchanged from its own camera: at the front photo's lens
+      (about 1800 px; 29 cm from his middle) his front peets come out 5.3 cm apart and 2.4 cm wide; at 50-60 cm,
+      5.75-5.9 cm apart (the front photo: 5.77) and about 2.6 cm wide. His back peets move apart too (5.1 to 6.3-6.5).
+    - His nose hardly changes (1.03 to 1.13 cm against the front photo's 1.41): in photo 10 it is about as far from
+      the camera as his outline. And a nose is a weak ruler: his nostrils open and close (corrected: I first told the
+      owner it was a part that cannot change between photos).
+    - The same cause probably reaches every photo but the front one: their depth puts their cameras 12-21 cm from
+      his middle (17's about 2 cm from his face). Pinned in MORE_PHOTOS.
   - Plan said back to the owner (lesson 59): move photo 10 so its front peets' soles sit under the front photo's front
     peets, their front ends together (no gap, one set), its belly and back peets coming with it as one piece, its
     size unchanged; the front photo untouched (it is ranked first: nothing may change it). Asked: keep 10's size, or

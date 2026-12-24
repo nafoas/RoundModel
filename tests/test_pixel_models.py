@@ -405,3 +405,18 @@ def test_the_belly_audit_measures_a_piece_along_its_own_length_then_across():
     P = Rotation.from_euler("xyz", [30, 50, 70], degrees=True).apply(P) + 5.0
     along, across, thin = ba.size(P)
     assert abs(along - 3.8) < 0.05 and abs(across - 1.9) < 0.05 and thin < 0.01
+
+
+def test_putting_photo_10s_camera_farther_away_keeps_its_picture_exactly():
+    """The camera-distance test moves the camera back and narrows its lens to match: from its own camera every point
+    still lands on its own pixel's centre, so the photo itself is unchanged; only the depth of the scene changes."""
+    import belly_audit as ba
+    m2, pl, f2, cam = ba.camera_back(150)
+    P, K = m2["P"], m2["K"]
+    seen = m2["seen"]
+    H, W = seen.shape
+    yy, xx = np.mgrid[:H, :W]
+    u = K[0, 0] * P[..., 0] / P[..., 2] + K[0, 2]
+    v = K[1, 1] * P[..., 1] / P[..., 2] + K[1, 2]
+    assert np.allclose(u[seen], xx[seen] + 0.5, atol=1e-6) and np.allclose(v[seen], yy[seen] + 0.5, atol=1e-6)
+    assert f2 > px.load("10")["K"][0, 0] and cam > 40

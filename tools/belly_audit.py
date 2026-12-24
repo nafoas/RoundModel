@@ -30,6 +30,7 @@ from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import light  # noqa: E402
 import pixel_models as px  # noqa: E402
 import seam_optimizer as so  # noqa: E402
 
@@ -78,6 +79,48 @@ def measure():
         ys, xs = np.nonzero(sel)
         out[f"front photo {name}"] = dict(px_wide=int(np.ptp(xs) + 1), px_high=int(np.ptp(ys) + 1),
                                           size_cm_along_then_across=size(Xa[sel])[:2], room=where(Xa[sel]))
+    return out
+
+
+def camera_back(d, key="10"):
+    """Photo `key` with its camera pulled back by d (its own depth units) along its view and its lens narrowed to
+    match, so every pixel stays where it is from its own camera; then fitted to his box as usual (no line-up move).
+    Measuring only (owner, 2026-12-24: "maybe the bottom up photo is just incorrectly scaled")."""
+    m = px.load(key)
+    P, K = m["P"], m["K"]
+    H, W = m["mask"].shape
+    yy, xx = np.mgrid[:H, :W]
+    zc = float(np.nanmedian(P[..., 2][m["seen"]]))
+    f2 = K[0, 0] * (zc + d) / zc
+    z = P[..., 2] + d
+    P2 = np.stack([(xx + 0.5 - K[0, 2]) / f2 * z, (yy + 0.5 - K[1, 2]) / f2 * z, z], -1)
+    m2 = dict(m, P=P2, K=np.array([[f2, 0, K[0, 2]], [0, f2, K[1, 2]], [0, 0, 1]]))
+    pl = px.fit_to_box(m2, px.his_box())
+    return m2, pl, f2, (zc + d) * pl["scales"]["forward"]
+
+
+def camera_distance_test(ds=(0, 25, 50, 75, 100, 150, 200, 300, 600)):
+    """How photo 10's peets and nose come out as its camera is put farther away (the picture unchanged)."""
+    m = px.load("10")
+    el = np.load(px.CACHE / "l0_elements_10.npz")["el"]
+    H, W = m["mask"].shape
+    yy, xx = np.mgrid[:H, :W]
+    pads = {n: ((xx - cx) / a) ** 2 + ((yy - cy) / b) ** 2 <= 1 for n, (cx, cy, a, b) in PADS.items()}
+    nose = el == light.NOSE
+    out = []
+    for d in ds:
+        m2, pl, f2, cam = camera_back(d)
+        X = px.room(m2, pl)
+        ok = np.isfinite(X).all(-1)
+        c = {n: X[v & ok].mean(0) for n, v in pads.items()}
+        fr, bk = [n for n in pads if "front" in n], [n for n in pads if "back" in n]
+        wide = lambda x: float(np.percentile(x, 97.5) - np.percentile(x, 2.5))
+        out.append(dict(pulled_back=d, lens_px=round(float(f2), 1), camera_to_his_middle_cm=round(float(cam), 1),
+                        front_peets_apart_cm=round(float(abs(c[fr[0]][0] - c[fr[1]][0])), 2),
+                        back_peets_apart_cm=round(float(abs(c[bk[0]][0] - c[bk[1]][0])), 2),
+                        front_peet_widths_cm=[round(wide(X[pads[n] & ok][:, 0]), 2) for n in fr],
+                        nose_cm=round(wide(X[nose & ok][:, 0]), 2)))
+        print(out[-1], flush=True)
     return out
 
 
@@ -152,6 +195,14 @@ def main() -> int:
         about="Bnuy Belly Audit (owner, 2026-12-23), measuring only: his peets in photo 10 (outlined by eye) and the "
               "front photo (its drawn peets), sizes in cm on each photo's own surface as placed, and where each lands "
               "in his model's room (+Z his forward, cm).", peets=res), indent=1))
+    test = camera_distance_test()
+    doc = json.loads(OUT.read_text())
+    doc["camera_distance_test"] = dict(
+        about="Photo 10 with its camera put farther away, the picture unchanged from its own camera (owner, 2026-12-24: "
+              "\"maybe the bottom up photo is just incorrectly scaled\"). The front photo, for comparison: camera 33.4 cm "
+              "from his middle (lens 1795 px), front peets 5.77 cm apart, 3.43-3.46 cm wide with their fluff, nose "
+              "1.41 cm.", rows=test)
+    OUT.write_text(json.dumps(doc, indent=1))
     pictures(res)
     return 0
 

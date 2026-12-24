@@ -163,5 +163,118 @@
     ]
    }
   }
+ },
+ "camera_distance_test": {
+  "about": "Photo 10 with its camera put farther away, the picture unchanged from its own camera (owner, 2026-12-24: \"maybe the bottom up photo is just incorrectly scaled\"). The front photo, for comparison: camera 33.4 cm from his middle (lens 1795 px), front peets 5.77 cm apart, 3.43-3.46 cm wide with their fluff, nose 1.41 cm.",
+  "rows": [
+   {
+    "pulled_back": 0,
+    "lens_px": 1248.3,
+    "camera_to_his_middle_cm": 18.9,
+    "front_peets_apart_cm": 4.81,
+    "back_peets_apart_cm": 5.09,
+    "front_peet_widths_cm": [
+     2.13,
+     2.21
+    ],
+    "nose_cm": 1.03
+   },
+   {
+    "pulled_back": 25,
+    "lens_px": 1532.3,
+    "camera_to_his_middle_cm": 24.1,
+    "front_peets_apart_cm": 5.09,
+    "back_peets_apart_cm": 5.46,
+    "front_peet_widths_cm": [
+     2.26,
+     2.32
+    ],
+    "nose_cm": 1.06
+   },
+   {
+    "pulled_back": 50,
+    "lens_px": 1816.3,
+    "camera_to_his_middle_cm": 29.3,
+    "front_peets_apart_cm": 5.3,
+    "back_peets_apart_cm": 5.73,
+    "front_peet_widths_cm": [
+     2.35,
+     2.4
+    ],
+    "nose_cm": 1.08
+   },
+   {
+    "pulled_back": 75,
+    "lens_px": 2100.3,
+    "camera_to_his_middle_cm": 34.5,
+    "front_peets_apart_cm": 5.45,
+    "back_peets_apart_cm": 5.93,
+    "front_peet_widths_cm": [
+     2.42,
+     2.46
+    ],
+    "nose_cm": 1.09
+   },
+   {
+    "pulled_back": 100,
+    "lens_px": 2384.2,
+    "camera_to_his_middle_cm": 39.8,
+    "front_peets_apart_cm": 5.57,
+    "back_peets_apart_cm": 6.09,
+    "front_peet_widths_cm": [
+     2.47,
+     2.51
+    ],
+    "nose_cm": 1.1
+   },
+   {
+    "pulled_back": 150,
+    "lens_px": 2952.2,
+    "camera_to_his_middle_cm": 50.3,
+    "front_peets_apart_cm": 5.75,
+    "back_peets_apart_cm": 6.33,
+    "front_peet_widths_cm": [
+     2.54,
+     2.58
+    ],
+    "nose_cm": 1.12
+   },
+   {
+    "pulled_back": 200,
+    "lens_px": 3520.1,
+    "camera_to_his_middle_cm": 60.8,
+    "front_peets_apart_cm": 5.88,
+    "back_peets_apart_cm": 6.49,
+    "front_peet_widths_cm": [
+     2.6,
+     2.63
+    ],
+    "nose_cm": 1.13
+   },
+   {
+    "pulled_back": 300,
+    "lens_px": 4656.0,
+    "camera_to_his_middle_cm": 81.9,
+    "front_peets_apart_cm": 6.04,
+    "back_peets_apart_cm": 6.71,
+    "front_peet_widths_cm": [
+     2.67,
+     2.69
+    ],
+    "nose_cm": 1.14
+   },
+   {
+    "pulled_back": 600,
+    "lens_px": 8063.7,
+    "camera_to_his_middle_cm": 145.3,
+    "front_peets_apart_cm": 6.25,
+    "back_peets_apart_cm": 6.99,
+    "front_peet_widths_cm": [
+     2.76,
+     2.78
+    ],
+    "nose_cm": 1.16
+   }
+  ]
  }
 }
