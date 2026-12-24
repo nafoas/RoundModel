@@ -29,7 +29,8 @@ Usage: python tools/seam_optimizer.py [--reuse-a | --pictures]
           .cache/, as computed last time; it is deterministic, but stale once any photo's colours or placement
           change: run it without --reuse-a then)
        --placed-only: every photo as placed, fitted to the front photo only (no ranks) -> .cache/placed_grids.npz
-       (step 0b), then stop.
+       (step 0b), then stop. --one-per-part-trial: step 0b's trial (one photo per part, bent to meet; after
+       --placed-only, tools/who_makes_what.py and tools/meet_parts.py). Not in his model.
        Also the other photos at one pixel size, the front photo's (Bnuy Anatomy Regularizer step 0, tools/
           fine_surface.py; in his model tentatively, owner 2026-12-24) -> .cache/optimized_fine.npz; his side
           pictures are drawn from it. --no-fine: as before (the build's grid only)
@@ -309,10 +310,29 @@ def samples(Xg, m, zone, centre):
     return X[idx], rgb[idx]
 
 
+PART_MAP = None    # step 0b trial (owner, 2026-12-24, "One photo per part, no ranks"): (map, ears kept empty), set by
+                   # --one-per-part-trial from tools/who_makes_what.py; None: by rank, as built
+
+
+def owners_of(keys, r, cos):
+    """Per cell the one photo that makes it. As built: by rank (pixel_models.owners). In the step 0b trial: the front
+    photo keeps every cell it has; elsewhere the map's photo where it has a surface there, else the photo that sees
+    the spot most squarely (no ranks); cells of his ears that are empty now stay empty."""
+    if PART_MAP is None:
+        return px.owners(keys, r, cos)
+    lab, keep_empty = PART_MAP
+    have = np.isfinite(r)
+    ok = (lab >= 0) & np.take_along_axis(have, np.clip(lab, 0, None)[None], 0)[0]
+    alt = np.where(have.any(0), np.argmax(np.where(have, np.nan_to_num(cos, nan=0.0), -np.inf), 0), -1)
+    out = np.where(ok, lab, alt)
+    out = np.where(have[0], 0, out)
+    return np.where(keep_empty & ~have[0], -1, out)
+
+
 def ref_composite(keys, grids):
     r = np.stack([grids[k][0] for k in keys]); rgb = np.stack([grids[k][1] for k in keys])
     cos = np.stack([grids[k][2] for k in keys])
-    own = px.owners(keys, r, cos)
+    own = owners_of(keys, r, cos)
     rr, cc = px.composite(own, r, rgb)
     return rr, cc, lab_grid(cc), own
 
@@ -342,7 +362,7 @@ def stage_b(keys, grids):
     rgb = np.stack([grids[k][1] for k in keys]).astype(float)
     cos = np.stack([grids[k][2] for k in keys])
     out_flag = np.stack([grids[k][3] if len(grids[k]) > 3 else np.zeros(r.shape[1:]) for k in keys])
-    own = px.owners(keys, r, cos)
+    own = owners_of(keys, r, cos)
     Lk = np.stack([lab_grid(rgb[i]) for i in range(len(keys))])
     fur = np.stack([~identity_cells(Lk[i], out_flag[i]) & np.isfinite(r[i]) for i in range(len(keys))])
     tol = 2 * SIGMA_R_CM                                          # beyond this: a real difference, not a seam
@@ -610,12 +630,13 @@ def conform_all(keys, models, placements, moves, grids, centre, bends=None, free
     return out, lim_of, tests, report
 
 
-def guard(keys, own, rr, tests, centre, step=0.01, reach=0.2, free=None):
+def guard(keys, own, rr, tests, centre, step=0.01, reach=0.2, free=None, front_only=False):
     """The exact check, point by point: the limits are traced in 0.5 mm steps, and between two steps a point can fall
     in a neighbouring pixel of a higher photo, of another depth (first run: one point of 08 showed 0.5 mm in front of
     the master's surface, one pixel). Each final point of a lower photo is tested against every photo ranked above
-    it and the floor; a point that fails moves in along its own line, 0.1 mm at a time, up to 2 mm; else left out."""
-    ranks = {k: px.PHOTOS[k]["rank"] for k in keys}
+    it and the floor; a point that fails moves in along its own line, 0.1 mm at a time, up to 2 mm; else left out.
+    `front_only` (step 0b trial, "One photo per part, no ranks"): every other photo tested against the front photo."""
+    ranks = {k: (0 if k == "anchor" else 1) if front_only else px.PHOTOS[k]["rank"] for k in keys}
     D = px.cell_dirs()
     out = rr.copy()
     report = {}
@@ -850,7 +871,7 @@ def main(argv) -> int:
             side_X[k] = Xk
             grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         print(f"  side ears: {rep_s}", flush=True)
-    rep_p = None
+    rep_p, peet_sel = None, None
     trial = next((a for a in ("--peets-trial", "--whole-10-trial", "--whole-10-back-trial", "--belly-10-trial")
                   if a in argv), None)
     if trial is None and "--no-belly-10" not in argv:            # IN HIS MODEL, TENTATIVELY (owner, 2026-12-24:
@@ -885,6 +906,7 @@ def main(argv) -> int:
             keep_on = {k: px.cell_dirs()[..., 1] < BELLY_DY}
             rep_p["belly_cells_dy_below"] = BELLY_DY
         side_X[k] = Xk
+        peet_sel = sel
         grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         peet_cells = np.isfinite(splat_photo(Xk, dict(models[k], seen=models[k]["seen"] & sel), centre)[0])
         peet_cells = ndi.binary_dilation(peet_cells, iterations=2)
@@ -899,6 +921,60 @@ def main(argv) -> int:
                          np.where(drop, np.nan, cos2), np.where(drop, np.nan, so2))
         print(f"  peets trial: {rep_p}", flush=True)
     free = ear_cells(kept_ears, models, placements, moves, centre, Xs=side_X) if kept_ears else None
+    import hashlib
+    placed_from = hashlib.sha1(b"".join(np.nan_to_num(grids[k][0]).astype(np.float32).tobytes() for k in keys)
+                               ).hexdigest()
+    one = "--one-per-part-trial" in argv                          # step 0b trial (owner, 2026-12-24): every photo
+    if one:                                                       # bent to meet its neighbours (tools/meet_parts.py),
+        import meet_parts                                         # each part from the map (tools/who_makes_what.py),
+        global PART_MAP                                           # fitted to the front photo only. Not in his model
+        mb = np.load(px.CACHE / "meet_bends.npz")
+        if str(mb["placed_from"]) != placed_from:
+            raise SystemExit("meet_bends.npz was made from other placed photos: run --placed-only, "
+                             "who_makes_what.py and meet_parts.py again")
+        wm = np.load(px.CACHE / "who_makes_what.npz")
+        PART_MAP = (wm["own"], wm["keep_empty"])
+        # His ears and photo 10's peets (Sensitive Bnuy Areas): exactly as his model has them now, coarse and fine,
+        # whatever changes around them: not bent, and taken over from his model as it is now
+        NOW = dict(np.load(px.CACHE / "optimized.npz")); NOW_FINE = dict(np.load(px.CACHE / "optimized_fine.npz"))
+        import fine_surface as _fs
+        if [str(k) for k in NOW["keys"]] != keys or str(NOW_FINE["built_from"]) != _fs.fingerprint(NOW["own"], NOW["r"]):
+            raise SystemExit("his model in .cache is not one build (optimized.npz and optimized_fine.npz differ)")
+        keep_now = wm["ears"] | (peet_cells if peet_sel is not None else False)
+        R_, C_ = keep_now.shape
+
+        def in_keep(X):
+            ok = np.all(np.isfinite(X), axis=-1)
+            out_ = np.zeros(X.shape[:-1], bool)
+            _, row_, col_ = px.to_cells(X[ok], centre)
+            out_[ok] = keep_now[np.clip(row_.astype(int), 0, R_ - 1), np.clip(col_.astype(int), 0, C_ - 1) % C_]
+            return out_
+        rep_one = {}
+        for k in keys:
+            if f"bend_{k}" not in mb.files:
+                continue
+            Xk = side_X.get(k)
+            if Xk is None:
+                Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
+                          .reshape(models[k]["P"].shape), bends.get(k), centre)
+            d = meet_parts.at_points(mb[f"bend_{k}"], Xk, centre)
+            still = np.zeros(d.shape, bool)                       # his ears and photo 10's peets: not bent, exactly
+            for sel in (kept_ears or {}).get(k, {}).values():
+                still |= sel
+            if k == "10" and peet_sel is not None:
+                still |= peet_sel
+            still |= in_keep(Xk)
+            d = np.where(still, 0.0, np.nan_to_num(d))
+            side_X[k] = bent(Xk, d, centre)
+            dc = meet_parts.at_cells(mb[f"bend_{k}"], grids[k][0].shape)   # the same bend on its grid: a pixel moves
+            dc = np.where(keep_now, 0.0, dc)
+            r_, c_, cos_, so_ = grids[k]                                   # along its own line from his centre, so it
+            grids[k] = (r_ + dc, c_, cos_, so_)                            # stays in its cell (keeps the peets' drop)
+            seen = models[k]["seen"]
+            rep_one[k] = dict(bent_mm_median=round(float(np.median(d[seen])) * 10, 2),
+                              bent_mm_most=round(float(np.abs(d[seen]).max()) * 10, 2),
+                              not_bent_pixels=int((still & seen).sum()))
+        print(f"  one photo per part, bent to meet: {rep_one}", flush=True)
     if "--placed-only" in argv:                                   # step 0b (owner, 2026-12-24: "One photo per part,
         grids, _, _, rep_f = conform_all(keys, models, placements, moves, grids, centre, bends, free, keep_on,
                                          front_only=True)         # no ranks"): every photo as placed, fitted to the
@@ -915,21 +991,28 @@ def main(argv) -> int:
         out["ear_anchor"] = ea["anchor"]
         if trial == "--belly-10-trial":
             out["peets_10"] = peet_cells
+        out["placed_from"] = placed_from
         np.savez_compressed(px.CACHE / "placed_grids.npz", **out)
         print("  saved every photo as placed:", px.CACHE / "placed_grids.npz", flush=True)
         return 0
-    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends, free, keep_on)
+    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends, free, keep_on,
+                                              front_only=one)
     grids, rep_f = unfloat(keys, grids)
     rc = ref_composite(keys, grids)
     score_c = seam_score(rc[3], rc[0], rc[2])
     own, rB, LB, dR, dL, rep_b = stage_b(keys, grids)
     rB = clip_to_limits(keys, own, rB, limits)                    # the blend may not push past a limit either
-    rB, rep_g = guard(keys, own, rB, tests, centre, free=free)    # every final point checked exactly
+    rB, rep_g = guard(keys, own, rB, tests, centre, free=free, front_only=one)   # every final point checked exactly
     own = np.where(np.isfinite(rB) | (own == 0), own, -1)
     LB = np.where(np.isfinite(rB)[..., None] | (own == 0)[..., None], LB, np.nan)
     left = px.floating(own, rB)                                   # and nothing may float afterwards
     own = np.where(left, -1, own); rB = np.where(left, np.nan, rB); LB = np.where(left[..., None], np.nan, LB)
     rep_f["after_blend_left_out_cells"] = int(left.sum())
+    if one:                                                       # his ears and 10's peets: exactly as now
+        own = np.where(keep_now, NOW["own"], own); rB = np.where(keep_now, NOW["r"], rB)
+        LB = np.where(keep_now[..., None], NOW["lab_photo_light"], LB)
+        dR = np.where(keep_now, NOW["dR"], dR); dL = np.where(keep_now[..., None], NOW["dL"], dL)
+        rep_one["kept_exactly_as_now_cells"] = int(keep_now.sum())
     score_b = seam_score(own, rB, LB)
     master = models["anchor"]
     proj = px.camera_of(master, placements["anchor"])
@@ -948,6 +1031,8 @@ def main(argv) -> int:
     if FULLBRIGHT:
         LB, fb, rep_fb, dL_fb = fullbright_colours(keys, models, placements, moves, bends, side_X, centre, grids,
                                                    LB_photo)
+        if one:
+            LB = np.where(keep_now[..., None], NOW["lab"], LB)
         master_draw, master_relit = fullbright_master(master, fb["anchor"])
         X_fb, rgb_fb = lower_points(own, rB, LB, centre)
         front_img, _ = px.master_check(master_draw, proj, X_fb, rgb_fb)
@@ -965,6 +1050,11 @@ def main(argv) -> int:
         gains = {k: moves[k][7:10] for k in keys if k != "anchor"}
         fine, rep_fine = fine_surface.build(keys, models, positions, gains, fb, own, rB, LB_photo, LB, dL, dL_fb,
                                             centre, tests, free)
+        if one:                                                   # his ears and 10's peets: the finer layer as now
+            kf = np.repeat(np.repeat(keep_now, fine["F"], 0), fine["F"], 1)
+            for name in ("own", "r", "rgb_photo", "rgb_fullbright", "keep", "pixel_mm"):
+                fine[name] = np.where(kf[..., None] if fine[name].ndim == 3 else kf, NOW_FINE[name], fine[name])
+            rep_fine["ears_and_peets_kept_exactly_as_now_fine_cells"] = int(kf.sum())
         Xf, cf = fine_surface.points(fine, centre, "rgb_photo")
         _, rep_fine["master_check_photo_colours"] = px.master_check(master, proj, Xf, cf)
         Xf, cf = fine_surface.points(fine, centre, "rgb_fullbright")
@@ -990,6 +1080,8 @@ def main(argv) -> int:
         seams=dict(rough_placement=score0, after_stage_A=score_a, after_conforming=score_c, after_stage_B=score_b),
         stage_A=rep_a, conforming=rep_c, exact_check=rep_g, nothing_floats=rep_f, stage_B=rep_b,
         **(dict(side_ears=rep_s) if rep_s else {}),
+        **(dict(one_photo_per_part_trial=dict(rep_one, about="step 0b trial (owner, 2026-12-24): one photo per part, "
+                                                             "bent to meet; not in his model")) if one else {}),
         **(dict(photo_10_moved=dict(rep_p, build=trial.lstrip("-"),
                                     in_his_model_tentatively=trial == "--belly-10-trial")) if rep_p else {}),
         colour=("the Fullbright Bnuy (only each photo's light taken out; owner 2026-12-23)" if FULLBRIGHT

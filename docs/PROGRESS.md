@@ -3278,3 +3278,30 @@ Owner: "Apply tentatively".
   First pass, not yet verified. check.py: does not exist.
 - **Next:** part 2, his shape: each part bent gently to meet its neighbours (pixels moved only; the front photo
   never moves), starting with 05 & 06, 03 & 09 and 03 & 04; then the same check from every side.
+
+## 2026-12-24 — Session 12, continued: step 0b part 2, every part bent to meet its neighbours (trial)
+
+- **Owner:** "his front view, his anchor bnuy self, must still never change upon any circumstances. Make sure none
+  of that change amounts to any changed front pixels at all. Begin".
+- **Built:** `tools/meet_parts.py` (tests `tests/test_meet_parts.py`): per photo, the gentlest smooth bend (in or out
+  from his centre) that meets the front photo all the way and every other part halfway; `seam_optimizer.py
+  --one-per-part-trial`: the bends applied, ownership by the map, every part fitted to the front photo only, his
+  ears and 10's peets taken over exactly as now. The normal build is unchanged.
+- **Two mistakes found and fixed before the result** (rule 7):
+  1. Photo 09 was asked to meet the front photo's edge pixels at his top, which the front photo sees edge-on (cos
+     0.25), so their depth is a guess; they stand 13-14 mm past his outline as 04 and 06 see him. It bent 09 up to
+     36 mm. Cause: every front-photo pixel counted the same. Fix: meet the front photo only where it saw the spot at
+     least half head-on (as the earlier bends did); those edge pixels stay exactly as now.
+  2. His ears' zone moved (0.09 mm in 03's and 07's ear cells; 0.4 mm in 09's fur round his ears) and 10's peets
+     too. Cause: I zeroed the bend at the ear pixels but not in the same cells of the grid, and the parts round them
+     changed. Fix: no bend anywhere in those zones, and both taken over exactly from his model now, coarse and fine.
+     Checked: 39,195 of 39,195 ear cells and 19,446 of 19,446 peet cells identical.
+- **Result** (sheet `docs/images/review/2026-12-24_step0b_meet_*.png`; numbers in REGULARIZER, step 0b): the front
+  photo 637,497 of 637,497 in all four checks; the parts meet (05 & 06 19 -> 0.1 mm); the inside showing halved or
+  better on every side. **But** through each photo's own camera, his back now sits further inside the side photos'
+  outlines (mismatch 03 19.7 -> 27.0%, 07 21.9 -> 24.9%) while the back photos fit better (04 17.8 -> 13.8%).
+  Meeting halfway makes neighbours agree with each other, not with their photos. Not applied.
+- Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06, 05. His model unchanged (restored byte for byte
+  after each trial build). check.py: does not exist.
+- **Next (the owner's call):** where two parts meet, choose the meeting surface by every photo's outline that sees
+  there (the shape all the photos agree on), not the plain middle; then the trial again, with the same checks.

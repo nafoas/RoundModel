@@ -221,7 +221,8 @@ def main(argv) -> int:
         cells_changing_photo=int(((own_now >= 0) & (lab >= 0) & (own_now != lab)).sum()),
         where_parts_meet=border_steps(keys, lab, r_used),
     )
-    np.savez_compressed(px.CACHE / "who_makes_what.npz", keys=np.array(keys), own=lab, r=R_lab, first=first)
+    np.savez_compressed(px.CACHE / "who_makes_what.npz", keys=np.array(keys), own=lab, r=R_lab, first=first,
+                        ears=ears, keep_empty=no_photo)
     (px.OUT / "who_makes_what.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps({k: v for k, v in rep.items() if k not in ("now_by_rank", "most_squarely_only", "new_rule",
                                                                 "pieces_kept_nothing_around_sees_them")}))

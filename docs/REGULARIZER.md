@@ -112,6 +112,25 @@ smoothing can begin." His right means HIS right (the owner).
   2. **His shape:** each part bent gently to meet its neighbours where they join (its pixels moved in or out, nothing
      cut or added; the front photo never moves). Photo 03 first: his right side, met by whichever photo makes his
      back; his left side (07) mirrored as a check, not the target.
+     **First trial (2026-12-24, `tools/meet_parts.py`, `seam_optimizer.py --one-per-part-trial`,
+     `data/scene/overlay/meet_parts.json`, sheet `docs/images/review/2026-12-24_step0b_meet_*.png`; not in his
+     model):** each part bent (one smooth distance in or out from his centre, pixels only moved) to meet the front
+     photo all the way and every other part halfway; the front photo met only where it saw that spot at least half
+     head-on (its edge pixels at his top, seen edge-on, stand 13-14 mm past his outline as 04 and 06 see him; meeting
+     them would have made his head 1.5-3.6 cm taller); his ears and photo 10's peets not bent and taken over exactly
+     as now. Every part fitted to the front photo only, ownership by the map.
+     - The front photo: 637,497 of 637,497 pixels identical in all four checks (his model and its finer layer, photo
+       colours and the Fullbright relit); its cells and surface identical; the front picture the same file. His ears
+       (39,195 cells) and 10's peets (19,446) identical to now.
+     - Where parts meet (median): 05 & 06 19 -> 0.1 mm, 03 & 09 10 -> 0.5, 10 & front photo 10 -> 2.0, 03 & 04 0.4 ->
+       0.1. The inside showing (red pixels): his left 35,712 -> 10,079, back 85,142 -> 44,545 (mostly the backs of
+       his ears, kept as now), his right 21,906 -> 13,002, top 41,364 -> 10,530, underneath 56,417 -> 26,828.
+     - Holes (lesson 72): 1.3 cm2 went from nothing to filled (1.07 of it photo 04 under his right-back, the photo
+       now making that part), 0.11 cm2 from filled to nothing (0.07 of it photo 09 at his top, front, right).
+     - **But against the photos' own outlines (his model through each photo's camera) it is mixed:** better from
+       behind (mismatch 04 17.8 -> 13.8%, 06 20.0 -> 17.5%, 05 21.2 -> 20.9%), worse from the sides (07 21.9 ->
+       24.9%, 03 19.7 -> 27.0%): meeting halfway shrinks his back further inside what the side photos show. (His
+       model now already misses every side photo's outline by about a fifth.) Not applied; back to the owner.
   3. His right ear comes from 03 (a Sensitive Bnuy Area, kept from the front photo, 03 and 07): it must come out as
      approved, checked pixel by pixel; when unsure, leave it untouched and ask.
   4. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,
