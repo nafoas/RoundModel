@@ -1156,6 +1156,20 @@ excuse and was withdrawn.)
     - The front photo exact (637,497 of 637,497, both colourings).
     - The owner's call: no photo of him sitting sees his back peets' soles (he sits on them); only photo 10 sees them,
       in another pose. A hidden part of a Sensitive Bnuy Area.
+  - **Photo 10 for his belly: TRIAL, NOT APPLIED, the holes mostly filled** (owner, 2026-12-24: "Just use model 10 for
+    his belly, because otherwise there are these weird holes"). `seam_optimizer --belly-10-trial`, `peets_part.json`
+    ("fourth_trial_photo_10_for_his_belly"), pictures `docs/images/overlay/2026-12-24_belly10_*.png`.
+    - Trial 2's move kept; other photos dropped only under his front peets; photo 10's back peets back in. On his
+      underside (cells more than 30 degrees below level from his middle, `BELLY_DY`) photo 10 is never left out: what
+      is past his outline or below the floor is laid onto it (20,318 cells, which the build used to leave out).
+    - Empty cells underneath: 21,808 (his model now 32,074; trial 2 40,406; trial 3 44,435); everywhere 38,199 (now
+      48,496). From underneath, photo 10 draws both back peets alone: his real soles, toes at the front.
+    - The front photo exact (637,497 of 637,497, both colourings). 20 of photo 10's points left out as floating.
+    - Still wrong: a smaller hole beside his right back peet; thin see-through slivers along his back peets' inner
+      edges and beside his left one; a small hole at his back end; streaks across the back of each back peet (many
+      points laid onto his outline); from his left, trial 2's crease near his back is back (photo 10 reaches back
+      there again, its back leg laid flat onto his outline as a smooth patch) and the fold, partly a hole, is
+      unchanged; from his right, hairline gaps along his side (as in trial 3); 17's streaks above his front peets.
   - Plan said back to the owner (lesson 59): move photo 10 so its front peets' soles sit under the front photo's front
     peets, their front ends together (no gap, one set), its belly and back peets coming with it as one piece, its
     size unchanged; the front photo untouched (it is ranked first: nothing may change it). Asked: keep 10's size, or

@@ -3112,3 +3112,19 @@ Owner: "Keep and fix the back".
 - **Next (owner's call):** his back peets' soles are seen by no photo of him sitting; only photo 10 has them, in
   another pose.
 
+## 2026-12-24 — Session 12, continued: photo 10 for his belly, TRIAL, NOT APPLIED
+
+Owner: "Just use model 10 for his belly, because otherwise there are these weird holes".
+
+- **Photos used:** photo 10 and the front photo; every photo in the trial build. Expressions: not used.
+- **Done** (`seam_optimizer --belly-10-trial`, `conform_all(keep_on=...)`): trial 2's move kept; other photos dropped
+  only under his front peets; on his underside photo 10 is never left out, only laid onto his outline or the floor
+  (20,318 cells). His model saved and put back byte for byte.
+- **Result:** empty cells underneath 21,808 (his model now 32,074); photo 10 draws both back peets, his real soles.
+  The front photo exact (637,497 of 637,497). Still wrong: a smaller hole beside his right back peet, see-through
+  slivers by his back peets, a small hole at his back end, streaks on the back of his back peets, trial 2's crease
+  near his back on his left, the fold on his left, 17's streaks. Pictures checked at full size, every empty cell
+  drawn in red.
+- Tests: full suite 184 passed. check.py: does not exist.
+- **Next (owner's call):** put it in his model tentatively, with the rest pinned, or not.
+

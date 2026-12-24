@@ -61,6 +61,7 @@ MAX_SAMPLES = 40000
 # His body, bent gently (docs/MORE_PHOTOS.md section 3, step 3; owner 2026-12-22: "Build the plan's way"): only the
 # photos lined up by his face (their camera from his face, tools/lineup.py) get a bend, after their stage A move.
 BEND_HEAD_ON = 0.5                # agreement asked only where both see him at least this head-on (cos), as lineup.py
+BELLY_DY = -0.5                  # belly trial: his underside, cells more than 30 degrees below level from his middle
 BEND_LENGTH_CM = 3.0              # how gently: the bend changes over about this much of his surface (his head is ~6)
 BEND_STEP_PX = 6                  # the bend is solved on every 6th pixel and spread smoothly between them
 BEND_MAX_CM = 4.0                 # farther apart than this is not the same surface (an ear against his head): not used
@@ -554,11 +555,12 @@ def ear_cells(kept, models, placements, moves, centre, grow=2, Xs=None):
     return out
 
 
-def conform_all(keys, models, placements, moves, grids, centre, bends=None, free=None):
+def conform_all(keys, models, placements, moves, grids, centre, bends=None, free=None, keep_on=None):
     """Each lower photo conformed to every photo ranked above it (owner, 2026-12-07: "only make the one next to it
     conform to it"): seen from each higher photo's camera it must stay inside his outline there, and for the master
     also behind his surface; and above the floor. Photos of equal rank do not limit each other. A higher photo whose
-    body was bent (MORE_PHOTOS section 3) is tested with its outline bent the same way."""
+    body was bent (MORE_PHOTOS section 3) is tested with its outline bent the same way. `keep_on`: cells where a
+    photo is never left out, only laid onto the limit (the belly trial: photo 10 on his underside)."""
     ranks = {k: px.PHOTOS[k]["rank"] for k in keys}
     bends = bends or {}
     limits, tests, report = {}, {}, {}
@@ -585,6 +587,10 @@ def conform_all(keys, models, placements, moves, grids, centre, bends=None, free
         lim_of[k] = lim
         r, g, c, f = grids[k]
         r2, pull, drop = px.conform(r, lim)
+        laid = np.zeros(r.shape, bool)
+        if keep_on and k in keep_on:                              # owner 2026-12-24: "Just use model 10 for his belly"
+            laid = drop & keep_on[k]
+            r2 = np.where(laid, lim, r2); pull = pull | laid; drop = drop & ~laid
         g2, c2, f2 = g.copy(), c.copy(), f.copy()
         g2[drop] = np.nan; c2[drop] = np.nan; f2[drop] = np.nan
         out[k] = (r2, g2, c2, f2)
@@ -592,7 +598,8 @@ def conform_all(keys, models, placements, moves, grids, centre, bends=None, free
         higher_sees = np.any([np.isfinite(grids[j][0]) for j in keys if ranks[j] < ranks[k]], axis=0)
         report[k] = dict(cells_seen=int(seen.sum()), pulled_in=int(pull.sum()), left_out=int(drop.sum()),
                          left_out_where_no_higher_photo_sees=int((drop & ~higher_sees).sum()),
-                         pulled_in_mm_median=round(float(np.median((r - lim)[pull])) * 10, 2) if pull.any() else 0)
+                         pulled_in_mm_median=round(float(np.median((r - lim)[pull])) * 10, 2) if pull.any() else 0,
+                         **({"laid_onto_his_outline_not_left_out": int(laid.sum())} if laid.any() else {}))
         print(f"  conform {k}: {report[k]}", flush=True)
     return out, lim_of, tests, report
 
@@ -838,7 +845,9 @@ def main(argv) -> int:
             grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         print(f"  side ears: {rep_s}", flush=True)
     rep_p = None
-    trial = next((a for a in ("--peets-trial", "--whole-10-trial", "--whole-10-back-trial") if a in argv), None)
+    trial = next((a for a in ("--peets-trial", "--whole-10-trial", "--whole-10-back-trial", "--belly-10-trial")
+                  if a in argv), None)
+    keep_on = None
     if trial:                                                     # owner 2026-12-24: "try rescaling his little peets",
         import peets_part                                         # "Move all of photo 10", "Keep and fix the back".
         k = peets_part.KEY                                        # TRIALS, NOT APPLIED
@@ -848,19 +857,24 @@ def main(argv) -> int:
                       .reshape(models[k]["P"].shape), bends.get(k), centre)
         Xk, sel, rep_p = peets_part.placed(Xk, models[k], models["anchor"], placements["anchor"],
                                            how="peets" if trial == "--peets-trial" else "whole")
-        if trial == "--whole-10-back-trial":
-            # His back peets from one photo, 09 (fewest masters for a Sensitive Bnuy Area): photo 10's are another
-            # pose (his back legs stretched out toward its camera, 1.4-2.2 cm past his outline and below the floor;
-            # the build left out most of them and laid the rest on him beside 09's). And other photos are dropped
-            # only where 10's own peets stay, his front peets (the second trial also dropped them under its back
-            # peets, which the build then left out: the hole at his right back peet).
+        if trial in ("--whole-10-back-trial", "--belly-10-trial"):
+            # Other photos dropped only where 10's own front peets are (the second trial also dropped them under its
+            # back peets). Third trial: photo 10's back peets left out, thinking 09 drew them there (it did not:
+            # holes; another pose, his back legs stretched toward its camera, past his outline and below the floor).
             back = np.zeros(sel.shape, bool)
             for n, s in peets_part.selection(models[k]).items():
                 if "back" in n:
                     back |= s
-            models[k] = dict(models[k], seen=models[k]["seen"] & ~back)
             sel = sel & ~back
-            rep_p["photo_10s_back_peets_left_out_pixels"] = int(back.sum())
+            if trial == "--whole-10-back-trial":
+                models[k] = dict(models[k], seen=models[k]["seen"] & ~back)
+                rep_p["photo_10s_back_peets_left_out_pixels"] = int(back.sum())
+        if trial == "--belly-10-trial":
+            # Owner 2026-12-24: "Just use model 10 for his belly, because otherwise there are these weird holes".
+            # On his underside (cells more than 30 degrees below level from his middle) photo 10 is never left
+            # out: what is past his outline or below the floor is laid onto it.
+            keep_on = {k: px.cell_dirs()[..., 1] < BELLY_DY}
+            rep_p["belly_cells_dy_below"] = BELLY_DY
         side_X[k] = Xk
         grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         peet_cells = np.isfinite(splat_photo(Xk, dict(models[k], seen=models[k]["seen"] & sel), centre)[0])
@@ -876,7 +890,7 @@ def main(argv) -> int:
                          np.where(drop, np.nan, cos2), np.where(drop, np.nan, so2))
         print(f"  peets trial: {rep_p}", flush=True)
     free = ear_cells(kept_ears, models, placements, moves, centre, Xs=side_X) if kept_ears else None
-    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends, free)
+    grids, limits, tests, rep_c = conform_all(keys, models, placements, moves, grids, centre, bends, free, keep_on)
     grids, rep_f = unfloat(keys, grids)
     rc = ref_composite(keys, grids)
     score_c = seam_score(rc[3], rc[0], rc[2])
