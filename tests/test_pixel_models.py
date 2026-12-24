@@ -394,3 +394,14 @@ def test_the_fullbright_front_relit_by_its_own_light_is_the_photo():
     drawn, relit = so.fullbright_master(master, (A, Lc))
     assert np.array_equal(np.rint(relit["colour"]), photo)
     assert np.allclose(drawn["colour"], light.to_srgb(A))
+
+
+def test_the_belly_audit_measures_a_piece_along_its_own_length_then_across():
+    """A flat 4 x 2 cm piece turned any way measures 4 along and 2 across (2.5-97.5% of a uniform spread: 95%)."""
+    import belly_audit as ba
+    from scipy.spatial.transform import Rotation
+    rng = np.random.default_rng(1)
+    P = np.c_[rng.uniform(0, 4, 20000), rng.uniform(0, 2, 20000), np.zeros(20000)]
+    P = Rotation.from_euler("xyz", [30, 50, 70], degrees=True).apply(P) + 5.0
+    along, across, thin = ba.size(P)
+    assert abs(along - 3.8) < 0.05 and abs(across - 1.9) < 0.05 and thin < 0.01

@@ -3011,3 +3011,25 @@ peets better?"
 - check.py: does not exist.
 - **Next:** the owner's peet issues (their own idea for the peets).
 
+## 2026-12-23 — Session 12, continued: the Fullbright Bnuy complete; the Bnuy Belly Audit (measuring only) — FIRST PASS
+
+Owner: "Fullbright Bnuy is officially now complete ... look at his peets- they are really not aligned well ... He has
+three sets of peets ... The solution is to do a Bnuy Belly Audit ... Sound good?"
+
+- **Photos used:** the front photo and 10 (belly up) to measure his peets; 03, 07 and 17 looked at (they show only the
+  tips of his front peets, or none); his model (all ten) for where each set lands. Expressions: not used.
+- **Done (measuring only; nothing in him changed):** `tools/belly_audit.py` -> `data/scene/overlay/belly_audit.json`,
+  pictures `docs/images/overlay/belly_audit_sides.png`, `belly_audit_photo10.png`, `belly_audit_front.png`.
+  - Three sets: photo 10 was never lined up; its front peets land about 4 cm behind the front photo's, and 17's (and
+    03's) streaky pieces fill the gap.
+  - His whole peets (photo 10, outlined by eye): front about 176 x 190 px (2.2 x 2.5-2.7 cm), back about 185-190 x
+    310 px as seen (2.5 x 4.6 cm, foreshortened).
+  - The front photo's peets: 205 x 116 and 212 x 98 px (3.4-3.5 cm wide with their fluff); 1-2 cm front to back in
+    his model, so it covers about the front 1-2 cm of each peet.
+  - They disagree on width (2.2 against 3.4-3.5 cm) and spacing (4.9 against 5.8 cm between centres).
+  - Test: the audit's size measure. Full suite: 181 passed.
+- **Asked the owner** (`docs/images/review/2026-12-23_belly_audit.png`): line photo 10 up by its front peets as one
+  piece (soles under the front photo's peets, their front ends together), keeping its size, or also widen its peets.
+- check.py: does not exist.
+- **Next:** the owner's answer, then the line-up as a trial (not applied), every side checked.
+

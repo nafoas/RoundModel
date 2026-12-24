@@ -1,0 +1,167 @@
+{
+ "about": "Bnuy Belly Audit (owner, 2026-12-23), measuring only: his peets in photo 10 (outlined by eye) and the front photo (its drawn peets), sizes in cm on each photo's own surface as placed, and where each lands in his model's room (+Z his forward, cm).",
+ "peets": {
+  "10 front peet, image left (his right)": {
+   "px_wide": 176,
+   "px_long": 190,
+   "size_cm_along_then_across": [
+    2.48,
+    2.17
+   ],
+   "room": {
+    "centre": [
+     -1.56,
+     0.23,
+     -4.63
+    ],
+    "X": [
+     -2.67,
+     -0.5
+    ],
+    "Y": [
+     -0.22,
+     0.68
+    ],
+    "Z": [
+     -5.86,
+     -3.38
+    ]
+   }
+  },
+  "10 front peet, image right (his left)": {
+   "px_wide": 176,
+   "px_long": 190,
+   "size_cm_along_then_across": [
+    2.69,
+    2.23
+   ],
+   "room": {
+    "centre": [
+     3.33,
+     0.51,
+     -4.37
+    ],
+    "X": [
+     2.26,
+     4.51
+    ],
+    "Y": [
+     0.0,
+     1.46
+    ],
+    "Z": [
+     -5.62,
+     -3.04
+    ]
+   }
+  },
+  "10 back peet, image left (his right)": {
+   "px_wide": 184,
+   "px_long": 310,
+   "size_cm_along_then_across": [
+    4.62,
+    2.52
+   ],
+   "room": {
+    "centre": [
+     -1.55,
+     -1.18,
+     -9.58
+    ],
+    "X": [
+     -2.97,
+     -0.52
+    ],
+    "Y": [
+     -1.95,
+     1.27
+    ],
+    "Z": [
+     -11.79,
+     -7.71
+    ]
+   }
+  },
+  "10 back peet, image right (his left)": {
+   "px_wide": 190,
+   "px_long": 310,
+   "size_cm_along_then_across": [
+    4.56,
+    2.4
+   ],
+   "room": {
+    "centre": [
+     3.58,
+     -0.58,
+     -9.59
+    ],
+    "X": [
+     2.51,
+     5.01
+    ],
+    "Y": [
+     -1.45,
+     1.18
+    ],
+    "Z": [
+     -11.86,
+     -7.65
+    ]
+   }
+  },
+  "front photo cream peet (his right)": {
+   "px_wide": 205,
+   "px_high": 116,
+   "size_cm_along_then_across": [
+    3.8,
+    2.03
+   ],
+   "room": {
+    "centre": [
+     -3.09,
+     0.86,
+     -0.38
+    ],
+    "X": [
+     -4.88,
+     -1.42
+    ],
+    "Y": [
+     -0.01,
+     1.9
+    ],
+    "Z": [
+     -1.65,
+     0.39
+    ]
+   }
+  },
+  "front photo grey peet (his left)": {
+   "px_wide": 212,
+   "px_high": 98,
+   "size_cm_along_then_across": [
+    3.43,
+    1.71
+   ],
+   "room": {
+    "centre": [
+     2.68,
+     0.7,
+     0.1
+    ],
+    "X": [
+     0.92,
+     4.34
+    ],
+    "Y": [
+     -0.04,
+     1.61
+    ],
+    "Z": [
+     -0.48,
+     0.55
+    ]
+   }
+  }
+ }
+}

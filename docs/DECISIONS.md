@@ -1039,6 +1039,40 @@ excuse and was withdrawn.)
     right; a grey band low on his left near the back; the patches at his ear bases from the top (pinned).
   - Applied: his model's colour is now the Fullbright (`optimized.npz` "lab"; the photo-lit colours kept as
     "lab_photo_light"; `FULLBRIGHT = False` builds the old way).
+  - **The Fullbright Bnuy is complete** (owner, 2026-12-23: "Thank you. It's great. Fullbright Bnuy is officially now
+    complete. He is very round and very brightly lit. Lovely.").
+- **The Bnuy Belly Audit: his peets do not line up between photos** (owner, 2026-12-23: "look at his peets- they are
+  really not aligned well, like, at all. Like, look at it from the sides. You have his front peets from the front
+  photo- and then you just have a gap, then his front peets from the underneath photo, then his back peets ... He has
+  three sets of peets when most bnuys typically only have two sets ... his peets and belly don't actually line up at
+  all between angles (might be what caused the earlier peet color problems), and his belly may be entirely different
+  to this, throwing off a lot of other angles built on it ... there is no cohesive peet identity between angles.
+  Rather than them being built off each other, like the ears, there is just peet in one angle and peet in another and
+  no agreement. The solution is to do a Bnuy Belly Audit ... roughly approximate how many pixels long and wide his
+  little peets are in total, and then, after that, approximate how long his little peets from the front image are,
+  then, take his little peets from the belly up image, and line them up such that they fit the size and shape of his
+  peets as a whole, whilst making sure Anchor Bnuy Angle stays 1:1 identical. Sound good?").
+  - Measured first, nothing changed (`tools/belly_audit.py` -> `data/scene/overlay/belly_audit.json`; pictures
+    `docs/images/overlay/belly_audit_sides.png`, `belly_audit_photo10.png`, `belly_audit_front.png`).
+  - **Why three sets:** photo 10 was never lined up. It is placed only by its labelled angle and his outline (its
+    line-up by his face turned it 49 deg, because he is mid-roll in it: 2026-12-16). In his model its front peets land
+    about 4 cm behind the front photo's (front to back: the front photo's -1.7 to +0.6 cm, 10's -5.9 to -3.0 cm; 10's
+    back peets -11.9 to -7.7 cm) and about 1 cm toward his left. The gap between is filled by 17's streaky pieces
+    (seen from his left) and 17's and 03's (from his right). The same front peets, twice.
+  - **His whole peets:** only photo 10 shows them (03 and 07 show only the tips of his front peets under his chest
+    fluff; 17 none). Outlined by eye, as asked roughly: front peets about 176 px wide and 190 px long (on 10's surface
+    about 2.2 cm wide, 2.5-2.7 cm long); back peets about 185-190 px wide and 310 px long as seen (about 2.5 by 4.6
+    cm, and longer: they point at the camera).
+  - **The front photo's peets:** as drawn (the approved peet line) 205 x 116 px (cream, his right) and 212 x 98 px
+    (grey, his left): about 3.4-3.5 cm wide on its surface, the fluff round them included. In his model they run 2.0
+    and 1.0 cm front to back: the front photo covers about the front 1-2 cm of peets that are 2.5-2.7 cm long. That
+    depth is the front photo's guess along its own line of sight, so it may be reinterpreted with the front exact.
+  - **They disagree on width:** 2.2 cm from below, 3.4-3.5 cm from the front (my outline in 10 is the peet itself;
+    the front photo's takes in its fluff). Their spacing too: centres 4.9 cm apart in 10, 5.8 cm in the front photo.
+  - Plan said back to the owner (lesson 59): move photo 10 so its front peets' soles sit under the front photo's front
+    peets, their front ends together (no gap, one set), its belly and back peets coming with it as one piece, its
+    size unchanged; the front photo untouched (it is ranked first: nothing may change it). Asked: keep 10's size, or
+    also make its peets wider to the front photo's.
 - **His peets kept at the photo's distance from his forehead: built, NOT APPLIED, back to the owner** (owner,
   2026-12-18: "Measure the RGB difference between his shiny peets from his front angle, and another angle in direct
   illumination- his forehead, or something, from the same immutable anchor bnuy image ... apply that to the too shiny
