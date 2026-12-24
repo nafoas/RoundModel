@@ -1106,6 +1106,25 @@ excuse and was withdrawn.)
       his nose 6 cm lower than when he sits, so the nose and mouth support this but do not prove it.)
     - Also seen: from underneath, his back peets are drawn by photo 09, not 10, before the trial as well. Not yet
       looked into.
+  - **All of photo 10 moved: TRIAL, NOT APPLIED, better at the front, new problems at the back** (owner,
+    2026-12-24: "Move all of photo 10"). `peets_part.placed(..., how="whole")`, `seam_optimizer --whole-10-trial`,
+    `peets_part.json` ("second_trial_all_of_photo_10"), pictures `docs/images/overlay/2026-12-24_whole10_trial_*.png`.
+    - All of photo 10 moved as one piece, 2.99 cm forward and 1.07 cm toward his right, so its front peets' middles
+      and front ends meet the front photo's; its four peets made 1.18x bigger where they are, about one middle (the
+      fur between them grows with them), fading out over 4 cm into the fur round them: nothing cut (no two
+      neighbouring points pulled apart more than 0.05 mm beyond the 1.18x).
+    - First built with each pair about its own middle and a 1.5 cm fade: 6% of the fur beside his peets squeezed to
+      below 0.7 of its spacing (to 0.31), so changed before building. With 4 cm: 0.02% across him; along him 4.9%
+      (to about 0.6), in front of his front peets, where the fur farther from photo 10's camera is not made bigger.
+    - The front photo exact (637,497 of 637,497, both colourings). Photo 10's points left out as floating: 12 (72
+      before; 12,011 in the first trial). His nose now within 0.14 cm front to back of the front photo's (was 3.12),
+      0.42 across; his mouth 0.78 and 0.45.
+    - Better: from underneath, one set of front peets, under the front photo's; the old ones 4 cm behind are gone; his
+      belly runs on unbroken from them.
+    - Worse or still wrong: round his back peets, from underneath, 09 still draws them, and there is now a hole at his
+      right back peet and small holes at his back end; from his left, a fan-shaped fold in his underside that looks
+      like his back peet sticking down (in photo 10 his back legs are stretched out toward the camera); on both sides
+      a crease where photo 10 now ends, since it reaches less far back; 17's streaks are still above his front peets.
   - Plan said back to the owner (lesson 59): move photo 10 so its front peets' soles sit under the front photo's front
     peets, their front ends together (no gap, one set), its belly and back peets coming with it as one piece, its
     size unchanged; the front photo untouched (it is ranked first: nothing may change it). Asked: keep 10's size, or

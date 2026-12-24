@@ -838,14 +838,15 @@ def main(argv) -> int:
             grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         print(f"  side ears: {rep_s}", flush=True)
     rep_p = None
-    if "--peets-trial" in argv:                                   # owner 2026-12-24: "try rescaling his little peets"
-        import peets_part                                         # TRIAL, NOT APPLIED: tools/peets_part.py
+    if "--peets-trial" in argv or "--whole-10-trial" in argv:     # owner 2026-12-24: "try rescaling his little peets",
+        import peets_part                                         # then "Move all of photo 10". TRIALS, NOT APPLIED
         k = peets_part.KEY
         Xk = side_X.get(k)
         if Xk is None:
             Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
                       .reshape(models[k]["P"].shape), bends.get(k), centre)
-        Xk, sel, rep_p = peets_part.placed(Xk, models[k], models["anchor"], placements["anchor"])
+        Xk, sel, rep_p = peets_part.placed(Xk, models[k], models["anchor"], placements["anchor"],
+                                           how="whole" if "--whole-10-trial" in argv else "peets")
         side_X[k] = Xk
         grids[k] = splat_photo(Xk, models[k], centre, gain=moves[k][7:10])
         peet_cells = np.isfinite(splat_photo(Xk, dict(models[k], seen=models[k]["seen"] & sel), centre)[0])

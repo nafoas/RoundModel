@@ -441,3 +441,27 @@ def test_the_peets_trial_moves_only_photo_10s_peets_and_fits_them_to_the_front_p
                        np.mean([v["before"]["middle"] for v in backs], 0), atol=0.02)
     for v in p.values():
         assert abs(v["after"]["wide"][0] / v["before"]["wide"][0] - rep["size"]) < 0.02
+
+
+def test_moving_all_of_photo_10_keeps_it_in_one_piece_and_fits_its_front_peets():
+    """All of photo 10 moved by one shift beyond the fade round its peets; inside, its peets made bigger by one size,
+    smoothly (no pixel jumps away from its neighbour: nothing is cut); its front peets as far apart as the front
+    photo's, their front ends together."""
+    import peets_part as pp
+    box = px.his_box()
+    m, master = px.load("10"), px.load("anchor")
+    Xk = px.room(m, px.place(m, box))
+    X, sel, rep = pp.placed(Xk, m, master, px.anchor_placement(master), how="whole")
+    seen = m["seen"] & np.isfinite(Xk).all(-1)
+    D = X - Xk
+    w, _ = pp.fade_weights(m, Xk)
+    shift = np.asarray(rep["all_of_photo_10_moved_cm"])
+    assert np.allclose(D[seen & (w == 0)], D[seen & (w == 0)][0], atol=1e-9)
+    assert np.allclose(D[seen & (w == 0)][0], shift, atol=0.006)
+    for axis, both in ((1, seen[:, 1:] & seen[:, :-1]), (0, seen[1:] & seen[:-1])):   # nothing cut: no two neighbours
+        before = np.linalg.norm(np.diff(Xk, axis=axis), axis=-1)[both]                   # move apart more than the
+        after = np.linalg.norm(np.diff(X, axis=axis), axis=-1)[both]                     # size it is made bigger by
+        assert np.all(after <= rep["size"] * before + 0.01)       # 0.1 mm (found: at most 0.05 mm, at his sides)
+    assert abs(rep["photo10_front_peets_apart_cm"]["after"] - rep["front_photo_front_peets_apart_cm"]) < 0.01
+    fronts = [v["after"]["front_z"][0] for n, v in rep["peets"].items() if "front" in n]
+    assert abs(np.mean(fronts) - np.mean(rep["front_photo_front_ends_z"])) < 0.01

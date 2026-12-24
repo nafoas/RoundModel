@@ -3074,3 +3074,21 @@ thing anyways".
 - **Next (owner's call):** move all of photo 10 forward by that much, with its peets made bigger where they are, so
   nothing is cut away from him.
 
+## 2026-12-24 — Session 12, continued: all of photo 10 moved, TRIAL, NOT APPLIED
+
+Owner: "Move all of photo 10".
+
+- **Photos used:** photo 10 and the front photo (his peets, nose, mouth); every photo in the trial build. Expressions:
+  not used.
+- **Done:** `peets_part.placed(how="whole")` and `--whole-10-trial`: all of photo 10 moved 2.99 cm forward and 1.07 cm
+  toward his right, its peets 1.18x bigger about one middle, fading out over 4 cm (the first try at 1.5 cm squeezed 6%
+  of his fur; changed before building). His model saved and put back byte for byte; the trial's files kept apart.
+- **Result:** the front photo exact (637,497 of 637,497); 12 of photo 10's points floating (72 before); his nose within
+  0.14 cm. From underneath: one set of front peets. New: a hole at his right back peet and at his back end, a fold
+  on his left side that looks like his back peet sticking down, creases where photo 10 now ends; 17's streaks still
+  above his front peets. Pictures checked at full size from underneath and both sides.
+- Tests: moving all of photo 10 keeps it in one piece and fits its front peets. Full suite: 184 passed.
+- check.py: does not exist.
+- **Next (owner's call):** keep this direction and work through the back (his back peets, the holes and creases), or
+  not.
+

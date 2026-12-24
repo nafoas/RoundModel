@@ -21,6 +21,15 @@ In the build (seam_optimizer --peets-trial) his peets come from the fewest photo
 
 Usage: python tools/seam_optimizer.py --reuse-a --peets-trial (the trial build); python tools/peets_part.py BEFORE.npz
 AFTER.npz (its pictures).
+
+That first trial made him worse (cut away from photo 10's belly, its front peets no longer touched him and the build
+took most of them out). Second trial, `whole` (owner, 2026-12-24: "Move all of photo 10"; seam_optimizer
+--whole-10-trial): photo 10's front peets, nose and mouth all sit about 3.5 cm behind the front photo's, so all of
+photo 10 is moved as one piece, by the same rule (its front peets' middles across him and front ends at the front
+photo's), and its peets are made bigger where they are, the same size as before, all four about one middle (the fur
+between them with them), fading out over FADE_CM into the fur round them, so nothing is cut from him (4 cm: 0.02% of his
+fur squeezed below 0.7 of its spacing across him, 4.9% along him, in front of his front peets; 3 cm: 0.7% and 6.4%). (First built
+with each pair about its own middle and a 1.5 cm fade: that squeezed 6% of his fur to below 0.7 of its spacing.)
 """
 from __future__ import annotations
 
@@ -38,6 +47,7 @@ import pixel_models as px  # noqa: E402
 KEY = "10"
 FRONT_REGIONS = {"his right": 6, "his left": 8}      # the front photo's front peets (the approved peet parts)
 OUT = ROOT / "data/scene/overlay/peets_part.json"
+FADE_CM = 4.0        # whole: how far beyond his peets its being made bigger fades out (no cut, no seam)
 
 
 def selection(m):
@@ -66,8 +76,29 @@ def _stats(P):
                 long=float(np.percentile(P[:, 2], 97.5) - np.percentile(P[:, 2], 2.5)))
 
 
-def placed(Xk, m, master, master_placement):
-    """Photo 10's points with its peets made bigger and its front peets moved to the front photo's (module doc)."""
+def fade_weights(m, X):
+    """whole: how much of his peets' being made bigger each pixel of photo 10 takes: all of it across the area holding
+    all four peets (their outlines and the fur between them), nothing beyond FADE_CM from it, a smooth (cosine) fall
+    between, by distance in the picture. One area, so the fur between his peets grows with them (none squeezed)."""
+    from scipy import ndimage as ndi
+    from skimage.morphology import convex_hull_image
+    H, W = m["mask"].shape
+    yy, xx = np.mgrid[:H, :W]
+    d = np.linalg.norm(np.diff(X, axis=1), axis=-1)
+    both = m["mask"][:, 1:] & m["mask"][:, :-1]
+    cm_per_px = float(np.nanmedian(d[both]))
+    pads = np.zeros((H, W), bool)
+    for cx, cy, a, b in ba.PADS.values():
+        pads |= ((xx - cx) / a) ** 2 + ((yy - cy) / b) ** 2 <= 1
+    area = convex_hull_image(pads)
+    dist = ndi.distance_transform_edt(~area) * cm_per_px
+    w = np.where(dist <= FADE_CM, 0.5 * (1 + np.cos(np.pi * np.minimum(dist, FADE_CM) / FADE_CM)), 0.0)
+    return w, cm_per_px
+
+
+def placed(Xk, m, master, master_placement, how="peets"):
+    """Photo 10's points with its peets made bigger and its front peets moved to the front photo's (module doc).
+    how="peets": the first trial (only its peets, cut out and moved); how="whole": all of photo 10 moved."""
     sel = selection(m)
     front = [n for n in sel if "front" in n]           # image left = his right, image right = his left
     back = [n for n in sel if "back" in n]
@@ -78,24 +109,33 @@ def placed(Xk, m, master, master_placement):
     apart_10 = abs(st[front[1]]["middle"][0] - st[front[0]]["middle"][0])
     S = float(apart_front_photo / apart_10)
     X = Xk.copy()
-    for pair in (front, back):
-        c = np.mean([st[n]["middle"] for n in pair], 0)
-        for n in pair:
-            X[sel[n]] = c + S * (Xk[sel[n]] - c)
+    if how == "whole":
+        w, cpp = fade_weights(m, Xk)
+        c = np.mean([st[n]["middle"] for n in sel], 0)        # one middle for all four peets
+        X = X + w[..., None] * (S - 1) * (Xk - c)
+    else:
+        for pair in (front, back):
+            c = np.mean([st[n]["middle"] for n in pair], 0)
+            for n in pair:
+                X[sel[n]] = c + S * (Xk[sel[n]] - c)
     st2 = {n: _stats(X[s & ok]) for n, s in sel.items()}
     target_x = (fp["his left"]["middle"][0] + fp["his right"]["middle"][0]) / 2
     target_front = (fp["his left"]["front"] + fp["his right"]["front"]) / 2
     shift = np.array([target_x - np.mean([st2[n]["middle"][0] for n in front]), 0.0,
                       target_front - np.mean([st2[n]["front"] for n in front])])
-    for n in front:
-        X[sel[n]] = X[sel[n]] + shift
+    if how == "whole":
+        X = X + shift                                       # all of photo 10, as one piece
+    else:
+        for n in front:
+            X[sel[n]] = X[sel[n]] + shift
     st3 = {n: _stats(X[s & ok]) for n, s in sel.items()}
     r2 = lambda v: [round(float(x), 2) for x in np.atleast_1d(v)]
     rep = dict(
-        size=round(S, 4), front_photo_front_peets_apart_cm=round(float(apart_front_photo), 2),
+        how=how, size=round(S, 4), front_photo_front_peets_apart_cm=round(float(apart_front_photo), 2),
         photo10_front_peets_apart_cm=dict(before=round(float(apart_10), 2),
                                           after=round(float(abs(st3[front[1]]["middle"][0] - st3[front[0]]["middle"][0])), 2)),
-        front_peets_moved_cm=r2(shift),
+        front_peets_moved_cm=r2(shift), **({"all_of_photo_10_moved_cm": r2(shift), "fade_cm": FADE_CM}
+                                           if how == "whole" else {}),
         front_photo_front_ends_z=r2([fp["his right"]["front"], fp["his left"]["front"]]),
         peets={n: dict(before=dict(middle=r2(st[n]["middle"]), front_z=r2(st[n]["front"]), wide=r2(st[n]["wide"]),
                                    long=r2(st[n]["long"])),
@@ -179,4 +219,5 @@ def outlines_picture(path=None):
 
 
 if __name__ == "__main__":
-    print(pictures(Path(sys.argv[1]), Path(sys.argv[2])), outlines_picture())
+    tag = sys.argv[3] if len(sys.argv) > 3 else "2026-12-24_peets_trial"
+    print(pictures(Path(sys.argv[1]), Path(sys.argv[2]), tag=tag), "" if len(sys.argv) > 3 else outlines_picture())
