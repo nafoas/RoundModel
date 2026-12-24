@@ -3168,3 +3168,6 @@ Owner: "Apply tentatively".
   makes that step 0. The four biggest holes' mirror spots are filled for only 46%, 30%, 46%, 20%.
 - Photos used: all of his real photos, measured; no model change, no code change. check.py: does not exist.
 - **Next:** the owner looks over the suggestions; then step 0 (his pixel definition).
+- **Owner's review:** step 0 approved: one homogeneous pixel size over all of him, the front photo's (0.16 mm on his
+  surface); the other suggestions approved. Suggestion 12 (a CLAUDE.md line for other rabbits' fur) shown word for
+  word, waiting for the owner's OK. REGULARIZER and DECISIONS updated.

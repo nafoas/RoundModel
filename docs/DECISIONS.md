@@ -1340,6 +1340,9 @@ excuse and was withdrawn.)
   anatomy. (4) The front may be arranged differently in 3D as long as it adds back up exactly: "1:1 pixel perfect or
   it isn't allowed, because the front is the anchor". The owner names this phase the **Bnuy Anatomy Regularizer**:
   plan and suggestions in `docs/REGULARIZER.md` (waiting for the owner's review).
+- Owner's review of the suggestions: "add step zero, you need to fix that so he has an actual pixel resolution. Aim
+  for the pixel resolution of the Anchor Bnuy Front Angle. It needs to have a homogenous definition. I like the other
+  suggestions". Step 0: one pixel size over all of him, the front photo's 0.16 mm (REGULARIZER, suggestion 1).
 - Why (measured, `docs/images/overlay/2026-12-24_hole_causes.png` and the counts below): the old rule ranks the
   photos by how near the front their camera is (front, 17, 08, then 03/07/09/10, then 04/06, then 05), and at each
   spot the highest-ranked photo that sees it wins, even edge-on. 17 governs 8,234 spots in 59 pieces (biggest 3,121);

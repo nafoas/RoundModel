@@ -1,9 +1,13 @@
-# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan, NOT STARTED
+# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan approved, NOT STARTED
 
 The owner's name for this phase. It replaces the old rule for which photo makes which part of him, joins the photos
 with lined-up gradual blends, and fills his holes. Owner decisions and the measurements behind them: DECISIONS,
 "Which photo makes which part of him: consistency first". Status: agreed with the owner; suggestions below waiting for
 the owner's review; nothing built.
+
+**Owner's review (2026-12-24):** "add step zero, you need to fix that so he has an actual pixel resolution. Aim for
+the pixel resolution of the Anchor Bnuy Front Angle. It needs to have a homogenous definition. I like the other
+suggestions". Suggestion 12 (CLAUDE.md) shown to the owner word for word, waiting for their OK.
 
 ## The owner's rules (in their words where possible)
 
@@ -48,10 +52,19 @@ the owner's review; nothing built.
 
 ## Suggestions (for the owner to look over)
 
-1. **Step 0: his pixel definition first.** Keep every photo at its own pixels, as the front already is (each photo
-   drawn from its own points, or a grid at least as fine as the photos: about 0.15 mm). Check: each part of him in
-   the model as sharp as in its photo, side by side at full size; the front still exact. Everything after this
-   (blends, fills, "his pixel definition" for other rabbits' fur) is measured against it, so it goes first.
+1. **Step 0: his pixel definition first (APPROVED).** One homogeneous pixel size over all of him: the front photo's,
+   **0.16 mm** on his surface (its median where it sees him squarely). Today's model stores the other photos in cells
+   by direction from his middle, 0.25 deg each: 0.28-0.45 mm, and not even (wider the farther a spot is from his
+   middle, narrower toward the top and bottom). Step 0 replaces that with a surface sampled every 0.16 mm everywhere,
+   and every photo's own pixels put onto it.
+   - Photos with pixels finer than 0.16 mm (17 at 0.10, 09 0.14, 04 0.15, 05 0.15, 10 0.15) are averaged down to it.
+   - Photos slightly coarser (08 0.17, 03 0.18, 07 0.19): each of their pixels covers one or two cells, its colour
+     copied, nothing invented; averaging the cells back gives the photo exactly. They show as sharp as their photos,
+     not sharper.
+   - Where a photo sees him at a slant its pixels stretch; the detail there becomes homogeneous once step 2 gives each
+     part to the photo that sees it most squarely. Step 0 shows where detail still falls short.
+   - Check: each part of him side by side with its photo at full size; the front still exact (637,497 of 637,497).
+   Everything after this (blends, fills, other rabbits' fur) is measured against it, so it goes first.
 2. **Three maps, measured from his real photos before anything changes:**
    - his average colour (Fullbright, light taken out, over his white fur only: not his eye marks, ear insides, nose
      or peets), and how his colour drifts gently over his body (creamier toward his peets, for example);
