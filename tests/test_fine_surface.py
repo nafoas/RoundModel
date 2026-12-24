@@ -95,3 +95,12 @@ def test_surface_facing_points_out_of_him_everywhere_on_a_ball():
     X = np.stack([np.sin(th) * np.sin(ph), np.cos(th), np.sin(th) * np.cos(ph)], -1) * 5
     n = fs.normals_of(X, np.ones(th.shape, bool), np.zeros(3))
     assert np.sum(n * X / 5, -1).min() > 0.99                               # edges included
+
+
+def test_a_finer_layer_knows_which_build_it_was_made_from():
+    own = np.zeros((4, 5), np.int16); r = np.full((4, 5), 7.0); r[0, 0] = np.nan
+    a = fs.fingerprint(own, r)
+    assert a == fs.fingerprint(own.copy(), r.copy())
+    r2 = r.copy(); r2[2, 2] += 1e-6
+    own2 = own.copy(); own2[1, 1] = 3
+    assert a != fs.fingerprint(own, r2) and a != fs.fingerprint(own2, r)

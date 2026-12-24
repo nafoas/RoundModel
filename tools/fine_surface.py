@@ -412,7 +412,29 @@ def fine_grid_points(fine, centre):
     return out
 
 
-HOLE = (235, 40, 70)           # a hole: what shows there is the inside of his far side
+def drawing_points(fine, centre, which="rgb_fullbright"):
+    """For drawing: each photo's fine surface spread on its own (never joined across a seam to another photo's
+    surface), as points, their colours, their surface facing (out of him) and which photo each comes from."""
+    Xg = fine_grid_points(fine, centre)
+    own, keep = fine["own"], fine["keep"]
+    P, C, N, O = [], [], [], []
+    for i in np.unique(own[keep]):
+        m = keep & (own == i)
+        c = np.concatenate([np.asarray(fine[which], np.float32), normals_of(Xg, m, centre)], -1)
+        p_, c_ = spread(Xg, m, c)
+        P.append(p_); C.append(c_[:, :3]); N.append(c_[:, 3:]); O.append(np.full(len(p_), i, np.int16))
+        del c
+    return np.concatenate(P), np.concatenate(C), np.concatenate(N), np.concatenate(O)
+
+
+def fingerprint(own, r):
+    """Which build a finer layer was made from (its owners and depths)."""
+    import hashlib
+    return hashlib.sha1(np.ascontiguousarray(own).tobytes() +
+                        np.ascontiguousarray(np.nan_to_num(np.asarray(r, np.float64), nan=-1.0)).tobytes()).hexdigest()
+
+
+HOLE = (235, 40, 70)           # a hole: what shows there is the inside of his surface
 
 
 def normals_of(Xg, valid, centre):
@@ -435,12 +457,12 @@ def normals_of(Xg, valid, centre):
 
 
 def view_render(pts, colours, view, px_per_cm=10 / TARGET_MM, size_cm=26, centre=None, see_through_cm=0.3,
-                holes=True, normals=None):
+                holes=True, normals=None, hole_colour=HOLE):
     """His model as a picture with one picture pixel per 0.16 mm (his pixel size): every point drawn in the one pixel
     it falls in, nearest wins (give it points spread over their pixels' areas: `spread`); a pixel no point reached, or
     one showing something far behind its neighbours (his far side through a gap), takes its nearest neighbour's
     colour (copied, never mixed). `holes`: where what shows is the inside of his surface (its outward side faces away
-    from the viewer: `normals`, else its direction from his middle), the pixel is painted HOLE: a hole in front."""
+    from the viewer: `normals`, else its direction from his middle), the pixel is painted `hole_colour`: a hole in front."""
     right, up, fwd = px.view_axes(**view)
     c = np.asarray(centre)
     u = (pts - c) @ right; v = (pts - c) @ up; d = (pts - c) @ fwd
@@ -449,7 +471,7 @@ def view_render(pts, colours, view, px_per_cm=10 / TARGET_MM, size_cm=26, centre
         if normals is not None:
             nf = np.asarray(normals, float) @ fwd
             far = np.where(np.isfinite(nf), nf > 0.2, far)
-        colours = np.where(far[:, None], np.array(HOLE, float), np.asarray(colours, float))
+        colours = np.where(far[:, None], np.array(hole_colour, float), np.asarray(colours, float))
     n = int(round(size_cm * px_per_cm))
     x = np.floor(n / 2 + u * px_per_cm).astype(np.int64); y = np.floor(n / 2 - v * px_per_cm).astype(np.int64)
     ok = (x >= 0) & (x < n) & (y >= 0) & (y < n)

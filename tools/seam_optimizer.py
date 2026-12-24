@@ -28,8 +28,9 @@ Usage: python tools/seam_optimizer.py [--reuse-a | --pictures]
        -> data/scene/overlay/optimized.json + docs/images/overlay/optimized_*.png (--reuse-a: stage A's moves from
           .cache/, as computed last time; it is deterministic, but stale once any photo's colours or placement
           change: run it without --reuse-a then)
-       --fine: TRIAL (Bnuy Anatomy Regularizer step 0, owner 2026-12-24): also the other photos at one pixel size,
-          the front photo's (tools/fine_surface.py) -> .cache/optimized_fine.npz / .json; his model itself unchanged
+       Also the other photos at one pixel size, the front photo's (Bnuy Anatomy Regularizer step 0, tools/
+          fine_surface.py; in his model tentatively, owner 2026-12-24) -> .cache/optimized_fine.npz; his side
+          pictures are drawn from it. --no-fine: as before (the build's grid only)
 """
 from __future__ import annotations
 
@@ -932,8 +933,10 @@ def main(argv) -> int:
         rep_fb["master_check_relit_by_the_front_photos_own_light"] = check_fb
         rep_fb["the_same_points_as_the_photo_coloured_model"] = bool(np.array_equal(X_fb, X_low))
         print("  master check, the Fullbright relit by the front photo's own light:", check_fb, flush=True)
-    if "--fine" in argv and FULLBRIGHT:                           # Regularizer step 0 (owner, 2026-12-24): one pixel
-        import fine_surface                                       # size over all of him, the front photo's. TRIAL
+    fine, rep_fine = None, None
+    if "--no-fine" not in argv and FULLBRIGHT:                    # Regularizer step 0 (owner, 2026-12-24): one pixel
+        import fine_surface                                       # size over all of him, the front photo's. IN HIS
+                                                                  # MODEL, TENTATIVELY (owner approved, 2026-12-24)
         positions = {k: side_X[k] if k in side_X else
                      bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
                           .reshape(models[k]["P"].shape), bends.get(k), centre) for k in keys if k != "anchor"}
@@ -947,8 +950,11 @@ def main(argv) -> int:
             master_relit, proj, Xf, cf)
         print("  fine surface:", {k: v for k, v in rep_fine.items() if k != "photos"}, flush=True)
         np.savez_compressed(px.CACHE / "optimized_fine.npz", centre=centre, keys=np.array(keys),
+                            built_from=fine_surface.fingerprint(own, rB),
                             **{k: v for k, v in fine.items() if k not in ("F", "SUB")}, F=fine["F"], SUB=fine["SUB"])
         (px.CACHE / "optimized_fine.json").write_text(json.dumps(rep_fine, indent=1))
+    elif (px.CACHE / "optimized_fine.npz").exists():
+        (px.CACHE / "optimized_fine.npz").unlink()                # never left over from another build
     doc = dict(
         about="The seam optimizer (owner's method step 4, 2026-12-04): stage A one small move per photo, stage B a "
               "gentle blend on the lower-ranked side of each seam. Deterministic.",
@@ -967,21 +973,26 @@ def main(argv) -> int:
         colour=("the Fullbright Bnuy (only each photo's light taken out; owner 2026-12-23)" if FULLBRIGHT
                 else "the photos' own colours, in their own light"),
         **(dict(fullbright=rep_fb) if rep_fb else {}),
+        **(dict(one_pixel_size=dict(rep_fine, about="Bnuy Anatomy Regularizer step 0 (owner, 2026-12-24): the other "
+                                    "photos at the front photo's pixel size; in his model tentatively")) if rep_fine
+           else {}),
         shares=shares(keys, own))
     (px.OUT / "optimized.json").write_text(json.dumps(doc, indent=1))
     np.savez_compressed(px.CACHE / "optimized.npz", keys=np.array(keys), own=own, r=rB, lab=LB, dR=dR, dL=dL,
                         r_rough=r0[0], lab_rough=r0[2], own_rough=r0[3], centre=centre, lab_photo_light=LB_photo,
                         fullbright=FULLBRIGHT)
-    pictures(keys, centre, master_draw, proj, own, rB, LB, master_img, front_img)
+    pictures(keys, centre, master_draw, proj, own, rB, LB, master_img, front_img, fine)
     seam_pictures()
     print(json.dumps(doc["seams"], indent=1))
     return 0
 
 
-def pictures(keys, centre, master, proj, own, rr, LL, master_img, front_img=None):
+def pictures(keys, centre, master, proj, own, rr, LL, master_img, front_img=None, fine=None):
     """The model now: from the master's own camera (front), then his left, back, his right, top and underneath; top
     row in colour, bottom row by master photo. And the owner's check: the master photo with every pixel where the
-    model differs from it tinted red, and anything of the model outside his outline tinted blue."""
+    model differs from it tinted red, and anything of the model outside his outline tinted blue. With `fine` (step
+    0's layer), the sides are drawn from it at his one pixel size (0.16 mm per picture pixel), each photo's surface on
+    its own, and red where the inside of his surface shows (a hole)."""
     from PIL import Image, ImageDraw
     X_low, rgb_low = lower_points(own, rr, LL, centre)
     low_own = own[(own > 0) & np.isfinite(rr) & np.isfinite(LL[..., 0])]
@@ -996,6 +1007,19 @@ def pictures(keys, centre, master, proj, own, rr, LL, master_img, front_img=None
     ys, xs = np.nonzero(master["mask"])
     y0, y1, x0, x1 = max(ys.min() - 40, 0), min(ys.max() + 40, H), max(xs.min() - 40, 0), min(xs.max() + 40, W)
     side = max(y1 - y0, x1 - x0)
+    side_view = lambda vname, colours: px.view_render(X, colours, px.VIEWS[vname], px_per_cm=48, centre=centre)
+    if fine is not None:                                          # Regularizer step 0: at his one pixel size
+        import fine_surface as fs
+        Xg_m = px.room(master, px.anchor_placement(master))
+        cm = np.concatenate([np.asarray(master["colour"], float), fs.normals_of(Xg_m, master["seen"], centre)], -1)
+        PM, CM = fs.spread(Xg_m, master["seen"], cm)
+        PF, CF, NF, OF = fs.drawing_points(fine, centre, "rgb_fullbright" if FULLBRIGHT else "rgb_photo")
+        P_all = np.concatenate([PF, PM]); N_all = np.concatenate([NF, CM[:, 3:]])
+        C_all = np.concatenate([CF, CM[:, :3]]); O_all = np.concatenate([pal[OF], np.repeat(pal[:1], len(PM), 0)])
+        del PF, CF, NF, OF, PM, CM
+        side_view = lambda vname, colours: fs.view_render(P_all, C_all if colours is col else O_all, px.VIEWS[vname],
+                                                          centre=centre, normals=N_all,    # by photo: holes black
+                                                          hole_colour=fs.HOLE if colours is col else (0, 0, 0))
     rows = []
     for colours in (col, owc):
         img, _ = (px.draw(proj, H, W, X, colf, cov) if colours is col else px.draw(proj, H, W, X, colours.astype(float)))
@@ -1005,8 +1029,8 @@ def pictures(keys, centre, master, proj, own, rr, LL, master_img, front_img=None
         tiles = [front.resize((390, 390), Image.LANCZOS)]
         ImageDraw.Draw(tiles[0]).text((6, 4), "front (master's own camera)", fill=(0, 0, 0))
         for vname in ("his left", "back", "his right", "top", "underneath"):
-            full = px.view_render(X, colours, px.VIEWS[vname], px_per_cm=48, centre=centre)
-            if colours is col:                                    # rule 6: every side at full size (48 px per cm)
+            full = side_view(vname, colours)
+            if colours is col:                                    # rule 6: every side at full size
                 Image.fromarray(full).save(px.IMG / f"optimized_{vname.replace(' ', '_')}_full.png")
             im = Image.fromarray(full).resize((390, 390), Image.LANCZOS)
             ImageDraw.Draw(im).text((6, 4), vname, fill=(0, 0, 0))
@@ -1018,6 +1042,8 @@ def pictures(keys, centre, master, proj, own, rr, LL, master_img, front_img=None
     legend = Image.new("RGB", (6 * 394, 26), "white"); dr = ImageDraw.Draw(legend)
     for i, k in enumerate(keys):
         dr.rectangle([8 + i * 150, 6, 22 + i * 150, 20], fill=px.COLOURS[k]); dr.text((28 + i * 150, 7), k, fill=(0, 0, 0))
+    if fine is not None:
+        dr.text((8 + len(keys) * 150, 7), "a hole (the inside of his surface): red above, black below", fill=(0, 0, 0))
     sheet = Image.new("RGB", (6 * 394, 2 * 394 + 26), "white")
     sheet.paste(rows[0], (0, 0)); sheet.paste(rows[1], (0, 394)); sheet.paste(legend, (0, 788))
     sheet.save(px.IMG / "optimized_views.png")
@@ -1107,7 +1133,15 @@ if __name__ == "__main__":
             img, _ = px.master_check(relit, proj, X_low, rgb_low)
         else:
             img, _ = px.master_check(master, proj, X_low, rgb_low)
-        pictures(list(z["keys"]), z["centre"], master, proj, z["own"], z["r"], z["lab"], img, front)
+        fine = None
+        if (px.CACHE / "optimized_fine.npz").exists():           # step 0's layer, only if made from this build
+            import fine_surface
+            f = np.load(px.CACHE / "optimized_fine.npz")
+            if "built_from" in f.files and str(f["built_from"]) == fine_surface.fingerprint(z["own"], z["r"]):
+                fine = {k: f[k] for k in f.files}
+            else:
+                print("  the finer layer is not from this build: sides drawn from the build's grid", flush=True)
+        pictures(list(z["keys"]), z["centre"], master, proj, z["own"], z["r"], z["lab"], img, front, fine)
         seam_pictures()
         raise SystemExit(0)
     raise SystemExit(main(sys.argv[1:]))

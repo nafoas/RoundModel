@@ -1,4 +1,4 @@
-# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan approved; step 0 built as a TRIAL, not in his model
+# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan approved; step 0 in his model tentatively; next, step 0b
 
 The owner's name for this phase. It replaces the old rule for which photo makes which part of him, joins the photos
 with lined-up gradual blends, and fills his holes. Owner decisions and the measurements behind them: DECISIONS,
@@ -53,6 +53,68 @@ exception, "One pixel definition", the current plan pointing here).
   (`data/scene/overlay/hole_causes.json`). The biggest holes come in mirrored pairs: the mirror side is filled for
   only 46%, 30%, 46% and 20% of the four biggest.
 
+**Owner's review of step 0 (2026-12-24):** approved, on two conditions: step 0b below comes before step 1, and
+every part of him ends at one definition. In the owner's words: DECISIONS, "Step 0 approved, on two conditions".
+
+**The order now:** 0 his pixel definition (in his model, tentatively); **0b his shape** (below); 1 the three maps;
+2 who makes what; 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review
+of him as a whole. Every step from here also keeps the definition rule below.
+
+## Step 0b: his shape first (owner, 2026-12-24), before step 1 and before any smoothing
+
+"If you look at his silhouette, especially from above or from the left, you see how the right angle of him is
+grievously misaligned. It is jagged, and you can see the inside of him at points. That needs to be fixed before any
+smoothing can begin." His right means HIS right (the owner).
+
+- **Measured** (step 0's layer, before planning the fix; `docs/images/overlay/2026-12-24_step0b_whose_inside_*.png`,
+  each spot coloured by the photo that makes it, the inside of a photo's surface striped in its colour):
+  - His right side is photo 03's part. From his left, 5.35 cm2 of 03's inside shows past his back (up to 9.5 mm
+    wide, along about 6 cm of his back edge): 03 sticks out past his back and curls over. This is the 10 mm step
+    between 03 and 09 measured before the plan.
+  - From above, 1.65 cm2 of 03's inside shows where his right side should meet his back (09), and his belly's
+    inside (photo 10) shows through the gap beside it. His outline there is jagged, with specks outside it.
+- **Do:**
+  1. Find the cause first (where 03 sits against his back and top, and why it does not meet them), then fix it by
+     placing and fitting, as trial 4 did for photo 10: measuring and placing only, nothing traced or cut out.
+  2. His right ear comes from 03 (a Sensitive Bnuy Area, kept from the front photo, 03 and 07): it must come out as
+     approved, checked pixel by pixel; when unsure, leave it untouched and ask.
+  3. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,
+     and each place listed with its cause. Fix what is the same cause; list the rest for the owner.
+- **Loose pieces** ("weird dots of random photos that aren't connected, or other floating bits"): every piece of a
+  photo that is separate from that photo's main part, by its surface (not by a picture), listed with its size, its
+  place and what touches it, and classified:
+  - **(a) a floating bit that isn't supposed to be there at all:** removed entirely;
+  - **(b) it should connect, but a hole stops it:** kept, marked, and fixed in the blends (step 4) and the hole
+    filling (steps 3 and 5).
+  - In the Sensitive Bnuy Areas (eyes, ears, peets, nose, mouth, whisker pads): spot by spot, each reason written
+    down; when unsure, not touched (kept as (b)) and shown to the owner.
+  - Counted first (step 0's build, same photo, neighbouring cells, no step over 3 mm): besides each photo's main
+    part, about 1,600 pieces; about 1,580 of them specks under 0.1 cm2 (5.4 cm2 in all), 22 of 0.1-1 cm2, 6 over
+    1 cm2. A separate piece is not always loose: a photo's part can be split by another photo's part, so each one
+    is classified, not counted as wrong.
+- **Check:** every side at full size, before and after, with the inside showing counted per photo; his outline from
+  above and from his left next to his photos; the front exact (637,497 of 637,497); the list of pieces with each
+  class and reason on the review sheet before anything is removed.
+
+## By the end: one definition everywhere (owner, 2026-12-24)
+
+"Make sure ... that the areas that aren't at the right pixel definition are eventually fixed as it becomes possible
+to fix them. It needs to have the same definition by the end of this."
+
+- Every step reports the pixel-size table (by area, per photo) next to the step before. No step may make any part of
+  him coarser.
+- A standing list of every part still coarser than 0.16 mm (more than 10% over), with why and which step can fix it:
+  seen at a slant -> step 2 (the photo that sees it most squarely); borders -> step 4 (blends at 0.16 mm); holes ->
+  steps 3 and 5 (at his pixel definition).
+- **The limit, measured:** even where their photos see him squarely, 03 (his right side, 0.180 mm), 07 (his left
+  side, 0.188 mm) and 10 (his belly, 0.178 mm since trial 4 made photo 10 bigger) are 11-18% coarser than 0.16 mm.
+  Copying their pixels cannot make them finer without inventing detail ("Upscaling is allowed only if it is regular
+  and still 1:1 ties back to the original reference photo via averaging"). With today's photos those parts can reach
+  0.18-0.19 mm, not 0.16. Closing that gap is the owner's call, for example a closer photo of that part; never
+  invented detail, and never another rabbit's photo outside holes step two without asking first (CLAUDE.md rule 1).
+- **End check:** the table shows all of him at 0.16 mm (within 10%) and the list is empty, or each item left on it is
+  agreed with the owner.
+
 ## Suggestions (for the owner to look over)
 
 1. **Step 0: his pixel definition first (APPROVED).** One homogeneous pixel size over all of him: the front photo's,
@@ -68,9 +130,12 @@ exception, "One pixel definition", the current plan pointing here).
      part to the photo that sees it most squarely. Step 0 shows where detail still falls short.
    - Check: each part of him side by side with its photo at full size; the front still exact (637,497 of 637,497).
    Everything after this (blends, fills, other rabbits' fur) is measured against it, so it goes first.
-   - **Built as a trial (2026-12-24)**: `python tools/seam_optimizer.py --reuse-a --fine` (`tools/fine_surface.py`;
-     record `data/scene/overlay/fine_surface.json`; sheets `docs/images/review/2026-12-24_step0_*.png`). His model
-     itself is unchanged; the trial adds `.cache/optimized_fine.npz`. The other photos on a grid 4x finer each way
+   - **In his model, tentatively (owner approved, 2026-12-24)**: every build makes it (`tools/fine_surface.py` ->
+     `.cache/optimized_fine.npz`, report in `data/scene/overlay/optimized.json`, "one_pixel_size"), and his side
+     pictures (`docs/images/overlay/optimized_*_full.png`, `optimized_views.png`) are drawn from it at 0.16 mm per
+     picture pixel, holes red (black on the by-photo row). `--no-fine`: as before. The build's grid underneath is
+     unchanged, array for array. Trial record `data/scene/overlay/fine_surface.json`; sheets
+     `docs/images/review/2026-12-24_step0_*.png`. The other photos on a grid 4x finer each way
      (at most 0.13 mm on him), each photo pixel copied over the cells it covers, nothing mixed; the same cells, the
      same photo in each (624,865 build cells, none added); the front exact, both colourings. Pixel size over the
      other photos' part of him, by area: at 0.16 mm (within 10%) 2.7% -> 13.3%, 0.18-0.24 mm 14.8% -> 46.2%,
@@ -130,6 +195,6 @@ exception, "One pixel definition", the current plan pointing here).
     his holes is a new exception: suggest one line in CLAUDE.md in the owner's words (the look of the fur only, only
     for holes no photo of him sees, his shape, the owner's OK for each area), so a later session does not stop on
     it. The owner's call; not edited without their OK.
-13. **One step per session** (rule 9), each ending with a review sheet: 0 pixel definition; 1 the three maps; 2 who
-    makes what; 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review of
+13. **One step per session** (rule 9), each ending with a review sheet: 0 pixel definition; 0b his shape (owner,
+    2026-12-24); 1 the three maps; 2 who makes what; 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review of
     him as a whole.

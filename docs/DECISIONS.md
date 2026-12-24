@@ -1304,7 +1304,7 @@ excuse and was withdrawn.)
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models
   put them behind his nose (MoGe-2 5.7 cm, Depth Pro 13 cm).
 
-## Which photo makes which part of him: consistency first (owner, 2026-12-24; the Bnuy Anatomy Regularizer: step 0 a TRIAL, the rest not built yet)
+## Which photo makes which part of him: consistency first (owner, 2026-12-24; the Bnuy Anatomy Regularizer: step 0 in his model tentatively, the rest not built yet)
 - Owner: "We optimize for consistency, not for closeness to the master. Photo 10 (belly) is obviously the main
   authority for his little belly. Only photo 10 should go into it. Same for each photo and what they respectively
   govern. Bleed and overlap should only really happen when they are two photos that govern similar sections of him,
@@ -1358,6 +1358,22 @@ excuse and was withdrawn.)
   there even before any trimming (biggest: beside his left back peet 3.12, beside his right 1.84, at his ear bases
   1.10 and 0.71); 1.28 cm2: trimmed, past the outline of a photo ranked above it or below the floor (by 1.4-2.5 cm);
   0.58 cm2: removed so nothing floats. `data/scene/overlay/hole_causes.json`.
+- **Step 0 approved, on two conditions (owner, 2026-12-24):** "we need to fix his anatomy. If you look at his
+  silhouette, especially from above or from the left, you see how the right angle of him is grievously misaligned.
+  It is jagged, and you can see the inside of him at points. That needs to be fixed before any smoothing can begin.
+  Likewise, weird dots of random photos that aren't connected, or other floating bits, need to be removed. Classify
+  them as either a floating bit that isn't supposed to be there at all (to remove entirely) or that should connect,
+  but a hole is preventing it from connecting (to fix in the blending and hole filling). I approve step zero as long
+  as you make sure to both add this as a step before we begin step one, and that the areas that aren't at the right
+  pixel definition are eventually fixed as it becomes possible to fix them. It needs to have the same definition by
+  the end of this." And: "When I say right side, I mean his right, not our right".
+  - So: step 0 goes into his model tentatively; **step 0b, his shape**, comes before step 1 and before any smoothing;
+    and one definition everywhere is a condition for finishing the Regularizer. Details: `docs/REGULARIZER.md`.
+  - Measured (step 0's layer): his right side is photo 03's part. From his left, 5.35 cm2 of photo 03's inside
+    shows past his back (up to 9.5 mm wide, along about 6 cm of his back edge): 03's surface sticks out past his back
+    and curls over (the 10 mm step between 03 and 09 measured above). From above, 1.65 cm2 of 03's inside shows
+    where his right side should meet his back, and his belly's inside (photo 10) shows through the gap beside it.
+    `docs/images/overlay/2026-12-24_step0b_whose_inside_{his_left,top}.png`.
 
 ## Photos and repo (2026-11-07)
 

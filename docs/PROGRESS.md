@@ -3200,3 +3200,32 @@ Owner: "Apply tentatively".
 - Tests: `tests/test_fine_surface.py` (8). check.py: does not exist.
 - **Next (owner's call):** put step 0 in his model (the build makes the finer layer every time, and his pictures are
   drawn from it), or change it first; then step 1, the three maps.
+
+## 2026-12-24 — Session 12, continued: step 0 in his model tentatively; step 0b and the one-definition rule added
+
+- **Owner:** step 0 approved, on two conditions: (1) a new step before step 1 and before any smoothing: fix his
+  shape ("the right angle of him is grievously misaligned. It is jagged, and you can see the inside of him at
+  points"; his right, not ours), and classify every loose bit as (a) not supposed to be there, removed, or (b) should
+  connect but a hole stops it, fixed in the blends and hole filling; (2) every part of him at the same definition by
+  the end. Their words: DECISIONS, "Step 0 approved, on two conditions".
+- **Step 0 in his model, tentatively:** every build now makes the finer layer (`--no-fine` to go back), and his side
+  pictures are drawn from it at 0.16 mm per picture pixel, each photo's surface on its own, holes red (black on the
+  by-photo row, where the front photo's colour is red). Checked: the build's grid is the same, array for array; the
+  finer layer is the same as the trial's, array for array; the front photo exact, 637,497 of 637,497, both
+  colourings. A small difference from the review sheets: the pictures now work out which way his surface faces
+  within each photo's own surface (the sheets did it across seams), so a few thousand pixels at seams and hole edges
+  differ in being red (his left 35,712 red pixels now, the sheet 37,954). Red pixels per side: his left 35,712, his
+  right 21,906, back 85,142, top 41,364, underneath 56,417.
+- **Measured for step 0b** (`docs/images/overlay/2026-12-24_step0b_whose_inside_{his_left,top}.png`): his right side
+  is photo 03's part. From his left, 5.35 cm2 of 03's inside shows past his back, up to 9.5 mm wide along about
+  6 cm (03 sticks out past his back and curls over; the 10 mm step between 03 and 09 measured before). From above,
+  1.65 cm2 of 03's inside shows where his right side should meet his back, with his belly's inside (photo 10) showing
+  through the gap. Loose pieces counted (same photo, neighbouring cells, no step over 3 mm): about 1,600 besides each
+  photo's main part, about 1,580 of them specks under 0.1 cm2 (5.4 cm2 in all).
+- **The definition limit, said plainly:** even seen squarely, 03 (0.180 mm), 07 (0.188) and 10 (0.178) are 11-18%
+  coarser than 0.16 mm; from today's photos his right side, left side and belly can reach 0.18-0.19 mm, not 0.16.
+  The owner's call how to close it (for example closer photos); never invented detail.
+- Plan: `docs/REGULARIZER.md` (step 0b; "By the end: one definition everywhere"; the order now).
+- Photos used: all of his real photos, each where it already makes him. Tests: 193 passed. check.py: does not
+  exist. First pass, not yet verified.
+- **Next session: step 0b**, starting with why photo 03 sticks out past his back and does not meet 09 on top.

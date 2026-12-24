@@ -1096,6 +1096,175 @@
   },
   "the_same_points_as_the_photo_coloured_model": true
  },
+ "one_pixel_size": {
+  "fine_grid": [
+   2880,
+   5760
+  ],
+  "fine_cell_deg": 0.0625,
+  "points_per_photo_pixel": 9,
+  "target_mm": 0.16,
+  "photos": {
+   "17": {
+    "pixel_mm_where_seen_squarely": 0.101,
+    "averaged_down_by": 1.58,
+    "fine_cells": 131744,
+    "a_point_of_its_own_in_the_cell": 59832,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 71886,
+    "no_point_within_2_build_cells_its_build_cells_colour": 26
+   },
+   "08": {
+    "pixel_mm_where_seen_squarely": 0.171,
+    "averaged_down_by": null,
+    "fine_cells": 939760,
+    "a_point_of_its_own_in_the_cell": 490646,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 449080,
+    "no_point_within_2_build_cells_its_build_cells_colour": 34
+   },
+   "03": {
+    "pixel_mm_where_seen_squarely": 0.18,
+    "averaged_down_by": null,
+    "fine_cells": 1456912,
+    "a_point_of_its_own_in_the_cell": 1331025,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 124015,
+    "no_point_within_2_build_cells_its_build_cells_colour": 1872
+   },
+   "07": {
+    "pixel_mm_where_seen_squarely": 0.188,
+    "averaged_down_by": null,
+    "fine_cells": 678432,
+    "a_point_of_its_own_in_the_cell": 542190,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 135074,
+    "no_point_within_2_build_cells_its_build_cells_colour": 1168
+   },
+   "09": {
+    "pixel_mm_where_seen_squarely": 0.145,
+    "averaged_down_by": null,
+    "fine_cells": 3266320,
+    "a_point_of_its_own_in_the_cell": 1612257,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 1653780,
+    "no_point_within_2_build_cells_its_build_cells_colour": 283
+   },
+   "10": {
+    "pixel_mm_where_seen_squarely": 0.178,
+    "averaged_down_by": null,
+    "fine_cells": 2998016,
+    "a_point_of_its_own_in_the_cell": 1774739,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 1223277,
+    "no_point_within_2_build_cells_its_build_cells_colour": 0
+   },
+   "04": {
+    "pixel_mm_where_seen_squarely": 0.147,
+    "averaged_down_by": null,
+    "fine_cells": 247648,
+    "a_point_of_its_own_in_the_cell": 227720,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 19928,
+    "no_point_within_2_build_cells_its_build_cells_colour": 0
+   },
+   "06": {
+    "pixel_mm_where_seen_squarely": 0.164,
+    "averaged_down_by": null,
+    "fine_cells": 278832,
+    "a_point_of_its_own_in_the_cell": 261437,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 17118,
+    "no_point_within_2_build_cells_its_build_cells_colour": 277
+   },
+   "05": {
+    "pixel_mm_where_seen_squarely": 0.155,
+    "averaged_down_by": null,
+    "fine_cells": 176,
+    "a_point_of_its_own_in_the_cell": 4,
+    "copied_from_its_nearest_point_slanted_pixel_bigger_than_the_cell": 172,
+    "no_point_within_2_build_cells_its_build_cells_colour": 0
+   }
+  },
+  "exact_check_per_point": {
+   "17": {
+    "points": 131744,
+    "failing_exact_check": 1824,
+    "moved_in": 1824,
+    "left_out": 0
+   },
+   "08": {
+    "points": 939760,
+    "failing_exact_check": 4004,
+    "moved_in": 4004,
+    "left_out": 0
+   },
+   "03": {
+    "points": 1456912,
+    "failing_exact_check": 3940,
+    "moved_in": 3940,
+    "left_out": 0
+   },
+   "07": {
+    "points": 678432,
+    "failing_exact_check": 3642,
+    "moved_in": 3642,
+    "left_out": 0
+   },
+   "09": {
+    "points": 3266320,
+    "failing_exact_check": 7909,
+    "moved_in": 7909,
+    "left_out": 0
+   },
+   "10": {
+    "points": 2998016,
+    "failing_exact_check": 4549,
+    "moved_in": 4549,
+    "left_out": 0
+   },
+   "04": {
+    "points": 247648,
+    "failing_exact_check": 2996,
+    "moved_in": 2996,
+    "left_out": 0
+   },
+   "06": {
+    "points": 278832,
+    "failing_exact_check": 1213,
+    "moved_in": 1213,
+    "left_out": 0
+   },
+   "05": {
+    "points": 176,
+    "failing_exact_check": 0,
+    "moved_in": 0,
+    "left_out": 0
+   }
+  },
+  "fine_points": 9997840,
+  "definition_by_area": {
+   "percent_of_their_area": {
+    "0.00-0.18 mm": 13.3,
+    "0.18-0.24 mm": 46.2,
+    "0.24-0.32 mm": 20.5,
+    "0.32-0.48 mm": 14.8,
+    "over 0.48 mm": 5.2,
+    "unknown": 0.0,
+    "median_mm": 0.193
+   },
+   "note": "0.16 mm is the front photo's; up to 10% over counts as the same"
+  },
+  "master_check_photo_colours": {
+   "his_pixels": 637497,
+   "identical_pixels": 637497,
+   "differing_pixels": 0,
+   "largest_difference": 0.0,
+   "model_showing_outside_his_outline": 0,
+   "his_pixels_left_empty": 0
+  },
+  "master_check_fullbright_relit_by_the_front_photos_own_light": {
+   "his_pixels": 637497,
+   "identical_pixels": 637497,
+   "differing_pixels": 0,
+   "largest_difference": 0.0,
+   "model_showing_outside_his_outline": 0,
+   "his_pixels_left_empty": 0
+  },
+  "about": "Bnuy Anatomy Regularizer step 0 (owner, 2026-12-24): the other photos at the front photo's pixel size; in his model tentatively"
+ },
  "shares": {
   "percent_of_his_surface_by_direction": {
    "anchor": 44.14,
