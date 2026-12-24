@@ -3171,3 +3171,6 @@ Owner: "Apply tentatively".
 - **Owner's review:** step 0 approved: one homogeneous pixel size over all of him, the front photo's (0.16 mm on his
   surface); the other suggestions approved. Suggestion 12 (a CLAUDE.md line for other rabbits' fur) shown word for
   word, waiting for the owner's OK. REGULARIZER and DECISIONS updated.
+- **CLAUDE.md updated** with the owner's OK: rule 1's second exception (other rabbits' fur, only in the
+  Regularizer's hole filling; anywhere else, always ask first), "One pixel definition", current plan
+  `docs/REGULARIZER.md`. Read over once more in full: consistent with the rest.

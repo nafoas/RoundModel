@@ -1343,6 +1343,11 @@ excuse and was withdrawn.)
 - Owner's review of the suggestions: "add step zero, you need to fix that so he has an actual pixel resolution. Aim
   for the pixel resolution of the Anchor Bnuy Front Angle. It needs to have a homogenous definition. I like the other
   suggestions". Step 0: one pixel size over all of him, the front photo's 0.16 mm (REGULARIZER, suggestion 1).
+- CLAUDE.md (owner: "I think you need to tighten the wording just a bit more, to specify it is implied to only be
+  used in this specific step, and if you find yourself doing it in any other step, to always ask first without
+  exceptions. I wouldn't want you just doing this all the time"; then "add everything you said you'd add"): rule 1's
+  second exception (other rabbits' fur, for the Regularizer's hole filling only; anywhere else, always ask first),
+  "One pixel definition" (0.16 mm, the same everywhere), and the current plan now `docs/REGULARIZER.md`.
 - Why (measured, `docs/images/overlay/2026-12-24_hole_causes.png` and the counts below): the old rule ranks the
   photos by how near the front their camera is (front, 17, 08, then 03/07/09/10, then 04/06, then 05), and at each
   spot the highest-ranked photo that sees it wins, even edge-on. 17 governs 8,234 spots in 59 pieces (biggest 3,121);

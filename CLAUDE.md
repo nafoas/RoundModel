@@ -8,7 +8,7 @@ anything, and re-read it (plus the current plan file) at every milestone.
 **Start here:** the latest entry in `docs/PROGRESS.md`, then **`docs/METHOD.md`
 (the working method: what to do in which situation)**, then `docs/DECISIONS.md`
 (everything the owner has decided, and why), then the current plan:
-`docs/STRAND_PLAN.md`.
+`docs/REGULARIZER.md` (the Bnuy Anatomy Regularizer).
 
 **Sensitive areas get the precision protocol (METHOD §3), always:** his eyes and
 black hotot eye marks, ears, peets, underfluff/pelvis (his stance), and later
@@ -28,6 +28,18 @@ mark, write each reason down, and when unsure leave it not touched.
    thin strands are traced from the anchor photo and reproduced exactly, as
    frozen data, added last. This exception covers whiskers and wisps ONLY, never
    the head, undercarriage, ears, peets, fluff tufts, or fur coat.
+   **A second narrow, owner-approved exception (2026-12-24), for ONE step only:**
+   in the Bnuy Anatomy Regularizer's hole filling (holes step two, after every
+   photo of him has been searched and none sees the hole), fur from photos of
+   *other rabbits* may fill that hole, and nothing else. Only the look of the
+   fur is taken (its strands and texture), graded to his colour, his fur and the
+   grain around the hole, at his pixel definition, and laid onto his own
+   surface. His shape always comes from his model, never from their outline.
+   Each area needs the owner's OK before it is filled. Those photos never
+   measure him and are never committed. **In any other step, or for any other
+   purpose, never use another rabbit's photo without asking the owner first: no
+   exceptions, even if it looks like the same situation.** Details:
+   `docs/REGULARIZER.md`.
 2. **"Done" is defined by `python check.py`, not by your judgment.** Never say the
    model matches, looks right, or is finished unless `check.py` passes, and
    always paste its full output when you report.
@@ -85,6 +97,9 @@ mark, write each reason down, and when unsure leave it not touched.
   Only distinct tufts and strands are split off.
 - **No pixelly edges.** Store boundaries and strands as sub-pixel smooth curves
   with soft edges; pixels appear only when rendering, anti-aliased.
+- **One pixel definition.** All of him at the front photo's pixel size (0.16 mm
+  on his surface), the same everywhere. Upscaling only if it averages back
+  exactly to the original; never invented detail.
 - **Whiskers are coloured precisely, then ignored** (weight 0) by every other
   step until they're added last. Never remove or paint over them.
 - **Hidden boundaries are judgment calls**, marked *inferred* or *owner-guided*
@@ -97,7 +112,10 @@ mark, write each reason down, and when unsure leave it not touched.
 
 - `docs/METHOD.md`: the working method and when to do what.
 - `docs/DECISIONS.md`: every owner decision, with reasons and lessons learned.
-- `docs/STRAND_PLAN.md`: current plan: classifying the anchor photo part by part.
+- `docs/REGULARIZER.md`: the Bnuy Anatomy Regularizer: the current phase (one
+  pixel size, which photo makes which part of him, lined-up blends, his holes).
+- `docs/STRAND_PLAN.md`: classifying the anchor photo part by part; still the plan
+  for the strand work (wisps, whiskers) that comes last.
 - `docs/PLAN.md`: the overall pipeline (numeric fitting, unattended runs).
 - `docs/PRINCE_SPEC.md`: what Prince looks like, with measurements.
 - `docs/SPACE.md`: his 3D room (axes, floor, cameras): every pixel is a ray, sides by HIS side.

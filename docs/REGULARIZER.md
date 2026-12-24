@@ -7,7 +7,10 @@ the owner's review; nothing built.
 
 **Owner's review (2026-12-24):** "add step zero, you need to fix that so he has an actual pixel resolution. Aim for
 the pixel resolution of the Anchor Bnuy Front Angle. It needs to have a homogenous definition. I like the other
-suggestions". Suggestion 12 (CLAUDE.md) shown to the owner word for word, waiting for their OK.
+suggestions". Suggestion 12: the owner asked for it tightened ("specify it is implied to only be used in this specific step,
+and if you find yourself doing it in any other step, to always ask first without exceptions. I wouldn't want you
+just doing this all the time"), then: "add everything you said you'd add". Added to CLAUDE.md (rule 1's second
+exception, "One pixel definition", the current plan pointing here).
 
 ## The owner's rules (in their words where possible)
 
