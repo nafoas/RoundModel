@@ -3229,3 +3229,21 @@ Owner: "Apply tentatively".
 - Photos used: all of his real photos, each where it already makes him. Tests: 193 passed. check.py: does not
   exist. First pass, not yet verified.
 - **Next session: step 0b**, starting with why photo 03 sticks out past his back and does not meet 09 on top.
+
+## 2026-12-24 — Session 12, continued: step 0b started, the cause of his misaligned right side
+
+- **Owner:** "Start step 0b, keeping in mind our revised rules on photo rank and what you can and can't change now".
+- **Cause found, measuring only** (`data/scene/overlay/step0b_cause.json`, picture
+  `docs/images/overlay/2026-12-24_step0b_side_outlines.png`): photo 03's back half is placed narrower and longer than
+  he is: closer to his middle than his left side (07) by 1-2 cm at his middle and 2.5-3 cm toward his rump, and 1-2 cm
+  too far back and up along his back. It comes from 03's own pixels well inside its outline (median 66 px in), seen
+  fairly squarely, standing a median 23 mm out from the photos next to it. The two side photos have the same shape
+  (length over height 1.043 and 1.033): not his pose, but the depth read from that one photo. Every photo that sees
+  his right-back puts it closer in (07 mirrored 5 mm, 05 7 mm, 04 17 mm, 09 21 mm). The old rank rule never checked
+  03 against the photos that see his back.
+- Also measured, for after the fix: from his right, the inside of 10 (2.9 cm2), 08 (2.3), 07 (2.0) and 06 (2.0)
+  shows; from above, 10 (6.3), 03 (3.6), 04 (3.1).
+- Photos used: the front photo, 03, 07, 09, 04, 05, 06, 08, 10, 17. Nothing in his model changed. check.py: does not
+  exist.
+- **Next:** the fix: photo 03 bent gently (its pixels moved, nothing cut or added) to agree with his other photos;
+  waiting for the owner's choice of what it should agree with.

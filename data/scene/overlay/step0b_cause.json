@@ -1,0 +1,401 @@
+{
+ "what": "Bnuy Anatomy Regularizer step 0b (owner, 2026-12-24): why his right side (photo 03) sticks out past his back and does not meet his top. Measuring only; nothing in his model changed.",
+ "photos_used": "anchor (front), 03 (his right side), 07 (his left side), 09 (from above), 04 (behind, his right), 05, 06, 08, 10, 17",
+ "inside_showing_cm2_on_his_surface": {
+  "from his left": {
+   "03": 10.97,
+   "10": 2.84,
+   "09": 0.78,
+   "others": "under 0.4 each"
+  },
+  "from his right": {
+   "10": 2.92,
+   "08": 2.29,
+   "07": 1.98,
+   "06": 1.97,
+   "03": 0.03
+  },
+  "from above": {
+   "10": 6.25,
+   "03": 3.55,
+   "04": 3.07,
+   "06": 1.93,
+   "07": 1.06
+  }
+ },
+ "photo_03_pixels_behind_it": {
+  "pixels": 13142,
+  "from_its_own_outline_px_median": 66,
+  "head_on_cos_median": 0.57,
+  "where": "the back half of photo 03, well inside its outline (not edge pixels)"
+ },
+ "stands_out_from_the_photos_next_to_it_mm": {
+  "median": 22.7,
+  "p90": 26.2
+ },
+ "side_outline_cm": {
+  "note": "his outline seen from the side, each photo's own placed pixels",
+  "reaches_behind_his_middle": {
+   "03": 14.4,
+   "07": 12.6,
+   "09": 12.9,
+   "04": 12.6,
+   "06": 12.9,
+   "08": 13.7
+  },
+  "upper_back": "03 1.5-2.5 cm further out than 07, 09, 04, 06; his front half within a few mm"
+ },
+ "in_the_photos_themselves": {
+  "length_over_height": {
+   "03": 1.043,
+   "07": 1.033
+  },
+  "note": "the same shape: he is not stretched in photo 03"
+ },
+ "his_sides_mirrored": {
+  "note": "how far out from his middle line each side photo puts him, at the same height and front-to-back place: 03 is 1-2 cm closer in at his middle, 2.5-3 cm toward his rump (6 cm up, 12 cm back: 3.0 cm against 5.4)"
+ },
+ "every_photo_seeing_his_right_back_puts_it_closer_in_than_03_mm": {
+  "07 mirrored": -5.1,
+  "04": -16.7,
+  "09": -20.7,
+  "05": -7.0,
+  "10": "+2.0 (few cells)"
+ },
+ "cause": "Photo 03's back half is placed narrower and longer than he is (toward his middle, and 1-2 cm too far back and up): its 3D shape comes from the depth read from that one photo, and the build barely moved it (0.5 deg, 1 mm). Nothing caught it: under the old rank rule a photo is only checked against photos ranked above it (for 03: the front photo, 17, 08, none of which sees his back), and photos of equal rank (03, 07, 09, 10) never check each other.",
+ "outlines_against_each_other": {
+  "17": {
+   "cm2": 8.0,
+   "outside": {
+    "07": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "03": {
+     "cm2_outside_by_2mm": 0.45,
+     "max_mm": 6.5
+    },
+    "09": {
+     "cm2_outside_by_2mm": 0.01,
+     "max_mm": 4.0
+    },
+    "10": {
+     "cm2_outside_by_2mm": 4.47,
+     "max_mm": 15.9
+    },
+    "08": {
+     "cm2_outside_by_2mm": 0.14,
+     "max_mm": 4.6
+    },
+    "04": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "06": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "05": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  },
+  "08": {
+   "cm2": 56.8,
+   "outside": {
+    "07": {
+     "cm2_outside_by_2mm": 0.31,
+     "max_mm": 8.6
+    },
+    "03": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "09": {
+     "cm2_outside_by_2mm": 2.64,
+     "max_mm": 21.1
+    },
+    "10": {
+     "cm2_outside_by_2mm": 2.6,
+     "max_mm": 4.0
+    },
+    "04": {
+     "cm2_outside_by_2mm": 0.69,
+     "max_mm": 17.1
+    },
+    "06": {
+     "cm2_outside_by_2mm": 0.44,
+     "max_mm": 7.0
+    },
+    "05": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "17": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  },
+  "03": {
+   "cm2": 112.8,
+   "outside": {
+    "07": {
+     "cm2_outside_by_2mm": 0.02,
+     "max_mm": 3.4
+    },
+    "09": {
+     "cm2_outside_by_2mm": 53.45,
+     "max_mm": 16.8
+    },
+    "10": {
+     "cm2_outside_by_2mm": 17.94,
+     "max_mm": 12.0
+    },
+    "08": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "04": {
+     "cm2_outside_by_2mm": 8.15,
+     "max_mm": 32.5
+    },
+    "06": {
+     "cm2_outside_by_2mm": 23.54,
+     "max_mm": 21.6
+    },
+    "05": {
+     "cm2_outside_by_2mm": 30.4,
+     "max_mm": 16.7
+    },
+    "17": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  },
+  "07": {
+   "cm2": 56.7,
+   "outside": {
+    "03": {
+     "cm2_outside_by_2mm": 0.12,
+     "max_mm": 7.8
+    },
+    "09": {
+     "cm2_outside_by_2mm": 24.74,
+     "max_mm": 16.4
+    },
+    "10": {
+     "cm2_outside_by_2mm": 0.01,
+     "max_mm": 2.5
+    },
+    "08": {
+     "cm2_outside_by_2mm": 0.57,
+     "max_mm": 10.4
+    },
+    "04": {
+     "cm2_outside_by_2mm": 10.59,
+     "max_mm": 18.1
+    },
+    "06": {
+     "cm2_outside_by_2mm": 1.71,
+     "max_mm": 28.4
+    },
+    "05": {
+     "cm2_outside_by_2mm": 0.07,
+     "max_mm": 5.4
+    },
+    "17": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  },
+  "09": {
+   "cm2": 88.0,
+   "outside": {
+    "07": {
+     "cm2_outside_by_2mm": 0.72,
+     "max_mm": 6.2
+    },
+    "03": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "10": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "08": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "04": {
+     "cm2_outside_by_2mm": 18.32,
+     "max_mm": 13.5
+    },
+    "06": {
+     "cm2_outside_by_2mm": 8.54,
+     "max_mm": 8.5
+    },
+    "05": {
+     "cm2_outside_by_2mm": 1.18,
+     "max_mm": 7.7
+    },
+    "17": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  },
+  "10": {
+   "cm2": 88.0,
+   "outside": {
+    "07": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "03": {
+     "cm2_outside_by_2mm": 10.22,
+     "max_mm": 12.5
+    },
+    "09": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "08": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "04": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "06": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "05": {
+     "cm2_outside_by_2mm": 1.61,
+     "max_mm": 4.8
+    },
+    "17": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  },
+  "04": {
+   "cm2": 24.1,
+   "outside": {
+    "07": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "03": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "09": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "10": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "08": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "06": {
+     "cm2_outside_by_2mm": 0.11,
+     "max_mm": 3.5
+    },
+    "05": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "17": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  },
+  "06": {
+   "cm2": 28.3,
+   "outside": {
+    "07": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "03": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "09": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "10": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "08": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "04": {
+     "cm2_outside_by_2mm": 2.42,
+     "max_mm": 10.5
+    },
+    "05": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "17": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  },
+  "05": {
+   "cm2": 0.0,
+   "outside": {
+    "07": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "03": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "09": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "10": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "08": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "04": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "06": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    },
+    "17": {
+     "cm2_outside_by_2mm": 0.0,
+     "max_mm": 0.0
+    }
+   }
+  }
+ }
+}

@@ -73,6 +73,14 @@ smoothing can begin." His right means HIS right (the owner).
     between 03 and 09 measured before the plan.
   - From above, 1.65 cm2 of 03's inside shows where his right side should meet his back (09), and his belly's
     inside (photo 10) shows through the gap beside it. His outline there is jagged, with specks outside it.
+- **Cause, found (2026-12-24, `data/scene/overlay/step0b_cause.json`,
+  `docs/images/overlay/2026-12-24_step0b_side_outlines.png`):** photo 03's back half is placed narrower and longer than
+  he is: toward his middle (1-2 cm at his middle, 2.5-3 cm toward his rump, against his left side from 07), and
+  1-2 cm too far back and up along his back. The photos themselves have the same shape (length over height 1.043 and
+  1.033), so it is not his pose: it comes from the depth read from that one photo, and the build barely moved it.
+  Every photo that sees his right-back puts it closer in (07 mirrored 5 mm, 05 7 mm, 04 17 mm, 09 21 mm). Nothing
+  caught it: a photo was only checked against photos ranked above it (for 03: the front photo, 17 and 08, which do
+  not see his back), and photos of equal rank (03, 07, 09, 10) never checked each other.
 - **Do:**
   1. Find the cause first (where 03 sits against his back and top, and why it does not meet them), then fix it by
      placing and fitting, as trial 4 did for photo 10: measuring and placing only, nothing traced or cut out.
