@@ -1304,7 +1304,7 @@ excuse and was withdrawn.)
   The 12.7 came from the six-inch camera, which also ASSUMED his peets were right under his face; both models
   put them behind his nose (MoGe-2 5.7 cm, Depth Pro 13 cm).
 
-## Which photo makes which part of him: consistency first (owner, 2026-12-24; agreed, NOT BUILT YET)
+## Which photo makes which part of him: consistency first (owner, 2026-12-24; the Bnuy Anatomy Regularizer, NOT BUILT YET)
 - Owner: "We optimize for consistency, not for closeness to the master. Photo 10 (belly) is obviously the main
   authority for his little belly. Only photo 10 should go into it. Same for each photo and what they respectively
   govern. Bleed and overlap should only really happen when they are two photos that govern similar sections of him,
@@ -1328,6 +1328,18 @@ excuse and was withdrawn.)
   4. The final test is how he looks at full size; the numbers support it.
   - Offered, the owner's call: the front photo's pixels may move along their own lines of sight (its depth, already
     allowed) so its stretched streaks on his side lie better, without changing the front view.
+- Owner's third part, the holes: "Scour any and all photos to see if there is any master, of any kind, of any rank".
+  If none: fill at his exact pixel definition, starting from his average colour ("before accounting for fur texture,
+  neighbor color, etc."), from his mirror (bilateral symmetry within a margin), then neighbours, then photos of other
+  rabbits, "graded to become him ... shaped to him, and the fur must become his color and texture, and ideally fit
+  in with the grain of the fur around it." Only where needed; the owner told of every area that needs it.
+- Owner's closing words: (1) his exact pixel definition before anything; "Upscaling is allowed only if it is regular
+  and still 1:1 ties back to the original reference photo via averaging, such that you're not inventing detail."
+  (2) Other rabbits like him: small dwarf breeds, likely Dwarf Hotot, maybe Netherland Dwarf; "you shouldn't use
+  flemish giant anatomy". (3) "he is who he is, and work backwards from there": his anatomy, supported by rabbit
+  anatomy. (4) The front may be arranged differently in 3D as long as it adds back up exactly: "1:1 pixel perfect or
+  it isn't allowed, because the front is the anchor". The owner names this phase the **Bnuy Anatomy Regularizer**:
+  plan and suggestions in `docs/REGULARIZER.md` (waiting for the owner's review).
 - Why (measured, `docs/images/overlay/2026-12-24_hole_causes.png` and the counts below): the old rule ranks the
   photos by how near the front their camera is (front, 17, 08, then 03/07/09/10, then 04/06, then 05), and at each
   spot the highest-ranked photo that sees it wins, even edge-on. 17 governs 8,234 spots in 59 pieces (biggest 3,121);

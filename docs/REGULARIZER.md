@@ -1,0 +1,106 @@
+# The Bnuy Anatomy Regularizer (owner, 2026-12-24): plan, NOT STARTED
+
+The owner's name for this phase. It replaces the old rule for which photo makes which part of him, joins the photos
+with lined-up gradual blends, and fills his holes. Owner decisions and the measurements behind them: DECISIONS,
+"Which photo makes which part of him: consistency first". Status: agreed with the owner; suggestions below waiting for
+the owner's review; nothing built.
+
+## The owner's rules (in their words where possible)
+
+1. **The front stays 1:1.** "There is no leeway, though; 1:1 pixel perfect or it isn't allowed, because the front is
+   the anchor." But "multiple inputs can lead to the same output": the front may be arranged differently in 3D as
+   long as it adds back up exactly. "Don't go overboard or take this as a blank cheque." Things blend *into* the
+   front, never the other way round.
+2. **Consistency, not closeness to the master.** "Photo 10 (belly) is obviously the main authority for his little
+   belly. Only photo 10 should go into it. Same for each photo and what they respectively govern." Overlap only
+   between photos that govern neighbouring parts (like his left side).
+3. **Edges: gradual, lined up.** No hard cuts; the fur grain, colour and shape made to really line up. "Trust what it
+   actually looks like, not just the numbers ... the final test is always if the little bnuy actually looks
+   coherent."
+4. **His exact pixel definition, before doing absolutely anything.** The same sharpness everywhere; the pixels
+   already there moved or recoloured; new pixels only where needed and only with the owner's OK. "Upscaling is
+   allowed only if it is regular and still 1:1 ties back to the original reference photo via averaging, such that
+   you're not inventing detail." "Don't invent detail, take his detail with the shape of the reference, ideally."
+5. **Holes, step one:** "Scour any and all photos to see if there is any master, of any kind, of any rank".
+6. **Holes, step two:** start from his average colour, then the colour around the hole, then his fur texture and
+   grain. Sources in order: his mirror (bilateral symmetry, within a margin), his neighbouring fur, then photos of
+   other rabbits, "graded to become him": shaped to him, his colour and texture, following the grain around it.
+7. **Other rabbits look like him.** Small dwarf breeds; the owner leans toward Dwarf Hotot (his smallness and black
+   eye marks), maybe a Netherland Dwarf with eye marks; "you shouldn't use flemish giant anatomy".
+8. **His anatomy first.** "The question isn't 'how can I conform him to typical rabbit anatomy' it's 'how does his
+   little body get supported by the tools of the rabbit toolbox?' i.e. he is who he is, and work backwards from
+   there."
+
+## Measured before planning (2026-12-24)
+
+- **Detail his model keeps** (one photo pixel on him where the photo sees him squarely, against one cell of the model
+  where that photo governs): front 0.16 mm (drawn from its own pixels, so kept whole); 17 0.10 vs 0.40; 08 0.17 vs
+  0.33; 03 0.18 vs 0.38; 07 0.19 vs 0.40; 09 0.14 vs 0.29; 10 0.15 vs 0.33; 04 0.15 vs 0.44; 06 0.16 vs 0.45; 05 0.15
+  vs 0.28. Every photo but the front is stored in cells 2-4 times wider than its own pixels: his sides, back, top and
+  belly keep a quarter to a sixth of their photos' detail. The stepped, blocky strands in the side crops are this.
+- **Who makes what now:** a fixed rank by camera angle; 17 in 59 scattered pieces, 06 in 362, 05 governs 11 of the
+  167,702 spots it sees. Steps where photos meet: 0.3-0.6 mm on his left, 8-15 mm round photo 10, about 10 mm between
+  03 and 09.
+- **Holes:** 9.26 cm2 of 778 cm2; 7.39 cm2 where no photo has anything even before trimming (beside each back peet,
+  at each ear's base), 1.28 cm2 trimmed by a higher photo, 0.58 cm2 removed so nothing floats
+  (`data/scene/overlay/hole_causes.json`). The biggest holes come in mirrored pairs: the mirror side is filled for
+  only 46%, 30%, 46% and 20% of the four biggest.
+
+## Suggestions (for the owner to look over)
+
+1. **Step 0: his pixel definition first.** Keep every photo at its own pixels, as the front already is (each photo
+   drawn from its own points, or a grid at least as fine as the photos: about 0.15 mm). Check: each part of him in
+   the model as sharp as in its photo, side by side at full size; the front still exact. Everything after this
+   (blends, fills, "his pixel definition" for other rabbits' fur) is measured against it, so it goes first.
+2. **Three maps, measured from his real photos before anything changes:**
+   - his average colour (Fullbright, light taken out, over his white fur only: not his eye marks, ear insides, nose
+     or peets), and how his colour drifts gently over his body (creamier toward his peets, for example);
+   - his fur grain: which way the strands run in each small patch, from the photo that sees that patch most squarely;
+   - his detail: strand width and sharpness in each part.
+   These are the targets every blend and fill is checked against.
+3. **The new rule for who makes what:** each photo starts with the part of him it sees most squarely; the border
+   between two photos goes where they agree best (smallest step, same grain, same colour), with a price on every
+   change of photo so the pieces come out whole. His Sensitive Bnuy Areas keep their photos (ears: the front, 03,
+   07; peets: the front, 10). First result to show: the who-makes-what map from every side.
+4. **Pilot the blend on one border:** his left, where the front photo meets 08 (where the owner saw the grain break).
+   Then his back (03/09, and 05), then every border. In the band, the side photo's pixels are moved so strands and
+   marks meet, recoloured to match, and handed over along a line that follows the strands; never two photos averaged.
+5. **The front's freedom, used narrowly:** its pixels may move along their own lines of sight (the front view cannot
+   change), to lay its stretched streaks along his sides better; and what the front camera cannot see may change.
+   Every build runs the master check: 637,497 of 637,497 identical in both colourings, nothing outside his outline,
+   nothing empty. Anything else fails.
+6. **Photo 05 checked before it governs his back:** 75% of its points had to be pulled in, more than any other photo
+   (his pose, or its camera placed wrong).
+7. **Holes step one after the new rule** (it changes which spots are empty): every hole spot tested against every
+   photo's camera (inside his outline there, not hidden), including pixels taken out earlier (08's and 09's ears, the
+   trimmed ones). Expressions are never used (they do not measure him). What is left reported by area, with a
+   picture (lesson 71).
+8. **Holes step two, in the owner's order:** his average colour, the colour around the hole, then texture and grain;
+   from his mirror where the mirror is filled (he is not a mirror everywhere: his front peets differ, cream and
+   grey), then his own neighbouring fur, then other rabbits. Before any new pixel: a list of the holes left, their
+   sizes, and what each would be filled with, for the owner's OK.
+9. **Other rabbits' photos:**
+   - Breeds: Dwarf Hotot first, then white Netherland Dwarf, then other small, short-furred dwarf breeds (Polish).
+     Not rex fur (velvet), not long wool (Lionhead, Angora, Jersey Wooly), not lops near his ears, nothing big.
+     White fur first: dark fur recoloured to white loses its strand detail.
+   - Sharpness: on the rabbit, the photo's pixels must be at least as fine as his model's at that spot. Upscaling
+     only by repeating each pixel as an even block, checked by averaging back to the original exactly.
+   - Where from: this session reaches Hugging Face (public image collections), not general image search; the owner
+     may also send some. Candidates shown to the owner before use.
+   - The repo is public: those photos are never committed (kept in `.cache/`); only his model, with the graded
+     pixels in it, is.
+   - Only the look of the fur comes from them, laid onto his surface; his shape always comes from his model.
+10. **His anatomy:** from his own measurements first; rabbit anatomy only for what no photo of him shows. Example:
+    under his back while he sits, his back feet lie flat under him, heels to the back, his thigh fur rounding down
+    over them (photo 10 shows his legs stretched: another pose). Each such call marked *inferred* and reviewed by
+    the owner.
+11. **Everything traceable and reversible:** a "what made this spot" map (which photo, moved front pixel, mirror, his
+    own neighbouring fur, another rabbit, average colour); each step behind a switch in the build (like
+    `--no-belly-10`), built as a trial and shown before it goes into his model.
+12. **CLAUDE.md rule 1** says the photo exception covers whiskers and wisps only. Fur from other rabbits' photos for
+    his holes is a new exception: suggest one line in CLAUDE.md in the owner's words (the look of the fur only, only
+    for holes no photo of him sees, his shape, the owner's OK for each area), so a later session does not stop on
+    it. The owner's call; not edited without their OK.
+13. **One step per session** (rule 9), each ending with a review sheet: 0 pixel definition; 1 the three maps; 2 who
+    makes what; 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review of
+    him as a whole.

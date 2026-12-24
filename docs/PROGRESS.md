@@ -3158,3 +3158,13 @@ Owner: "Apply tentatively".
   rebuilt with the correction. The sides I named from underneath were right (checked, lesson 30).
 - Photos used: none newly; his model as built from all of them. No code changed. check.py: does not exist.
 - **Next:** the owner's third part (holes), then build the new rule as a trial.
+
+## 2026-12-24 — Session 12, continued: the Bnuy Anatomy Regularizer planned (owner's review next)
+
+- The owner's third part (holes) and closing words recorded (DECISIONS, "Which photo makes which part of him");
+  the plan and 13 suggestions in `docs/REGULARIZER.md`.
+- Measured: every photo but the front is kept in model cells 2-4 times wider than its own pixels on him (0.10-0.19
+  mm against 0.28-0.45 mm), so those parts of him keep a quarter to a sixth of their photos' detail; suggestion 1
+  makes that step 0. The four biggest holes' mirror spots are filled for only 46%, 30%, 46%, 20%.
+- Photos used: all of his real photos, measured; no model change, no code change. check.py: does not exist.
+- **Next:** the owner looks over the suggestions; then step 0 (his pixel definition).
