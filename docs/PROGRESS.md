@@ -3128,3 +3128,18 @@ Owner: "Just use model 10 for his belly, because otherwise there are these weird
 - Tests: full suite 184 passed. check.py: does not exist.
 - **Next (owner's call):** put it in his model tentatively, with the rest pinned, or not.
 
+
+## 2026-12-24 — Session 12, continued: photo 10 for his belly, IN HIS MODEL, TENTATIVELY
+
+Owner: "Apply tentatively".
+
+- **Photos used:** photo 10 and the front photo; every photo in the build. Expressions: not used.
+- **Done:** trial 4 is the build's default now (`tools/seam_optimizer.py --reuse-a`; `--no-belly-10` builds him as
+  before). His model rebuilt: every array the same as trial 4's; the pictures in `docs/images/overlay/optimized_*.png`
+  the same files I checked at full size in trial 4. The front photo exact (637,497 of 637,497, both colourings).
+- **Pinned** (MORE_PHOTOS, "Pinned: his belly and peets, what is left", 9 items): the hole beside his right back peet,
+  the slivers and the hole at his back end, streaks on his back peets, the crease and the fold on his left, the
+  hairline gaps on his right, 17's streaks, photo 10's chest and chin left out; and that what reads his model
+  (`recolour.py`, `most_direct_light.py`, `registration_check.py`, `lineup.py`) sees the new belly next time it runs.
+- Tests: full suite 184 passed. check.py: does not exist.
+- **Next (owner's call):** the pinned holes (3D build fix 2), or something else.

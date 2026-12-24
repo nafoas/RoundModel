@@ -1,4 +1,8 @@
-"""His peets from photo 10 (belly up) as their own parts, made bigger to fit the rest of him: TRIAL, NOT APPLIED
+"""His peets from photo 10 (belly up), made bigger to fit the rest of him. The `whole` way, with photo 10 for his belly
+(seam_optimizer's default), is IN HIS MODEL, TENTATIVELY (owner, 2026-12-24: "Apply tentatively"; MORE_PHOTOS,
+"Pinned: his belly and peets"). The first trial below was not applied.
+
+Started as their own parts: TRIAL, NOT APPLIED
 (owner, 2026-12-24: "I say we shouldn't overcomplicate it that much. Let's just try rescaling his little peets until
 they fit the rest of his anatomy, then it will equal the same thing anyways").
 

@@ -1170,6 +1170,9 @@ excuse and was withdrawn.)
       points laid onto his outline); from his left, trial 2's crease near his back is back (photo 10 reaches back
       there again, its back leg laid flat onto his outline as a smooth patch) and the fold, partly a hole, is
       unchanged; from his right, hairline gaps along his side (as in trial 3); 17's streaks above his front peets.
+  - **Trial 4 IN HIS MODEL, TENTATIVELY** (owner, 2026-12-24: "Apply tentatively"). The build does it by itself
+    (`seam_optimizer --reuse-a`; `--no-belly-10` builds him as before). What is left is pinned in MORE_PHOTOS
+    ("Pinned: his belly and peets, what is left", 9 items).
   - Plan said back to the owner (lesson 59): move photo 10 so its front peets' soles sit under the front photo's front
     peets, their front ends together (no gap, one set), its belly and back peets coming with it as one piece, its
     size unchanged; the front photo untouched (it is ranked first: nothing may change it). Asked: keep 10's size, or

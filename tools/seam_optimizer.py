@@ -847,10 +847,13 @@ def main(argv) -> int:
     rep_p = None
     trial = next((a for a in ("--peets-trial", "--whole-10-trial", "--whole-10-back-trial", "--belly-10-trial")
                   if a in argv), None)
-    keep_on = None
+    if trial is None and "--no-belly-10" not in argv:            # IN HIS MODEL, TENTATIVELY (owner, 2026-12-24:
+        trial = "--belly-10-trial"                                # "Apply tentatively"): all of photo 10 moved, his
+    keep_on = None                                                # belly from photo 10. --no-belly-10: as before
     if trial:                                                     # owner 2026-12-24: "try rescaling his little peets",
-        import peets_part                                         # "Move all of photo 10", "Keep and fix the back".
-        k = peets_part.KEY                                        # TRIALS, NOT APPLIED
+        import peets_part                                         # "Move all of photo 10", "Keep and fix the back",
+        k = peets_part.KEY                                        # "Just use model 10 for his belly". The first three:
+                                                                  # trials, not applied; the belly one: the default
         Xk = side_X.get(k)
         if Xk is None:
             Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
@@ -939,7 +942,8 @@ def main(argv) -> int:
         seams=dict(rough_placement=score0, after_stage_A=score_a, after_conforming=score_c, after_stage_B=score_b),
         stage_A=rep_a, conforming=rep_c, exact_check=rep_g, nothing_floats=rep_f, stage_B=rep_b,
         **(dict(side_ears=rep_s) if rep_s else {}),
-        **(dict(peets_trial=rep_p) if rep_p else {}),
+        **(dict(photo_10_moved=dict(rep_p, build=trial.lstrip("-"),
+                                    in_his_model_tentatively=trial == "--belly-10-trial")) if rep_p else {}),
         colour=("the Fullbright Bnuy (only each photo's light taken out; owner 2026-12-23)" if FULLBRIGHT
                 else "the photos' own colours, in their own light"),
         **(dict(fullbright=rep_fb) if rep_fb else {}),

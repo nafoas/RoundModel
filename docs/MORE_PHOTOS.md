@@ -206,6 +206,37 @@ and a camera per image or frame: SMAL ("3D Menagerie", CVPR 2017), BANMo (CVPR 2
   camera farther away they agree. To check on each photo before trusting its sizes: where each part lands as its
   camera moves back, against the front photo's.
 
+## Pinned: his belly and peets, what is left (owner, 2026-12-24: "Apply tentatively")
+Kept for now: trial 4, photo 10 for his belly (`docs/images/review/2026-12-24_belly10_trial_*.png`). All of photo 10
+is moved 2.99 cm forward and 1.07 cm toward his right, so its front peets' middles and front ends meet the front
+photo's; its peets are made 1.18x bigger where they are (to the front photo's spacing), fading out over 4 cm; other
+photos are dropped under its front peets; on his underside (cells more than 30 degrees below level from his middle)
+photo 10 is never left out, only laid onto his outline or the floor. The front stays exact (637,497 of 637,497).
+**In his model, tentatively** (the build does this by itself: `tools/seam_optimizer.py --reuse-a`). To take it out
+again: `python tools/seam_optimizer.py --reuse-a --no-belly-10`. Settings: `tools/peets_part.py` (`FADE_CM`, the
+peets' outlines in `belly_audit.PADS`), `BELLY_DY` in `tools/seam_optimizer.py`; the story in DECISIONS
+(2026-12-24, the Bnuy Belly Audit).
+
+Left to come back to:
+1. **Tentative**: the owner may still change it. What reads his model and was made before (`recolour.py`,
+   `most_direct_light.py`, `registration_check.py`, `lineup.py`, the Bnuy Belly Audit's pictures) sees the new belly
+   the next time it runs.
+2. **A hole beside his right back peet**, from underneath: photo 10's belly there moved forward with the move; its
+   stretched right back leg lands there and no other photo sees there. Smaller than before, still there.
+3. **Thin see-through slivers by his back peets** (along their inner edges, and beside his left one), and **a small
+   hole at his back end**, from underneath.
+4. **Streaks across the back half of each back peet**: photo 10's stretched back legs laid flat onto his outline,
+   many points in one place. His back peets' soles are seen by no photo of him sitting (he sits on them).
+5. **From his left, a crease near his back**: photo 10 ends there with an edge where 06 takes over, its back leg
+   laid flat before it as a smooth patch.
+6. **From his left, the fold** in the middle of his underside: photo 10's belly dipping between its front peet and
+   its stretched back leg; partly a hole.
+7. **From his right, hairline gaps along his side** (as in trial 3).
+8. **17's streaks above his front peets**, seen from his right.
+9. **Photo 10's chest and chin** go 3 cm past his outline with the move and are left out there (hidden behind the
+   front photo): his body in photo 10 was in the right place, only his front peets (legs folded back, belly up) and
+   his head (tipped back) were not. If the move is ever made a pose of his front legs instead, this is why.
+
 ## Pinned: his ears, what is left (owner, 2026-12-23: "ok. this is decent enough for now. Put them in the model, tentatively. Pin any remaining problems somewhere")
 Kept for now: the combined version (`docs/images/review/2026-12-23_ear_combined.png`). His ears are made from the
 fewest photos (the front photo, 03 for his right ear, 07 for his left). 03's and 07's ears are placed by his face, and
