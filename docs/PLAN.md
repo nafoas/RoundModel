@@ -107,6 +107,9 @@ Prince is built in separate layers so no layer can distort another:
 2. **Fur**: strand hair groomed per part (head: shorter/smoother;
    undercarriage: longer/fluffier). The groom must not push the outline outside
    what the body layer fitted, except where the photo shows fuzz.
+   When (owner, 2026-12-25): "For now, let's do a flat coat, then we add strand
+   coat towards the end": the Regularizer works on the flat coat; the strand coat
+   comes after it, before the wisps and whiskers (REGULARIZER, owner rule 9).
 3. **Whiskers & wisps**: reproduced *exactly* from the photo, added last.
 
 ### How the whisker & wisp layer is made exact

@@ -3570,3 +3570,21 @@ Owner: "Apply tentatively".
   it is; lessons 72 and 75 stand.
 - **Next:** Regularizer step 4, the blends at every border (the plan: after the pilot on his left, his back), once the
   owner picks how (flat coat as a stopgap with his strand map, or the strand coat first); then step 5, holes step two.
+
+## 2026-12-25 — Session 12, continued: his coat (owner's correction), and the plan
+
+- **Owner:** "Can you please re-read what we said about anatomy? It is a real coat for a little bun, it's just that
+  either his fur was ruffled or he changed directions or you measured weird. Anyways, since he is a little bnuy with
+  fur, yes, the fur is elevated from his skin. For now, let's do a flat coat, then we add strand coat towards the end.
+  Write that into the plan if it isn't already, and then begin".
+- **Re-read:** REGULARIZER owner rule 8 (his anatomy first), DECISIONS "He is not static" ("Their fur can get
+  smushed"; each photo its own moment), MORE_PHOTOS section 1 (his fur: a per-photo, soft layer) and section 7.
+- **The mistake, its cause, re-checked** (DECISIONS lesson 76): overnight I called "cause found: his strands stand out
+  about 35-70 deg" from a fit that treats his coat as the same in every photo, dropping step 1's other listed causes
+  (his fur lying differently, the photos not lined up finely enough). Corrected as one reading, information only, in
+  REGULARIZER step 1, NIGHT.log #9, the fur sheet and the night summary sheet (both rebuilt with the correction at the
+  top). The strand map rests on the same assumption: nothing uses it, and step 4 will not.
+- **Written into the plan:** REGULARIZER owner rule 9 (a flat coat now, his strand coat towards the end, after the
+  Regularizer and before the wisps and whiskers; joins lined up from the two photos' own pixels) and the step order;
+  PLAN "Layers" 2; DECISIONS "His coat: flat now, strands towards the end".
+- **Next:** step 4 on his back, as a trial.

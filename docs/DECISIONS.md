@@ -1409,6 +1409,13 @@ excuse and was withdrawn.)
   back just to change it. Not a rule change, just that whenever we smooth stuff and make it all align with the grain
   and color it won't really matter anyways"). Lessons 72 and 75 stand.
 
+## His coat: flat now, strands towards the end (owner, 2026-12-25)
+- Owner: "It is a real coat for a little bun, it's just that either his fur was ruffled or he changed directions or you measured weird. Anyways, since he is a little bnuy with fur, yes, the fur is elevated from his skin. For now, let's do a flat coat, then we add strand coat towards the end."
+- So: the Regularizer's blends and hole filling work on his flat coat (his surface's colours); his strand coat (PLAN
+  "Layers" 2) is added towards the end, after the Regularizer and before the wisps and whiskers. His fur standing out
+  from his skin is real; how it lies is per photo (MORE_PHOTOS section 1), so where two photos meet the flat coat is
+  lined up from those two photos' own pixels, not from a model of his strands. `docs/REGULARIZER.md`, owner rule 9.
+
 ## Photos and repo (2026-11-07)
 
 - Work moved to the public repo `nafoas/RoundModel`, on a fresh branch
@@ -2144,6 +2151,22 @@ excuse and was withdrawn.)
      undone). The step 6 sheet, NIGHT.log #7 and PROGRESS corrected; hole (9) put to the owner.
    - Rule: every hole a step or trial fills or empties is reported by place, with what draws it, and checked against
      the holes list (an owner-guided hole touched is always said first).
+76. **I read all of the photos' disagreement on his fur as his strands standing out** (owner, 2026-12-25: "It is a
+   real coat for a little bun, it's just that either his fur was ruffled or he changed directions or you measured
+   weird").
+   - What happened: step 1 had listed three possible causes (strands standing out, photos not lined up finely enough,
+     his fur lying differently that day). Overnight I wrote "cause found: his strands stand out about 35-70 deg",
+     from a model that treats his coat as the same in every photo, and suggested bringing his strand coat forward.
+   - Cause: I treated his fur as fixed between photos, against MORE_PHOTOS section 1 (his fur is a per-photo, soft
+     layer: puffed or pressed down) and "He is not static" ("Their fur can get smushed"). A fit that assumes one coat
+     puts every difference down to geometry; the 20-32 deg it still missed was the other causes showing.
+   - Same cause, re-checked: the strand map (`fur_stand.py --map`) rests on the same assumption: information only,
+     nothing uses it, and step 4 does not use it; the third-photo check: the same; the step 4 pilot and the meeting
+     step: neither assumes one coat (each uses each photo's own pixels or surface). Corrected: REGULARIZER step 1,
+     the fur sheet, NIGHT.log #9, PROGRESS.
+   - Rule: anything about his fur measured across photos is per photo first; a difference between photos is him (fur
+     ruffled, pressed, moved) until shown otherwise, and a single cause is never called "found" while the others on
+     the list are still open.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

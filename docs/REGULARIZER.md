@@ -48,6 +48,11 @@ exception, "One pixel definition", the current plan pointing here).
 8. **His anatomy first.** "The question isn't 'how can I conform him to typical rabbit anatomy' it's 'how does his
    little body get supported by the tools of the rabbit toolbox?' i.e. he is who he is, and work backwards from
    there."
+9. **A flat coat now, his strand coat towards the end** (owner, 2026-12-25): "It is a real coat for a little bun, it's just that either his fur was ruffled or he changed directions or you measured weird. Anyways, since he is a little bnuy with fur, yes, the fur is elevated from his skin. For now, let's do a flat coat, then we add strand coat towards the end." The
+   Regularizer's blends (step 4) and hole filling (step 5) work on his flat coat: his surface's colours, at his pixel
+   definition. His strand coat (his fur standing out from his skin, a real coat; PLAN "Layers" 2) is added towards
+   the end, after the Regularizer, before the wisps and whiskers. Where two photos meet, the flat coat is lined up
+   from those two photos' own pixels, not from a model of his strands.
 
 ## Measured before planning (2026-12-24)
 
@@ -340,9 +345,10 @@ to fix them. It needs to have the same definition by the end of this."
        not settled: his strands stand out from his surface (their direction in a picture then depends on the
        camera), the photos not lined up on his surface finely enough, or his fur lying differently that day. For
        step 4: the grain can jump where two photos meet; a join follows one photo's grain and hands over gradually.
-       **Cause found (2026-12-25, overnight, first pass; `tools/fur_stand.py`, `data/scene/overlay/fur_stand.json`;
-       sheet `docs/images/review/2026-12-25_fur_stands_out.png`; NIGHT.log #9):** his strands stand out from his skin,
-       so each photo sees them at its own angle. No flat direction on his model's surface fits any two photos (59-74
+       **One reading measured (2026-12-25, overnight, first pass; `tools/fur_stand.py`,
+       `data/scene/overlay/fur_stand.json`; sheet `docs/images/review/2026-12-25_fur_stands_out.png`; NIGHT.log #9;
+       corrected the same day, below):** if his coat were the same in every photo, his strands would stand out from
+       his skin, so each photo sees them at its own angle. No flat direction on his model's surface fits any two photos (59-74
        deg apart, 1-5% within 20 deg); each photo's strands fan out from a spot in front of its own camera (from
        behind: three photos, three spots, each 4-15 deg from its camera); two photos together give the strand's 3D
        direction, about 35-70 deg out from his skin, lying down his back and sides, and that predicts a third photo
@@ -351,6 +357,12 @@ to fix them. It needs to have the same definition by the end of this."
        His strand map over all of him (`--map`, all ten photos, 44% of him): about 45-54 deg out on his front, sides,
        back and underneath, tips mostly leaning down; where three or more photos see a patch, all agree on 92% of his
        sides and back.
+       **Corrected (owner, 2026-12-25: "It is a real coat for a little bun, it's just that either his fur was ruffled or he changed directions or you measured weird. Anyways, since he is a little bnuy with fur, yes, the fur is elevated from his skin."):** his fur does stand out from
+       his skin (a real coat), but the reading above assumed his coat is the same in every photo, which it is not
+       (MORE_PHOTOS section 1: his fur is per photo, soft; DECISIONS "He is not static"). The 35-70 deg is what the
+       whole disagreement would mean if it came from standing strands alone; part of it is his fur ruffled or lying
+       differently in each photo, him having moved, or my measuring. Information only: nothing is built from these
+       numbers or from his strand map (DECISIONS lesson 76).
      - His detail: every photo but 05 reads strands of 1.25-1.5 px whatever its pixel size (0.14-0.27 mm on him):
        each photo's definition, not his true strand width. Sharpness (finest-scale share): 03 0.24 (sharpest),
        17 0.19, 07 0.19, 08 0.18, 04 0.16, 06 0.16, 10 0.16, front 0.135 (compression blocks), 09 0.12, 05 0.075
@@ -458,4 +470,4 @@ to fix them. It needs to have the same definition by the end of this."
     it. The owner's call; not edited without their OK.
 13. **One step per session** (rule 9), each ending with a review sheet: 0 pixel definition; 0b who makes what, his
     shape, loose pieces (owner, 2026-12-24); 1 the three maps; (2 who makes what: moved into 0b); 3 holes step one; 4 the blend pilot, then every border; 5 holes step two; then the owner's review of
-    him as a whole.
+    him as a whole. His strand coat towards the end (owner rule 9), then the wisps and whiskers.
