@@ -173,7 +173,9 @@ def grain_map(z, keys, box):
                                        within_20_deg=round(float((d < 20).mean()), 2))
     rep_all = dict(cells_with_grain=int(have.sum()), share_of_him=round(float(have.sum() / max((own >= 0).sum(), 1)), 3),
                    by_photo=rep, two_photos_same_patch=agree,
-                   note="angle on his surface: 0 = round him, 90 = up/down; coherence: how clearly the strands run one way")
+                   note="angle on his surface: 0 = round him, 90 = up/down; coherence (the map's): how consistently the "
+                        "strands' direction holds over about 1 mm (near 1 almost everywhere); how clearly the strands "
+                        "show in each photo is that photo's median_coherence")
     return dict(angle=angle, coherence=coherence), rep_all
 
 

@@ -258,7 +258,7 @@
     "within_20_deg": 0.04
    }
   },
-  "note": "angle on his surface: 0 = round him, 90 = up/down; coherence: how clearly the strands run one way"
+  "note": "angle on his surface: 0 = round him, 90 = up/down; coherence (the map's): how consistently the strands' direction holds over about 1 mm (near 1 almost everywhere); how clearly the strands show in each photo is that photo's median_coherence"
  },
  "detail": {
   "anchor": {
