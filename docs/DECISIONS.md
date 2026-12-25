@@ -2089,6 +2089,24 @@ excuse and was withdrawn.)
      same way, each photo's surface on its own, with the inside of his surface painted red; the cracks are back.
    - Rule: a step that is not about holes must leave every hole and crack as it was, checked by counting cells, not
      by looking; and any spot that went from a hole to filled is traced to the points that draw it.
+73. **I judged his shape by other photos' outlines, and proposed meeting by them** (owner, 2026-12-25: "Meeting by
+   outlines seems a little bit like setting ourselves up for very harsh banding. They're all real photos, some of
+   them he is just doing something slightly differently than the others").
+   - What happened: I called step 0b's trial worse from the sides because his back sat further inside photos 03's
+     and 07's outlines, and proposed choosing each meeting surface by every photo's outline. Each outline is him at
+     that moment, so the surface would jump wherever two moments differ: harsh banding in his shape.
+   - Cause: I used outlines as a measure of his shape, against MORE_PHOTOS section 1 ("His outline is NOT biology:
+     it is fur + pose + viewpoint"), section 7 (checks on biology only; a photo is never wrong) and METHOD item 25.
+   - Same cause, re-checked: (1) the proposal: dropped; (2) the trial's verdict: redone by his size, and the trial
+     is closer to his approved size on all three (width 15.37 -> 15.56 against 15.5; top of head 16.50 -> 16.61
+     against 16.65; length 18.76 -> 18.41 against 18.47 cm); (3) "his model misses every side photo's outline by
+     about a fifth": not a fault in itself, and no longer said as one; (4) the trial's sheet, REGULARIZER and
+     PROGRESS: corrected; (5) the build still places each other photo by fitting its outline to his box (MORE_PHOTOS
+     section 0, the owner-approved rough placement), where section 3 had said scale comes from biology, never from
+     the outline: flagged for the owner, not changed (the pinned "cameras too close" is part of it); (6) the outline
+     test that limits the parts in the trial is the front photo's only, which is exact by rule 1: kept.
+   - Rule: another photo's outline is never a target or a pass/fail test, only information. His shape is judged by
+     his biology (size, face, ears, peets) and by how he looks.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

@@ -127,10 +127,31 @@ smoothing can begin." His right means HIS right (the owner).
        his ears, kept as now), his right 21,906 -> 13,002, top 41,364 -> 10,530, underneath 56,417 -> 26,828.
      - Holes (lesson 72): 1.3 cm2 went from nothing to filled (1.07 of it photo 04 under his right-back, the photo
        now making that part), 0.11 cm2 from filled to nothing (0.07 of it photo 09 at his top, front, right).
-     - **But against the photos' own outlines (his model through each photo's camera) it is mixed:** better from
-       behind (mismatch 04 17.8 -> 13.8%, 06 20.0 -> 17.5%, 05 21.2 -> 20.9%), worse from the sides (07 21.9 ->
-       24.9%, 03 19.7 -> 27.0%): meeting halfway shrinks his back further inside what the side photos show. (His
-       model now already misses every side photo's outline by about a fifth.) Not applied; back to the owner.
+     - His size (biology, ears left out), against his approved size (width 15.5, top of head 16.65, length 18.47
+       cm): now 15.37 / 16.50 / 18.76, trial 15.56 / 16.61 / 18.41: the trial is closer on all three.
+     - Each photo's outline through its own camera (information only, never pass or fail; corrected 2026-12-25,
+       lesson 73): his back sits further inside 03's and 07's outlines (mismatch 03 19.7 -> 27.0%, 07 21.9 ->
+       24.9%) and closer to 04's, 06's and 05's (17.8 -> 13.8%, 20.0 -> 17.5%, 21.2 -> 20.9%). An outline is him
+       in that moment (fur, pose, viewpoint), not his shape (MORE_PHOTOS sections 1 and 7). Not applied.
+     **Revised plan (2026-12-25, proposed, waiting for the owner).** Plan in one line: keep meeting halfway, each part
+     bent gently, and judge it by what he is (his size, face, ears, peets) and by how he looks, never by another
+     photo's outline. (I had proposed choosing each meeting surface by every photo's outline; owner: "Meeting by
+     outlines seems a little bit like setting ourselves up for very harsh banding. They're all real photos, some of
+     them he is just doing something slightly differently than the others." Dropped.)
+     1. The meeting rule stays as in the trial: every photo is real and the difference between two is him moving,
+        so neighbours meet halfway and neither wins; the front photo is met all the way, only where it saw that spot
+        at least half head-on, and never changes; each part's bend is spread smoothly over the whole part (no step);
+        his ears and 10's peets are not bent. This is MORE_PHOTOS section 3, "the soft body last: the gentlest bend
+        that makes the overlaps agree".
+     2. One check added, for "handed over gradually" (rule 3): where two parts meet, not only their surfaces but
+        their slopes should agree, so there is no fold along the join. Measured on the trial first; only if a join
+        folds, the two neighbours share the turn over a band on both sides instead of at the line.
+     3. The checks, fixed before anything is run again (MORE_PHOTOS section 7, rule 8): the front photo 1:1 (four
+        checks); his ears and peets exactly as now; his size against his approved size; the joins (gap and fold);
+        the inside showing; holes counted cell by cell (lesson 72); every side at full size for the owner's eye.
+        Each photo's outline is shown for information only.
+     4. If the trial passes them (so far it does on all but the fold check, which is not done yet), the owner decides
+        whether it goes into his model tentatively; then parts 3-5 below.
   3. His right ear comes from 03 (a Sensitive Bnuy Area, kept from the front photo, 03 and 07): it must come out as
      approved, checked pixel by pixel; when unsure, leave it untouched and ask.
   4. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,

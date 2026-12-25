@@ -3303,5 +3303,26 @@ Owner: "Apply tentatively".
   Meeting halfway makes neighbours agree with each other, not with their photos. Not applied.
 - Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06, 05. His model unchanged (restored byte for byte
   after each trial build). check.py: does not exist.
-- **Next (the owner's call):** where two parts meet, choose the meeting surface by every photo's outline that sees
+- **Next (the owner's call; DROPPED 2026-12-25, lesson 73):** where two parts meet, choose the meeting surface by every photo's outline that sees
   there (the shape all the photos agree on), not the plain middle; then the trial again, with the same checks.
+
+## 2026-12-25 — Session 12, continued: outlines are not his shape (lesson 73); step 0b part 2 plan revised
+
+- **Owner:** "Meeting by outlines seems a little bit like setting ourselves up for very harsh banding. They're all
+  real photos, some of them he is just doing something slightly differently than the others. We discussed this at
+  the very beginning ... Please read what we have discussed about this, then present a plan more adherent to the
+  principles upon which this project was made".
+- **Read:** MORE_PHOTOS sections 1, 3, 5, 7 (his outline is fur + pose + viewpoint, not biology; checks on biology
+  only; a photo is never wrong; the soft body bent gently last), METHOD item 25 (he is not static), DECISIONS on
+  colour banding and "One photo per part, no ranks", REGULARIZER rules 3 and 4.
+- **The mistake, its cause, the same cause re-checked:** DECISIONS lesson 73. Measured by his size instead (ears left
+  out; approved width 15.5, top of head 16.65, length 18.47 cm): now 15.37 / 16.50 / 18.76, trial 15.56 / 16.61 /
+  18.41: the trial is closer on all three. The trial sheet `docs/images/review/2026-12-24_step0b_meet_*.png` is
+  corrected (the outline items marked information only).
+- **Revised plan** (REGULARIZER, step 0b part 2): keep meeting halfway, each part bent gently; add a check that the
+  joins do not fold; judge by his size, face, ears, peets and how he looks; other photos' outlines information only.
+  Proposed, waiting for the owner. Nothing built or run beyond the size measure; his model unchanged.
+- Photos used: none newly (the size measure reads his model and the front photo's surface). check.py: does not
+  exist.
+- **Next (the owner's call):** the fold check on the trial, then the owner decides whether the trial goes into his
+  model tentatively.
