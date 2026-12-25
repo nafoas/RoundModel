@@ -3482,3 +3482,24 @@ Owner: "Apply tentatively".
   model (all ten photos of him). No other rabbit's photo. check.py: does not exist.
 - **Next:** the owner's OK per hole; the 51.9 mm2 by rule can be filled once the build can take points into empty
   cells.
+
+## 2026-12-25 — Session 12, overnight: why photos disagree on his fur (measuring only)
+
+- `tools/fur_stand.py` (test `tests/test_fur_stand.py`), numbers in `data/scene/overlay/fur_stand.json`. Step 1 found
+  two photos of the same patch disagreeing on his fur's direction by 70-80 deg. Cause, first pass: his strands stand
+  out from his skin, so each photo sees them at its own angle. No flat direction on his model's surface fits any two
+  photos (59-74 deg apart); each photo's strands fan out from a spot in front of its own camera (five photos, five
+  places on him); two photos together give the strand's 3D direction (about 35-70 deg out from his skin, lying down
+  his back and sides), which predicts a third photo about three times better than the grain map's way.
+- Meaning: the grain map is each camera's view, not his strands; on a flat coat, joins between photos will always
+  show his strands turning (the step 4 pilot's hatched look). His strand coat (the plan's strand hair) built from
+  this would show the right fan in every view. The owner's choice on the sheet
+  `docs/images/review/2026-12-25_fur_stands_out.png`. NIGHT.log #9.
+- Photos used: 03, 04, 05, 06, 07 and his model. No other rabbit's photo. Nothing in his model changed. check.py:
+  does not exist. First pass, not yet verified.
+- His strand map over all of him (`python tools/fur_stand.py --map`: `.cache/his_strands.npz`,
+  `data/scene/overlay/his_strands.json`): from all ten photos where two or more see a patch, 44% of him. Elevation
+  median 45-54 deg on his front, sides, back and underneath (26 on top of his head, thinly seen); tips leaning within
+  45 deg of straight down on 67-86% of his front, sides and back; where three or more photos see a patch, all agree
+  on 92% of his sides and back. Nothing uses it yet.
+- **Next:** the owner's choice (joins on the flat coat as a stopgap, or his strand coat brought forward).

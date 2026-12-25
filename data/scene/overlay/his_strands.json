@@ -1,0 +1,74 @@
+{
+ "about": "His strands over all of him: where two or more photos see a patch, the 3D direction their strand planes hold best (measuring only; nothing in his model changed). Elevation 0 = lying flat, 90 = standing straight out; lean: which way the tip leans along his surface (0 round him, 90 up, 270 down); agreement (smallest over second eigenvalue): 0 = every photo's plane holds the direction exactly.",
+ "status": "first pass, not yet verified by the owner",
+ "photos_cells": {
+  "anchor": 53093,
+  "17": 105283,
+  "08": 108380,
+  "03": 144752,
+  "07": 136713,
+  "09": 162734,
+  "10": 116245,
+  "04": 102826,
+  "06": 94497,
+  "05": 102322
+ },
+ "share_of_him_with_strands": 0.438,
+ "settings": {
+  "cos_min": 0.35,
+  "coherence_min": 0.5,
+  "clarity_min": 0.05
+ },
+ "by_part": {
+  "top of him (above 45 deg up)": {
+   "share_with_strands": 0.04,
+   "elevation_deg_p25_50_75": [
+    17.6,
+    26.3,
+    36.5
+   ],
+   "tips_leaning_within_45_deg_of_straight_down": 0.51,
+   "where_3_or_more_photos_all_planes_agree_within_0_1": 0.51
+  },
+  "his front (round -45 to 45)": {
+   "share_with_strands": 0.3,
+   "elevation_deg_p25_50_75": [
+    26.8,
+    45.1,
+    59.2
+   ],
+   "tips_leaning_within_45_deg_of_straight_down": 0.67,
+   "where_3_or_more_photos_all_planes_agree_within_0_1": 0.41
+  },
+  "his sides (round 45 to 135 either side)": {
+   "share_with_strands": 0.55,
+   "elevation_deg_p25_50_75": [
+    42.6,
+    51.7,
+    63.4
+   ],
+   "tips_leaning_within_45_deg_of_straight_down": 0.71,
+   "where_3_or_more_photos_all_planes_agree_within_0_1": 0.92
+  },
+  "his back (round beyond 135)": {
+   "share_with_strands": 0.75,
+   "elevation_deg_p25_50_75": [
+    38.9,
+    49.8,
+    66.6
+   ],
+   "tips_leaning_within_45_deg_of_straight_down": 0.86,
+   "where_3_or_more_photos_all_planes_agree_within_0_1": 0.92
+  },
+  "underneath (below 45 down)": {
+   "share_with_strands": 0.24,
+   "elevation_deg_p25_50_75": [
+    37.8,
+    53.7,
+    68.1
+   ],
+   "tips_leaning_within_45_deg_of_straight_down": 0.48,
+   "where_3_or_more_photos_all_planes_agree_within_0_1": 0.71
+  }
+ }
+}

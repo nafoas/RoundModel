@@ -126,3 +126,19 @@ the morning).
            first wrote "ear", corrected after checking cell by cell); (10) and (12) lie right beside his right eye.
            (4) and (7) border his ears. When unsure, owner-guided, per the Sensitive Bnuy Area rule.
            Undo: nothing filled. Sheet: docs/images/review/2026-12-25_holes_step2_list.png.   Verdict: ____
+
+#9  10:55  Step 1's open question (why photos disagree on his fur's direction), measured. Calls:
+           (a) I took this up between steps because the answer decides how step 4's joins can work; measuring only,
+               nothing in his model changed, no other rabbit's photo.
+           (b) To get patches three photos see, I used each photo where it sees him at cos 0.35 or more (the grain
+               map uses 0.6).
+           (c) My reading of the result: his strands stand out from his skin (about 35-70 deg), lying down his back and
+               sides; the grain map is each camera's own view. A slip I caught on the way (rule 8): I first said the
+               strands fan out from the point of him nearest each camera; the picture showed the fan centre higher
+               than that point, so I measured where each fan centre is on his body instead (five photos, five
+               different places, each roughly in front of its own camera) and said so on the sheet.
+           (d) I also made his strand map over all of him from all ten photos (the front photo included, as
+               measuring only: its pixels are read, never changed): 44% of him; his front, sides, back and underneath
+               about 45-54 deg out, tips mostly leaning down. Nothing uses it yet.
+           Undo: nothing to undo; delete tools/fur_stand.py and its outputs to drop it.
+           Sheet: docs/images/review/2026-12-25_fur_stands_out.png.   Verdict: ____

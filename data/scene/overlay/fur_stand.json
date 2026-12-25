@@ -1,0 +1,312 @@
+{
+ "about": "Why photos disagree on his fur's direction, and what his strands do (measuring only; nothing in his model changed). Angles on his surface: 0 = round him, 90 = up/down; elevation: 0 = lying flat, 90 = standing straight out.",
+ "status": "first pass, not yet verified by the owner",
+ "photos": [
+  "03",
+  "04",
+  "05",
+  "06",
+  "07"
+ ],
+ "settings": {
+  "cos_min": 0.35,
+  "coherence_min": 0.5,
+  "planes_cross_min": 0.3
+ },
+ "flat_test_and_standing": {
+  "03 & 04": {
+   "cells": 53984,
+   "where_up_round_deg": [
+    -16,
+    -121
+   ],
+   "grain_map_way_median_deg": 75.4,
+   "flat_on_his_model_median_deg": 73.8,
+   "flat_on_his_model_within_20": 0.03,
+   "standing_cells": 53445,
+   "elevation_deg_p25_50_75": [
+    34.1,
+    46.0,
+    62.3
+   ],
+   "control_one_turned_90_p25_50_75": [
+    6.4,
+    12.6,
+    19.8
+   ],
+   "lay_deg_p25_50_75": [
+    76.6,
+    94.0,
+    109.9
+   ]
+  },
+  "03 & 05": {
+   "cells": 13061,
+   "where_up_round_deg": [
+    -10,
+    -142
+   ],
+   "grain_map_way_median_deg": 50.5,
+   "flat_on_his_model_median_deg": 72.5,
+   "flat_on_his_model_within_20": 0.01,
+   "standing_cells": 12971,
+   "elevation_deg_p25_50_75": [
+    29.4,
+    37.3,
+    44.3
+   ],
+   "control_one_turned_90_p25_50_75": [
+    12.8,
+    17.9,
+    24.2
+   ],
+   "lay_deg_p25_50_75": [
+    121.5,
+    129.9,
+    138.1
+   ]
+  },
+  "04 & 05": {
+   "cells": 52762,
+   "where_up_round_deg": [
+    -18,
+    -162
+   ],
+   "grain_map_way_median_deg": 64.1,
+   "flat_on_his_model_median_deg": 62.0,
+   "flat_on_his_model_within_20": 0.02,
+   "standing_cells": 51922,
+   "elevation_deg_p25_50_75": [
+    27.6,
+    42.8,
+    60.1
+   ],
+   "control_one_turned_90_p25_50_75": [
+    11.0,
+    18.8,
+    29.2
+   ],
+   "lay_deg_p25_50_75": [
+    88.1,
+    99.1,
+    107.3
+   ]
+  },
+  "04 & 06": {
+   "cells": 10009,
+   "where_up_round_deg": [
+    -18,
+    177
+   ],
+   "grain_map_way_median_deg": 55.4,
+   "flat_on_his_model_median_deg": 59.5,
+   "flat_on_his_model_within_20": 0.05,
+   "standing_cells": 9783,
+   "elevation_deg_p25_50_75": [
+    20.0,
+    34.6,
+    48.2
+   ],
+   "control_one_turned_90_p25_50_75": [
+    3.0,
+    6.2,
+    10.7
+   ],
+   "lay_deg_p25_50_75": [
+    99.0,
+    118.3,
+    136.5
+   ]
+  },
+  "05 & 06": {
+   "cells": 44423,
+   "where_up_round_deg": [
+    -18,
+    160
+   ],
+   "grain_map_way_median_deg": 67.8,
+   "flat_on_his_model_median_deg": 66.1,
+   "flat_on_his_model_within_20": 0.03,
+   "standing_cells": 42712,
+   "elevation_deg_p25_50_75": [
+    33.4,
+    44.1,
+    64.5
+   ],
+   "control_one_turned_90_p25_50_75": [
+    14.5,
+    21.6,
+    29.3
+   ],
+   "lay_deg_p25_50_75": [
+    87.4,
+    97.8,
+    109.8
+   ]
+  },
+  "05 & 07": {
+   "cells": 10495,
+   "where_up_round_deg": [
+    -13,
+    140
+   ],
+   "grain_map_way_median_deg": 54.5,
+   "flat_on_his_model_median_deg": 67.3,
+   "flat_on_his_model_within_20": 0.01,
+   "standing_cells": 10255,
+   "elevation_deg_p25_50_75": [
+    29.5,
+    37.5,
+    44.4
+   ],
+   "control_one_turned_90_p25_50_75": [
+    6.1,
+    10.1,
+    13.8
+   ],
+   "lay_deg_p25_50_75": [
+    59.0,
+    70.3,
+    82.8
+   ]
+  },
+  "06 & 07": {
+   "cells": 52912,
+   "where_up_round_deg": [
+    -21,
+    117
+   ],
+   "grain_map_way_median_deg": 76.3,
+   "flat_on_his_model_median_deg": 68.6,
+   "flat_on_his_model_within_20": 0.04,
+   "standing_cells": 52725,
+   "elevation_deg_p25_50_75": [
+    35.9,
+    47.2,
+    66.7
+   ],
+   "control_one_turned_90_p25_50_75": [
+    10.9,
+    20.5,
+    30.8
+   ],
+   "lay_deg_p25_50_75": [
+    68.6,
+    84.3,
+    105.5
+   ]
+  }
+ },
+ "fan_centres": {
+  "03": {
+   "fan_centre_px": [
+    662,
+    445
+   ],
+   "lines_mean_sin2": 0.094,
+   "on_him_up_round_deg": [
+    38,
+    -66
+   ],
+   "its_camera_up_round_deg": [
+    0,
+    -91
+   ]
+  },
+  "04": {
+   "fan_centre_px": [
+    502,
+    414
+   ],
+   "lines_mean_sin2": 0.036,
+   "on_him_up_round_deg": [
+    21,
+    -152
+   ],
+   "its_camera_up_round_deg": [
+    -6,
+    -137
+   ]
+  },
+  "05": {
+   "fan_centre_px": [
+    526,
+    394
+   ],
+   "lines_mean_sin2": 0.02,
+   "on_him_up_round_deg": [
+    22,
+    176
+   ],
+   "its_camera_up_round_deg": [
+    -4,
+    -180
+   ]
+  },
+  "06": {
+   "fan_centre_px": [
+    532,
+    452
+   ],
+   "lines_mean_sin2": 0.029,
+   "on_him_up_round_deg": [
+    14,
+    142
+   ],
+   "its_camera_up_round_deg": [
+    -5,
+    136
+   ]
+  },
+  "07": {
+   "fan_centre_px": [
+    509,
+    431
+   ],
+   "lines_mean_sin2": 0.086,
+   "on_him_up_round_deg": [
+    40,
+    63
+   ],
+   "its_camera_up_round_deg": [
+    -2,
+    90
+   ]
+  }
+ },
+ "third_photo_check": {
+  "04 from 03 & 05": {
+   "pixels": 77803,
+   "median_error_deg": {
+    "standing strand from the two either side": 32.3,
+    "photo 03's direction carried over": 64.1
+   },
+   "within_15_deg": {
+    "standing strand from the two either side": 0.16,
+    "photo 03's direction carried over": 0.0
+   }
+  },
+  "05 from 04 & 06": {
+   "pixels": 71224,
+   "median_error_deg": {
+    "standing strand from the two either side": 19.5,
+    "photo 04's direction carried over": 60.4
+   },
+   "within_15_deg": {
+    "standing strand from the two either side": 0.38,
+    "photo 04's direction carried over": 0.0
+   }
+  },
+  "06 from 05 & 07": {
+   "pixels": 57663,
+   "median_error_deg": {
+    "standing strand from the two either side": 20.3,
+    "photo 05's direction carried over": 58.1
+   },
+   "within_15_deg": {
+    "standing strand from the two either side": 0.38,
+    "photo 05's direction carried over": 0.0
+   }
+  }
+ }
+}
