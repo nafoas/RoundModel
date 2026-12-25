@@ -3529,3 +3529,40 @@ Owner: "Apply tentatively".
 - Photos used tonight: all ten of him (the front photo; 17, 08, 03, 07, 09, 10, 04, 06, 05); expressions never; no
   other rabbit's photo. check.py: does not exist, so nothing is called a match. Tests: 217 passed.
 - **Next:** the owner's answers, then the step each one opens.
+
+## 2026-12-25 — Session 12, continued: step 6, photo 05 moved halfway (applied, tentatively)
+
+- **Asked** (owner, after the morning write-up): "Apply 05 halfway".
+- **Done:** `OWNER_MOVES` in `tools/seam_optimizer.py`, applied after stage A: photo 05 keeps half of stage A's 7.93 mm
+  backward shift (3.96 mm forward of stage A's place); its turn, the rest of its shift, size and white balance, and
+  every other photo exactly as stage A left them. Stage A's own moves stay in the cache (`moves_stage_a`), so deleting
+  the entry undoes it. The step 0b chain run, the loose pieces listed again on the new build by NIGHT.log #4's rule
+  (225 floating specks removed, 1.35 mm2; last night 229), and the build again. Test:
+  `tests/test_pixel_models.py::test_the_owners_move_for_photo_05_keeps_half_its_shift_forward_and_nothing_else`.
+- **Results** (sheet `docs/images/review/2026-12-25_step6_05_halfway.png`): the front photo 637,497 of 637,497
+  identical in all four checks, its cells and surface identical; his ears and 10's peets identical in every cell and
+  array, nothing within 6 cells of them moved, and drawn on their own identical pixel for pixel in every view (in the
+  full pictures only their edges changed: 70 px of red at his right ear's base now covered by 09's head beside it,
+  about 100 px of peet showing through at his bottom edge from behind). His size 15.47 / 16.57 / 18.41 cm (approved
+  15.5 / 16.65 / 18.47). Bends 05 / 04 / 06 -3.1 / +2.1 / +2.6 -> -1.9 / +0.9 / +1.6 mm. Folds between photos 6.0 ->
+  5.7% (04 & 10 27 -> 21%, 05 & 10 0 -> 4%). Inside showing +241 px behind, +168 his right, +50 left, +131
+  underneath, +13 top (slivers along red already there at his bottom edge). The same as the halfway trial but for
+  4 cells and the specks.
+- **Holes** (lesson 72, cell by cell): 5 single cells emptied (0.034 mm2, the grid's top pole behind his head, each
+  05's); 87 filled (4.92 mm2), 4.69 mm2 of them hole (9) low on his back right, now covered by a separate 33-cell
+  piece of 05. **My slips:** the halfway trial filled the same 4.69 mm2, and my step 6 sheet listed only the cells
+  it emptied, so the owner chose without knowing; and that sheet gave trials 1 and 2 as "1-1.2 cm2" filled, a decimal
+  slip (12.3 and 9.0 mm2, about 7.2 of it in hole (9)), without saying where. Cause: I copied the holes as one total
+  and never traced where the filled cells were, which lesson 72 asks ("any spot that went from a hole to filled is
+  traced to the points that draw it"). Re-checked: every other number on that sheet item against the trials' own
+  measurements (bends, folds, red pixels, size: as written); the night's other reports that changed holes: step 0b
+  part 5 says where (between his ears); the front rim trials (part 4) gave 0.68 and 0.91 cm2 emptied without saying
+  where, but both were undone, so nothing in his model comes from them. Step 6 sheet corrected. Asked the owner: hold hole (9) empty as it was, or keep 05's piece. Holes list refreshed
+  (`tools/holes_one.py`, `tools/holes_two_list.py`): 12 holes, 971.1 mm2 (was 976.5), 51.9 by rule (unchanged), hole
+  (9) 2.9 mm2 (was 7.9). The holes step two sheet's pictures show the model before this change.
+- Not re-run (unaffected or information only): the light fits (a pure shift moves 05's points and its camera
+  together, so its light is unchanged); the three maps and the fur measurement (measured on the build before; a
+  4 mm shift of one photo does not change what they found).
+- Photos used: all ten of him (the front photo; 17, 08, 03, 07, 09, 10, 04, 06, 05); no other rabbit's photo.
+  check.py: does not exist, so nothing is called a match. Tests: 219 passed. First pass, not yet verified.
+- **Next:** the owner's answer on hole (9); then the other open questions from the morning write-up.

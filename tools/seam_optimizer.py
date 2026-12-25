@@ -72,6 +72,11 @@ BEND_LENGTH_CM = 3.0              # how gently: the bend changes over about this
 BEND_STEP_PX = 6                  # the bend is solved on every 6th pixel and spread smoothly between them
 BEND_MAX_CM = 4.0                 # farther apart than this is not the same surface (an ear against his head): not used
 IDENTITY = dict(L_below=55.0, C_above=14.0, grow_cells=2)   # his marks, eyes, grey / cream peets, pink nose / ears
+# The owner's changes to stage A's moves, applied after stage A (its own moves stay in the cache as moves_stage_a).
+# Each entry keeps this share of stage A's shift along one axis of his room (0 x his left, 1 y up, 2 z forward).
+# Owner 2026-12-25, "Apply 05 halfway" (REGULARIZER step 6): stage A shifted photo 05 7.9 mm backward on the fewest
+# points of any photo; half of that shift is kept (05 about 4 mm forward of stage A's place). Undo: delete the entry.
+OWNER_MOVES = {"05": dict(axis=2, keep=0.5)}
 
 
 def lab(rgb):
@@ -83,6 +88,17 @@ def move(X, q, centre):
     """Stage A's move: turn (rotation vector, rad), shift (cm), log-scale, about the box centre."""
     R = Rotation.from_rotvec(q[:3]).as_matrix()
     return centre + np.exp(q[6]) * (X - centre) @ R.T + q[3:6]
+
+
+def owner_moves(raw, changes=None):
+    """Stage A's moves with the owner's changes (OWNER_MOVES): each listed photo keeps `keep` of its shift along
+    `axis`; every other number, and every other photo, exactly as stage A left it. Returns new arrays."""
+    changes = OWNER_MOVES if changes is None else changes
+    out = {k: np.array(v, float) for k, v in raw.items()}
+    for k, c in changes.items():
+        if k in out:
+            out[k][3 + int(c["axis"])] *= float(c["keep"])
+    return out
 
 
 def prior(q):
@@ -843,16 +859,24 @@ def main(argv) -> int:
     cache = px.CACHE / "stage_a_moves.json"
     if "--reuse-a" in argv and cache.exists():                   # stage A is deterministic: reuse its moves
         saved = json.loads(cache.read_text())
-        moves = {k: np.array(v) for k, v in saved["moves"].items()}
+        raw = {k: np.array(v) for k, v in saved.get("moves_stage_a", saved["moves"]).items()}
         rep_a = saved["report"]
         bends = load_bends()
-        grids = {k: splat_photo(bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
-                                     .reshape(models[k]["P"].shape), bends.get(k), centre),
-                                models[k], centre, gain=moves[k][7:10]) for k in keys}
+        grids, redo = {}, list(keys)
     else:
-        grids, moves, rep_a, bends = stage_a(models, placements, box)
-        cache.write_text(json.dumps(dict(moves={k: v.tolist() for k, v in moves.items()}, report=rep_a)))
+        grids, raw, rep_a, bends = stage_a(models, placements, box)
         save_bends(bends)
+        redo = [k for k in OWNER_MOVES if k in grids]            # stage A drew these where it put them
+    moves = owner_moves(raw)                                      # the owner's changes to stage A's moves
+    cache.write_text(json.dumps(dict(moves={k: v.tolist() for k, v in moves.items()},
+                                     moves_stage_a={k: v.tolist() for k, v in raw.items()},
+                                     owner_moves=OWNER_MOVES, report=rep_a)))
+    for k in redo:
+        grids[k] = splat_photo(bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
+                                    .reshape(models[k]["P"].shape), bends.get(k), centre),
+                               models[k], centre, gain=moves[k][7:10])
+    if OWNER_MOVES:
+        print(f"  owner's moves: {OWNER_MOVES}", flush=True)
     ra = ref_composite(keys, grids)
     score_a = seam_score(ra[3], ra[0], ra[2])
     side_X, rep_s = {}, {}

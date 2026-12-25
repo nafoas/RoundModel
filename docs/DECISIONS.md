@@ -1400,6 +1400,11 @@ excuse and was withdrawn.)
 - **What follows:** deciding which photo makes each part (the Regularizer's old step 2) moves into step 0b, first;
   then each part is bent gently to meet its neighbours (photo 03 first); then the loose pieces. His left side
   mirrored is a check for 03, not its target. `docs/REGULARIZER.md`.
+- **Photo 05 moved halfway** (owner, 2026-12-25, choosing from the step 6 sheet: "Apply 05 halfway"): stage A
+  placed 05 by its rigid move, the largest of any photo, fitted on the fewest points (9,468); without the move his
+  length came out 5.1 mm under approved, with it 2.4 mm over. 05 now keeps half of stage A's backward shift (3.96 mm
+  forward of stage A's place): his length 18.41 cm (approved 18.47), every bend where his parts meet smaller. In the
+  build as `OWNER_MOVES` (`tools/seam_optimizer.py`), applied after stage A; undo: delete the entry. Tentative.
 
 ## Photos and repo (2026-11-07)
 
@@ -2123,6 +2128,19 @@ excuse and was withdrawn.)
      (terraces) and making neighbours also meet halfway (the hooks came back as soft dips).
    - Rule: for anything solved smoothly, say what holds it everywhere it must not move; then check size and holes
      after every run, not only the thing being fixed.
+75. **I reported a trial's holes as one total and never traced where they were** (found by me, 2026-12-25, applying
+   photo 05 halfway).
+   - What happened: the step 6 sheet gave the holes the trials filled as one number ("1-1.2 cm2", itself a decimal
+     slip: 12.3 and 9.0 mm2) and for the halfway trial only the cells it emptied. Most of what they filled was one
+     place: hole (9), which I had listed as owner-guided ("unsure what the dark is, so left alone until the owner
+     looks"); the owner chose the halfway move without knowing it covers 4.69 mm2 of that hole with a piece of 05.
+   - Cause: lesson 72's rule not followed ("any spot that went from a hole to filled is traced to the points that
+     draw it"): I counted holes, but did not trace them.
+   - Same cause, re-checked: the step 6 sheet's other numbers against the trials' own measurements (as written); the
+     night's other reports that changed holes (step 0b part 5 says where; the front rim trials did not, but were
+     undone). The step 6 sheet, NIGHT.log #7 and PROGRESS corrected; hole (9) put to the owner.
+   - Rule: every hole a step or trial fills or empties is reported by place, with what draws it, and checked against
+     the holes list (an owner-guided hole touched is always said first).
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

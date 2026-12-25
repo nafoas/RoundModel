@@ -120,6 +120,10 @@ the morning).
                18.41 cm (0.6 mm from approved), every bend smaller, the rest about the same. Not applied: changing where
                a photo sits is the owner's open question (lesson 73); my suggestion is this one. Ready in one run:
                bash t05/run_shift.sh without its restore lines, then tools/loose_pieces.py --apply and the build.
+           Owner's choice on the open question (2026-12-25): "Apply 05 halfway". Applied 22:10-22:39 UTC (REGULARIZER
+           step 6; sheet docs/images/review/2026-12-25_step6_05_halfway.png). What (d) did not say: the trial filled
+           4.69 mm2 of hole (9) with a piece of 05 (applied: the same); now asked. And the step 6 sheet gave trials 1
+           and 2 as "1-1.2 cm2" filled: a decimal slip (12.3 and 9.0 mm2, about 7.2 of it in hole (9)); corrected. Calls (a)-(c) still await a verdict.
            Undo: nothing to undo. Sheet: docs/images/review/2026-12-25_step6_photo05.png.   Verdict: ____
 
 #8  10:05  Holes step two, the list (nothing filled). Which holes border a Sensitive Bnuy Area, spot by spot:

@@ -465,3 +465,25 @@ def test_moving_all_of_photo_10_keeps_it_in_one_piece_and_fits_its_front_peets()
     assert abs(rep["photo10_front_peets_apart_cm"]["after"] - rep["front_photo_front_peets_apart_cm"]) < 0.01
     fronts = [v["after"]["front_z"][0] for n, v in rep["peets"].items() if "front" in n]
     assert abs(np.mean(fronts) - np.mean(rep["front_photo_front_ends_z"])) < 0.01
+
+
+def test_the_owners_move_for_photo_05_keeps_half_its_shift_forward_and_nothing_else():
+    """Owner 2026-12-25, "Apply 05 halfway": photo 05 keeps half of stage A's shift along his room's z (forward);
+    its turn, the rest of its shift, its scale and white balance, and every other photo exactly as stage A left them.
+    With no changes the moves come back as they were (the undo)."""
+    assert so.OWNER_MOVES == {"05": dict(axis=2, keep=0.5)}
+    raw = {"anchor": np.r_[np.zeros(7), np.ones(3)],
+           "05": np.array([0.0355, -0.0506, 0.0481, 0.7861, -0.209, -0.7927, 0.0118, 1.0095, 1.0162, 0.988]),
+           "04": np.array([0.01, 0.02, 0.03, 0.1, 0.2, -0.3, 0.004, 1.0, 1.01, 0.99])}
+    out = so.owner_moves(raw)
+    assert out["05"][5] == raw["05"][5] * 0.5
+    assert np.array_equal(np.delete(out["05"], 5), np.delete(raw["05"], 5))
+    for k in ("anchor", "04"):
+        assert np.array_equal(out[k], raw[k])
+    assert raw["05"][5] == -0.7927                                  # stage A's own moves are not changed in place
+    centre = np.array([0.3, 5.0, -1.0])
+    X = np.array([[1.0, 2.0, 3.0], [-4.0, 7.5, 0.25]])
+    d = so.move(X, out["05"], centre) - so.move(X, raw["05"], centre)
+    assert np.allclose(d, [0.0, 0.0, 0.79270 / 2], atol=1e-12)     # 05 is carried 3.96 mm forward, nothing else
+    back = so.owner_moves(raw, changes={})
+    assert all(np.array_equal(back[k], raw[k]) for k in raw)

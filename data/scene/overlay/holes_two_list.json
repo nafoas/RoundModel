@@ -6,18 +6,18 @@
   2.02,
   3.24
  ],
- "holes_mm2": 976.5,
+ "holes_mm2": 971.1,
  "by_rule_mm2": 51.9,
- "owner_guided_mm2": 924.6,
+ "owner_guided_mm2": 919.2,
  "holes": [
   {
-   "mm2": 355.4,
+   "mm2": 355.7,
    "up_deg": -58,
    "round_deg": 124,
    "mirror_filled_share": 0.48,
    "fur_around_mm2_by_photo": {
     "07": 0.3,
-    "10": 497.4,
+    "10": 497.5,
     "06": 8.5
    },
    "colour_around_lab": [
@@ -32,16 +32,16 @@
    "how": "owner-guided: borders a Sensitive Bnuy Area, which stays exactly as it is"
   },
   {
-   "mm2": 287.8,
+   "mm2": 287.4,
    "up_deg": -56,
    "round_deg": -121,
    "mirror_filled_share": 0.29,
    "fur_around_mm2_by_photo": {
-    "10": 361.6,
-    "04": 225.9
+    "10": 361.5,
+    "04": 224.1
    },
    "colour_around_lab": [
-    77.5,
+    77.6,
     2.0,
     6.3
    ],
@@ -100,7 +100,7 @@
    "round_deg": 50,
    "mirror_filled_share": 0.27,
    "fur_around_mm2_by_photo": {
-    "10": 99.2
+    "10": 99.1
    },
    "colour_around_lab": [
     83.9,
@@ -117,7 +117,7 @@
    "round_deg": -135,
    "mirror_filled_share": 0.18,
    "fur_around_mm2_by_photo": {
-    "10": 95.5
+    "10": 95.4
    },
    "colour_around_lab": [
     81.1,
@@ -129,15 +129,15 @@
    "how": "by rule"
   },
   {
-   "mm2": 17.3,
+   "mm2": 17.0,
    "up_deg": 90,
-   "round_deg": 29,
+   "round_deg": 25,
    "mirror_filled_share": 0.3,
    "fur_around_mm2_by_photo": {
     "anchor": 12.3,
-    "09": 125.6,
-    "06": 1.6,
-    "05": 0.1
+    "09": 124.8,
+    "06": 1.7,
+    "05": 0.2
    },
    "colour_around_lab": [
     82.7,
@@ -171,22 +171,23 @@
    "how": "by rule"
   },
   {
-   "mm2": 7.9,
-   "up_deg": -48,
+   "mm2": 2.9,
+   "up_deg": -49,
    "round_deg": -160,
    "mirror_filled_share": 1.0,
    "fur_around_mm2_by_photo": {
-    "10": 61.8,
-    "04": 79.5
+    "10": 57.0,
+    "04": 59.5,
+    "05": 4.7
    },
    "colour_around_lab": [
-    53.0,
+    51.7,
     1.1,
-    -0.1
+    -0.0
    ],
    "fill_from": "his mirror (filled there)",
    "beside_sensitive": [
-    "unsure: the fur around is dark (L* 53), a shadow or a mark"
+    "unsure: the fur around is dark (L* 52), a shadow or a mark"
    ],
    "how": "owner-guided: unsure what the dark is, so left alone until the owner looks"
   },
@@ -217,7 +218,8 @@
    "mirror_filled_share": 0.15,
    "fur_around_mm2_by_photo": {
     "09": 12.3,
-    "06": 0.7
+    "06": 0.7,
+    "05": 0.0
    },
    "colour_around_lab": [
     86.4,

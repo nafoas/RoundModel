@@ -397,6 +397,17 @@ to fix them. It needs to have the same definition by the end of this."
      5.7%, inside showing within 1.2% of now on every side, front photo and ears and peets identical, 5 single cells
      emptied at the grid's top pole (the specks again). The owner's choice: keep, drop the move, halfway (suggested),
      or look again at the approved length.
+   - **Applied, tentatively (owner, 2026-12-25: "Apply 05 halfway"; sheet
+     `docs/images/review/2026-12-25_step6_05_halfway.png`).** `OWNER_MOVES` in `tools/seam_optimizer.py`: 05 keeps
+     half of stage A's 7.93 mm backward shift (3.96 mm forward of stage A's place); everything else as stage A left it
+     (its own moves kept in the cache as `moves_stage_a`). The chain run twice (the loose pieces listed again on the
+     new build by NIGHT.log #4's rule: 225 specks removed, 1.35 mm2). The front photo 637,497 of 637,497 in all four
+     checks; ears and 10's peets identical in every cell and array, and drawn on their own identical in every view.
+     His size 15.47 / 16.57 / 18.41 cm; bends 05 / 04 / 06 -1.9 / +0.9 / +1.6 mm; folds between photos 5.7%; inside
+     showing +0.5% behind, +1.2% his right (slivers along red already there at his bottom edge). Holes: 5 single cells
+     emptied (0.034 mm2, the grid's top pole), 87 filled (4.92 mm2), of which 4.69 mm2 is hole (9), now covered by a
+     separate piece of 05 (missed in trial 3's report; the owner asked whether to hold it empty). Holes list
+     refreshed: 12 holes, 971.1 mm2, 51.9 by rule.
 7. **Holes step one after the new rule** (it changes which spots are empty): every hole spot tested against every
    photo's camera (inside his outline there, not hidden), including pixels taken out earlier (08's and 09's ears, the
    trimmed ones). Expressions are never used (they do not measure him). What is left reported by area, with a
