@@ -3468,6 +3468,8 @@ Owner: "Apply tentatively".
 - A near-repeat of lesson 73 caught and logged (NIGHT.log #7): outlines looked at as information only.
 - Sheet `docs/images/review/2026-12-25_step6_photo05.png`. Photos used: 05 with 04, 06, 07, 03, 09, 10 and the
   front photo (his model). No other rabbit's photo. check.py: does not exist. First pass, not yet verified.
+- Trial 3 (run afterwards): 05 halfway, 4 mm forward: his length 18.41 cm (0.6 mm from approved), every bend
+  smaller, folds 5.7%, inside showing within 1.2%; front photo, ears and peets identical; restored. My suggestion.
 - **Next:** the owner's choice on 05 (keep, drop the move, halfway, or look again at his approved length).
 
 ## 2026-12-25 — Session 12, overnight: holes step two, the list (nothing filled)
@@ -3503,3 +3505,27 @@ Owner: "Apply tentatively".
   45 deg of straight down on 67-86% of his front, sides and back; where three or more photos see a patch, all agree
   on 92% of his sides and back. Nothing uses it yet.
 - **Next:** the owner's choice (joins on the flat coat as a stopgap, or his strand coat brought forward).
+
+## 2026-12-25 — Session 12, overnight: the morning write-up (stopped at 11:20 UTC)
+
+- **Why I stopped before 14:00:** every next step needs the owner's decision (photo 05's place, his coat after the fur
+  finding, the holes one by one, the step 4 pilot, the front photo's rim). The owner's words: stop if I "genuinely
+  need my input".
+- **What changed in his model tonight: one thing**, the 229 floating specks at the top of his head (NIGHT.log #4).
+  Everything else was measuring, a list, or a trial restored byte for byte (checked against the backup).
+- **The front photo**, checked on the live model at the end: 637,497 of 637,497 identical in all four checks (coarse
+  and fine, photo colours and Fullbright relit), nothing outside his outline, nothing empty. His ears and peets
+  identical throughout. His size 15.46 / 16.57 / 18.71 cm (approved 15.5 / 16.65 / 18.47).
+- **Sheets of the night** (`docs/images/review/`): `2026-12-25_night_summary.png` (start here),
+  `2026-12-25_step0b_parts4_5_1/2.png`, `2026-12-25_step1_three_maps.png`, `2026-12-25_holes_step1.png`,
+  `2026-12-25_step4_pilot_left.png`, `2026-12-25_step6_photo05.png`, `2026-12-25_holes_step2_list.png`,
+  `2026-12-25_fur_stands_out.png`.
+- **Judgment calls for approve / deny:** `NIGHT.log` #1-#9, each with how to undo it.
+- **Open questions:** photo 05 (keep / drop its first move / halfway, suggested / look again at his approved length);
+  his coat (joins on the flat coat as a stopgap, or his strand coat brought forward, or more checking); the step 4
+  pilot; the holes (the 51.9 mm2 by rule, and the owner-guided ones); the front photo's rim; carried over: the backs of
+  his ears, his ears taller from 04 and 06, his chest greyer than his back, one definition (sharper photos softened),
+  the build's outline-to-box placement, stage B's index-order blend.
+- Photos used tonight: all ten of him (the front photo; 17, 08, 03, 07, 09, 10, 04, 06, 05); expressions never; no
+  other rabbit's photo. check.py: does not exist, so nothing is called a match. Tests: 217 passed.
+- **Next:** the owner's answers, then the step each one opens.

@@ -116,6 +116,10 @@ the morning).
                out of place"; re-checked the other steps tonight (step 4 pilot, holes): neither used an outline.
            Result: without the move, 05 meets its neighbours with almost no bend (median 0.1 mm against 3.1), but his
            length comes out 17.96 cm against the approved 18.47 (now 18.71). Not applied; the choice is the owner's.
+           (d) 11:05: a third trial, 05 halfway (4 mm forward), the option the sheet had listed as not run: his length
+               18.41 cm (0.6 mm from approved), every bend smaller, the rest about the same. Not applied: changing where
+               a photo sits is the owner's open question (lesson 73); my suggestion is this one. Ready in one run:
+               bash t05/run_shift.sh without its restore lines, then tools/loose_pieces.py --apply and the build.
            Undo: nothing to undo. Sheet: docs/images/review/2026-12-25_step6_photo05.png.   Verdict: ____
 
 #8  10:05  Holes step two, the list (nothing filled). Which holes border a Sensitive Bnuy Area, spot by spot:

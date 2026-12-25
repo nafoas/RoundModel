@@ -392,7 +392,10 @@ to fix them. It needs to have the same definition by the end of this."
      -0.8 and +0.1 mm, folds between photos 5.3% and 5.6% (now 6.0%), inside showing within 3%, front photo and ears
      and peets identical; but his length 18.10 and 17.96 cm against the approved 18.47 (now 18.71). Not applied.
      His model's outline from each photo's camera was looked at as information only (DECISIONS lesson 73; I nearly
-     read it as a judge, caught and logged). The owner's choice: keep, drop the move, halfway (about 4 mm, not run),
+     read it as a judge, caught and logged). Trial 3, run afterwards: 05 halfway (4 mm forward): his length 18.41 cm
+     (0.6 mm from approved), width 15.47, bends 05 / 04 / 06 -1.9 / +0.9 / +1.6 mm (now -3.1 / +2.1 / +2.6), folds
+     5.7%, inside showing within 1.2% of now on every side, front photo and ears and peets identical, 5 single cells
+     emptied at the grid's top pole (the specks again). The owner's choice: keep, drop the move, halfway (suggested),
      or look again at the approved length.
 7. **Holes step one after the new rule** (it changes which spots are empty): every hole spot tested against every
    photo's camera (inside his outline there, not hidden), including pixels taken out earlier (08's and 09's ears, the
