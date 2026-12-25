@@ -3565,4 +3565,8 @@ Owner: "Apply tentatively".
   4 mm shift of one photo does not change what they found).
 - Photos used: all ten of him (the front photo; 17, 08, 03, 07, 09, 10, 04, 06, 05); no other rabbit's photo.
   check.py: does not exist, so nothing is called a match. Tests: 219 passed. First pass, not yet verified.
-- **Next:** the owner's answer on hole (9); then the other open questions from the morning write-up.
+- **Owner on hole (9):** "it is so small it isn't worth going back just to change it. Not a rule change, just that
+  whenever we smooth stuff and make it all align with the grain and color it won't really matter anyways": kept as
+  it is; lessons 72 and 75 stand.
+- **Next:** Regularizer step 4, the blends at every border (the plan: after the pilot on his left, his back), once the
+  owner picks how (flat coat as a stopgap with his strand map, or the strand coat first); then step 5, holes step two.
