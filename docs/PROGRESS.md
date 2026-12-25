@@ -3455,3 +3455,30 @@ Owner: "Apply tentatively".
   `docs/images/review/2026-12-25_step4_pilot_left.png`. Photos used: the front photo and 07 (his model drawn with all
   ten). No other rabbit's photo. check.py: does not exist.
 - **Next:** the owner's choice on the sheet (tune it, step 5 first, or drop it); meanwhile holes step two's list.
+
+## 2026-12-25 — Session 12, overnight: step 6, photo 05 checked (two trials, not applied)
+
+- The plan's "75% pulled in" was an older build: now 3%. Before any bend 05 lies outside every neighbour behind his
+  middle (8-17 mm), and the neighbours disagree among themselves there too (3-18 mm). Likely cause: stage A's move for
+  05, the largest of any photo (4.5 deg, 11.4 mm) and the most weakly fitted (9,468 overlap points).
+- Two trial builds on a backup copy (05's backward shift undone; 05's whole stage A move removed), his model restored
+  after each (byte for byte). Without the move 05 meets its neighbours with almost no bend (median 0.1 mm against 3.1)
+  and folds between photos drop to 5.6% (now 6.0%), but his length comes out 17.96 cm against the approved 18.47 (now
+  18.71). Front photo 637,497 of 637,497 in all four checks in both; ears and peets identical. Not applied.
+- A near-repeat of lesson 73 caught and logged (NIGHT.log #7): outlines looked at as information only.
+- Sheet `docs/images/review/2026-12-25_step6_photo05.png`. Photos used: 05 with 04, 06, 07, 03, 09, 10 and the
+  front photo (his model). No other rabbit's photo. check.py: does not exist. First pass, not yet verified.
+- **Next:** the owner's choice on 05 (keep, drop the move, halfway, or look again at his approved length).
+
+## 2026-12-25 — Session 12, overnight: holes step two, the list (nothing filled)
+
+- `tools/holes_two_list.py` (test `tests/test_holes_two_list.py`), list in `data/scene/overlay/holes_two_list.json`:
+  12 holes of 1 mm2 or more, 976.5 mm2. None needs other rabbits (each has more of his own fur around it than its
+  size); his mirror fills only 4 small ones. By rule 51.9 mm2; owner-guided 924.6 mm2 (beside his back peets by
+  anatomy, in front of his ear bases, beside his right eye, one with dark fur around it). Spot-by-spot reasons in
+  NIGHT.log #8 (one corrected after checking cell by cell: the hole on top of his left side borders his left eye
+  ring, not his ear).
+- Sheet `docs/images/review/2026-12-25_holes_step2_list.png`. Nothing filled; his model unchanged. Photos used: his
+  model (all ten photos of him). No other rabbit's photo. check.py: does not exist.
+- **Next:** the owner's OK per hole; the 51.9 mm2 by rule can be filled once the build can take points into empty
+  cells.

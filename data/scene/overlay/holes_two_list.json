@@ -1,0 +1,252 @@
+{
+ "about": "Regularizer holes step two, the list only (nothing filled): every hole left, what each would be filled with (owner's order: his average colour, the colour around, then texture and grain; from his mirror where it is filled, else his own neighbouring fur, else other rabbits), and which border a Sensitive Bnuy Area (owner-guided: the area itself stays exactly as it is).",
+ "status": "first pass, not yet verified by the owner",
+ "his_average_colour_lab": [
+  79.05,
+  2.02,
+  3.24
+ ],
+ "holes_mm2": 976.5,
+ "by_rule_mm2": 51.9,
+ "owner_guided_mm2": 924.6,
+ "holes": [
+  {
+   "mm2": 355.4,
+   "up_deg": -58,
+   "round_deg": 124,
+   "mirror_filled_share": 0.48,
+   "fur_around_mm2_by_photo": {
+    "07": 0.3,
+    "10": 497.4,
+    "06": 8.5
+   },
+   "colour_around_lab": [
+    65.9,
+    1.7,
+    2.3
+   ],
+   "fill_from": "his own neighbouring fur (mirror only partly filled)",
+   "beside_sensitive": [
+    "his back peet (by anatomy: where his back foot lies while he sits; not in his model yet)"
+   ],
+   "how": "owner-guided: borders a Sensitive Bnuy Area, which stays exactly as it is"
+  },
+  {
+   "mm2": 287.8,
+   "up_deg": -56,
+   "round_deg": -121,
+   "mirror_filled_share": 0.29,
+   "fur_around_mm2_by_photo": {
+    "10": 361.6,
+    "04": 225.9
+   },
+   "colour_around_lab": [
+    77.5,
+    2.0,
+    6.3
+   ],
+   "fill_from": "his own neighbouring fur (mirror only partly filled)",
+   "beside_sensitive": [
+    "his back peet (by anatomy: where his back foot lies while he sits; not in his model yet)"
+   ],
+   "how": "owner-guided: borders a Sensitive Bnuy Area, which stays exactly as it is"
+  },
+  {
+   "mm2": 148.2,
+   "up_deg": 69,
+   "round_deg": 33,
+   "mirror_filled_share": 0.5,
+   "fur_around_mm2_by_photo": {
+    "anchor": 135.4,
+    "07": 9.8,
+    "09": 74.5,
+    "04": 44.0
+   },
+   "colour_around_lab": [
+    79.4,
+    2.3,
+    4.4
+   ],
+   "fill_from": "his own neighbouring fur (mirror only partly filled)",
+   "beside_sensitive": [
+    "an element never touched in the front photo (eye, eye ring, nose, mouth, ear inside or mark, hock)"
+   ],
+   "how": "owner-guided: borders a Sensitive Bnuy Area, which stays exactly as it is"
+  },
+  {
+   "mm2": 104.4,
+   "up_deg": 69,
+   "round_deg": -30,
+   "mirror_filled_share": 0.35,
+   "fur_around_mm2_by_photo": {
+    "anchor": 169.8,
+    "09": 41.4,
+    "06": 13.3
+   },
+   "colour_around_lab": [
+    81.3,
+    2.0,
+    3.5
+   ],
+   "fill_from": "his own neighbouring fur (mirror only partly filled)",
+   "beside_sensitive": [
+    "his ears"
+   ],
+   "how": "owner-guided: borders a Sensitive Bnuy Area, which stays exactly as it is"
+  },
+  {
+   "mm2": 19.0,
+   "up_deg": -89,
+   "round_deg": 50,
+   "mirror_filled_share": 0.27,
+   "fur_around_mm2_by_photo": {
+    "10": 99.2
+   },
+   "colour_around_lab": [
+    83.9,
+    2.1,
+    4.2
+   ],
+   "fill_from": "his own neighbouring fur (mirror only partly filled)",
+   "beside_sensitive": [],
+   "how": "by rule"
+  },
+  {
+   "mm2": 17.5,
+   "up_deg": -89,
+   "round_deg": -135,
+   "mirror_filled_share": 0.18,
+   "fur_around_mm2_by_photo": {
+    "10": 95.5
+   },
+   "colour_around_lab": [
+    81.1,
+    2.3,
+    4.2
+   ],
+   "fill_from": "his own neighbouring fur (mirror only partly filled)",
+   "beside_sensitive": [],
+   "how": "by rule"
+  },
+  {
+   "mm2": 17.3,
+   "up_deg": 90,
+   "round_deg": 29,
+   "mirror_filled_share": 0.3,
+   "fur_around_mm2_by_photo": {
+    "anchor": 12.3,
+    "09": 125.6,
+    "06": 1.6,
+    "05": 0.1
+   },
+   "colour_around_lab": [
+    82.7,
+    1.9,
+    3.6
+   ],
+   "fill_from": "his own neighbouring fur (mirror only partly filled)",
+   "beside_sensitive": [
+    "his ears"
+   ],
+   "how": "owner-guided: borders a Sensitive Bnuy Area, which stays exactly as it is"
+  },
+  {
+   "mm2": 14.2,
+   "up_deg": 72,
+   "round_deg": -9,
+   "mirror_filled_share": 1.0,
+   "fur_around_mm2_by_photo": {
+    "anchor": 88.9,
+    "09": 23.4,
+    "04": 3.7,
+    "06": 4.6
+   },
+   "colour_around_lab": [
+    81.1,
+    2.0,
+    5.2
+   ],
+   "fill_from": "his mirror (filled there)",
+   "beside_sensitive": [],
+   "how": "by rule"
+  },
+  {
+   "mm2": 7.9,
+   "up_deg": -48,
+   "round_deg": -160,
+   "mirror_filled_share": 1.0,
+   "fur_around_mm2_by_photo": {
+    "10": 61.8,
+    "04": 79.5
+   },
+   "colour_around_lab": [
+    53.0,
+    1.1,
+    -0.1
+   ],
+   "fill_from": "his mirror (filled there)",
+   "beside_sensitive": [
+    "unsure: the fur around is dark (L* 53), a shadow or a mark"
+   ],
+   "how": "owner-guided: unsure what the dark is, so left alone until the owner looks"
+  },
+  {
+   "mm2": 2.5,
+   "up_deg": 41,
+   "round_deg": -48,
+   "mirror_filled_share": 1.0,
+   "fur_around_mm2_by_photo": {
+    "anchor": 59.1,
+    "09": 7.8
+   },
+   "colour_around_lab": [
+    47.7,
+    2.3,
+    2.4
+   ],
+   "fill_from": "his mirror (filled there)",
+   "beside_sensitive": [
+    "an element never touched in the front photo (eye, eye ring, nose, mouth, ear inside or mark, hock)"
+   ],
+   "how": "owner-guided: borders a Sensitive Bnuy Area, which stays exactly as it is"
+  },
+  {
+   "mm2": 1.2,
+   "up_deg": 89,
+   "round_deg": -132,
+   "mirror_filled_share": 0.15,
+   "fur_around_mm2_by_photo": {
+    "09": 12.3,
+    "06": 0.7
+   },
+   "colour_around_lab": [
+    86.4,
+    1.7,
+    3.9
+   ],
+   "fill_from": "his own neighbouring fur (mirror only partly filled)",
+   "beside_sensitive": [],
+   "how": "by rule"
+  },
+  {
+   "mm2": 1.1,
+   "up_deg": 42,
+   "round_deg": -50,
+   "mirror_filled_share": 1.0,
+   "fur_around_mm2_by_photo": {
+    "anchor": 44.3,
+    "09": 12.7
+   },
+   "colour_around_lab": [
+    63.7,
+    2.0,
+    2.3
+   ],
+   "fill_from": "his mirror (filled there)",
+   "beside_sensitive": [
+    "an element never touched in the front photo (eye, eye ring, nose, mouth, ear inside or mark, hock)"
+   ],
+   "how": "owner-guided: borders a Sensitive Bnuy Area, which stays exactly as it is"
+  }
+ ]
+}

@@ -99,3 +99,30 @@ the morning).
            Undo: nothing to undo; delete tools/front_strands_pilot.py and its outputs to drop it.
            Sheet: docs/images/review/2026-12-25_step4_pilot_left.png.   Verdict: ____
 
+
+#7  10:05  Step 6, photo 05 (two trials; nothing in his model changed). Calls:
+           (a) I ran two trial builds of the whole step 0b chain on a backup copy, then restored his model (checked
+               byte for byte, and git status clean). Trial 1: stage A's 7.9 mm backward shift for 05 undone. Trial 2:
+               stage A's whole move for 05 removed (05 placed by its own body; its white balance kept). In both the
+               front photo stayed 637,497 of 637,497 in all four checks and his ears and peets 69,144 of 69,144.
+           (b) I did NOT run the trial of holding 05 still while the others meet it: holding one photo still would
+               be a rank, which the owner dropped ("one photo per part, no ranks"). I ran it once before seeing that
+               (hold05, also restored); its numbers are in the scratch notes only, not used.
+           (c) A slip I caught, logged as rule 7 asks: I measured his model's outline from each photo's camera
+               against that photo's outline and began to read it as which photo is right. DECISIONS lesson 73: another
+               photo's outline is never a target or a pass/fail test, only information; his shape is judged by his
+               biology and approved size. Caught before anything was decided; the sheet shows those outlines marked
+               "information only". Cause: I reached for the outline because it was the quickest picture of "is 05
+               out of place"; re-checked the other steps tonight (step 4 pilot, holes): neither used an outline.
+           Result: without the move, 05 meets its neighbours with almost no bend (median 0.1 mm against 3.1), but his
+           length comes out 17.96 cm against the approved 18.47 (now 18.71). Not applied; the choice is the owner's.
+           Undo: nothing to undo. Sheet: docs/images/review/2026-12-25_step6_photo05.png.   Verdict: ____
+
+#8  10:05  Holes step two, the list (nothing filled). Which holes border a Sensitive Bnuy Area, spot by spot:
+           (1) and (2), 355 and 288 mm2 underneath toward his back, are marked beside his back peets BY ANATOMY (where
+           his back feet lie while he sits), though his model has no back peets there yet (photo 10's were left out
+           as another pose). (9), 8 mm2 underneath his right, has dark fur around it (L* 53): unsure whether a shadow
+           or a mark, so left alone. (3) borders his left eye ring (37 of the 2,418 front-photo cells around it; I
+           first wrote "ear", corrected after checking cell by cell); (10) and (12) lie right beside his right eye.
+           (4) and (7) border his ears. When unsure, owner-guided, per the Sensitive Bnuy Area rule.
+           Undo: nothing filled. Sheet: docs/images/review/2026-12-25_holes_step2_list.png.   Verdict: ____

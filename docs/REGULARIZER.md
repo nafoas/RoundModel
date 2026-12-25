@@ -370,6 +370,19 @@ to fix them. It needs to have the same definition by the end of this."
    nothing empty. Anything else fails.
 6. **Photo 05 checked before it governs his back:** 75% of its points had to be pulled in, more than any other photo
    (his pose, or its camera placed wrong).
+   - **Checked (2026-12-25, overnight; two trial builds, nothing in his model changed; sheet
+     `docs/images/review/2026-12-25_step6_photo05.png`; NIGHT.log #7).** The 75% was an older build: now 5,107 of
+     167,702 of 05's points (3%) are pulled in. Before any bend 05's surface lies outside every neighbour it overlaps
+     behind his middle (04 by 8 mm, 09 9, 07 10, 06 14, 10 17), and the meeting step pulls 05 in (median 3.1 mm, at
+     most 18.6) and 04 and 06 out (2.1 and 2.6). The neighbours also disagree among themselves there (3-18 mm), so 05
+     is the farthest out, not the only one off. Likely cause: stage A's rigid move for 05, the largest of any photo
+     (turned 4.5 deg against 0.3-2.1, shifted 11.4 mm), fitted on 9,468 overlap points only (04: 52,454): weakly
+     determined. Trial 1 (its 7.9 mm backward shift undone) and trial 2 (its whole move removed): 05's bend median
+     -0.8 and +0.1 mm, folds between photos 5.3% and 5.6% (now 6.0%), inside showing within 3%, front photo and ears
+     and peets identical; but his length 18.10 and 17.96 cm against the approved 18.47 (now 18.71). Not applied.
+     His model's outline from each photo's camera was looked at as information only (DECISIONS lesson 73; I nearly
+     read it as a judge, caught and logged). The owner's choice: keep, drop the move, halfway (about 4 mm, not run),
+     or look again at the approved length.
 7. **Holes step one after the new rule** (it changes which spots are empty): every hole spot tested against every
    photo's camera (inside his outline there, not hidden), including pixels taken out earlier (08's and 09's ears, the
    trimmed ones). Expressions are never used (they do not measure him). What is left reported by area, with a
@@ -388,6 +401,14 @@ to fix them. It needs to have the same definition by the end of this."
    from his mirror where the mirror is filled (he is not a mirror everywhere: his front peets differ, cream and
    grey), then his own neighbouring fur, then other rabbits. Before any new pixel: a list of the holes left, their
    sizes, and what each would be filled with, for the owner's OK.
+   - **Listed (2026-12-25, overnight; `tools/holes_two_list.py`, `data/scene/overlay/holes_two_list.json`; sheet
+     `docs/images/review/2026-12-25_holes_step2_list.png`; NIGHT.log #8); nothing filled.** 12 holes of 1 mm2 or
+     more, 976.5 mm2. None needs other rabbits: each has more of his own fur around it than its own size. His mirror
+     is filled for only 4 small ones (the four big ones are mirror images of each other). By rule (nothing sensitive
+     within 3 mm): 51.9 mm2. Owner-guided: 924.6 mm2: the two beside his back peets underneath (by anatomy: inferred),
+     the two in front of his ear bases (his ears; one also touches his left eye ring), the one at the top of his head
+     between his ears, two right beside his right eye, and one underneath with dark fur around it (L* 53, unsure
+     what it is).
 9. **Other rabbits' photos:**
    - Breeds: Dwarf Hotot first, then white Netherland Dwarf, then other small, short-furred dwarf breeds (Polish).
      Not rex fur (velvet), not long wool (Lionhead, Angora, Jersey Wooly), not lops near his ears, nothing big.
