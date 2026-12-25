@@ -210,6 +210,18 @@ smoothing can begin." His right means HIS right (the owner).
      - Sheet: `docs/images/review/2026-12-25_step0b_applied_*.png`. First pass, not yet verified.
   3. His right ear comes from 03 (a Sensitive Bnuy Area, kept from the front photo, 03 and 07): it must come out as
      approved, checked pixel by pixel; when unsure, leave it untouched and ask.
+     - **Checked (2026-12-25; sheet `docs/images/review/2026-12-25_step0b_right_ear_*.png`); nothing changed.** His
+       right ear itself is the approved one: 20,030 of 20,030 cells identical (photo and surface), and in the finer
+       layer 320,480 of 320,480 cells identical in photo, surface and both colourings. Around it his head (photo 09)
+       moved a little with step 0b's bend: within about 1.4 mm of the ear 0.02 mm in the middle, 1.68 mm at most;
+       within about 4 mm at most 2.06 mm; no cell emptied or filled; the step between ear and head 90% under 0.19 ->
+       0.72 mm (over 3 mm: 5 pairs before and now). At full size from five sides the ear's pixels are identical except
+       at its edges; six spots around it changed, each with its reason on the sheet: from his right, a little more
+       inside showing at the ear's base (S1, S3) and the front photo's pixels there covered by 09 (S2); from above,
+       the known gap between his ear and forehead now shows his far side's inside instead of nothing (S4); from
+       behind, less inside showing overall (S5); from his left, the thin streak at the far ear's base mostly gone (S6).
+     - Open (owner): keep his head around the ear as step 0b left it, or hold it exactly as approved within about
+       4 mm of the ear's base.
   4. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,
      and each place listed with its cause. Fix what is the same cause; list the rest for the owner.
 - **Loose pieces** ("weird dots of random photos that aren't connected, or other floating bits"): every piece of a

@@ -3375,3 +3375,21 @@ Owner: "Apply tentatively".
 - **Next:** step 0b part 3, his right ear (from 03, a Sensitive Bnuy Area), checked pixel by pixel; open questions for
   the owner: the front photo's edge-on edge (its joins fold 66%, and the thin red rim there), the build's
   outline-to-box placement (lesson 73), stage B's index-order blend (step 4).
+
+## 2026-12-25 — Session 12, continued: step 0b part 3, his right ear checked (nothing changed)
+
+- **Asked** (owner): go on to part 3, "making sure the front anchor bnuy image is 1:1 identical by the end".
+- **Checked** his right ear (a Sensitive Bnuy Area; the front photo and 03) against the approved ear, his model before
+  step 0b: cell by cell, in the finer layer, and pixel by pixel in full-size renders from his right, above, behind, his
+  left and the front, with 12x pixel grids of every changed spot (precision protocol step 5).
+- **Result:** the ear itself is identical (20,030 of 20,030 cells; 320,480 of 320,480 fine cells in every array). His
+  head around it moved a little with step 0b's bend (photo 09; at most 1.7 mm within 1.4 mm of the ear, no cell
+  emptied or filled). Six spots around the ear changed, each listed with its reason (REGULARIZER step 0b part 3;
+  sheet `docs/images/review/2026-12-25_step0b_right_ear_*.png`): two a little worse from his right, one mixed, two
+  better or the same, one known hole now showing his far side's inside.
+- Nothing changed in his model: `.cache/optimized*` byte for byte the build checked before; the front photo 637,497
+  of 637,497 identical in all four checks.
+- Photos used: the front photo and 03 (his right ear), 09 and 06 (around it). check.py: does not exist.
+- Scratch tools (not committed): `ear3/ear_check.py`, `ear_render.py`, `ear_compare.py`, `ear_grids.py`, `sheet_ear.py`.
+- **Next (the owner's call):** keep his head around the ear as step 0b left it, or hold it as approved within about
+  4 mm of the ear's base; then part 4, the same check everywhere.
