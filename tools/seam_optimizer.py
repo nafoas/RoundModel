@@ -934,7 +934,10 @@ def main(argv) -> int:
             raise SystemExit("meet_bends.npz was made from other placed photos: run --placed-only, "
                              "who_makes_what.py and meet_parts.py again")
         wm = np.load(px.CACHE / "who_makes_what.npz")
-        PART_MAP = (wm["own"], wm["keep_empty"])
+        import loose_pieces                                       # step 0b part 5: floating specks removed, specks
+        lab_, empty_, rep_lp = loose_pieces.for_build(wm["own"], wm["keep_empty"], placed_from)   # handed over, when
+        print(f"  loose pieces: {rep_lp}", flush=True)            # tools/loose_pieces.py --apply was run on this map
+        PART_MAP = (lab_, empty_)
         # His ears and photo 10's peets (Sensitive Bnuy Areas): exactly as his model has them now, coarse and fine,
         # whatever changes around them: not bent, and taken over from his model as it is now
         # taken from his model as it was before step 0b, kept once in .cache/step0b_before*.npz (made from the model

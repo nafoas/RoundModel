@@ -225,6 +225,21 @@ smoothing can begin." His right means HIS right (the owner).
        given special care then if needed.
   4. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,
      and each place listed with its cause. Fix what is the same cause; list the rest for the owner.
+     - **Done (2026-12-25, overnight; sheet `docs/images/review/2026-12-25_step0b_parts4_5_*.png`); nothing changed
+       in his model.** Every red pixel in the six full-size views given its cause (at 0.16 mm, all six sides): his
+       ears and peets about 957 mm2 (one-sided sheets, their backs not made: as approved); seen through a hole
+       1,474 (behind his ear bases 565, beside his back peets underneath 542: the holes steps); his edge curling
+       over at his outline 183; folds where photos meet 165; folds inside one part 113; beside the front photo's
+       edge-on edge 52. Most folds and curls share one cause: the front photo's edge-on rim (its outermost 4 px set
+       flat by `fill_edge`) stands outside the photo beside it, by a median of 11 mm by 09 (90%: 30 mm), 5.5 by 04,
+       3.5 by 10, 2.5 by 03, 0.5 by 07; a slice 8 deg above his middle on his left shows the front's rim at 7.3 cm
+       out where 07 is at 6.4.
+     - Tried for that cause, and **undone** (it made things worse, rule 5): the rim's pixels slid along the front
+       camera's own lines of sight onto the surface beside them (`tools/rim_depth.py`, switched off in
+       `data/scene/overlay/rim_depth.npz`; `tools/pixel_models.load` applies it only when switched on). Both ways:
+       he came out 3.6 mm narrower and more inside showed on every side. Only away from the camera: the front's
+       joins folding 66 -> 58%, but more inside on four sides (behind +3,812 px), 0.91 cm2 emptied, and the front
+       photo no longer exact (637,439 of 637,497 in the finer layer). Open question for the owner (NIGHT.log #2).
 - **Loose pieces** ("weird dots of random photos that aren't connected, or other floating bits"): every piece of a
   photo that is separate from that photo's main part, by its surface (not by a picture), listed with its size, its
   place and what touches it, and classified:
@@ -237,6 +252,19 @@ smoothing can begin." His right means HIS right (the owner).
     part, about 1,600 pieces; about 1,580 of them specks under 0.1 cm2 (5.4 cm2 in all), 22 of 0.1-1 cm2, 6 over
     1 cm2. A separate piece is not always loose: a photo's part can be split by another photo's part, so each one
     is classified, not counted as wrong.
+  - **Done (2026-12-25, overnight, part 5; `tools/loose_pieces.py`, list `data/scene/overlay/loose_pieces.json`;
+    sheet `docs/images/review/2026-12-25_step0b_parts4_5_*.png`).** On his model after part 2: 2,159 pieces besides
+    each photo's main piece (same photo, neighbouring cells, steps of 3 mm or less), classified by rules fixed before
+    looking: the front photo's own 1,496 (163 mm2, never changed); in or beside his ears or peets 83 (883 mm2, kept
+    as they are); meeting the surface around them on 40% or more of their border 351 (328 mm2: (b), kept for the
+    blends and the hole filling; striped bands of 03, 09 and 06 beside the front's edge-on edge); floating 229
+    (1.4 mm2: (a), all at the top of his head between his ears, where 06 and 09 alternate cell by cell); none a speck
+    with another photo's surface under it. The floating ones are **removed** (a judgment call of the night,
+    NIGHT.log #4, for the owner to approve): the build keeps their cells empty (`seam_optimizer` reads the list when
+    it was measured on the same map). After: the front photo 637,497 of 637,497 in all four checks; ears and peets
+    identical; size and folds unchanged; 444 cells emptied and 41 single cells beside them; 09's part bends a little
+    differently (median 0.01 mm, at most 2.8 mm near his crown); +765 px inside showing from behind (the specks lay
+    over the hole behind his ear bases: holes step one).
 - **Check:** every side at full size, before and after, with the inside showing counted per photo; his outline from
   above and from his left next to his photos; the front exact (637,497 of 637,497); the list of pieces with each
   class and reason on the review sheet before anything is removed.

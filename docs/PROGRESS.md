@@ -3394,3 +3394,26 @@ Owner: "Apply tentatively".
 - **Owner:** "I think it looks better, but I am undecided on it. If it doesn't end up shaping up well in the later
   steps we can give it special care." Kept as it is; to be looked at again later.
 - **Next:** step 0b part 4, the same check everywhere.
+
+## 2026-12-25 — Session 12, overnight: step 0b parts 4 and 5 (owner asleep; judgment calls in NIGHT.log)
+
+- **Asked** (owner, going to bed): "Just get as much done as you physically can... Once you're done with a step, just
+  move to the next one", stop at the next stopping point after 9 AM Eastern (14:00 UTC) and write everything up;
+  judgment calls that would need the owner's OK go in `NIGHT.log` for approve / deny in the morning.
+- **Part 4, the inside showing by cause** (REGULARIZER step 0b part 4): every red pixel in the six full-size views
+  classified (ears and peets 957 mm2, holes 1,474, outline curls 183, folds at joins 165, folds inside a part 113,
+  beside the front's edge-on edge 52). Shared cause of most folds and curls: the front photo's flat 4 px rim stands
+  outside the photo beside it (median 11 mm by 09). Fix tried twice (`tools/rim_depth.py`: the rim slid along the
+  front camera's own lines of sight) and **undone**, worse both times (trial A: 3.6 mm narrower, more red everywhere,
+  one front pixel lost in the finer layer; trial B: joins folding 66 -> 58% but more red on four sides and 58 front
+  pixels lost in the finer layer). The tool stays, switched off. Open question for the owner.
+- **Part 5, loose pieces** (`tools/loose_pieces.py`): 2,159 pieces classified; the 229 floating specks (1.4 mm2,
+  between his ears) removed, as a judgment call (NIGHT.log #4). Rebuilt: the front photo 637,497 of 637,497 in all
+  four checks; ears and peets identical; size 15.46 / 16.57 / 18.71 cm and folds unchanged; +765 px red from behind
+  where the specks lay over the hole behind his ear bases.
+- `tools/meet_parts.py` now reads the front photo's surface from the placed photos instead of the last build
+  (identical: 373,736 cells, within 4.8e-6 mm), so the chain does not depend on the previous build.
+- Tests: `tests/test_rim_depth.py`, `tests/test_loose_pieces.py` (new). Sheet:
+  `docs/images/review/2026-12-25_step0b_parts4_5_*.png`. Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06,
+  05; no other rabbit's photo. check.py: does not exist. First pass, not yet verified.
+- **Next:** Regularizer step 1, the three maps.

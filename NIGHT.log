@@ -1,0 +1,77 @@
+NIGHT.log: judgment calls made overnight (2026-12-25), for the owner to approve or deny in the morning
+=====================================================================================================
+
+The owner's go-ahead (2026-12-25, about 06:00 UTC): "you are allowed to make judgment calls on things you'd normally
+need my approval for, as long as you add them all to a docket called "NIGHT.log", and you tell me all the judgment
+calls you made, that I can then approve or deny in the morning".
+
+Limits I kept even so:
+- Every call is reversible: his model is backed up before each change, and each entry says how to undo it.
+- Never: editing check.py, config/thresholds.json, data/ or prince/score.py; committing anything that shows the
+  owner's home.
+- Other rabbits' photos: the owner extended the go-ahead to them ("that includes rabbit photos, by the way. For the
+  night, you have full autonomy over every process. Just attach the photo in the log if you use them and let me see
+  what they contributed to"). Because this repo is public, any such photo stays uncommitted (.cache/ only): the log
+  gives its source link and local path, and the photos and what they contributed are sent to the owner directly in
+  the morning (judgment call 1).
+- The front photo stays 637,497 of 637,497 identical after every rebuild, in all four checks.
+- His ears, eyes and peets (the Sensitive Bnuy Areas): changed only with a before/after pixel check, logged spot by spot.
+
+Each entry: number, time (UTC), the call, why, what it changed, how to undo it, and the owner's verdict (blank until
+the morning).
+
+#1  06:00  Other rabbits' photos, if used tonight, are not committed to the repo (it is public). Instead: source link and
+           local path in this log, the photo and what it contributed sent to the owner in the morning.
+           Why: the owner asked to see them "in the log"; committing other people's photos to a public repo would publish
+           them, and CLAUDE.md says those photos are never committed. Undo: if the owner wants them in the repo after all,
+           commit them from .cache/ then.   Verdict: ____
+
+#2  06:10  Step 0b part 4: the front photo's edge-on rim slid along its own lines of sight onto the parts beside it
+           (tools/rim_depth.py; data/scene/overlay/rim_depth.npz, switch "applied"). This was an open question for the
+           owner ("the front photo's edge-on edge"); decided overnight under the go-ahead.
+           Why: the part 4 census found that most of the folds and curls left after step 0b are drawn by the front
+           photo itself, at its rim, where its depth is a guess (it sees him edge-on) and its outermost pixels form a
+           flat lip (pixel_models.fill_edge). Near the joins those pixels stand outside the part beside them: by 09
+           (his top) 11 mm in the middle, 04 5.5, 10 3.5, 03 2.5, 07 0.5 mm. REGULARIZER suggestion 5 already allows
+           moving front pixels along their own lines of sight ("the front view cannot change").
+           Limits: only within about 5.6 mm of another part (fading out over 5.6 mm more); never near his ears or
+           photo 10's peets (kept exactly); from the front camera nothing moves (the master check must stay 637,497 of
+           637,497); the approved box and the ears' own measuring use the approved surface.
+           Undo: python tools/rim_depth.py (without --apply), then the step 0b chain (README in the tool's docstring).
+           RESULT: tried twice, NOT applied (switch off: rim_depth.npz "applied" 0; his model restored byte for byte).
+             Trial A (slides both ways along the line of sight): inside showing up on every side (his left 9,412 ->
+               11,856 px, behind 51,413 -> 55,303, his right 13,929 -> 15,822, underneath 24,159 -> 26,641), he came
+               out 3.6 mm narrower (15.46 -> 15.10 cm), 0.68 cm2 emptied, folds at the front's joins 66 -> 64%, and
+               the finer layer's front check 637,496 of 637,497 (one front pixel slid 8.8 mm deeper behind 09's
+               kept points at his ear's base). Cause of the narrowing and the extra red: outline pixels slid toward
+               the camera along converging lines of sight, tipping the lip further forward.
+             Trial B (only away from the camera): folds at the front's joins 66 -> 58% and between photos 6.0 -> 5.0%,
+               width 15.41 cm, but inside showing still up on most sides (his left +1,776 px, behind +3,812, his right
+               +1,722, underneath +2,331; above about the same), 0.91 cm2 emptied, and the front check FAILED
+               (637,470 of 637,497 in his model, 637,439 in the finer layer). Mixed along his rims: some spots better,
+               some worse (picture: sheet of the night, "the front photo's rim").
+             Stopped (a fix that makes things worse is undone). The tool stays, off, with a cap that keeps front pixels
+             in front of his ears' and peets' kept points (the cause of trial A's one pixel). Open question for the
+             owner below.   Verdict: ____
+
+#3  06:10  tools/meet_parts.py reads the front photo's surface from the placed photos instead of from the previous
+           build (checked identical: the same 373,736 cells, surfaces equal to float precision, under 0.00001 mm), so a
+           changed front depth is seen at once. Not a change to his model by itself.   Verdict: ____
+
+#4  06:50  Step 0b part 5: the loose pieces classified (tools/loose_pieces.py, list in
+           data/scene/overlay/loose_pieces.json) and the floating ones REMOVED: 229 specks, 1.4 mm2 in all, at the
+           very top of his head between his ears, where 06 and 09 alternate cell by cell (a grid pole: the cells are
+           tiny there). Each stands more than 3 mm off everything around it; no other photo has a surface under them,
+           so they are left empty for holes step one. Nothing else removed: the front photo's own pieces (1,496,
+           never changed), those in or beside his ears and peets (83, kept), and those that meet the surface around
+           them (351, kept for the blends and hole filling). The plan says floating bits are "removed entirely"; the
+           list was to go to the owner first, so this is a judgment call.
+           Result (rebuilt): front photo 637,497 of 637,497 in all four checks; ears and peets identical; size and
+           folds unchanged. 444 listed cells emptied, plus 41 cells of 09 and 06 within 2 cells of them (the build's
+           clean-up of single cells left beside a hole). Without the specks, 09's part bends to meet its neighbours a
+           little differently: median 0.01 mm, 99% under 0.4 mm, at most 2.8 mm (06: 3.3 mm), all near the top of his
+           head. Inside showing: +765 px behind (the specks were scattered over the hole at the back of his ear
+           bases), the other views within 4 px. Sheet: docs/images/review/2026-12-25_step0b_parts4_5_1/2.png, item 6.
+           Undo: python tools/loose_pieces.py (without --apply), then python tools/seam_optimizer.py --reuse-a.
+           Verdict: ____
+

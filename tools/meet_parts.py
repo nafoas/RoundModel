@@ -348,12 +348,14 @@ def at_points(dn, X, centre, cells=None):
 def main(argv) -> int:
     g = np.load(px.CACHE / "placed_grids.npz")
     w = np.load(px.CACHE / "who_makes_what.npz")
-    z = np.load(px.CACHE / "optimized.npz")
     keys = [str(k) for k in w["keys"]]
     lab = w["own"]
     K = len(keys)
     r = np.stack([g[f"r_{k}"].astype(float) for k in keys])
-    r[0] = np.where(z["own"] == 0, z["r"], np.nan)                       # the front photo as his model has it
+    r[0] = np.where(lab == 0, r[0], np.nan)                              # the front photo as placed (the same cells
+                                                                         # and surface as his model has it, checked
+                                                                         # 2026-12-25; read from the placed photos so
+                                                                         # a changed front depth is seen at once)
     ears = w["ears"]
     peets = g["peets_10"] if "peets_10" in g.files else np.zeros(lab.shape, bool)
     cos0 = np.where(lab == 0, g["cos_anchor"].astype(float), np.nan)

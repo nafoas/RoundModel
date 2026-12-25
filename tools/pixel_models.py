@@ -131,13 +131,16 @@ def disk(r):
 
 # ---------------------------------------------------------------------------------------------- one photo
 EAR_DEPTH = OUT / "ear_depth.npz"
+RIM_DEPTH = OUT / "rim_depth.npz"
 
 
-def load(key, ear_depth=True):
+def load(key, ear_depth=True, rim_depth=True):
     """A photo's own pixel model before it is placed: camera-frame points (H, W, 3, cm, its own units), colours,
     the pixels of him, the ones it really sees, and how head-on it sees each (cos of the viewing angle).
     The anchor's ear pixels slide along their own lines of sight to the depth its side photos give (tools/ear_depth.py,
-    owner 2026-12-23), where that is applied: from its own camera nothing changes."""
+    owner 2026-12-23), where that is applied: from its own camera nothing changes. Its edge-on rim likewise slides
+    onto the parts beside it (tools/rim_depth.py, step 0b part 4), where that is applied; never with `ear_depth`
+    off (the approved box and the ears' own measuring use the approved surface)."""
     cfg = PHOTOS[key]
     rgb = np.asarray(Image.open(ROOT / cfg["path"]).convert("RGB"))
     m = pm.run_moge2(cfg["path"])
@@ -162,6 +165,10 @@ def load(key, ear_depth=True):
         P = fill_edge(P, mask, (inner > EDGE_PX) & np.isfinite(P[..., 0]), lens)
         if ear_depth and EAR_DEPTH.exists():
             z = np.load(EAR_DEPTH)
+            if int(z["applied"]):
+                P = P * z["factor"][..., None]                   # along each pixel's own line of sight only
+        if ear_depth and rim_depth and RIM_DEPTH.exists():
+            z = np.load(RIM_DEPTH)
             if int(z["applied"]):
                 P = P * z["factor"][..., None]                   # along each pixel's own line of sight only
         seen = mask & np.isfinite(P[..., 0])
