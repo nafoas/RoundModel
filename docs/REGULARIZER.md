@@ -220,8 +220,9 @@ smoothing can begin." His right means HIS right (the owner).
        inside showing at the ear's base (S1, S3) and the front photo's pixels there covered by 09 (S2); from above,
        the known gap between his ear and forehead now shows his far side's inside instead of nothing (S4); from
        behind, less inside showing overall (S5); from his left, the thin streak at the far ear's base mostly gone (S6).
-     - Open (owner): keep his head around the ear as step 0b left it, or hold it exactly as approved within about
-       4 mm of the ear's base.
+     - Owner, 2026-12-25: "I think it looks better, but I am undecided on it. If it doesn't end up shaping up well in
+       the later steps we can give it special care." Kept as step 0b left it; to look at again in later steps, and
+       given special care then if needed.
   4. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,
      and each place listed with its cause. Fix what is the same cause; list the rest for the owner.
 - **Loose pieces** ("weird dots of random photos that aren't connected, or other floating bits"): every piece of a

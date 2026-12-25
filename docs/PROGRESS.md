@@ -3391,5 +3391,6 @@ Owner: "Apply tentatively".
   of 637,497 identical in all four checks.
 - Photos used: the front photo and 03 (his right ear), 09 and 06 (around it). check.py: does not exist.
 - Scratch tools (not committed): `ear3/ear_check.py`, `ear_render.py`, `ear_compare.py`, `ear_grids.py`, `sheet_ear.py`.
-- **Next (the owner's call):** keep his head around the ear as step 0b left it, or hold it as approved within about
-  4 mm of the ear's base; then part 4, the same check everywhere.
+- **Owner:** "I think it looks better, but I am undecided on it. If it doesn't end up shaping up well in the later
+  steps we can give it special care." Kept as it is; to be looked at again later.
+- **Next:** step 0b part 4, the same check everywhere.
