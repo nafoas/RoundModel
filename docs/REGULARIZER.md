@@ -325,6 +325,26 @@ to fix them. It needs to have the same definition by the end of this."
    - his fur grain: which way the strands run in each small patch, from the photo that sees that patch most squarely;
    - his detail: strand width and sharpness in each part.
    These are the targets every blend and fill is checked against.
+   - **Measured (2026-12-25, overnight; `tools/three_maps.py`, numbers `data/scene/overlay/three_maps.json`, maps
+     `.cache/three_maps.npz`; sheet `docs/images/review/2026-12-25_step1_three_maps.png`); nothing in his model
+     changed.**
+     - His colour: over his white fur (87% of him) Lab 79.1 / 2.0 / 3.2 (sRGB 202, 194, 190). Smoothed over 1.5 cm
+       it drifts from up to 6 L* lighter on top of his back to up to 8 darker low on him and on his chest; b* -5.6
+       to +2.6. By photo (median L*): front 76.7, 03 81.8, 07 78.2, 09 84.5, 10 78.6, 04 79.2, 06 79.4, 05 80.2;
+       where two photos meet it already steps by 0.6 L* or less. Not settled: his real fur or light left in.
+     - His fur grain: read in each photo's own picture (band-pass, Gaussian slopes, structure tensor) on his fur,
+       turned onto his surface with that photo's 3D points; 72% of him. Checked against the strands in crops of
+       eight photos: the lines follow them. **Found by checking (rule 8):** two photos that see the same patch
+       disagree: photos on the same side of him by 70-80 deg (03 & 04 77, 07 & 06 81, 04 & 05 69, 06 & 05 72,
+       almost none within 20 deg), with the belly photo 10 by 11-30 deg. Systematic, not noise. Possible causes,
+       not settled: his strands stand out from his surface (their direction in a picture then depends on the
+       camera), the photos not lined up on his surface finely enough, or his fur lying differently that day. For
+       step 4: the grain can jump where two photos meet; a join follows one photo's grain and hands over gradually.
+     - His detail: every photo but 05 reads strands of 1.25-1.5 px whatever its pixel size (0.14-0.27 mm on him):
+       each photo's definition, not his true strand width. Sharpness (finest-scale share): 03 0.24 (sharpest),
+       17 0.19, 07 0.19, 08 0.18, 04 0.16, 06 0.16, 10 0.16, front 0.135 (compression blocks), 09 0.12, 05 0.075
+       (blurred; strands 2.0 px). Suggestion for the owner: sharper photos softened to the front photo's
+       definition, never sharpened up.
 3. **The new rule for who makes what** (moved into step 0b, owner 2026-12-24; now "One photo per part, no
    ranks"): each photo starts with the part of him it sees most squarely; the border
    between two photos goes where they agree best (smallest step, same grain, same colour), with a price on every

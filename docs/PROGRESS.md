@@ -3417,3 +3417,20 @@ Owner: "Apply tentatively".
   `docs/images/review/2026-12-25_step0b_parts4_5_*.png`. Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06,
   05; no other rabbit's photo. check.py: does not exist. First pass, not yet verified.
 - **Next:** Regularizer step 1, the three maps.
+
+## 2026-12-25 — Session 12, overnight: Regularizer step 1, the three maps (measuring only)
+
+- `tools/three_maps.py` (tests `tests/test_three_maps.py`): his colour, fur grain and detail, measured from his real
+  photos; numbers in `data/scene/overlay/three_maps.json`; sheet `docs/images/review/2026-12-25_step1_three_maps.png`.
+- Colour: his white fur Lab 79.1 / 2.0 / 3.2; lighter on top of his back, darker low on him and on his chest (up to
+  6 and 8 L*); joins between photos already within 0.6 L*.
+- Grain: read per photo, checked against the strands in crops of eight photos. A reader bias of up to 6 deg at fine
+  strand spacing (pixel differences) was found by a test and fixed (Gaussian slopes, under 0.5 deg). **Found:** two
+  photos of the same patch disagree, 70-80 deg for photos on the same side of him: systematic; cause not settled
+  (strands standing out from his surface, the photos not lined up finely enough, or his fur lying differently).
+  Matters for the blends.
+- Detail: each photo's definition (strands read at 1.25-1.5 px everywhere but 05, the blurred one, at 2.0 px);
+  03 the sharpest, the front photo below most (compression), 05 the softest.
+- Nothing in his model changed. Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06, 05; no other rabbit's
+  photo. check.py: does not exist. First pass, not yet verified.
+- **Next:** holes step one (plan order: 3 holes step one, then 4 the blend pilot).
