@@ -61,3 +61,37 @@ def test_two_parts_meeting_at_different_slopes_share_the_turn_instead_of_folding
     assert abs(slope(34, 40) - slope(40, 46)) < 0.25 * 0.02     # the turn at the join: under a quarter of before
     assert abs(col[39] - col[40]) < 0.01                        # and they still meet
     assert np.abs(np.diff(col, 2)).max() < 0.01                 # no crease anywhere along the way
+
+
+def test_three_parts_solved_together_meet_where_all_three_join_and_the_front_photo_never_moves():
+    R, C = 720, 120                                  # round his middle, as above
+    lab = np.full((R, C), -1); lab[200:520, :40] = 1; lab[200:360, 40:] = 2; lab[360:520, 40:] = 3
+    lab[200:520, 100:] = 0                           # the front photo's part
+    r = np.full((4, R, C), np.nan)
+    r[0][lab == 0] = 5.0
+    r[1][150:570, :70] = 5.2; r[2][150:400, 10:] = 4.9; r[3][320:570, 10:] = 5.1   # each photo a bit beyond its part
+    pins = {k: np.zeros((R, C), bool) for k in range(4)}
+    pins[1][420:470, 5:20] = True                    # e.g. an ear: held exactly
+    b = mp.solve_joint(lab, r, pins)
+    assert 0 not in b                                # the front photo: never bent
+    rb = r.copy()
+    for k, dn in b.items():
+        rb[k] = r[k] + mp.at_cells(dn, (R, C))
+    assert np.abs(mp.at_cells(b[1], (R, C))[pins[1]]).max() == 0.0          # pinned cells: exactly 0
+    for k, dn in b.items():                                                 # each part keeps its photo's size
+        el = np.radians(90 - (np.arange(dn.shape[0]) + 0.5) * mp.NODE * mp.px.CELL_DEG)
+        wgt = np.where(np.isfinite(dn), np.cos(el)[:, None], 0.0)
+        assert abs((np.nan_to_num(dn) * wgt).sum() / wgt.sum()) < 1e-6
+    ho = mp.hand_over(lab, rb, np.zeros((R, C), bool))
+    fin = np.full((R, C), np.nan)
+    for k in (0, 1, 2, 3):
+        m = lab == k; fin[m] = (rb[k] + ho[k])[m]
+    assert np.array_equal(fin[lab == 0], r[0][lab == 0])                    # the front photo: exactly as it was
+    for a, b_ in ((1, 2), (1, 3), (2, 3)):                                  # every join between the three: met
+        for x, y in ((lab[:, :-1], lab[:, 1:]), (lab[:-1], lab[1:])):
+            fa, fb = (fin[:, :-1], fin[:, 1:]) if x.shape[1] == C - 1 else (fin[:-1], fin[1:])
+            sel = ((x == a) & (y == b_)) | ((x == b_) & (y == a))
+            if sel.any():
+                assert np.abs(fa - fb)[sel].max() < 0.01, (a, b_)
+    assert np.abs(np.diff(fin[230:500, 5:95], axis=1)).max() < 0.02          # no step anywhere between them
+    assert np.abs(np.diff(fin[230:500, 5:95], axis=0)).max() < 0.02

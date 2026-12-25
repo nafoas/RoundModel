@@ -2107,6 +2107,22 @@ excuse and was withdrawn.)
      test that limits the parts in the trial is the front photo's only, which is exact by rule 1: kept.
    - Rule: another photo's outline is never a target or a pass/fail test, only information. His shape is judged by
      his biology (size, face, ears, peets) and by how he looks.
+74. **A bend is held only where it is asked something** (2026-12-25, fixing the hooks; found by my own checks).
+   - What happened: solving all parts' bends together fixed the hooks, but the first run made him wider (15.88 cm,
+     approved 15.5), and the second opened 0.54 cm2 of holes on top of his head and at his upper right front.
+   - Cause, both times the same: the bend is held only where something is asked of it; everywhere else it is just
+     carried on from where it is held (that is what keeps it smooth). (1) Only the joins were asked anything, and
+     only "agree with your neighbour", so nothing held a part to its own photo, and the front photo's pull (09 about
+     15 mm and 10 about 9.5 mm outward where they meet it) carried every part outward. (2) Beside the front photo's
+     edge, where it saw him nearly edge-on, a part was asked nothing, so a piece of 04 that already agreed with the
+     front photo to 0.4 mm was carried 13 mm outward, and the build left it out.
+   - Same cause, re-checked: each part now keeps its own photo's size (the bend averages 0 over the part); beside the
+     front photo's edge-on edge a part is asked to stay where its photo placed it; his ears and 10's peets were
+     already held at exactly 0. Every other place the bend is free is inside a part, between its joins, where being
+     carried on smoothly is what is wanted. Tried and not kept: holding each part to its photo cell by cell
+     (terraces) and making neighbours also meet halfway (the hooks came back as soft dips).
+   - Rule: for anything solved smoothly, say what holds it everywhere it must not move; then check size and holes
+     after every run, not only the thing being fixed.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

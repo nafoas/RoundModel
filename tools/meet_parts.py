@@ -6,6 +6,11 @@ to meet ... A disagreement is settled by making the two parts consistent, never 
   meets it is bent all the way onto it.
 - Two other parts meet halfway: each is bent to the middle of the two surfaces, so neither wins.
 - His ears are not bent (kept exactly as now), nor photo 10's peets (approved).
+- All parts are solved together (2026-12-25): each pair of neighbours is made to agree over a band on both sides
+  of their join, so their slopes agree too and no join folds, and each part keeps its own photo's size (the bend
+  averages 0 over it); then each join is handed over exactly, cell by cell.
+  (Solved one part at a time, a part near two neighbours was pulled two ways at once and the parts stayed apart:
+  hook-shaped folds behind his head.)
 - A bend is one distance in or out along each direction from his centre, so a pixel stays on its own line from his
   centre: only moved, never cut or added, and nothing gets coarser. It is the gentlest such field (least change from
   place to place on his surface) that meets the borders, so a part that stands out as a whole (photo 05's shell behind
@@ -160,6 +165,156 @@ def solve(e, pin, have, rmed, w=None):
     return out
 
 
+def _smooth_block(have, rmed):
+    """One photo's smoothness on the node grid (membrane plus stiffness, horizontal links weighted for the sphere,
+    wrapping round his middle) over the nodes where it has a surface. Returns (on, A) with A the (n, n) matrix."""
+    Rn, Cn = have.shape
+    idx = -np.ones((Rn, Cn), int); idx[have] = np.arange(have.sum()); n = int(have.sum())
+    el = np.radians(90 - (np.arange(Rn) + 0.5) * NODE * px.CELL_DEG)
+    wh = 1.0 / np.maximum(np.cos(el), 0.1) ** 2
+    rows, cols, ws = [], [], []
+    a, b = idx[:-1], idx[1:]; ok = (a >= 0) & (b >= 0)
+    rows.append(a[ok]); cols.append(b[ok]); ws.append(np.ones(ok.sum()))
+    a, b = idx, np.roll(idx, -1, 1); ok = (a >= 0) & (b >= 0)
+    rows.append(a[ok]); cols.append(b[ok]); ws.append(np.broadcast_to(wh[:, None], idx.shape)[ok])
+    i_, j_, w_ = np.concatenate(rows), np.concatenate(cols), np.concatenate(ws)
+    step = np.radians(NODE * px.CELL_DEG) * rmed
+    lam = (3.0 / step) ** 2 / 100.0
+    deg = np.bincount(i_, w_, n) + np.bincount(j_, w_, n)
+    L = sparse.coo_matrix((np.r_[-w_, -w_], (np.r_[i_, j_], np.r_[j_, i_])), shape=(n, n))
+    tr, tw = [], []
+    a, b, c = idx[:-2], idx[1:-1], idx[2:]; ok = (a >= 0) & (b >= 0) & (c >= 0)
+    tr.append(np.stack([a[ok], b[ok], c[ok]], 1)); tw.append(np.ones(ok.sum()))
+    a, b, c = np.roll(idx, 1, 1), idx, np.roll(idx, -1, 1); ok = (a >= 0) & (b >= 0) & (c >= 0)
+    tr.append(np.stack([a[ok], b[ok], c[ok]], 1)); tw.append((np.broadcast_to(wh[:, None], idx.shape) ** 2)[ok])
+    tri, tw = np.concatenate(tr), np.concatenate(tw)
+    m = len(tri)
+    D2 = sparse.coo_matrix((np.tile([1.0, -2.0, 1.0], m), (np.repeat(np.arange(m), 3), tri.ravel())), shape=(m, n))
+    A = sparse.diags(lam * deg + W_STAY) + lam * L + (D2.T @ sparse.diags(tw) @ D2) * (lam * SMOOTH_NODES ** 2)
+    return idx, A.tocsr()
+
+
+def solve_joint(lab, r, pins, cos0=None, front=0, band=BAND):
+    """Every part's bend solved together: each pair of neighbouring parts made to agree over `band` cells on both
+    sides of their join (both move; where three parts meet, all three agree, so no part is pulled two ways at once,
+    which is what kept the parts apart when each was solved on its own); a part meets the front photo all the way, as
+    `targets` (the front photo never moves); each part keeps its own photo's size (the bend averages 0 over it);
+    `pins[k]`: cells held at exactly 0 (his ears, 10's peets). Returns
+    {k: (R // NODE, C // NODE) bend in cm, NaN where photo k has no surface}."""
+    K, R, C = r.shape
+    Rn, Cn = R // NODE, C // NODE
+    blk = lambda a: a[:Rn * NODE, :Cn * NODE].reshape(Rn, NODE, Cn, NODE)
+    parts = [k for k in range(K) if k != front and (lab == k).any()]
+    blocks, off, idxs, n_tot = [], {}, {}, 0
+    for k in parts:
+        have = blk(np.isfinite(r[k])).any((1, 3))
+        idx, A = _smooth_block(have, float(np.nanmedian(r[k])))
+        off[k] = n_tot; idxs[k] = idx; blocks.append(A); n_tot += A.shape[0]
+    A = sparse.block_diag(blocks).tocoo()
+    rows, cols, vals = [A.row], [A.col], [A.data]
+    rhs = np.zeros(n_tot)
+
+    def node_sum(wc, val):
+        return blk(wc).sum((1, 3)), blk(wc * val).sum((1, 3))
+
+    S_ = lambda d: np.clip(1.0 - (d - 1.0) / band, 0.0, 1.0)
+    dist = {k: _dist_to(lab == k, band) for k in range(K) if (lab == k).any()}
+    for a_i, k in enumerate(parts):
+        for j in parts[a_i + 1:]:
+            if not (dist[k][lab == j] <= 1.5).any():
+                continue
+            on = ((lab == k) & (dist[j] <= band)) | ((lab == j) & (dist[k] <= band))
+            wt = np.where(lab == k, S_(dist[j]), S_(dist[k]))
+            gap = r[j] - r[k]
+            ok = on & np.isfinite(gap) & (np.abs(np.nan_to_num(gap, nan=np.inf)) < MAX_GAP_CM)
+            wc = np.where(ok, wt, 0.0)
+            ws, gs = node_sum(wc, np.nan_to_num(gap))
+            sel = (ws > 0) & (idxs[k] >= 0) & (idxs[j] >= 0)
+            w_n = W_BORDER * ws[sel] / NODE ** 2; dl = gs[sel] / ws[sel]
+            ik, ij = off[k] + idxs[k][sel], off[j] + idxs[j][sel]
+            rows += [ik, ij, ik, ij]; cols += [ik, ij, ij, ik]; vals += [w_n, w_n, -w_n, -w_n]
+            np.add.at(rhs, ik, w_n * dl); np.add.at(rhs, ij, -w_n * dl)
+    # the front photo, and the cells held at 0: fixed
+    fixed = np.zeros(n_tot, bool)
+    for k in parts:
+        e, we = targets(np.where((lab == k) | (lab == front), lab, -1), r, k, cos0, front, band, weights=True)
+        ws, es = node_sum(np.where(np.isfinite(e), we, 0.0), np.nan_to_num(e))
+        sel = (ws > 0) & (idxs[k] >= 0)
+        w_n = W_BORDER * ws[sel] / NODE ** 2
+        ik = off[k] + idxs[k][sel]
+        rows.append(ik); cols.append(ik); vals.append(w_n); np.add.at(rhs, ik, w_n * es[sel] / ws[sel])
+        if cos0 is not None:
+            # where the front photo saw the spot nearly edge-on, a part is not asked to meet it, and not moved either:
+            # it stays where its own photo placed it (else the bend there was only carried on from the rest of the
+            # part: 13 mm outward for a piece of 04 on top of his head that already agreed with the front photo to
+            # 0.4 mm, and the build then left it out, a hole; first run 2026-12-25)
+            d_f, iy, ix = _dist_to(lab == front, band, nearest=True)
+            edge_on = np.nan_to_num(cos0[iy, ix]) < FRONT_HEAD_ON
+            st = (lab == k) & (d_f <= band) & edge_on & np.isfinite(r[k])
+            wst = np.where(st, S_(d_f), 0.0)
+            ws0 = node_sum(wst, np.zeros((R, C)))[0]
+            sel = (ws0 > 0) & (idxs[k] >= 0)
+            rows.append(off[k] + idxs[k][sel]); cols.append(off[k] + idxs[k][sel]); vals.append(W_BORDER * ws0[sel] / NODE ** 2)
+        pn = ndi.binary_dilation(blk(pins[k]).any((1, 3)), np.ones((3, 3), bool)) & (idxs[k] >= 0)
+        fixed[off[k] + idxs[k][pn]] = True
+    M = sparse.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(n_tot, n_tot)).tocsr()
+    free = ~fixed
+    d = np.zeros(n_tot)
+    # Each part keeps its own photo's size: the bend's average over the part (by area on him) is exactly 0, so it only
+    # reshapes the part where it meets its neighbours. Without this only the joins were asked anything, nothing held a
+    # part to its own photo, and the front photo's pull (it asks 09 about 15 mm and 10 about 9.5 mm outward where
+    # they meet it) carried every part outward: his width 15.88 cm, approved 15.5 (first run, 2026-12-25). Holding
+    # each part to its photo cell by cell instead made terraces; making neighbours also meet halfway brought the
+    # hooks back as soft dips. One condition per part, solved exactly (Lagrange).
+    el = np.radians(90 - (np.arange(Rn) + 0.5) * NODE * px.CELL_DEG)
+    cols_ = []
+    for k in parts:
+        c = np.zeros(n_tot); m = idxs[k] >= 0
+        c[off[k] + idxs[k][m]] = np.broadcast_to(np.cos(el)[:, None], m.shape)[m]
+        cols_.append(c[free])
+    Cm = sparse.csr_matrix(np.array(cols_)).T                          # (free nodes, parts)
+    K_ = sparse.bmat([[M[free][:, free], Cm], [Cm.T, None]]).tocsc()
+    d[free] = spsolve(K_, np.r_[rhs[free], np.zeros(len(parts))])[:free.sum()]
+    out = {}
+    for k in parts:
+        o = np.full((Rn, Cn), np.nan); m = idxs[k] >= 0
+        o[m] = d[off[k] + idxs[k][m]]
+        out[k] = o
+    return out
+
+
+def hand_over(lab, rb, keep, front=0, band=BAND):
+    """After the bend, each join handed over exactly, cell by cell: within `band` cells of a join with another part
+    (not the front photo, nor `keep`: his ears and 10's peets, which stay as they are), a part fades smoothly into the
+    average of its own surface and its neighbours' at that cell, reaching it at the join, so the two sides meet in
+    place and in slope (the gentle bend alone left them 0.3-1 mm apart there, enough to fold where the join curls).
+    Where three parts meet, all three reach the same average. `rb`: every photo's bent surface (K, R, C). Returns
+    per photo the extra distance in or out (K, R, C), 0 outside its own part's band; a pixel only moves along its
+    own line from his centre."""
+    K, R, C = rb.shape
+    out = np.zeros((K, R, C))
+    S_ = lambda t: t * t * (3 - 2 * t)                       # smooth: no kink where the hand-over starts
+    for k in range(K):
+        mine = (lab == k) & ~keep
+        if k == front or not mine.any():
+            continue
+        d_k = _dist_to(lab == k, band)
+        num = np.zeros((R, C)); den = np.ones((R, C))
+        for j in np.unique(lab[(lab >= 0) & (lab != k)]):
+            if j == front:
+                continue
+            other = (lab == j) & ~keep
+            if not (d_k[other] <= 1.5).any():
+                continue
+            d_j = _dist_to(other, band)
+            a = np.where(mine & (d_j <= band), S_(np.clip(1.0 - (d_j - 1.0) / band, 0.0, 1.0)), 0.0)
+            gap = rb[j] - rb[k]
+            ok = (a > 0) & np.isfinite(gap) & (np.abs(np.nan_to_num(gap, nan=np.inf)) < MAX_GAP_CM)
+            num[ok] += (a * gap)[ok]; den[ok] += a[ok]
+        out[k] = np.where(mine, num / den, 0.0)
+    return out
+
+
 def at_cells(dn, shape):
     """A node-grid bend at every cell (bilinear, wrapping round his middle); NaN nodes count as 0 weight."""
     R, C = shape
@@ -176,10 +331,13 @@ def at_cells(dn, shape):
     return np.where(den > 0, num / np.maximum(den, 1e-12), 0.0)
 
 
-def at_points(dn, X, centre):
-    """A node-grid bend at room points (each by its own cell); 0 where the bend has no value."""
+def at_points(dn, X, centre, cells=None):
+    """A node-grid bend at room points (each by its own cell); 0 where the bend has no value. `cells`: a per-cell field
+    added on top (the hand-over)."""
     shape = px.grid_shape()
     full = at_cells(dn, shape)
+    if cells is not None:
+        full = full + np.nan_to_num(cells)
     ok = np.all(np.isfinite(X), axis=-1)
     out = np.full(X.shape[:-1], np.nan)
     _, row, col = px.to_cells(X[ok], centre)
@@ -199,25 +357,28 @@ def main(argv) -> int:
     ears = w["ears"]
     peets = g["peets_10"] if "peets_10" in g.files else np.zeros(lab.shape, bool)
     cos0 = np.where(lab == 0, g["cos_anchor"].astype(float), np.nan)
-    bends, rep = {}, {}
+    bends, hands, rep = {}, {}, {}
+    keep = ears | peets
+    pins = {i: ears | (peets if k == "10" else False) for i, k in enumerate(keys)}
+    joint = solve_joint(lab, r, pins, cos0)                              # every part together (2026-12-25)
     r_after = r.copy()
-    for i, k in enumerate(keys):
-        if i == 0 or not (lab == i).any():
-            continue
-        e, we = targets(lab, r, i, cos0, weights=True)
-        pin = ears | (peets if k == "10" else False)
-        dn = solve(e, pin, np.isfinite(r[i]), float(np.nanmedian(r[i])), we)
-        d = at_cells(dn, lab.shape)
-        bends[k] = dn.astype(np.float32)
-        r_after[i] = r[i] + d
+    for i, dn in joint.items():
+        r_after[i] = r[i] + np.where(keep, 0.0, at_cells(dn, lab.shape))
+    ho = hand_over(lab, r_after, keep)                                   # then each join handed over exactly
+    for i, dn in joint.items():
+        k = keys[i]
+        d = np.where(keep, 0.0, at_cells(dn, lab.shape))
+        bends[k] = dn.astype(np.float32); hands[k] = ho[i].astype(np.float32)
+        r_after[i] = r[i] + d + ho[i]
         part = lab == i
-        rep[k] = dict(border_cells_asked=int(np.isfinite(e).sum()),
-                      asked_mm_median=round(float(np.nanmedian(np.abs(e))) * 10, 1) if np.isfinite(e).any() else 0,
-                      bent_mm_in_its_part=dict(median=round(float(np.median(d[part])) * 10, 1),
+        rep[k] = dict(bent_mm_in_its_part=dict(median=round(float(np.median(d[part])) * 10, 1),
                                                most_in=round(float(d[part].min()) * 10, 1),
                                                most_out=round(float(d[part].max()) * 10, 1)),
-                      bent_in_ears_or_pinned_mm_max=round(float(np.abs(d[pin]).max()) * 10, 3)
-                      if pin.any() else 0.0)
+                      handed_over_mm=dict(median=round(float(np.median(np.abs(ho[i][part & (ho[i] != 0)]))) * 10, 2)
+                                          if (part & (ho[i] != 0)).any() else 0.0,
+                                          most=round(float(np.abs(ho[i]).max()) * 10, 2)),
+                      bent_in_ears_or_pinned_mm_max=round(float(np.abs(at_cells(dn, lab.shape)[pins[i]]).max()) * 10, 3)
+                      if pins[i].any() else 0.0)
         print(f"  {k}: {rep[k]}", flush=True)
     before = wmw.border_steps(keys, lab, r)
     after = wmw.border_steps(keys, lab, r_after)
@@ -231,7 +392,8 @@ def main(argv) -> int:
                    gap_mm_median=round(float(np.nanmedian(np.abs(np.nanmax(np.abs(e_all), 0)[edge]))) * 10, 1)
                    if edge.any() else 0),
                settings=dict(node_cells=NODE, band_cells=BAND, smooth_nodes=SMOOTH_NODES, max_gap_cm=MAX_GAP_CM,
-                             w_border=W_BORDER, w_stay=W_STAY, w_pin=W_PIN),
+                             w_border=W_BORDER, w_stay=W_STAY, solved="all parts together, then each join handed "
+                             "over exactly (2026-12-25)"),
                bends=rep,
                where_parts_meet={p: dict(before_mm=before[p]["apart_mm_median"],
                                          after_mm=after.get(p, {}).get("apart_mm_median"),
@@ -241,7 +403,7 @@ def main(argv) -> int:
                     "photo again and checks it pixel by pixel")
     np.savez_compressed(px.CACHE / "meet_bends.npz", keys=np.array(keys), node=NODE,
                         placed_from=str(g["placed_from"]) if "placed_from" in g.files else "",
-                        **{f"bend_{k}": v for k, v in bends.items()})
+                        **{f"bend_{k}": v for k, v in bends.items()}, **{f"hand_{k}": v for k, v in hands.items()})
     (px.OUT / "meet_parts.json").write_text(json.dumps(out, indent=1))
     for p, v in out["where_parts_meet"].items():
         print(f"  {p:>16}: {v}")

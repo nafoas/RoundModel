@@ -28,9 +28,9 @@ Usage: python tools/seam_optimizer.py [--reuse-a | --pictures]
        -> data/scene/overlay/optimized.json + docs/images/overlay/optimized_*.png (--reuse-a: stage A's moves from
           .cache/, as computed last time; it is deterministic, but stale once any photo's colours or placement
           change: run it without --reuse-a then)
-       --placed-only: every photo as placed, fitted to the front photo only (no ranks) -> .cache/placed_grids.npz
-       (step 0b), then stop. --one-per-part-trial: step 0b's trial (one photo per part, bent to meet; after
-       --placed-only, tools/who_makes_what.py and tools/meet_parts.py). Not in his model.
+       Step 0b, one photo per part (in his model tentatively, owner 2026-12-25): the build needs, in order,
+       `--placed-only` (every photo as placed, fitted to the front photo only -> .cache/placed_grids.npz, then stop),
+       tools/who_makes_what.py and tools/meet_parts.py. --by-rank: the build as before step 0b.
        Also the other photos at one pixel size, the front photo's (Bnuy Anatomy Regularizer step 0, tools/
           fine_surface.py; in his model tentatively, owner 2026-12-24) -> .cache/optimized_fine.npz; his side
           pictures are drawn from it. --no-fine: as before (the build's grid only)
@@ -310,12 +310,12 @@ def samples(Xg, m, zone, centre):
     return X[idx], rgb[idx]
 
 
-PART_MAP = None    # step 0b trial (owner, 2026-12-24, "One photo per part, no ranks"): (map, ears kept empty), set by
-                   # --one-per-part-trial from tools/who_makes_what.py; None: by rank, as built
+PART_MAP = None    # step 0b (owner, 2026-12-24, "One photo per part, no ranks"; in his model tentatively, 2026-12-25):
+                   # (map, ears kept empty) from tools/who_makes_what.py; None: by rank (--by-rank, --placed-only)
 
 
 def owners_of(keys, r, cos):
-    """Per cell the one photo that makes it. As built: by rank (pixel_models.owners). In the step 0b trial: the front
+    """Per cell the one photo that makes it. By rank (pixel_models.owners) with --by-rank. Step 0b: the front
     photo keeps every cell it has; elsewhere the map's photo where it has a surface there, else the photo that sees
     the spot most squarely (no ranks); cells of his ears that are empty now stay empty."""
     if PART_MAP is None:
@@ -924,11 +924,12 @@ def main(argv) -> int:
     import hashlib
     placed_from = hashlib.sha1(b"".join(np.nan_to_num(grids[k][0]).astype(np.float32).tobytes() for k in keys)
                                ).hexdigest()
-    one = "--one-per-part-trial" in argv                          # step 0b trial (owner, 2026-12-24): every photo
-    if one:                                                       # bent to meet its neighbours (tools/meet_parts.py),
-        import meet_parts                                         # each part from the map (tools/who_makes_what.py),
-        global PART_MAP                                           # fitted to the front photo only. Not in his model
-        mb = np.load(px.CACHE / "meet_bends.npz")
+    one = "--placed-only" not in argv and "--by-rank" not in argv  # step 0b, IN HIS MODEL, TENTATIVELY (owner,
+    if one:                                                       # 2026-12-25: "Fix the hooks, then apply"): every
+        import meet_parts                                         # photo bent to meet its neighbours
+        global PART_MAP                                           # (tools/meet_parts.py), each part from the map
+        mb = np.load(px.CACHE / "meet_bends.npz")                 # (tools/who_makes_what.py), fitted to the front
+                                                                  # photo only. --by-rank: as before step 0b
         if str(mb["placed_from"]) != placed_from:
             raise SystemExit("meet_bends.npz was made from other placed photos: run --placed-only, "
                              "who_makes_what.py and meet_parts.py again")
@@ -936,7 +937,14 @@ def main(argv) -> int:
         PART_MAP = (wm["own"], wm["keep_empty"])
         # His ears and photo 10's peets (Sensitive Bnuy Areas): exactly as his model has them now, coarse and fine,
         # whatever changes around them: not bent, and taken over from his model as it is now
-        NOW = dict(np.load(px.CACHE / "optimized.npz")); NOW_FINE = dict(np.load(px.CACHE / "optimized_fine.npz"))
+        # taken from his model as it was before step 0b, kept once in .cache/step0b_before*.npz (made from the model
+        # in .cache the first time, which must then be the one built before step 0b), so later builds do not copy
+        # from their own output
+        before, before_f = px.CACHE / "step0b_before.npz", px.CACHE / "step0b_before_fine.npz"
+        if not before.exists():
+            import shutil
+            shutil.copyfile(px.CACHE / "optimized.npz", before); shutil.copyfile(px.CACHE / "optimized_fine.npz", before_f)
+        NOW = dict(np.load(before)); NOW_FINE = dict(np.load(before_f))
         import fine_surface as _fs
         if [str(k) for k in NOW["keys"]] != keys or str(NOW_FINE["built_from"]) != _fs.fingerprint(NOW["own"], NOW["r"]):
             raise SystemExit("his model in .cache is not one build (optimized.npz and optimized_fine.npz differ)")
@@ -957,7 +965,8 @@ def main(argv) -> int:
             if Xk is None:
                 Xk = bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
                           .reshape(models[k]["P"].shape), bends.get(k), centre)
-            d = meet_parts.at_points(mb[f"bend_{k}"], Xk, centre)
+            hand = mb[f"hand_{k}"] if f"hand_{k}" in mb.files else None   # each join handed over exactly
+            d = meet_parts.at_points(mb[f"bend_{k}"], Xk, centre, hand)
             still = np.zeros(d.shape, bool)                       # his ears and photo 10's peets: not bent, exactly
             for sel in (kept_ears or {}).get(k, {}).values():
                 still |= sel
@@ -967,6 +976,8 @@ def main(argv) -> int:
             d = np.where(still, 0.0, np.nan_to_num(d))
             side_X[k] = bent(Xk, d, centre)
             dc = meet_parts.at_cells(mb[f"bend_{k}"], grids[k][0].shape)   # the same bend on its grid: a pixel moves
+            if hand is not None:
+                dc = dc + hand
             dc = np.where(keep_now, 0.0, dc)
             r_, c_, cos_, so_ = grids[k]                                   # along its own line from his centre, so it
             grids[k] = (r_ + dc, c_, cos_, so_)                            # stays in its cell (keeps the peets' drop)
@@ -1080,8 +1091,9 @@ def main(argv) -> int:
         seams=dict(rough_placement=score0, after_stage_A=score_a, after_conforming=score_c, after_stage_B=score_b),
         stage_A=rep_a, conforming=rep_c, exact_check=rep_g, nothing_floats=rep_f, stage_B=rep_b,
         **(dict(side_ears=rep_s) if rep_s else {}),
-        **(dict(one_photo_per_part_trial=dict(rep_one, about="step 0b trial (owner, 2026-12-24): one photo per part, "
-                                                             "bent to meet; not in his model")) if one else {}),
+        **(dict(one_photo_per_part=dict(rep_one, about="step 0b (owner, 2026-12-24): one photo per part, bent to "
+                                                       "meet (all parts together, each join handed over exactly); in his "
+                                                       "model tentatively, 2026-12-25")) if one else {}),
         **(dict(photo_10_moved=dict(rep_p, build=trial.lstrip("-"),
                                     in_his_model_tentatively=trial == "--belly-10-trial")) if rep_p else {}),
         colour=("the Fullbright Bnuy (only each photo's light taken out; owner 2026-12-23)" if FULLBRIGHT

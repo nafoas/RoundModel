@@ -174,13 +174,40 @@ smoothing can begin." His right means HIS right (the owner).
        right front, beside the front photo's edge, bent 2-3 mm outward; most likely left out by "nothing floats",
        which took 1,078 of 09's cells; not yet pinned down cell by cell).
      - Still folding: (1) two hook-shaped folds behind his head where 09 (from above) meets 04 and 06 (from behind):
-       already in the bent surfaces before the build, so they come from the two photos, which see that spot at very
-       different tilts (04 nearly edge-on); wider bands made them worse (09 & 04 39% at 5.6 mm, 72% at 11 mm, 88% at
-       17 mm, on the surface before the build), so the band stays at 5.6 mm; (2) his belly's joins (10 with 04, 05,
+       already in the bent surfaces before the build; there 09 and 04 (and 09 and 06) see the spot about equally,
+       each about 60 degrees from head-on (first written here as "04 nearly edge-on": wrong, corrected 2026-12-25
+       after measuring), so the join wanders and the two surfaces tilt differently; wider bands made them worse
+       (09 & 04 39% at 5.6 mm, 72% at 11 mm, 88% at 17 mm, on the surface before the build), so the band stays at
+       5.6 mm (fixed below: "The hooks fixed"); (2) his belly's joins (10 with 04, 05,
        03: 40-50%); (3) the front photo's own edge (64%, unchanged: its edge pixels were seen nearly edge-on and stay
        exactly as they are; the open question below).
      - Each photo's outline through its camera (information only): within half a point of trial 2 for every photo.
      - Rule learned: a join is two things, where the surfaces are and which way they face; check both.
+     - **The hooks fixed, and in his model, tentatively (2026-12-25; owner: "Fix the hooks, then apply, and ensure
+       the front anchor bnuy is the same after it all").** Cause of the hooks: each part was bent on its own, so at
+       the two points where three parts meet (09, 04, 05 and 09, 05, 06) a part was pulled two ways and the parts
+       stayed up to about 1 mm apart, turning at different slopes. Fix (`tools/meet_parts.py`): every part's bend
+       solved together; each pair of neighbours agrees over the 5.6 mm band on both sides of their join (where three
+       meet, all three agree); each part keeps its own photo's size (the bend averages 0 over it); beside the front
+       photo's edge, where it saw him nearly edge-on, a part stays where its photo placed it; then each join is handed
+       over exactly, cell by cell. The build (`tools/seam_optimizer.py`) now does step 0b by default (`--by-rank`: as
+       before); his ears and 10's peets are taken from his model as it was before step 0b, kept once in
+       `.cache/step0b_before*.npz`. Two first runs were wrong and not kept (lesson 74): one made him wider (15.88 cm),
+       one opened 0.54 cm2 of holes.
+     - Results, before step 0b / trial 3 / now: the front photo 637,497 of 637,497 identical in all four checks, its
+       cells and surface identical, the front picture not rewritten; his ears (39,195 cells) and 10's peets (19,446)
+       identical; his size (width / top of head / length, approved 15.5 / 16.65 / 18.47 cm) 15.37 / 16.50 / 18.76,
+       15.62 / 16.62 / 18.50, 15.46 / 16.57 / 18.71 (width and top of head closer; length about as before step 0b);
+       joins between photos other than the front that fold 30% / 19% / 6% (09 & 04 3 / 40 / 0%, 09 & 06 30 / 32 /
+       0%, 10 & 05 40% in trial 3 -> 0%); still folding: 10 & 04 27%, 03 & 10 20%, 07 & 09 28% (near his left ear),
+       17 & 10 55% (worse than trial 3's 20%; 17 makes a small piece of him), the front photo's own edge 63 / 64 /
+       66%; the inside showing (red pixels) his left 35,712 / 9,653 / 9,412, behind 85,142 / 45,534 / 51,413, his
+       right 21,906 / 13,213 / 13,929, above 41,364 / 10,700 / 9,975, underneath 56,417 / 28,152 / 24,159 (the extra
+       red from behind: a thin rim along his upper left edge, where parts stay as placed beside the front photo's
+       edge-on edge: part of the open question about that edge); holes cell by cell: 1.16 cm2 from nothing to filled
+       (0.93 of it 04 under his right-back), 7 single cells (under 0.01 cm2) from filled to nothing, each at the front
+       photo's edge beside cells already empty; trial 3's 0.14 cm2 at his upper right front filled again.
+     - Sheet: `docs/images/review/2026-12-25_step0b_applied_*.png`. First pass, not yet verified.
   3. His right ear comes from 03 (a Sensitive Bnuy Area, kept from the front photo, 03 and 07): it must come out as
      approved, checked pixel by pixel; when unsure, leave it untouched and ask.
   4. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,

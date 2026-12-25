@@ -3346,3 +3346,32 @@ Owner: "Apply tentatively".
 - Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06, 05. check.py: does not exist.
 - **Next (the owner's call):** put trial 3 in his model tentatively, or first work on the two hooks behind his head;
   then step 0b part 3 (his right ear, checked pixel by pixel).
+
+## 2026-12-25 — Session 12, continued: step 0b part 2, the hooks fixed and in his model (tentatively)
+
+- **Asked** (owner): "Fix the hooks, then apply, and ensure the front anchor bnuy is the same after it all".
+- **Corrected first (rule 7):** I had written that the hooks were where 04 sees him "nearly edge-on". Measured: there
+  09 and 04 (and 09 and 06) see the spot about equally, each about 60 degrees from head-on, so the join wanders.
+  Corrected in REGULARIZER and on the trial 3 sheet (page 1 redrawn); the same claim was not made elsewhere.
+- **Cause of the hooks:** each part was bent on its own; at the two points where three parts meet, a part was pulled
+  two ways and the parts stayed up to about 1 mm apart at different slopes. Wider bands and weighting by how squarely
+  each photo sees made no difference (tried on the surface before the build).
+- **Fix** (`tools/meet_parts.py`): all parts' bends solved together, each part keeping its own photo's size, parts
+  held still beside the front photo's edge-on edge, then each join handed over exactly. In the build by default
+  (`tools/seam_optimizer.py`; `--by-rank` for the build before step 0b). His ears and 10's peets come from a fixed
+  copy of his model before step 0b (`.cache/step0b_before*.npz`). Tests: `tests/test_meet_parts.py` (new: three parts
+  solved together meet where all three join, keep their size, pins exactly 0, the front photo unmoved).
+- **Two runs not kept** (lesson 74): the first made him wider (15.88 cm: nothing held a part to its own photo, so the
+  front photo's pull carried every part outward); the second opened 0.54 cm2 of holes (pieces beside the front
+  photo's edge-on edge were carried 13 mm and 4 mm outward and left out). His model was put back byte for byte before
+  each rebuild.
+- **Results** (REGULARIZER step 0b part 2; sheet `docs/images/review/2026-12-25_step0b_applied_*.png`): the front
+  photo 637,497 of 637,497 identical in all four checks, cells and surface identical; ears and peets identical; his
+  size 15.46 / 16.57 / 18.71 cm (approved 15.5 / 16.65 / 18.47); joins between other photos folding 30% before, 19%
+  trial 3, 6% now (both hooks 0%); still folding: his belly's joins, 07 & 09 near his left ear, 17 & 10 (worse), the
+  front photo's own edge; inside showing lower than before on every side, a little more than trial 3 from behind (a
+  thin rim at the front photo's edge); holes: 1.16 cm2 filled, 7 single cells emptied, each listed.
+- In his model, tentatively. Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06, 05. check.py: does not exist.
+- **Next:** step 0b part 3, his right ear (from 03, a Sensitive Bnuy Area), checked pixel by pixel; open questions for
+  the owner: the front photo's edge-on edge (its joins fold 66%, and the thin red rim there), the build's
+  outline-to-box placement (lesson 73), stage B's index-order blend (step 4).
