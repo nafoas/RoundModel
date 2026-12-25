@@ -353,6 +353,17 @@ to fix them. It needs to have the same definition by the end of this."
 4. **Pilot the blend on one border:** his left, where the front photo meets 08 (where the owner saw the grain break).
    Then his back (03/09, and 05), then every border. In the band, the side photo's pixels are moved so strands and
    marks meet, recoloured to match, and handed over along a line that follows the strands; never two photos averaged.
+   - **Piloted (2026-12-25, overnight, a trial: nothing in his model changed; `tools/front_strands_pilot.py`,
+     `data/scene/overlay/front_strands_pilot.json`; sheet `docs/images/review/2026-12-25_step4_pilot_left.png`;
+     judgment calls NIGHT.log #6).** The border is the front photo & 07 (08 now makes 384 cells). Colour across it
+     already meets (front 72.7 L*, 07 71.2 L* beside it). What breaks is texture: the front's slanted pixels on his
+     left each cover a patch 0.6-2 mm long (median 0.84), drawn as smeared streaks beside 07's sharp strands, so
+     there are no front strands to meet. The pilot lays 07's strands (Fullbright, at the same direction from his
+     middle, exactly where the build puts 07) inside each patch, fully at cos 0.30 or less, none by 0.55, each
+     patch's average kept exactly the front pixel's own value (38,131 of 38,131), Sensitive Bnuy Areas kept clear.
+     28,185 pixels changed. Reading at full size: low on his side it becomes fur with 07's strands through it and the
+     join shows less; higher up a hatched, woven look (the front's streaks stay, one stripe per patch, since each
+     patch keeps its average). Not clearly better everywhere: not applied. Choices for the owner on the sheet.
 5. **The front's freedom, used narrowly:** its pixels may move along their own lines of sight (the front view cannot
    change), to lay its stretched streaks along his sides better; and what the front camera cannot see may change.
    Every build runs the master check: 637,497 of 637,497 identical in both colourings, nothing outside his outline,

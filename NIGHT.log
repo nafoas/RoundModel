@@ -83,3 +83,19 @@ the morning).
            only). Undo: tools/holes_one.py, the line `res[tol] = ... np.abs(gap) <= tol` back to `gap <= tol`.
            Sheet: docs/images/review/2026-12-25_holes_step1.png.   Verdict: ____
 
+#6  08:50  Step 4 pilot, his left (a trial; nothing in his model changed). Three calls in one:
+           (a) the border is the front photo & 07, not the plan's front & 08: 08 now makes only 384 cells of him, 07
+               makes his left side.
+           (b) the approach: at this border the front photo has no strands to line up with (each of its slanted
+               pixels covers a patch of him 0.6-2 mm long, drawn as smeared streaks), so instead of moving 07's pixels
+               so strands meet (the plan's wording), 07's strands are laid inside the front's patches.
+           (c) my reading of step 5 ("what the front camera cannot see may change"): inside one front pixel's patch
+               the front camera sees only that pixel's average, so detail inside it that averages back exactly is not
+               seen by it. Each of the 38,131 pixels keeps its average exactly (whole-number sums equal).
+           Sensitive Bnuy Areas kept clear: eyes, eye rings and marks 80 front px, nose/mouth/whisker pads 120, ears
+           and peets not allowed, other untouched parts 40, whiskers and wisps 4 (never painted over). My first try
+           reached onto his cheek behind his eye mark; caught in the picture of where it changed, taken out.
+           Result: mixed (low on his side reads as fur, higher up a hatched texture). Not applied.
+           Undo: nothing to undo; delete tools/front_strands_pilot.py and its outputs to drop it.
+           Sheet: docs/images/review/2026-12-25_step4_pilot_left.png.   Verdict: ____
+

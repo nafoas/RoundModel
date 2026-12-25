@@ -3444,3 +3444,14 @@ Owner: "Apply tentatively".
 - Sheet `docs/images/review/2026-12-25_holes_step1.png`. Nothing filled; his model unchanged. Photos used: the front
   photo, 17, 08, 03, 07, 09, 10, 04, 06, 05; no other rabbit's photo. check.py: does not exist.
 - **Next:** the blend pilot on his left (plan step 4), then holes step two.
+
+## 2026-12-25 — Session 12, overnight: step 4 pilot on his left (trial, not applied)
+
+- `tools/front_strands_pilot.py` (test `tests/test_front_strands_pilot.py`): the front photo's slanted pixels on his
+  left side (each a patch of him 0.6-2 mm long) given 07's strands inside their patches, each pixel's average kept
+  exactly (38,131 of 38,131). Eyes, marks, whisker pads, ears, peets and whiskers kept clear. Mixed at full size:
+  fur low on his side, a hatched texture higher up. Not applied; nothing in his model changed (no rebuild).
+- Judgment calls NIGHT.log #6 (front & 07 instead of 08; the approach; my reading of step 5). Sheet
+  `docs/images/review/2026-12-25_step4_pilot_left.png`. Photos used: the front photo and 07 (his model drawn with all
+  ten). No other rabbit's photo. check.py: does not exist.
+- **Next:** the owner's choice on the sheet (tune it, step 5 first, or drop it); meanwhile holes step two's list.

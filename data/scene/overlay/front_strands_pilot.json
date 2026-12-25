@@ -1,0 +1,33 @@
+{
+ "trial_only": true,
+ "photos": [
+  "anchor",
+  "07"
+ ],
+ "left_side_slanted_front_pixels": 84668,
+ "allowed_clear_of_sensitive_areas": 38131,
+ "given_07s_strands": 28185,
+ "each_pixels_average_exactly_its_own": "38131 of 38131",
+ "patch_mm_p10_50_90": [
+  0.62,
+  0.84,
+  1.95
+ ],
+ "radial_gap_cm_p5_50_95": [
+  -1.99,
+  -0.67,
+  0.37
+ ],
+ "strand_detail_rms_levels": 4.17,
+ "cos_full_none": [
+  0.3,
+  0.55
+ ],
+ "gap_limit_cm": 3.0,
+ "clear_px": {
+  "untouched": 40,
+  "eyes": 80,
+  "whisker_pads": 120,
+  "whiskers": 4
+ }
+}
