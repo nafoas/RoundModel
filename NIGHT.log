@@ -75,3 +75,11 @@ the morning).
            Undo: python tools/loose_pieces.py (without --apply), then python tools/seam_optimizer.py --reuse-a.
            Verdict: ____
 
+#5  07:50  Holes step one: what counts as "a photo sees this hole". The plan: "inside his outline there, not hidden".
+           I also asked that the photo's own surface be at the spot (within 5 mm along its view). Why: with the
+           plan's test alone, photo 10 "sees" 632 mm2 of the holes beside his back peets, but what it shows there is
+           5-17 cm further from its camera (he was on his back, legs stretched): filling from it would paste his
+           flank from another pose. With the stricter test 36 mm2 of 986 are seen. Nothing was filled (measuring
+           only). Undo: tools/holes_one.py, the line `res[tol] = ... np.abs(gap) <= tol` back to `gap <= tol`.
+           Sheet: docs/images/review/2026-12-25_holes_step1.png.   Verdict: ____
+

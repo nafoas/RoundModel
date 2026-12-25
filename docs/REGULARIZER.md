@@ -363,6 +363,16 @@ to fix them. It needs to have the same definition by the end of this."
    photo's camera (inside his outline there, not hidden), including pixels taken out earlier (08's and 09's ears, the
    trimmed ones). Expressions are never used (they do not measure him). What is left reported by area, with a
    picture (lesson 71).
+   - **Measured (2026-12-25, overnight; `tools/holes_one.py`, `data/scene/overlay/holes_one.json`; sheet
+     `docs/images/review/2026-12-25_holes_step1.png`); nothing filled, nothing in his model changed.** His holes:
+     986 mm2 (besides 30 mm2 kept empty beside his ears as approved). Each hole's surface carried smoothly across
+     from his surface around it (harmonic), then looked at from every photo's own camera. Seen by a photo with its
+     own surface at the spot (within 5 mm; a judgment call of the night, NIGHT.log #5): 36 mm2 (10: 26, the front
+     photo 3, 04 3, 06 2, 09 1). Seen by none: 950 mm2: beside his back peets underneath 355 and 288 mm2 (photo 10
+     sees past them: he was on his back, legs stretched, its surface there 5-17 cm further from its camera); on top
+     of his head in front of his ear bases 147 and 104 mm2 (his ears hide them from every camera); his grid's two
+     poles about 50 mm2. These go to holes step two; the 36 mm2 are listed per cell for filling once the build can
+     take points into empty cells.
 8. **Holes step two, in the owner's order:** his average colour, the colour around the hole, then texture and grain;
    from his mirror where the mirror is filled (he is not a mirror everywhere: his front peets differ, cream and
    grey), then his own neighbouring fur, then other rabbits. Before any new pixel: a list of the holes left, their

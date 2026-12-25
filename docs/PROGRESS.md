@@ -3434,3 +3434,13 @@ Owner: "Apply tentatively".
 - Nothing in his model changed. Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06, 05; no other rabbit's
   photo. check.py: does not exist. First pass, not yet verified.
 - **Next:** holes step one (plan order: 3 holes step one, then 4 the blend pilot).
+
+## 2026-12-25 — Session 12, overnight: holes step one (measuring only)
+
+- `tools/holes_one.py` (test `tests/test_holes_one.py`): every hole of his model (986 mm2) tested against every photo
+  of him from its own camera. Only 36 mm2 are seen by a photo whose own surface is at the spot; 950 mm2 by none
+  (beside his back peets underneath 355 + 288 mm2, photo 10 seeing past them in another pose; on top of his head in
+  front of his ear bases 147 + 104 mm2, hidden by his ears). Judgment call NIGHT.log #5 (what counts as seen).
+- Sheet `docs/images/review/2026-12-25_holes_step1.png`. Nothing filled; his model unchanged. Photos used: the front
+  photo, 17, 08, 03, 07, 09, 10, 04, 06, 05; no other rabbit's photo. check.py: does not exist.
+- **Next:** the blend pilot on his left (plan step 4), then holes step two.
