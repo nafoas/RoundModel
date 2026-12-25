@@ -406,8 +406,8 @@ to fix them. It needs to have the same definition by the end of this."
      His size 15.47 / 16.57 / 18.41 cm; bends 05 / 04 / 06 -1.9 / +0.9 / +1.6 mm; folds between photos 5.7%; inside
      showing +0.5% behind, +1.2% his right (slivers along red already there at his bottom edge). Holes: 5 single cells
      emptied (0.034 mm2, the grid's top pole), 87 filled (4.92 mm2), of which 4.69 mm2 is hole (9), now covered by a
-     separate piece of 05 (missed in trial 3's report; the owner asked whether to hold it empty). Holes list
-     refreshed: 12 holes, 971.1 mm2, 51.9 by rule.
+     separate piece of 05 (missed in trial 3's report); owner: kept as it is, "so small it isn't worth going back",
+     not a rule change (the blends will smooth it). Holes list refreshed: 12 holes, 971.1 mm2, 51.9 by rule.
 7. **Holes step one after the new rule** (it changes which spots are empty): every hole spot tested against every
    photo's camera (inside his outline there, not hidden), including pixels taken out earlier (08's and 09's ears, the
    trimmed ones). Expressions are never used (they do not measure him). What is left reported by area, with a

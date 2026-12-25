@@ -1405,6 +1405,9 @@ excuse and was withdrawn.)
   length came out 5.1 mm under approved, with it 2.4 mm over. 05 now keeps half of stage A's backward shift (3.96 mm
   forward of stage A's place): his length 18.41 cm (approved 18.47), every bend where his parts meet smaller. In the
   build as `OWNER_MOVES` (`tools/seam_optimizer.py`), applied after stage A; undo: delete the entry. Tentative.
+  Hole (9), now covered by a piece of 05 (4.69 mm2): kept as it is (owner: "it is so small it isn't worth going
+  back just to change it. Not a rule change, just that whenever we smooth stuff and make it all align with the grain
+  and color it won't really matter anyways"). Lessons 72 and 75 stand.
 
 ## Photos and repo (2026-11-07)
 
