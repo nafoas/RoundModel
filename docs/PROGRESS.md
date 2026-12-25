@@ -3326,3 +3326,23 @@ Owner: "Apply tentatively".
   exist.
 - **Next (the owner's call):** the fold check on the trial, then the owner decides whether the trial goes into his
   model tentatively.
+
+## 2026-12-25 — Session 12, continued: step 0b part 2, the fold check and trial 3 (parts meet over a band)
+
+- **Owner:** "Yes, do the plan. As always, make sure the immutable reference front Anchor Bnuy is the same through it
+  all".
+- **Fold check on trial 2** (scratch `fold0b.py`, criterion fixed before looking): 45% of its joins folded; the
+  shaded shape (grey by surface direction) showed creases along every join and small pinched dents. Cause: parts met
+  on a line, on their own side only, with a bend that had no stiffness.
+- **Trial 3:** `tools/meet_parts.py` now makes two parts agree over a band (5.6 mm each side, fading out) and gives
+  the bend stiffness; pins exact; the front photo met as before. Tests: `tests/test_meet_parts.py` (a new test: two
+  parts meeting at different slopes share the turn; the pinned-zone test moved from his top pole to his middle,
+  where the grid's columns do not crowd). Wider bands tried on the surface before the build: worse, not used.
+- **Results** (REGULARIZER step 0b part 2; sheet `docs/images/review/2026-12-25_step0b_meet_band_*.png`): the front
+  photo 637,497 of 637,497 in all four checks; ears and peets identical; his size closer to approved than now; joins
+  between other photos folding 30% now, 32% trial 2, 19% trial 3; still folding: two hooks behind his head (09 with
+  04 and 06), his belly's joins, the front photo's own edge (unchanged). Holes: 1.31 cm2 filled, 0.14 cm2 opened
+  (09, upper right front). Not applied; his model restored byte for byte.
+- Photos used: the front photo, 17, 08, 03, 07, 09, 10, 04, 06, 05. check.py: does not exist.
+- **Next (the owner's call):** put trial 3 in his model tentatively, or first work on the two hooks behind his head;
+  then step 0b part 3 (his right ear, checked pixel by pixel).

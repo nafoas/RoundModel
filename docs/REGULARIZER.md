@@ -152,6 +152,35 @@ smoothing can begin." His right means HIS right (the owner).
         Each photo's outline is shown for information only.
      4. If the trial passes them (so far it does on all but the fold check, which is not done yet), the owner decides
         whether it goes into his model tentatively; then parts 3-5 below.
+     **Done (2026-12-25, owner: "Yes, do the plan"; sheet `docs/images/review/2026-12-25_step0b_meet_band_*.png`; not
+     in his model).**
+     - The fold check (fixed before looking): a join folds where its two sides turn more sharply than his own surface
+       does almost anywhere inside a part (beyond 18.7 deg over about 2 mm on each side, the steepest 5% of his own
+       turns in his model now). Trial 2 folded on 45% of its joins (32% of those between photos other than the
+       front one): the parts met on a line, on each part's own side, so their surfaces met but their slopes did not,
+       and the bend had no stiffness, so it pinched small dents.
+     - So, trial 3 (`tools/meet_parts.py`): the two parts agree over a band about 5.6 mm wide on both sides of each
+       join (16 cells, firmest at the join, fading out), each moving halfway; the front photo is met all the way at
+       the join and over its own side where it saw him at least half head-on, as before; the bend now has stiffness
+       (its slope changes over about the band's width); his ears and 10's peets are held at exactly 0 (the first
+       stiff run bent them up to 1.9 mm, which the build would have cut back into a step).
+     - Results, now / trial 2 / trial 3: the front photo 637,497 of 637,497 in all four checks, its cells and surface
+       identical; his ears (39,195 cells) and 10's peets (19,446) identical; his size (width / top of head / length,
+       approved 15.5 / 16.65 / 18.47 cm) 15.37 / 16.50 / 18.76, 15.56 / 16.61 / 18.41, 15.62 / 16.62 / 18.50; joins
+       between photos other than the front that fold 30% / 32% / 19% (06 & 05 27 -> 1%, 03 & 04 15 -> 5%, 04 & 05
+       16 -> 4%, 09 & 06 90 -> 32%, 09 & 04 72 -> 40%); the inside showing about as trial 2 (his left 35,712 / 10,079
+       / 9,653 pixels; behind 85,142 / 44,545 / 45,534; underneath 56,417 / 26,828 / 28,152); holes 1.31 cm2 from
+       nothing to filled (1.07 of it 04 under his right-back), 0.14 cm2 from filled to nothing (photo 09 at his upper
+       right front, beside the front photo's edge, bent 2-3 mm outward; most likely left out by "nothing floats",
+       which took 1,078 of 09's cells; not yet pinned down cell by cell).
+     - Still folding: (1) two hook-shaped folds behind his head where 09 (from above) meets 04 and 06 (from behind):
+       already in the bent surfaces before the build, so they come from the two photos, which see that spot at very
+       different tilts (04 nearly edge-on); wider bands made them worse (09 & 04 39% at 5.6 mm, 72% at 11 mm, 88% at
+       17 mm, on the surface before the build), so the band stays at 5.6 mm; (2) his belly's joins (10 with 04, 05,
+       03: 40-50%); (3) the front photo's own edge (64%, unchanged: its edge pixels were seen nearly edge-on and stay
+       exactly as they are; the open question below).
+     - Each photo's outline through its camera (information only): within half a point of trial 2 for every photo.
+     - Rule learned: a join is two things, where the surfaces are and which way they face; check both.
   3. His right ear comes from 03 (a Sensitive Bnuy Area, kept from the front photo, 03 and 07): it must come out as
      approved, checked pixel by pixel; when unsure, leave it untouched and ask.
   4. Then the same check everywhere: every side at full size, the inside showing (red) counted by area per photo,

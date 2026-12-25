@@ -32,55 +32,94 @@ import pixel_models as px  # noqa: E402
 import who_makes_what as wmw  # noqa: E402
 
 NODE = 4                 # the bend is solved on every 4th cell (1 deg, about 1.4 mm on him) and spread between them
-BAND = 2                 # cells either side of a border where the two parts are asked to meet
+BAND = 16                # cells either side of a join over which the two parts are made to agree (about 5.6 mm on
+                         # him), most firmly at the join, fading to nothing at the band's edge: agreeing over a band on
+                         # both sides, their slopes agree too, so the join does not fold (owner, 2026-12-25: "Yes, do
+                         # the plan": step 0b part 2, check 2). Wider than the fold check's 6 cells, so the check
+                         # sees the shared turn, not the line. (The first trial met on a line, 2 cells on each
+                         # part's own side: 45% of the joins folded.)
+FRONT_BAND = 2           # on a part's own side, the front photo's surface is only at the join itself: met there, onto
+                         # the nearest front pixel (as the first trial); on the front photo's side, over the band
+SMOOTH_NODES = BAND / NODE   # the bend's slope changes no faster than over about this many nodes: no crease at the
+                             # band's edge, at a pin or where three parts meet (the first trial's bend had none of
+                             # this stiffness and pinched small dents there)
 MAX_GAP_CM = 4.0         # farther apart than this is not the same surface (as BEND_MAX_CM): not asked to meet
 W_BORDER = 1000.0        # meeting at the borders: firm
 W_STAY = 1e-3            # elsewhere: only the gentlest field (it keeps the system well posed)
-W_PIN = 1e4              # his ears and photo 10's peets: not bent (pinned one node wider, so nothing leaks in)
+W_PIN = 1e4              # his ears and photo 10's peets: not bent (held at exactly 0, one node wider, so nothing
+                         # leaks in)
 FRONT_HEAD_ON = 0.5      # a part meets the front photo only where the front photo saw that spot at least this
                          # head-on (cos), as the earlier bends (BEND_HEAD_ON): its edge pixels, seen edge-on, have a
                          # guessed depth (at his top they stand 13-14 mm past his outline as 04 and 06 see him) and
                          # stay exactly as they are now
 
 
-def targets(lab, r, k, cos0=None, front=0):
-    """Where part k meets another part: per cell of k near the border, how far k must move (cm): all the way onto the
-    front photo (where it saw that spot at least FRONT_HEAD_ON head-on: `cos0`), halfway to any other photo. NaN
-    elsewhere."""
+def _dist_to(mask, cap, nearest=False):
+    """Cells from the nearest cell of `mask`, wrapping round his middle (exact up to `cap` + 1); with `nearest`, also
+    that cell (row, col)."""
+    pad = int(cap) + 2
+    C = mask.shape[1]
+    m = np.concatenate([mask[:, -pad:], mask, mask[:, :pad]], 1)
+    if not nearest:
+        return ndi.distance_transform_edt(~m)[:, pad:-pad]
+    d, (iy, ix) = ndi.distance_transform_edt(~m, return_indices=True)
+    return d[:, pad:-pad], iy[:, pad:-pad], (ix[:, pad:-pad] - pad) % C
+
+
+def targets(lab, r, k, cos0=None, front=0, band=BAND, weights=False):
+    """Where part k meets another part: per cell within `band` cells of the join, on both sides of it, how far k must
+    move (cm) to agree with the other part's surface at that same cell: all the way onto the front photo (only where
+    it saw that spot at least FRONT_HEAD_ON head-on: `cos0`), halfway to any other photo (that one is moved the other
+    half, so the two agree). Firmest at the join, fading to nothing at the band's edge. NaN where nothing is asked.
+    With `weights`, also returns how firmly each cell is asked (0-1, more where parts meet more than one other)."""
     R, C = lab.shape
     num = np.zeros((R, C)); den = np.zeros((R, C))
     mine = lab == k
+    if not mine.any():
+        e = np.full((R, C), np.nan)
+        return (e, den) if weights else e
+    d_k = _dist_to(mine, band)
     rk = r[k]
-    for dy, dx in [(a, 0) for a in range(-BAND, BAND + 1) if a] + [(0, a) for a in range(-BAND, BAND + 1) if a]:
-        lj = np.full((R, C), -1)
-        rj = np.full((R, C), np.nan)
-        ys = slice(max(dy, 0), R + min(dy, 0)); yd = slice(max(-dy, 0), R + min(-dy, 0))
-        lj[yd] = np.roll(lab, -dx, 1)[ys]
-        idx = np.clip(lj, 0, None)
-        rr = np.roll(r, -dx, 2)[:, ys]                            # every photo's surface at the neighbouring cell
-        rj[yd] = np.take_along_axis(rr, np.clip(np.roll(lab, -dx, 1)[ys], 0, None)[None], 0)[0]
-        ok = mine & (lj >= 0) & (lj != k) & np.isfinite(rj) & np.isfinite(rk)
-        if cos0 is not None:
-            cj = np.zeros((R, C)); cj[yd] = np.roll(np.nan_to_num(cos0), -dx, 1)[ys]
-            ok &= (lj != front) | (cj >= FRONT_HEAD_ON)
-        gap = rj - rk
-        ok &= np.abs(gap) < MAX_GAP_CM
-        e = np.where(lj == front, gap, 0.5 * gap)
-        num[ok] += e[ok]; den[ok] += 1
-        del idx
-    return np.where(den > 0, num / np.maximum(den, 1), np.nan)
+    for j in np.unique(lab[(lab >= 0) & (lab != k)]):
+        other = lab == j
+        if not (d_k[other] <= 1.5).any():                       # not a neighbour
+            continue
+        d_j = _dist_to(other, band)
+        on_k = mine & (d_j <= band)                             # k's side of the join
+        on_j = other & (d_k <= band)                            # j's side of the join
+        dist = np.where(on_k, d_j, d_k)
+        wt = np.clip(1.0 - (dist - 1.0) / band, 0.0, 1.0)
+        rj = r[j]
+        ok = (on_k | on_j) & np.isfinite(rj) & np.isfinite(rk) & (wt > 0)
+        ok &= np.abs(np.nan_to_num(rj - rk, nan=np.inf)) < MAX_GAP_CM
+        if j == front and cos0 is not None:
+            ok &= np.nan_to_num(cos0) >= FRONT_HEAD_ON
+        frac = 1.0 if j == front else 0.5
+        num[ok] += wt[ok] * frac * (rj - rk)[ok]; den[ok] += wt[ok]
+        if j == front:                                          # on k's own side: onto the nearest front pixel
+            dd, iy, ix = _dist_to(other, FRONT_BAND, nearest=True)
+            rf = rj[iy, ix]
+            okf = mine & (dd <= FRONT_BAND) & np.isfinite(rf) & np.isfinite(rk)
+            okf &= np.abs(np.nan_to_num(rf - rk, nan=np.inf)) < MAX_GAP_CM
+            if cos0 is not None:
+                okf &= np.nan_to_num(cos0[iy, ix]) >= FRONT_HEAD_ON
+            num[okf] += (rf - rk)[okf]; den[okf] += 1.0
+    e = np.where(den > 0, num / np.maximum(den, 1e-12), np.nan)
+    return (e, np.minimum(den, 1.0)) if weights else e
 
 
-def solve(e, pin, have, rmed):
-    """The gentlest bend on the node grid: membrane smoothness (horizontal links weighted for the sphere, wrapping
-    round his middle), firm at the borders (e), pinned to 0 where `pin`. Only nodes where the photo has a surface.
-    Returns (R // NODE, C // NODE) cm, NaN where the photo has none."""
+def solve(e, pin, have, rmed, w=None):
+    """The gentlest bend on the node grid: membrane smoothness plus stiffness (its slope changes gradually, over about
+    SMOOTH_NODES nodes), horizontal links weighted for the sphere and wrapping round his middle; firm where the parts
+    meet (e, asked with weights `w`, 1 if not given), pinned to 0 where `pin`. Only nodes where the photo has a
+    surface. Returns (R // NODE, C // NODE) cm, NaN where the photo has none."""
     R, C = e.shape
     Rn, Cn = R // NODE, C // NODE
     blk = lambda a: a[:Rn * NODE, :Cn * NODE].reshape(Rn, NODE, Cn, NODE)
     fin = np.isfinite(e)
-    cnt = blk(fin).sum((1, 3)); s = blk(np.nan_to_num(e)).sum((1, 3))
-    eb = np.where(cnt > 0, s / np.maximum(cnt, 1), 0.0)
+    wc = np.where(fin, 1.0 if w is None else w, 0.0)
+    cnt = blk(wc).sum((1, 3)); s = blk(np.nan_to_num(e) * wc).sum((1, 3))
+    eb = np.where(cnt > 0, s / np.maximum(cnt, 1e-12), 0.0)
     wb = W_BORDER * cnt / NODE ** 2
     wp = W_PIN * ndi.binary_dilation(blk(pin).any((1, 3)), iterations=1)
     on = blk(have).any((1, 3))
@@ -99,10 +138,24 @@ def solve(e, pin, have, rmed):
                                                         # is the smoothest field there is (no dents)
     deg = np.bincount(i_, w_, n) + np.bincount(j_, w_, n)
     L = sparse.coo_matrix((np.r_[-w_, -w_], (np.r_[i_, j_], np.r_[j_, i_])), shape=(n, n))
-    wd = (wb + wp + W_STAY)[on]
-    A = sparse.diags(wd + lam * deg) + lam * L
+    # stiffness: second differences along each way (three nodes in a row), so the bend's slope has no kink
+    tr, tw = [], []
+    a, b, c = idx[:-2], idx[1:-1], idx[2:]; ok = (a >= 0) & (b >= 0) & (c >= 0)
+    tr.append(np.stack([a[ok], b[ok], c[ok]], 1)); tw.append(np.ones(ok.sum()))
+    a, b, c = np.roll(idx, 1, 1), idx, np.roll(idx, -1, 1); ok = (a >= 0) & (b >= 0) & (c >= 0)
+    tr.append(np.stack([a[ok], b[ok], c[ok]], 1)); tw.append((np.broadcast_to(wh[:, None], idx.shape) ** 2)[ok])
+    tri, tw = np.concatenate(tr), np.concatenate(tw)
+    m = len(tri)
+    D2 = sparse.coo_matrix((np.tile([1.0, -2.0, 1.0], m), (np.repeat(np.arange(m), 3), tri.ravel())), shape=(m, n))
+    mu = lam * SMOOTH_NODES ** 2
+    T = (D2.T @ sparse.diags(tw) @ D2) * mu
+    wd = (wb + W_STAY)[on]
+    A = (sparse.diags(wd + lam * deg) + lam * L + T).tocsr()
     rhs = (wb * eb)[on]
-    d = spsolve(A.tocsc(), rhs)
+    free = ~(wp[on] > 0)                                # pinned nodes are held at exactly 0, not solved for
+    d = np.zeros(n)
+    if free.any():
+        d[free] = spsolve(A[free][:, free].tocsc(), rhs[free])
     out = np.full((Rn, Cn), np.nan); out[on] = d
     return out
 
@@ -151,9 +204,9 @@ def main(argv) -> int:
     for i, k in enumerate(keys):
         if i == 0 or not (lab == i).any():
             continue
-        e = targets(lab, r, i, cos0)
+        e, we = targets(lab, r, i, cos0, weights=True)
         pin = ears | (peets if k == "10" else False)
-        dn = solve(e, pin, np.isfinite(r[i]), float(np.nanmedian(r[i])))
+        dn = solve(e, pin, np.isfinite(r[i]), float(np.nanmedian(r[i])), we)
         d = at_cells(dn, lab.shape)
         bends[k] = dn.astype(np.float32)
         r_after[i] = r[i] + d
@@ -177,8 +230,8 @@ def main(argv) -> int:
                    cells=int(edge.sum()),
                    gap_mm_median=round(float(np.nanmedian(np.abs(np.nanmax(np.abs(e_all), 0)[edge]))) * 10, 1)
                    if edge.any() else 0),
-               settings=dict(node_cells=NODE, band_cells=BAND, max_gap_cm=MAX_GAP_CM, w_border=W_BORDER,
-                             w_stay=W_STAY, w_pin=W_PIN),
+               settings=dict(node_cells=NODE, band_cells=BAND, smooth_nodes=SMOOTH_NODES, max_gap_cm=MAX_GAP_CM,
+                             w_border=W_BORDER, w_stay=W_STAY, w_pin=W_PIN),
                bends=rep,
                where_parts_meet={p: dict(before_mm=before[p]["apart_mm_median"],
                                          after_mm=after.get(p, {}).get("apart_mm_median"),
