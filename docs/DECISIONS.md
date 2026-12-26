@@ -1422,6 +1422,11 @@ excuse and was withdrawn.)
   everywhere"). Every part of him at the front photo's sharpness, and no join of two photos may show. Softening a
   sharper photo to it is the rule, not a choice; leaving joins for the strand coat is not allowed. A photo softer than
   the front photo (05) cannot be sharpened without inventing detail: how to bring it up is the owner's call.
+- **Photo 05's own blur undone, and 07's and 09's (owner, 2026-12-26):** "Yes, that's fine. He needs to have one definition and one sharpness for one little bun. Make sure his strands are consistently bnuy". So
+  each photo softer than the front photo has its own blur undone (Richardson-Lucy, a round blur sized so it reaches
+  the front photo's sharpness; it sharpens only the strands the photo already has, and blurred again it gives back
+  the photo within a fraction of a level), and each sharper photo is softened to it. His strands then look the same
+  everywhere: one sharpness, and (rule 3) lined up across every join.
 
 ## Photos and repo (2026-11-07)
 

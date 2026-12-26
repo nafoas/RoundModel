@@ -64,7 +64,7 @@ SMOOTH_CELLS = 12     # as the build's seam blend (seam_optimizer.SMOOTH_SEAM_CE
 
 
 # ------------------------------------------------------------------------------------------- the photos' colours
-def photo_on_fine(k, rows_lo, rows_hi, centre, box, moves):
+def photo_on_fine(k, rows_lo, rows_hi, centre, box, moves, filt=None):
     """Photo k on the fine grid as the build places and colours it: per fine cell (rows_lo..rows_hi and a margin) the
     photo pixel the build would take there (its own point in the cell, else the nearest within 2 build cells), and
     the pixel colours the build uses (photo light with its gain, and its Fullbright; averaged down if finer)."""
@@ -74,6 +74,9 @@ def photo_on_fine(k, rows_lo, rows_hi, centre, box, moves):
     mm = fs.pixel_mm(X, M["seen"], M["cos"])
     col_p = np.asarray(M.get("colour", M["rgb"]), np.float64) * np.asarray(moves[k][7:10], np.float64)
     col_b = light.to_srgb(so.fullbright_of(k, M)[0]) * 1.0
+    raw_p, raw_b = col_p, col_b
+    if filt is not None:                                          # e.g. one_definition: the photo's sharpness
+        col_p, col_b = filt(col_p, M["seen"]), filt(col_b, M["seen"])
     factor = fs.TARGET_MM / mm if mm < fs.FINER_LIMIT * fs.TARGET_MM else 1.0
     if factor > 1.0:
         col_p = fs.average_down(col_p, M["seen"], factor)
@@ -90,7 +93,7 @@ def photo_on_fine(k, rows_lo, rows_hi, centre, box, moves):
     src = np.full((R, C), -1, np.int64)
     src[r0:r1] = np.where(dist <= fs.NEAREST_REACH, sub[iy, ix], -1)
     return dict(src=src, W=M["seen"].shape[1], col_p=col_p, col_b=col_b, cos=np.nan_to_num(M["cos"]),
-                averaged_down_by=factor, pixel_mm=mm)
+                averaged_down_by=factor, pixel_mm=mm, seen=M["seen"], raw_p=raw_p, raw_b=raw_b)
 
 
 def positions_as_built(k, centre, box, moves):
@@ -98,21 +101,30 @@ def positions_as_built(k, centre, box, moves):
     owner's changes) and its earlier bend; for photo 10 all of it moved as his belly (peets_part, "whole", the
     owner's "Just use model 10 for his belly"); its ear pixels left out where the ears come from other photos;
     then the bend that meets its neighbours (meet_parts), except where
-    the build leaves points unbent: 10's front peets, and any point over his ears or 10's peets. (The side ears of 03
-    and 07 are not repeated here: those photos are not read by this trial.)"""
+    the build leaves points unbent: 10's front peets, and any point over his ears or 10's peets. The ears 03 and 07
+    make (their side ears) are placed as the build places them (ear_depth.side_ear) and left unbent."""
     import meet_parts
     so = _so()
-    if k in ("03", "07"):
-        raise ValueError("border_blend: 03's and 07's side ears are not repeated here")
     m = px.load(k)
     pl = px.place(m, box)
+    kept_ears = {}
     if so.ears_applied():                                         # each ear only from its own photos: the others'
         for side, sel in so.ear_pixels(k, m, pl, centre).items():  # ear pixels left out (fewest_for_ears)
             if k not in so.EAR_SOURCES.get(side, ()):
                 m = dict(m, seen=m["seen"] & ~sel)
+            else:
+                kept_ears[side] = sel
     X = so.bent(so.move(px.room(m, pl).reshape(-1, 3), moves[k], centre).reshape(m["P"].shape),
                 so.load_bends().get(k), centre)
     still = np.zeros(m["seen"].shape, bool)
+    if kept_ears:                                                 # seam_optimizer.main's side ears, exactly
+        import ear_depth
+        made = json.loads(ear_depth.OUT.with_suffix(".json").read_text())["ears"]
+        for side, sel in kept_ears.items():
+            Xe, _ = ear_depth.side_ear(k, side, sel, px.load("anchor"), centre, box,
+                                       tuple(made[side]["base_room_cm"]), float(made[side].get("lowered_cm", 0.0)))
+            X[sel] = Xe[sel]
+            still |= sel
     if k == "10":
         import peets_part
         A = px.load("anchor")

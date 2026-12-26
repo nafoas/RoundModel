@@ -3666,3 +3666,44 @@ Owner: "Apply tentatively".
   blurring, not exactly 1:1); the same question for 07 and 09, which are slightly soft.
 - **Next:** the definition step as one trial: the sharper photos softened, and 05 (07, 09) raised if allowed; then
   the joins' grain lined up gradually (rule 3); then step 4 on every border.
+
+## 2026-12-26: one definition, every photo at the front photo's sharpness (trial; not in his model yet)
+
+Owner: "Yes, that's fine. He needs to have one definition and one sharpness for one little bun. Make sure his strands
+are consistently bnuy" (recorded in DECISIONS and REGULARIZER). Photos used as references of him: all ten (the front
+photo the target, never changed); expressions never; no other rabbit's photo. check.py does not exist, so nothing is
+called a match. First pass, not yet verified.
+
+- **New tool** `tools/one_definition.py`. It writes `.cache/one_definition/optimized_fine.npz` and
+  `data/scene/overlay/one_definition.json`; the tests are `tests/test_one_definition.py`.
+  - Each photo is sized by bisection to step 1's strand width of the front photo, 0.250 mm, within 1%.
+    A sharper photo is softened. A softer one has its own blur undone (Richardson-Lucy, 15 iterations).
+  - Results: 17 0.180 -> 0.249; 08 0.242 -> 0.250; 03 0.236 -> 0.249; 04 0.228 -> 0.249; 10 0.239 -> 0.250;
+    06 already 0.250; 07 0.269 -> 0.250; 09 0.259 -> 0.251; 05 0.328 -> 0.250 (its own blur of 0.50 px undone).
+  - Blurred again, 05 gives back its photo within 0.011 levels (median; 0.075 at p99), and 07 and 09 within 0.0001.
+    09's change is so slight that most of its cells moved by less than a level.
+  - Each fine cell takes the change at the photo pixel the build took there, added to the build's colour, so the
+    build's own seam blend is kept.
+- **Reader fixed:** `tools/border_blend.py` now places 03 and 07's side ears as the build does (`ear_depth.side_ear`,
+  left unbent) instead of refusing those photos. Sampler check against the build, within 1 level (photo light /
+  Fullbright): 03 921,465 / 931,081 of 934,192; 07 837,772 / 839,229 of 840,558. `photo_on_fine` can now take a
+  filter and returns the photo's colours before averaging.
+- **Kept exactly:**
+  - Front photo: 637,497 of 637,497 identical, photo colours and Fullbright relit (outside 0, empty 0).
+  - Ears and 10's peets: 1,106,304 of 1,106,304 fine cells identical, both layers.
+  - Every identity cell, with 2 mm round it (fading in): 74,659 cells, 52,638 of them low on him. The dark shadow
+    where he meets the floor may be his back peets, so when unsure it is left untouched.
+  - His surface: own, r, keep and pixel_mm identical. Holes are the same pixels in every view (back 3,952,
+    his left 26,084, his right 50,675, top 62,804, underneath 22,043).
+- **Left unchanged:** where the reader does not rebuild the build's colour within 3 levels, so which pixel the build
+  used isn't known. 05: 4,014 fine cells (11 patches, low on his back, up -42 to -21). 03: 2,009 (his right side,
+  low). 04: 538. The rest under 250 each. These need their cause found before this goes into his model.
+- **Measured on his model, the strand width can't confirm it:** drawn at 0.08 mm a pixel, every part reads about
+  0.08 mm. So it reads the picture's own pixels, not his strands; at 0.16 mm it also mixes in how slanted each part
+  is to the view. One sharpness is therefore measured per photo and checked by eye at the joins (2x crops): each
+  side about equally crisp now, 05 crisper than before.
+- **Every join still shows:** the strands meet at an angle (a chevron along the line). That is the grain, step 4's
+  job (rule 3).
+- **Sheet:** `docs/images/review/2026-12-26_one_definition_trial.png`. Tests: 228 passed.
+- **Next:** the owner's OK to put one definition into his model, after the unchanged patches are found. Then step 4
+  at every join: the grain turned gradually, colour matched, no seams.
