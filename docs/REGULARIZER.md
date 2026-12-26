@@ -290,7 +290,13 @@ to fix them. It needs to have the same definition by the end of this."
   and still 1:1 ties back to the original reference photo via averaging"). With today's photos those parts can reach
   0.18-0.19 mm, not 0.16. Closing that gap is the owner's call, for example a closer photo of that part; never
   invented detail, and never another rabbit's photo outside holes step two without asking first (CLAUDE.md rule 1).
-- **End check:** the table shows all of him at 0.16 mm (within 10%) and the list is empty, or each item left on it is
+- **Definition is sharpness, not only pixel size** (owner rule 4, 2026-12-24: "The same sharpness everywhere";
+  restated 2026-12-26: "well, he has one definition, no? we sorta established that. There can't be bnuy seams"). Each photo also blurs its own pixels
+  differently (step 1: 05 reads his strands 2.0 px wide, the others 1.25-1.5 px), so equal pixel sizes still meet as
+  a soft photo against a sharp one: a seam. Every part of him ends at the front photo's sharpness: a sharper photo is
+  softened to it (no detail invented); a softer one is the owner's call (sharpening past what a photo has is
+  inventing detail). Every step reports sharpness per part next to the pixel size.
+- **End check:** the table shows all of him at 0.16 mm (within 10%) and at the front photo's sharpness and the list is empty, or each item left on it is
   agreed with the owner.
 
 ## Suggestions (for the owner to look over)
@@ -366,8 +372,8 @@ to fix them. It needs to have the same definition by the end of this."
      - His detail: every photo but 05 reads strands of 1.25-1.5 px whatever its pixel size (0.14-0.27 mm on him):
        each photo's definition, not his true strand width. Sharpness (finest-scale share): 03 0.24 (sharpest),
        17 0.19, 07 0.19, 08 0.18, 04 0.16, 06 0.16, 10 0.16, front 0.135 (compression blocks), 09 0.12, 05 0.075
-       (blurred; strands 2.0 px). Suggestion for the owner: sharper photos softened to the front photo's
-       definition, never sharpened up.
+       (blurred; strands 2.0 px). Sharper photos softened to the front photo's definition, never sharpened up: not a
+       suggestion but owner rule 4, "the same sharpness everywhere" (corrected 2026-12-26, DECISIONS lesson 77).
 3. **The new rule for who makes what** (moved into step 0b, owner 2026-12-24; now "One photo per part, no
    ranks"): each photo starts with the part of him it sees most squarely; the border
    between two photos goes where they agree best (smallest step, same grain, same colour), with a price on every
@@ -397,8 +403,9 @@ to fix them. It needs to have the same definition by the end of this."
      cannot be moved to meet; what shows is texture: 05 the softest photo (sharpness 0.075 against 0.12-0.16) and each
      photo's grain its own way. At his pixel size the trial is hard to tell from before: not better, not applied, and
      not carried to other borders (rule 5). Safe throughout: surface identical, front 637,497/637,497 both colourings,
-     ears and peets 1,106,304/1,106,304 fine cells. Choices for the owner: (a) one definition near the joins (#29),
-     (b) the grain turned gradually over about 1 cm, (c) leave the back's joins for the strand coat.
+     ears and peets 1,106,304/1,106,304 fine cells. I offered three choices; **corrected (owner, 2026-12-26: "well, he has one definition, no? we sorta established that. There can't be bnuy seams")**: one sharpness everywhere is already the rule (owner rule 4) and no seams
+     (rule 3), so leaving the joins for the strand coat is out, and the sharpness made one and the grain lined up
+     gradually are what step 4 must do, not choices (DECISIONS lesson 77).
 5. **The front's freedom, used narrowly:** its pixels may move along their own lines of sight (the front view cannot
    change), to lay its stretched streaks along his sides better; and what the front camera cannot see may change.
    Every build runs the master check: 637,497 of 637,497 identical in both colourings, nothing outside his outline,

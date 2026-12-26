@@ -3635,3 +3635,17 @@ Owner: "Apply tentatively".
 - Photos used: 05, 04, 06, 09, 10 (as his model has them); no other rabbit's photo. check.py: does not exist. First
   pass, not yet verified.
 - **Next:** the owner's choice for his back's joins; then the other borders the same way, or step 5 (holes step two).
+
+## 2026-12-26 — Session 12, continued: one definition means one sharpness (owner's correction)
+
+- **Owner**, on the back trial's three choices: "well, he has one definition, no? we sorta established that. There
+  can't be bnuy seams".
+- **The mistake and its cause** (DECISIONS lesson 77): owner rule 4 (2026-12-24) says "The same sharpness
+  everywhere", and rule 3 rules out hard cuts. But the plan's "one definition" check measured pixel size only, which
+  step 0 had delivered, so sharpness fell outside the check. I kept treating sharpness as optional: a "suggestion" in
+  step 1, an open item in the morning write-up, and choice (a) on the back trial's sheet. Choice (c), leaving the
+  joins for the strand coat, was never allowed.
+- **Corrected:** REGULARIZER "By the end" (definition is sharpness too; the end check covers both), step 1's note,
+  step 4's back trial note, DECISIONS "One definition means one sharpness; no seams", and the back trial sheet
+  (rebuilt with the correction at the top). The morning write-up's open list above stays as written; this entry
+  supersedes its "one definition" item.

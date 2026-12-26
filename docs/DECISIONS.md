@@ -1416,6 +1416,13 @@ excuse and was withdrawn.)
   from his skin is real; how it lies is per photo (MORE_PHOTOS section 1), so where two photos meet the flat coat is
   lined up from those two photos' own pixels, not from a model of his strands. `docs/REGULARIZER.md`, owner rule 9.
 
+## One definition means one sharpness; no seams (owner, 2026-12-26)
+- Owner, on the step 4 back trial's choices: "well, he has one definition, no? we sorta established that. There can't be bnuy seams".
+- So: his definition is his sharpness as well as his pixel size (owner rule 4 of 2026-12-24, "The same sharpness
+  everywhere"). Every part of him at the front photo's sharpness, and no join of two photos may show. Softening a
+  sharper photo to it is the rule, not a choice; leaving joins for the strand coat is not allowed. A photo softer than
+  the front photo (05) cannot be sharpened without inventing detail: how to bring it up is the owner's call.
+
 ## Photos and repo (2026-11-07)
 
 - Work moved to the public repo `nafoas/RoundModel`, on a fresh branch
@@ -2167,6 +2174,18 @@ excuse and was withdrawn.)
    - Rule: anything about his fur measured across photos is per photo first; a difference between photos is him (fur
      ruffled, pressed, moved) until shown otherwise, and a single cause is never called "found" while the others on
      the list are still open.
+77. **I offered one definition and no seams as choices** (owner, 2026-12-26: "well, he has one definition, no? we sorta established that. There can't be bnuy seams").
+   - What happened: the step 4 back trial's sheet asked the owner to pick between softening the sharper photos (one
+     definition), turning the grain gradually, and leaving the joins for the strand coat. Step 1 had also called "the
+     sharper photos softened to the front photo's definition" a suggestion, and the morning write-up listed it as open.
+   - Cause: owner rule 4 says "The same sharpness everywhere", but the plan's check for "one definition" (REGULARIZER,
+     "By the end") measured pixel size only, which step 0 had delivered; sharpness fell outside the check, so I kept
+     treating it as optional. And rule 3 (no hard cuts) already rules out leaving a join to show.
+   - Same cause, re-checked: REGULARIZER step 1's note, step 4's back trial note, the end check (now sharpness too),
+     the back trial sheet (rebuilt with the correction at the top), PROGRESS; the fine layer's own "definition" table
+     (`fine_surface.definition`) reports pixel size only: sharpness is now reported beside it by the definition step.
+   - Rule: a rule the owner has set is never offered back as a choice; when a check stands for an owner's rule, it
+     checks all of the rule's words.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is
