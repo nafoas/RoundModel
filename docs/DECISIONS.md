@@ -1432,6 +1432,14 @@ excuse and was withdrawn.)
   one value per build cell; fitted the build's way, 05 and 03 rebuild exactly), then one definition was switched on
   in the build (`tools/one_definition.py --apply`): `fine_surface.build` filters each photo at its source, so no
   reader is involved and every rebuild keeps it.
+- **How his grain is lined up at a join (owner, 2026-12-26):** "I would say trial piece turning, combined with a new
+  technique that directly goes pixel by pixel, at his resolution, changing pixels' tint and orientation to go with the
+  grain directly. It may take longer but it would be worth it for a consistent bnuy fur grain". (Measured first: at
+  seven joins the sides differ by 42-78 deg, leaning along the join, so no warp can line them up without squeezing
+  strands; the owner chose this over bringing the strand coat forward.) Done as a trial at 04|05
+  (`tools/grain_turn.py`): his own photo's fur in lock-shaped pieces, each turned whole, the edges between pieces
+  picked pixel by pixel by a minimum cut, every pixel one pixel of its own photo taken in one step as the build takes
+  pixels, its tint kept per pixel. Not applied until the owner has looked.
 
 ## Photos and repo (2026-11-07)
 
@@ -2196,6 +2204,21 @@ excuse and was withdrawn.)
      (`fine_surface.definition`) reports pixel size only: sharpness is now reported beside it by the definition step.
    - Rule: a rule the owner has set is never offered back as a choice; when a check stands for an owner's rule, it
      checks all of the rule's words.
+78. **The first grain-turning version scored well and chopped his strands** (found by me, 2026-12-26, before showing).
+   - What happened: every pixel picked its source on its own (patch matching, centre pixel copied). The grain gap at
+     the join fell 72 -> 14 deg, but at 4x his strands were short broken bits, and strand clarity fell 0.44 -> 0.32.
+   - Cause: neighbouring pixels along a strand came from different places, so every strand was cut many times (8.7%
+     of neighbouring pairs). The grain score rose partly because chopped fur has less grain to measure (rule 8).
+     A second cause, found by measuring: the copy took his already-placed cells, so each pixel went through two
+     roundings (photo pixel -> cell -> turned cell); turned and back, that alone reads 4-8% narrower strands.
+   - Fixed: whole lock-shaped pieces turned rigidly, edges by minimum cut; every pixel taken from its photo pixel in
+     one step, exactly as the build picks pixels (unturned spots give back their own pixel 98.6% / 99.6%).
+   - Same cause, re-checked: nothing in his model copies placed cells or picks pixels one by one (one definition
+     filters at the source; stage B and the meet bend move whole photos). The step 4 pilot on his left and the back
+     blend trial took photo pixels directly, and neither was applied. Holes step two (other rabbits' fur) must lay
+     whole pieces too, never single pixels.
+   - Rule: fur is laid in whole pieces from the photo's own pixels in one step; a score for fur is checked at 4x
+     against strand clarity before it is believed.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

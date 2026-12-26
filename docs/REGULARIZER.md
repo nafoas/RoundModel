@@ -409,8 +409,18 @@ to fix them. It needs to have the same definition by the end of this."
      at seven joins the two sides' grain differs by 42-78 deg (weighted median), the strands leaning along the
      join, so a warp of each photo's own pixels cannot line them up without squeezing them thinner (tested). The
      best-supported cause: each camera sees his raised fur at its own slant (each side leans toward its own camera's
-     away-direction, 80-100%; just as big in each photo's own picture). Stuck: the way forward is the owner's call
-     (PROGRESS 2026-12-26).
+     away-direction, 80-100%; just as big in each photo's own picture). The owner chose (2026-12-26): "trial piece
+     turning, combined with a new technique that directly goes pixel by pixel, at his resolution, changing pixels'
+     tint and orientation to go with the grain directly".
+   - **Grain turned at 04|05, trialled (2026-12-26, a trial: nothing in his model changed; `tools/grain_turn.py`,
+     `data/scene/overlay/grain_turn.json`; sheet `docs/images/review/2026-12-26_step4_grain_turn_trial.png`).** Within
+     5 mm of the join both sides turn to meet at the direction between them (fading to none at 5 mm and near kept
+     cells); his own photo's fur in lock-shaped pieces (3 x 1 mm, along the turned grain) turned whole, the edges
+     between pieces chosen pixel by pixel by a minimum cut; every pixel one pixel of its own photo, taken in one step
+     as the build takes pixels; each pixel's tint kept over 1 mm, the sides meeting halfway. Grain gap at the join
+     72.5 -> 6.1 deg; turn made 28/30 deg at the join; strand width away from piece edges within the measure's own
+     +-5%; front, ears, peets, kept cells untouched. Not yet right: a few piece edges show at 4x (strand clarity
+     0.46 -> 0.42 and 0.44 -> 0.40). For the owner's look before it goes in his model or to other joins.
 5. **The front's freedom, used narrowly:** its pixels may move along their own lines of sight (the front view cannot
    change), to lay its stretched streaks along his sides better; and what the front camera cannot see may change.
    Every build runs the master check: 637,497 of 637,497 identical in both colourings, nothing outside his outline,

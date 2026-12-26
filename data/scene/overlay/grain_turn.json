@@ -1,0 +1,157 @@
+{
+ "about": "Regularizer step 4, a trial: his grain turned to meet at a join, pixel by pixel (nothing in his model changes).",
+ "owner": "2026-12-26: \"trial piece turning, combined with a new technique that directly goes pixel by pixel, at his resolution, changing pixels' tint and orientation to go with the grain directly\"",
+ "applied": false,
+ "parameters": {
+  "band_mm": 5.0,
+  "grain_mm": 1.0,
+  "field_mm": 2.0,
+  "along_mm": 3.0,
+  "across_mm": 1.0,
+  "overlap": 1.35,
+  "shift_mm": 1.0,
+  "shift_step_mm": 0.15,
+  "reach_mm": 2.0,
+  "orig_deg": 15.0,
+  "miss": 400.0,
+  "seam_scale": 20,
+  "fade_mm": 1.0,
+  "tint_mm": 1.0,
+  "seed": 0
+ },
+ "protected": {
+  "ears_and_peets_cells": 69144,
+  "front_cells": 373736,
+  "identity_cells": 74659
+ },
+ "joins": {
+  "04|05": {
+   "cells_turned": 135069,
+   "photo_pixels": {
+    "04": {
+     "turned_cells": 68970,
+     "from_the_photo_pixel": 67756,
+     "nearest_cell_instead": 1214,
+     "own_spot_gives_own_pixel": 0.9863
+    },
+    "05": {
+     "turned_cells": 63647,
+     "from_the_photo_pixel": 63494,
+     "nearest_cell_instead": 153,
+     "own_spot_gives_own_pixel": 0.9959
+    }
+   },
+   "pieces": {
+    "made": 1340,
+    "laid": 1332,
+    "not_needed": 8,
+    "cells_left_as_built": 2452,
+    "shift_mm_median": 0.35
+   },
+   "tint": {
+    "photo": {
+     "median_dE": 0.19,
+     "p99_dE": 1.42,
+     "join_step_dE_median_before": 1.39
+    },
+    "fullbright": {
+     "median_dE": 0.17,
+     "p99_dE": 1.5,
+     "join_step_dE_median_before": 1.16
+    }
+   },
+   "turn_at_join_deg": {
+    "median": 32.7,
+    "p90": 44.6
+   },
+   "picked_away_from_itself": 126078,
+   "pick_distance_mm": {
+    "median": 0.333,
+    "max": 2.118
+   },
+   "measured": {
+    "before": {
+     "join_cells": 1575,
+     "grain_difference_weighted_median_deg": 72.5,
+     "median_deg": 70.0,
+     "share_over_20_deg": 0.89,
+     "coherence_median": 0.44
+    },
+    "after": {
+     "join_cells": 1575,
+     "grain_difference_weighted_median_deg": 6.1,
+     "median_deg": 8.7,
+     "share_over_20_deg": 0.27,
+     "coherence_median": 0.39
+    },
+    "turn_by_distance": {
+     "0-1 mm": {
+      "asked_deg": 29.7,
+      "made_deg": 27.6,
+      "same_way": 0.97
+     },
+     "1-2 mm": {
+      "asked_deg": 23.6,
+      "made_deg": 21.1,
+      "same_way": 0.98
+     },
+     "2-3 mm": {
+      "asked_deg": 15.0,
+      "made_deg": 12.9,
+      "same_way": 0.98
+     },
+     "3-4 mm": {
+      "asked_deg": 6.5,
+      "made_deg": 6.3,
+      "same_way": 0.96
+     },
+     "4-5 mm": {
+      "asked_deg": 1.6,
+      "made_deg": 2.5,
+      "same_way": 1.0
+     }
+    },
+    "sharpness": {
+     "04": {
+      "strand_width_mm_before": 0.1291,
+      "strand_width_mm_after": 0.1209,
+      "detail_before": 14.817,
+      "detail_after": 15.183
+     },
+     "05": {
+      "strand_width_mm_before": 0.1303,
+      "strand_width_mm_after": 0.1189,
+      "detail_before": 13.447,
+      "detail_after": 13.278
+     }
+    },
+    "seams": {
+     "neighbour_pairs": 266718,
+     "between_pieces": 36209,
+     "share": 0.136,
+     "cutting_across_strands": 14102,
+     "share_across": 0.39
+    },
+    "strand_clarity_on_turned_cells": {
+     "before": {
+      "04": 0.461,
+      "05": 0.438
+     },
+     "after": {
+      "04": 0.422,
+      "05": 0.4
+     }
+    }
+   }
+  }
+ },
+ "safe": {
+  "cells_changed": 116231,
+  "changed_outside_turned_cells": 0,
+  "front_cells_changed": 0,
+  "ears_and_peets_cells_changed": 0,
+  "kept_cells_changed": 0,
+  "surface_arrays": "own, r, keep, pixel_mm not touched (only colours are written)"
+ },
+ "seconds": 72
+}

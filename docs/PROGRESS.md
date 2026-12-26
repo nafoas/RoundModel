@@ -3780,3 +3780,52 @@ their own pictures. Expressions never; no other rabbit's photo. check.py does no
   - (2) Bring his strand coat forward, so his grain comes from his raised fur seen from each camera, not from two
     slanted views laid flat.
 - **Sheet:** `docs/images/review/2026-12-26_step4_grain_measured.png`.
+
+## 2026-12-26: step 4, his grain turned to meet at 04|05 (trial; not applied)
+
+- **Asked** (owner): "I would say trial piece turning, combined with a new technique that directly goes pixel by
+  pixel, at his resolution, changing pixels' tint and orientation to go with the grain directly. It may take longer
+  but it would be worth it for a consistent bnuy fur grain". Recorded in DECISIONS ("One definition means one
+  sharpness; no seams").
+- Photos used as references of him: 04 and 05 (his back), read exactly as his model has them, and their own pixels.
+  No expressions, no other rabbit's photo. check.py does not exist, so nothing is called a match. First pass, not yet
+  verified by the owner.
+- **Built:** `tools/grain_turn.py` (tests `tests/test_grain_turn.py`), the pilot at 04|05, a trial layer in
+  `.cache/grain_turn/`, report `data/scene/overlay/grain_turn.json`. Within 5 mm either side of the join:
+  1. Each side's grain is measured in a true mm chart on his surface. Both sides turn to meet at the direction between
+     them: half each at the join, less further out, none at 5 mm, fading to none within 1 mm of kept cells or a third
+     photo. Median turn at the join 32.7 deg.
+  2. His own photo's fur is cut into lock-shaped pieces, 3 mm along the turned grain by 1 mm across: 1,340 pieces,
+     1,332 laid. Each piece is turned whole, never bent or squeezed. Its spot on its photo is searched within 1 mm
+     (median 0.35) to fit what is already laid.
+  3. Pixel by pixel, a minimum cut picks which piece shows where pieces overlap. Every pixel takes ONE pixel of its
+     own photo, from the photo's pixel at its turned spot, picked by the build's own rule (outermost point in the
+     cell). Unturned spots give back their own pixel 98.6% (04) and 99.6% (05) of the time.
+  4. Tint: each pixel's colour moved so that, over 1 mm, it is what it was at that place, and the two sides meet
+     halfway at the join. Median 0.17-0.19 dE, 99th percentile about 1.5.
+- **Two mistakes caught before showing** (DECISIONS lesson 78):
+  - The first version let every pixel pick its source on its own. The grain gap fell 72 -> 14 deg, but at 4x his
+    strands were chopped into bits (clarity 0.44 -> 0.32).
+  - Then whole pieces copied from his already-placed cells. Every pixel went through a second rounding: turned and
+    back, that reads 4-8% narrower strands.
+  - Both fixed as above.
+- **Results:**
+  - Grain gap at the join (weighted median) 72.5 -> 6.1 deg. Over 20 deg: 89% -> 27% of the join.
+  - Turn made against turn asked: 27.6/29.7, 21.1/23.6, 12.9/15.0, 6.3/6.5 deg at 0-1, 1-2, 2-3, 3-4 mm; the asked
+    way 96-98%.
+  - One sharpness: strand width on a square 0.04 mm grid, away from piece edges, 0.132 -> 0.130 mm (04) and
+    0.131 -> 0.127 mm (05). The same measure reads made-up stripes of one fixed width 0.226-0.251 mm by direction
+    alone (+-5%), so the change is within what it can see. Over the whole band -4.5%, most likely the piece edges.
+  - Strand clarity on the turned fur 0.46 -> 0.42 (04), 0.44 -> 0.40 (05). At 4x a few piece edges show as small
+    straight-edged lighter patches (middle of the join).
+  - Colour: 97-98% of pixels within 3 levels of their photo pixel, largest 8 (the tint). The colour step across the
+    join was 1.16 dE and is 1.22 dE: it already met.
+  - At his pixel size (1:1) the crease down his back softens, most in the lower half, where the V becomes a fan like
+    fur at a parting. A faint line stays near the cream tuft at the top. Beyond 5 mm his grain is as before.
+- **Safe:** 116,231 cells changed, all inside the band. Front photo 0 cells, ears and peets 0, kept cells 0. own, r,
+  keep and pixel_mm are untouched (shape, holes and size unchanged). All 135,069 turned cells copy a cell of their own
+  photo, never two photos.
+- **Sheet:** `docs/images/review/2026-12-26_step4_grain_turn_trial.png`.
+- **Next:** the owner's look. If it is right: put it in the build (a hook, as one definition: each turned cell's photo
+  pixel given at the source), then every other join the same way; the front photo's joins need the other photo to
+  do all the turning. If not: what to change (band width, piece size, or the piece edges).
