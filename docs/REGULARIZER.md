@@ -405,6 +405,12 @@ to fix them. It needs to have the same definition by the end of this."
      ears and peets 1,106,304/1,106,304 fine cells. I offered three choices; **corrected (owner, 2026-12-26: "well, he has one definition, no? we sorta established that. There can't be bnuy seams")**: one sharpness everywhere is already the rule (owner rule 4) and no seams
      (rule 3), so leaving the joins for the strand coat is out, and the sharpness made one and the grain lined up
      gradually are what step 4 must do, not choices (DECISIONS lesson 77).
+   - **Measured (2026-12-26, `tools/grain_joins.py`, sheet `docs/images/review/2026-12-26_step4_grain_measured.png`):**
+     at seven joins the two sides' grain differs by 42-78 deg (weighted median), the strands leaning along the
+     join, so a warp of each photo's own pixels cannot line them up without squeezing them thinner (tested). The
+     best-supported cause: each camera sees his raised fur at its own slant (each side leans toward its own camera's
+     away-direction, 80-100%; just as big in each photo's own picture). Stuck: the way forward is the owner's call
+     (PROGRESS 2026-12-26).
 5. **The front's freedom, used narrowly:** its pixels may move along their own lines of sight (the front view cannot
    change), to lay its stretched streaks along his sides better; and what the front camera cannot see may change.
    Every build runs the master check: 637,497 of 637,497 identical in both colourings, nothing outside his outline,

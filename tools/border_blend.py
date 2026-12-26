@@ -93,7 +93,7 @@ def photo_on_fine(k, rows_lo, rows_hi, centre, box, moves, filt=None):
     src = np.full((R, C), -1, np.int64)
     src[r0:r1] = np.where(dist <= fs.NEAREST_REACH, sub[iy, ix], -1)
     return dict(src=src, W=M["seen"].shape[1], col_p=col_p, col_b=col_b, cos=np.nan_to_num(M["cos"]),
-                averaged_down_by=factor, pixel_mm=mm, seen=M["seen"], raw_p=raw_p, raw_b=raw_b)
+                averaged_down_by=factor, pixel_mm=mm, seen=M["seen"], raw_p=raw_p, raw_b=raw_b, X=X)
 
 
 def positions_as_built(k, centre, box, moves):

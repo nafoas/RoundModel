@@ -3745,3 +3745,38 @@ rabbit's photo. check.py does not exist, so nothing is called a match. First pas
   - Joins at 2x: each side about equally crisp; every join still shows, from the grain.
 - **Sheet:** `docs/images/review/2026-12-26_one_definition_applied.png`. Tests: 229 passed.
 - **Next:** step 4 at every join: the grain turned gradually, colour matched, no seams (rule 3).
+
+## 2026-12-26: step 4 started: his grain at the joins measured (nothing changed; stuck, owner's call)
+
+Owner: "Start step 4". Photos used as references of him: all ten (his model as built), and 04, 05, 06 and 07 read in
+their own pictures. Expressions never; no other rabbit's photo. check.py does not exist, so nothing is called a match.
+
+- **New tool** `tools/grain_joins.py` writes `data/scene/overlay/grain_joins.json`; test `tests/test_grain_joins.py`.
+  - Measures each side's grain at every join on his model as built: Fullbright L*, each photo's own cells, a
+    structure tensor over 1 mm.
+  - Weighted median angle between the two sides: 07|06 78 deg, 03|04 76, 03|09 73, 04|05 73, 09|05 69, 06|05 62,
+    07|09 42. Already close: 10|04 21, 09|04 8, 03|10 7, 09|06 0.
+  - Not measurable, kept clear round his peets and dark low fur: 07|10, 10|06, 17|10, 08|10, 10|05.
+  - The front photo's joins are outside this layer.
+  - `border_blend.photo_on_fine` now also returns the photo's points.
+- **A warp of each photo's own pixels can't line these up.** Tested on made-up stripes in a V: the smoothest turning
+  warp moved them 59 -> 63 deg where 82 was wanted. To make strands run along a join, a warp would have to squeeze
+  them thinner (breaks one sharpness), move his fur pattern far, or cut it into pieces. Here the strands lean along
+  the joins: 07|06 and 06|05 sides are 26-36 deg from the join's own direction.
+- **Cause, best supported, not yet proven (lesson 76): each camera sees his raised fur at its own slant.**
+  - Where the sides differ by over 30 deg and the cameras sit on opposite sides, each side leans toward its own
+    camera's away-direction: 07|09, 09|05, 03|09 100%; 04|05 94%; 06|05 and 07|06 85%; 03|04 80%. Chance is 50%.
+  - By slant: 81-90% where the camera sees him at a slant, 59% where it sees him squarely.
+  - Measured in each photo's own picture (square pixels, before anything is laid onto his model), the V is as big:
+    06|05 69 deg, 04|05 84, 07|06 85. So the slanted pixels' smear is ruled out.
+  - His fur moving between photos would not make the sides lean toward their own camera's away-direction this
+    often.
+  - Against it: how far each side leans does not grow with the slant (rank correlation 0.005); only which way it
+    leans follows the camera. Other causes stay open.
+- **Stuck (rule 5).** Within a flat coat made from each photo's own pixels, only moved, these joins can't be lined
+  up. Two ways forward, for the owner:
+  - (1) Turn small pieces of each photo's own fur in place near the joins, fitted together along cuts where they
+    show least: a trial on 04|05. It rearranges his detail (rule 4), so it needs the owner's OK.
+  - (2) Bring his strand coat forward, so his grain comes from his raised fur seen from each camera, not from two
+    slanted views laid flat.
+- **Sheet:** `docs/images/review/2026-12-26_step4_grain_measured.png`.
