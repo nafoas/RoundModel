@@ -23,6 +23,9 @@ the change fading in over that margin. Cells where the reader does not rebuild t
 are not changed either. His surface (own, r, keep) is untouched.
 
     python tools/one_definition.py            # measure, size each photo's filter, write the trial layer
+    python tools/one_definition.py --apply    # IN HIS MODEL (owner, 2026-12-26: "Find then apply"): the build
+                                              # (seam_optimizer -> fine_surface.build) filters each photo at its
+                                              # source, with these sizes and this weight (for_build)
 """
 import json
 import sys
@@ -179,19 +182,51 @@ def the_filter(rep):
 
 # ------------------------------------------------------------------------------------------- the trial layer
 def kept_weight(z):
+    return kept_weight_of(z["own"], z["lab"])
+
+
+def kept_weight_of(own, lab):
     """Per build cell, how much of the change it takes: 0 on the front photo's cells, his ears and 10's peets and
-    every identity cell, rising to 1 over CLEAR_CELLS round them."""
+    every identity cell, rising to 1 over CLEAR_CELLS round them. `own`, `lab`: the build's final grid."""
     import seam_optimizer as so
     wm = np.load(px.CACHE / "who_makes_what.npz")
     g = np.load(px.CACHE / "placed_grids.npz")
     up = np.degrees(np.arcsin(px.cell_dirs()[..., 1]))
-    ident = so.identity_cells(z["lab"])
-    base = wm["ears"] | g["peets_10"] | (z["own"] == 0) | ident
+    ident = so.identity_cells(lab)
+    base = wm["ears"] | g["peets_10"] | (own == 0) | ident
     dist = ndi.distance_transform_edt(~base)
     return np.clip(dist / CLEAR_CELLS, 0.0, 1.0), base, dict(
         ears_and_peets_cells=int((wm["ears"] | g["peets_10"]).sum()),
         identity_cells_kept=int(ident.sum()),
         of_them_low_on_him_below_minus_30_deg=int((ident & (up <= -30.0)).sum()))
+
+
+def fine_weight(w_c, base_c):
+    """The kept weight on the fine grid: spread between cell centres, exactly 0 on every kept build cell."""
+    F = fs.F
+    w_f = np.clip(fs.upsample(w_c, np.ones(w_c.shape, bool)), 0, 1)
+    w_f[np.repeat(np.repeat(base_c, F, 0), F, 1)] = 0.0
+    return w_f
+
+
+def applied():
+    """True once the owner has put his one sharpness into his model (--apply)."""
+    if not REPORT.exists():
+        return False
+    return bool(json.loads(REPORT.read_text()).get("applied", False))
+
+
+def for_build(own, lab):
+    """What the build needs (fine_surface.build's `sharp`): each photo's filter, as sized in the report, and the
+    kept weight on the fine grid from the build's own final grid."""
+    rep = json.loads(REPORT.read_text())
+    filters = {k: f for k, p in rep["photos"].items() if (f := the_filter(p)) is not None}
+    w_c, base_c, rep_kept = kept_weight_of(own, lab)
+    return dict(filters=filters, weight=fine_weight(w_c, base_c),
+                report=dict(applied=rep.get("applied"), target_strand_width_mm=rep["target_strand_width_mm"],
+                            filters={k: dict(kind=p["kind"], sigma_px=p["sigma_px"],
+                                             width_mm_after=p["width_mm_after"]) for k, p in rep["photos"].items()},
+                            kept=rep_kept))
 
 
 def run(keys_to_do=None):
@@ -206,8 +241,7 @@ def run(keys_to_do=None):
     tgt = target_mm()
     print(f"  the front photo's sharpness: {tgt:.4f} mm", flush=True)
     w_c, base_c, rep_kept = kept_weight(z)
-    w_f = np.clip(fs.upsample(w_c, np.ones(w_c.shape, bool)), 0, 1)
-    w_f[np.repeat(np.repeat(base_c, F, 0), F, 1)] = 0.0
+    w_f = fine_weight(w_c, base_c)
     out = {k: v for k, v in fine.items()}
     new_p = fine["rgb_photo"].copy()
     new_b = fine["rgb_fullbright"].copy()
@@ -231,12 +265,12 @@ def run(keys_to_do=None):
                 fp = fs.average_down(fp, seen, S["averaged_down_by"])
                 fb_ = fs.average_down(fb_, seen, S["averaged_down_by"])
             # only cells where the reader agrees with the build (the build's colour rebuilt within 3 levels from the
-            # photo pixel the reader finds there): elsewhere which pixel the build took is not known, so no change
-            r0c, gp, gb = bb.built_change(S, fine, i, rr.min(), rr.max())
-            lp, lb, _, okr = bb.raw_colours(S, rr, cc)
-            ci = rr // F - r0c // F
-            dp = np.abs(fs.rgb_of(lp + gp[ci, cc // F]).astype(int) - fine["rgb_photo"][rr, cc].astype(int)).max(1)
-            db = np.abs(fs.rgb_of(lb + gb[ci, cc // F]).astype(int) - fine["rgb_fullbright"][rr, cc].astype(int)).max(1)
+            # photo pixel the reader finds there, the build's seam blend spread as the build spreads it): elsewhere
+            # which pixel the build took is not known, so no change
+            gp, gb, okr = bb.built_change_spread(S, fine, i, rr, cc, z["own"] == i)
+            lp, lb, _, _ = bb.raw_colours(S, rr, cc)
+            dp = np.abs(fs.rgb_of(np.nan_to_num(lp) + gp).astype(int) - fine["rgb_photo"][rr, cc].astype(int)).max(1)
+            db = np.abs(fs.rgb_of(np.nan_to_num(lb) + gb).astype(int) - fine["rgb_fullbright"][rr, cc].astype(int)).max(1)
             agree = okr & (dp <= 3) & (db <= 3)
             rep["reader_disagrees_cells"] = int((~agree).sum())
             rep["reader_disagrees_cells_taking_a_change"] = int((~agree & (w_f[rr, cc] > 0)).sum())
@@ -267,7 +301,18 @@ def run(keys_to_do=None):
 
 
 def main(argv) -> int:
+    if "--apply" in argv:
+        rep = json.loads(REPORT.read_text())
+        rep["applied"] = True
+        rep["applied_by"] = 'owner, 2026-12-26: "Find then apply" (after the trial and its unchanged patches found)'
+        REPORT.write_text(json.dumps(rep, indent=1) + "\n")
+        print("applied: the build now gives him one sharpness (run tools/seam_optimizer.py --reuse-a)")
+        return 0
+    was = json.loads(REPORT.read_text()) if REPORT.exists() else {}
     rep = run([a for a in argv if not a.startswith("--")] or None)
+    for key in ("applied", "applied_by"):                         # a new trial keeps the owner's switch as it is
+        if key in was:
+            rep[key] = was[key]
     REPORT.write_text(json.dumps(rep, indent=1) + "\n")
     print(json.dumps(rep, indent=1))
     return 0

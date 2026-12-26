@@ -294,7 +294,7 @@ to fix them. It needs to have the same definition by the end of this."
   restated 2026-12-26: "well, he has one definition, no? we sorta established that. There can't be bnuy seams"). Each photo also blurs its own pixels
   differently (step 1: 05 reads his strands 2.0 px wide, the others 1.25-1.5 px), so equal pixel sizes still meet as
   a soft photo against a sharp one: a seam. Every part of him ends at the front photo's sharpness: a sharper photo is
-  softened to it (no detail invented); a softer one has its own blur undone (owner, 2026-12-26: "Yes, that's fine. He needs to have one definition and one sharpness for one little bun. Make sure his strands are consistently bnuy"; DECISIONS). Every step reports sharpness per part next to the pixel size.
+  softened to it (no detail invented); a softer one has its own blur undone (owner, 2026-12-26: "Yes, that's fine. He needs to have one definition and one sharpness for one little bun. Make sure his strands are consistently bnuy"; DECISIONS). In his model since 2026-12-26 (owner: "Find then apply"; `tools/one_definition.py --apply`, the build applies it). Every step reports sharpness per part next to the pixel size.
 - **End check:** the table shows all of him at 0.16 mm (within 10%) and at the front photo's sharpness and the list is empty, or each item left on it is
   agreed with the owner.
 

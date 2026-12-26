@@ -226,11 +226,14 @@ NEAREST_REACH = 2 * F        # a fine cell with no point of its photo copies the
 
 
 def build(keys, models, positions, gains, fb, own, rB, LB_photo, LB_fb, dL_photo, dL_fb, centre, tests, free=None,
-          step=0.01, reach=0.2):
+          step=0.01, reach=0.2, sharp=None):
     """The fine surface. Returns (fine arrays, report). `positions[k]`: photo k's pixels in the room exactly as the
     build placed them; `fb[k]` = (Fullbright, light) per pixel; own / rB / LB_*: the build's final grid; dL_*: its
     seam blend's colour change (Lab), photo-coloured and Fullbright; `tests`: the build's exact checks per photo
-    (`free`: in a kept ear, only the front photo's), with its step and reach."""
+    (`free`: in a kept ear, only the front photo's), with its step and reach. `sharp` (tools/one_definition.py, his
+    one sharpness): {"filters": {photo: f(colours, seen)}, "weight": per fine cell 0..1}: each photo's colours filtered
+    to the front photo's sharpness before its averaging, the change (Lab) taken by each fine cell times its weight (0
+    on what is kept exactly: nothing added there)."""
     import light
     from scipy import ndimage as ndi
     R, C = shape()
@@ -256,10 +259,15 @@ def build(keys, models, positions, gains, fb, own, rB, LB_photo, LB_fb, dL_photo
         mm = pixel_mm(Xg, m["seen"], m["cos"])
         col_p = np.asarray(m.get("colour", m["rgb"]), np.float64) * np.asarray(gains[k], np.float64)
         col_b = light.to_srgb(fb[k][0]) * 1.0
+        filt = (sharp or {}).get("filters", {}).get(k)
+        if filt is not None:                                      # his one sharpness (tools/one_definition.py)
+            sp, sb = filt(col_p, m["seen"]), filt(col_b, m["seen"])
         factor = TARGET_MM / mm if mm < FINER_LIMIT * TARGET_MM else 1.0
         if factor > 1.0:
             col_p = average_down(col_p, m["seen"], factor)
             col_b = average_down(col_b, m["seen"], factor)
+            if filt is not None:
+                sp, sb = average_down(sp, m["seen"], factor), average_down(sb, m["seen"], factor)
         foot = footprint_mm(Xg, m["seen"])
         pts, par = subpixels(Xg, m["seen"])
         cl, pick = splat_index(pts, centre)
@@ -284,6 +292,14 @@ def build(keys, models, positions, gains, fb, own, rB, LB_photo, LB_fb, dL_photo
         sy, sx = src // W, src % W
         lab_p[ty, tx] = lab_of(col_p[sy, sx]) + np.nan_to_num(dp[ty, tx])
         lab_b[ty, tx] = lab_of(col_b[sy, sx]) + np.nan_to_num(db[ty, tx])
+        if filt is not None:
+            wv = np.asarray(sharp["weight"][ty, tx], np.float64)
+            on = wv > 0                                           # weight 0: nothing added, exactly as before
+            if on.any():
+                wo, y_, x_ = wv[on][:, None], sy[on], sx[on]
+                lab_p[ty[on], tx[on]] += wo * (lab_of(sp[y_, x_]) - lab_of(col_p[y_, x_]))
+                lab_b[ty[on], tx[on]] += wo * (lab_of(sb[y_, x_]) - lab_of(col_b[y_, x_]))
+            del sp, sb
         size_mm[ty, tx] = foot[sy, sx] * factor                  # averaged down: its squares' size
         my, mx = np.nonzero(none)                                 # nothing of the photo near: its build cell's colour
         lab_p[my, mx] = LB_photo[my // F, mx // F]

@@ -1086,8 +1086,12 @@ def main(argv) -> int:
                      bent(move(px.room(models[k], placements[k]).reshape(-1, 3), moves[k], centre)
                           .reshape(models[k]["P"].shape), bends.get(k), centre) for k in keys if k != "anchor"}
         gains = {k: moves[k][7:10] for k in keys if k != "anchor"}
+        import one_definition                                     # his one sharpness: IN HIS MODEL (owner,
+        sharp = one_definition.for_build(own, LB) if one_definition.applied() else None   # 2026-12-26: "Find then
         fine, rep_fine = fine_surface.build(keys, models, positions, gains, fb, own, rB, LB_photo, LB, dL, dL_fb,
-                                            centre, tests, free)
+                                            centre, tests, free, sharp=sharp)   # apply"; tools/one_definition.py)
+        if sharp:
+            rep_fine["one_definition"] = sharp["report"]
         if one:                                                   # his ears and 10's peets: the finer layer as now
             kf = np.repeat(np.repeat(keep_now, fine["F"], 0), fine["F"], 1)
             for name in ("own", "r", "rgb_photo", "rgb_fullbright", "keep", "pixel_mm"):

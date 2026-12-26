@@ -14,8 +14,8 @@
    "kind": "blur",
    "sigma_px": 0.7031,
    "width_mm_after": 0.2488,
-   "reader_disagrees_cells": 142,
-   "reader_disagrees_cells_taking_a_change": 10,
+   "reader_disagrees_cells": 0,
+   "reader_disagrees_cells_taking_a_change": 0,
    "fine_cells": 11072,
    "fine_cells_changed_fullbright": 109
   },
@@ -26,8 +26,8 @@
    "kind": "blur",
    "sigma_px": 0.3594,
    "width_mm_after": 0.2504,
-   "reader_disagrees_cells": 121,
-   "reader_disagrees_cells_taking_a_change": 9,
+   "reader_disagrees_cells": 0,
+   "reader_disagrees_cells_taking_a_change": 0,
    "fine_cells": 6144,
    "fine_cells_changed_fullbright": 0
   },
@@ -38,10 +38,10 @@
    "kind": "blur",
    "sigma_px": 0.3906,
    "width_mm_after": 0.249,
-   "reader_disagrees_cells": 5214,
-   "reader_disagrees_cells_taking_a_change": 2009,
+   "reader_disagrees_cells": 0,
+   "reader_disagrees_cells_taking_a_change": 0,
    "fine_cells": 934192,
-   "fine_cells_changed_fullbright": 277383
+   "fine_cells_changed_fullbright": 278480
   },
   "07": {
    "width_mm_before": 0.2685,
@@ -54,10 +54,10 @@
     "median": 0.0,
     "p99": 0.0
    },
-   "reader_disagrees_cells": 598,
-   "reader_disagrees_cells_taking_a_change": 219,
+   "reader_disagrees_cells": 29,
+   "reader_disagrees_cells_taking_a_change": 29,
    "fine_cells": 840558,
-   "fine_cells_changed_fullbright": 271061
+   "fine_cells_changed_fullbright": 271063
   },
   "09": {
    "width_mm_before": 0.2585,
@@ -70,8 +70,8 @@
     "median": 0.0,
     "p99": 0.0
    },
-   "reader_disagrees_cells": 262,
-   "reader_disagrees_cells_taking_a_change": 221,
+   "reader_disagrees_cells": 214,
+   "reader_disagrees_cells_taking_a_change": 207,
    "fine_cells": 2898352,
    "fine_cells_changed_fullbright": 2277
   },
@@ -82,8 +82,8 @@
    "kind": "blur",
    "sigma_px": 0.375,
    "width_mm_after": 0.2496,
-   "reader_disagrees_cells": 324,
-   "reader_disagrees_cells_taking_a_change": 138,
+   "reader_disagrees_cells": 873,
+   "reader_disagrees_cells_taking_a_change": 92,
    "fine_cells": 2988432,
    "fine_cells_changed_fullbright": 233276
   },
@@ -94,10 +94,10 @@
    "kind": "blur",
    "sigma_px": 0.4297,
    "width_mm_after": 0.2493,
-   "reader_disagrees_cells": 948,
-   "reader_disagrees_cells_taking_a_change": 538,
+   "reader_disagrees_cells": 0,
+   "reader_disagrees_cells_taking_a_change": 0,
    "fine_cells": 781744,
-   "fine_cells_changed_fullbright": 309735
+   "fine_cells_changed_fullbright": 309836
   },
   "06": {
    "width_mm_before": 0.2497,
@@ -120,10 +120,10 @@
     "median": 0.011,
     "p99": 0.075
    },
-   "reader_disagrees_cells": 6381,
-   "reader_disagrees_cells_taking_a_change": 4014,
+   "reader_disagrees_cells": 0,
+   "reader_disagrees_cells_taking_a_change": 0,
    "fine_cells": 762144,
-   "fine_cells_changed_fullbright": 429725
+   "fine_cells_changed_fullbright": 431598
   }
  },
  "parameters": {
@@ -133,5 +133,7 @@
   "clear_cells": 6
  },
  "kept_fine_cells_identical": true,
- "his_surface_unchanged": true
+ "his_surface_unchanged": true,
+ "applied": true,
+ "applied_by": "owner, 2026-12-26: \"Find then apply\" (after the trial and its unchanged patches found)"
 }

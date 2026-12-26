@@ -1291,6 +1291,62 @@
    },
    "note": "0.16 mm is the front photo's; up to 10% over counts as the same"
   },
+  "one_definition": {
+   "applied": true,
+   "target_strand_width_mm": 0.25,
+   "filters": {
+    "17": {
+     "kind": "blur",
+     "sigma_px": 0.7031,
+     "width_mm_after": 0.2488
+    },
+    "08": {
+     "kind": "blur",
+     "sigma_px": 0.3594,
+     "width_mm_after": 0.2504
+    },
+    "03": {
+     "kind": "blur",
+     "sigma_px": 0.3906,
+     "width_mm_after": 0.249
+    },
+    "07": {
+     "kind": "unblur",
+     "sigma_px": 0.4062,
+     "width_mm_after": 0.2497
+    },
+    "09": {
+     "kind": "unblur",
+     "sigma_px": 0.3453,
+     "width_mm_after": 0.2507
+    },
+    "10": {
+     "kind": "blur",
+     "sigma_px": 0.375,
+     "width_mm_after": 0.2496
+    },
+    "04": {
+     "kind": "blur",
+     "sigma_px": 0.4297,
+     "width_mm_after": 0.2493
+    },
+    "06": {
+     "kind": "none",
+     "sigma_px": 0.0,
+     "width_mm_after": 0.2497
+    },
+    "05": {
+     "kind": "unblur",
+     "sigma_px": 0.4977,
+     "width_mm_after": 0.25
+    }
+   },
+   "kept": {
+    "ears_and_peets_cells": 69144,
+    "identity_cells_kept": 74659,
+    "of_them_low_on_him_below_minus_30_deg": 52638
+   }
+  },
   "ears_and_peets_kept_exactly_as_now_fine_cells": 1106304,
   "master_check_photo_colours": {
    "his_pixels": 637497,

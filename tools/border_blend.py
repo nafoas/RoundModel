@@ -191,6 +191,64 @@ def built_change(S, fine, i, rows_lo, rows_hi):
     return r0, out[0], out[1]
 
 
+SPREAD_ROUNDS = 6     # rounds fitting the build's spread seam blend (2026-12-26: 6 rebuild 05 and 03 exactly)
+
+
+def fit_spread(obs, ok, rr, cc, mine, rounds=SPREAD_ROUNDS):
+    """One value per build cell whose spread (fine_surface.upsample over `mine`, as fine_surface.build spreads stage
+    B's change) matches `obs` (n, 3) at fine cells (rr, cc) where `ok`: start from each build cell's mean, then
+    `rounds` times move each cell by its fine cells' mean leftover (a cell with none observed takes its nearest
+    observed cell's value). Returns the build-grid values (R, C, 3) and the
+    spread change at (rr, cc) (n, 3)."""
+    F = fs.F
+    full = np.zeros(mine.shape + (3,))
+    up = np.zeros((len(rr), 3))
+    for _ in range(rounds + 1):
+        res = np.where(ok[:, None], obs - up, 0.0)
+        g = np.zeros(full.shape)
+        n = np.zeros(mine.shape)
+        np.add.at(g, (rr // F, cc // F), res)
+        np.add.at(n, (rr // F, cc // F), ok.astype(float))
+        has = n > 0
+        full += np.where(has[..., None], g / np.maximum(n, 1)[..., None], 0.0)
+        if has.any() and not has.all():                           # a build cell with nothing observed: its nearest
+            iy, ix = ndi.distance_transform_edt(~has, return_distances=False, return_indices=True)
+            full = full[iy, ix]                                   # observed cell's value (the change is smooth)
+        up = np.stack([_spread_at(full[..., c], mine, rr, cc) for c in range(3)], -1)
+    return full, up
+
+
+def _spread_at(a, mine, rr, cc):
+    """fine_surface.upsample(a, mine) at fine cells (rr, cc) only (the same straight interpolation between cell
+    centres, from cells in `mine`; rows clamped, columns wrapped)."""
+    F = fs.F
+    R, C = a.shape
+    v = np.where(mine & np.isfinite(a), a, 0.0)
+    w = (mine & np.isfinite(a)).astype(np.float64)
+    u = (rr + 0.5) / F - 0.5
+    y0 = np.floor(u).astype(int); ty = u - y0
+    y1 = np.clip(y0 + 1, 0, R - 1); y0 = np.clip(y0, 0, R - 1)
+    t = (cc + 0.5) / F - 0.5
+    x0 = np.floor(t).astype(int); tx = t - x0
+    x1 = (x0 + 1) % C; x0 = x0 % C
+    def bil(z):
+        return ((z[y0, x0] * (1 - tx) + z[y0, x1] * tx) * (1 - ty) + (z[y1, x0] * (1 - tx) + z[y1, x1] * tx) * ty)
+    num, den = bil(v), bil(w)
+    return np.where(den > 0.25, num / np.maximum(den, 1e-12), 0.0)
+
+
+def built_change_spread(S, fine, i, rr, cc, mine, rounds=SPREAD_ROUNDS):
+    """The build's own seam blend on photo i at its fine cells (rr, cc), read back as the build lays it: fitted
+    (fit_spread) to the fine layer's colour minus the raw pixel. `mine`: the build cells photo i owns. Returns the
+    change (photo light, Fullbright; Lab, (n, 3) each) and ok (the reader has a pixel there)."""
+    lp, lb, _, ok = raw_colours(S, rr, cc)
+    out = []
+    for raw, arr in ((lp, "rgb_photo"), (lb, "rgb_fullbright")):
+        obs = np.where(ok[:, None], fs.lab_of(fine[arr][rr, cc].astype(float)) - np.nan_to_num(raw), 0.0)
+        out.append(fit_spread(obs, ok, rr, cc, mine, rounds)[1])
+    return out[0], out[1], ok
+
+
 # ------------------------------------------------------------------------------------------- grain and the cut
 def grain(L, valid, row_mm, col_mm, sigma_mm=TENSOR_MM):
     """A photo's strands from its own pixels (L*, a window of the fine grid, NaN where it has none): per cell the

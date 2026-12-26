@@ -3707,3 +3707,41 @@ called a match. First pass, not yet verified.
 - **Sheet:** `docs/images/review/2026-12-26_one_definition_trial.png`. Tests: 228 passed.
 - **Next:** the owner's OK to put one definition into his model, after the unchanged patches are found. Then step 4
   at every join: the grain turned gradually, colour matched, no seams.
+
+## 2026-12-26: one definition IN HIS MODEL (owner: "Find then apply")
+
+Photos used as references of him: all ten (the front photo the target, never changed); expressions never; no other
+rabbit's photo. check.py does not exist, so nothing is called a match. First pass, not yet verified.
+
+- **Found: the trial's unchanged patches were my reader's mistake, not his model.** The build spreads its seam
+  blend smoothly between the centres of its cells (`fine_surface.upsample`). My reader (`border_blend.built_change`)
+  took one flat value per cell, so where the blend changes quickly it was more than 3 levels off, with the right
+  photo pixel.
+  - Tested three causes on 05, 03 and 04. Spreading as the build does halved the patches (05 4,014 -> 1,915);
+    no cell lacked a photo pixel. Each cell's value fitted to the build (6 rounds): 05 and 03 -> 0.
+  - New: `border_blend.fit_spread` / `built_change_spread`. A test covers it, and found a weakness first: cells with
+    nothing observed now take their nearest observed cell's value.
+  - Trial re-run with it: 17, 08, 03, 04, 05 -> 0 cells. 07 has 29, 09 207 and 10 92 left for the reader; they
+    don't matter for the build.
+- **Applied:** `python tools/one_definition.py --apply` sets "applied" in `data/scene/overlay/one_definition.json`.
+  The build (`seam_optimizer` -> `fine_surface.build(..., sharp=one_definition.for_build(own, LB))`) filters each
+  photo at its source, before its averaging and seam blend, faded by the kept weight (0: nothing added). No reader
+  is involved, and every rebuild keeps it. A new trial run keeps the owner's switch as it is.
+  - Rebuilt: `python tools/seam_optimizer.py --reuse-a`. Cells changed: 2,865,893 (photo colours), 3,170,698
+    (Fullbright).
+  - The model before is in `.cache/before_one_definition/` (to compare, or undo).
+- **Checked after the rebuild:**
+  - Front photo: 637,497 of 637,497 identical, photo colours and Fullbright relit (the build's check and an
+    independent one).
+  - Ears and 10's peets: 1,106,304 of 1,106,304 fine cells identical.
+  - Every kept cell (weight 0): 7,154,496 of 7,154,496 identical.
+  - His shape: the build grid (own, r, lab, lab_photo_light, dL, dR) and the fine own, r, keep, pixel_mm all
+    identical.
+  - Holes: the same pixels in every view (back 3,952, his left 26,084, his right 50,675, top 62,804,
+    underneath 22,043).
+  - Against the trial: photo colours within 1 level in all 10,009,358 cells. Fullbright too, except 29 cells
+    (largest 5 levels), all 03's brightest highlights (up -23 to -28, round -93 to -95), past white. The trial
+    started from the stored colours clipped at 255; the build starts from the photo's own (more faithful).
+  - Joins at 2x: each side about equally crisp; every join still shows, from the grain.
+- **Sheet:** `docs/images/review/2026-12-26_one_definition_applied.png`. Tests: 229 passed.
+- **Next:** step 4 at every join: the grain turned gradually, colour matched, no seams (rule 3).

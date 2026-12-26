@@ -60,3 +60,22 @@ def test_parameters_are_the_ones_fixed_before_the_first_run():
                                                                                                0.5, 6)
     import seam_optimizer as so
     assert bb.FADE_DEG == so.FADE_DEG and bb.SMOOTH_CELLS == so.SMOOTH_SEAM_CELLS["colour"]
+
+
+def test_fit_spread_reads_back_the_builds_spread():
+    """A change spread as the build spreads it (fine_surface.upsample) is read back cell by cell."""
+    import fine_surface as fs
+    yy, xx = np.mgrid[0:24, 0:32]
+    v = np.stack([np.sin(yy / 3.0) * 6, np.cos(xx / 4.0) * 5, (yy - xx) / 4.0], -1)
+    mine = np.zeros((24, 32), bool); mine[3:20, 4:28] = True
+    ups = np.stack([fs.upsample(v[..., c], mine) for c in range(3)], -1)
+    rr, cc = np.nonzero(np.repeat(np.repeat(mine, fs.F, 0), fs.F, 1))  # every fine cell of the photo's cells
+    obs = ups[rr, cc].astype(float)
+    flat = np.zeros_like(obs)
+    for c in range(3):                                            # one value per build cell: the reader's old way
+        g = np.zeros((24, 32)); n = np.zeros((24, 32))
+        np.add.at(g, (rr // fs.F, cc // fs.F), obs[:, c]); np.add.at(n, (rr // fs.F, cc // fs.F), 1)
+        flat[:, c] = (g / np.maximum(n, 1))[rr // fs.F, cc // fs.F]
+    _, up = bb.fit_spread(obs, np.ones(len(rr), bool), rr, cc, mine)
+    assert np.abs(up - obs).max() < 0.25 * np.abs(flat - obs).max()
+    assert np.abs(up - obs).max() < 0.1

@@ -1427,6 +1427,11 @@ excuse and was withdrawn.)
   the front photo's sharpness; it sharpens only the strands the photo already has, and blurred again it gives back
   the photo within a fraction of a level), and each sharper photo is softened to it. His strands then look the same
   everywhere: one sharpness, and (rule 3) lined up across every join.
+- **In his model (owner, 2026-12-26): "Find then apply"**: the trial's unchanged patches were found first (my
+  reader's mistake, not his model: the build spreads its seam blend between build-cell centres, and the reader took
+  one value per build cell; fitted the build's way, 05 and 03 rebuild exactly), then one definition was switched on
+  in the build (`tools/one_definition.py --apply`): `fine_surface.build` filters each photo at its source, so no
+  reader is involved and every rebuild keeps it.
 
 ## Photos and repo (2026-11-07)
 
