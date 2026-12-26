@@ -3649,3 +3649,20 @@ Owner: "Apply tentatively".
   step 4's back trial note, DECISIONS "One definition means one sharpness; no seams", and the back trial sheet
   (rebuilt with the correction at the top). The morning write-up's open list above stays as written; this entry
   supersedes its "one definition" item.
+- **Where each photo stands** (step 1's strand width in mm on him, his fur seen squarely; the front photo 0.25 mm):
+  - sharper: 17 -43% (before his model averages it down), 04 -9%, 03 -6%, 10 -4%, 08 -3%;
+  - the same: 06;
+  - softer: 09 +4%, 07 +8%, 05 +31%.
+
+  The sharper ones get softened to the front's (the rule). His ears (03, 07) and peets (10) stay exactly as they
+  are unless the owner says otherwise.
+- **Photo 05, a trial (nothing in his model changed):** 05 is soft in the photo itself. Undoing its own blur
+  (Richardson-Lucy, a round blur of 0.6 px, 15 iterations, on the part of 05 seen squarely) brings it to 0.237 mm.
+  It sharpens the strands 05 already has. Blurring the result again gives back photo 05 within 0.11 levels
+  (median; 0.75 at p99): close, but not exactly 1:1. 0.8 and 1.0 px gave 0.293 and 0.341 mm (worse).
+  At 8x: no compression blocks or halos sharpened up (first pass).
+  Sheet `docs/images/review/2026-12-26_one_definition.png`.
+- **Open for the owner:** whether undoing 05's own blur counts under rule 4's upscaling condition (it ties back by
+  blurring, not exactly 1:1); the same question for 07 and 09, which are slightly soft.
+- **Next:** the definition step as one trial: the sharper photos softened, and 05 (07, 09) raised if allowed; then
+  the joins' grain lined up gradually (rule 3); then step 4 on every border.
