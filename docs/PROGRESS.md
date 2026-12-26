@@ -3829,3 +3829,64 @@ their own pictures. Expressions never; no other rabbit's photo. check.py does no
 - **Next:** the owner's look. If it is right: put it in the build (a hook, as one definition: each turned cell's photo
   pixel given at the source), then every other join the same way; the front photo's joins need the other photo to
   do all the turning. If not: what to change (band width, piece size, or the piece edges).
+
+## 2026-12-26: step 4, his grain turned to meet at every join, IN HIS MODEL (edges refined first)
+
+- **Asked** (owner): "refine the edges, make sure there is no hard cut between bnuy grains, then apply it and extend
+  it". Recorded in DECISIONS ("One definition means one sharpness; no seams").
+- Photos used as references of him: 03, 04, 05, 06, 07, 09 and 10, each read exactly as his model has it, only its
+  own pixels. The front photo (anchor) is not touched. No expressions, no other rabbit's photo. check.py does not
+  exist, so nothing is called a match. First pass, not yet verified by the owner.
+- **Edges refined** (on the 04|05 pilot first, then the same code everywhere; `tools/grain_turn.py` rewritten):
+  1. The tint had flattened a difference of LIGHT between 04 and 05 (tint up to 12 dE). Now only his Fullbright is
+     tinted; his photo-light colour is the tinted Fullbright times the light as built there (DECISIONS lesson 79).
+  2. The tint weighted edges so that the edges between pieces came out harder than his fur (mean L* step 0.968
+     against 0.719 inside). Every pixel is now weighted alike: 0.705 against 0.736.
+  3. Pieces reach 1 mm across each join into the other photo's side, so his fur hands over strand by strand.
+  4. The cut between pieces costs more where it would run across his strands.
+  5. One whole-surface way of working (every column, true mm, 3D grain): the same code does every join, round the
+     top of the grid too.
+  6. Pixels: for a cell with no point of its own the build copies the nearest cell that has one; the trial took the
+     nearest point. Fixed (lesson 80): unturned spots give back their own pixel 99.8% (03), 98.3% (07), 92.6% (09),
+     97.9% (10), 99.5% (04), 99.3% (06), 99.8% (05); the misses checked are exact ties (99.9%).
+- **Extended** to every join with free cells (trial first, `python tools/grain_turn.py`, 8 min, 6 GB):
+  - 11 joins trialled. 03|10 (his lower right, by his belly) measured worse on its only 84 free join cells (gap
+    9.8 -> 13.7 deg, 10's strand clarity 0.49 -> 0.28) with no visible gain at 4x: **left as built** (rule 5;
+    `LEFT_AS_BUILT` in the tool, with the reason).
+  - The 10 joins turned: 06|09, 03|04, 05|06, 06|07, 04|05, 05|09, 07|09, 03|09, 04|09, 04|10.
+- **Results** (`data/scene/overlay/grain_turn.json`; per join: grain gap at the join, weighted median; then the
+  brightness step across the cut between the two photos against the step between neighbours inside his fur within
+  1 mm, as built -> after):
+  - 06|09 12 -> 7 deg, 6.9x -> 1.6x; 03|04 77 -> 7, 4.3x -> 1.2x; 05|06 58 -> 11, 4.6x -> 1.2x;
+    06|07 75 -> 9, 4.8x -> 1.4x; 04|05 72 -> 13, 4.0x -> 1.2x; 05|09 67 -> 7, 7.8x -> 1.1x;
+    07|09 34 -> 9, 5.6x -> 0.9x; 03|09 26 -> 7, 4.2x -> 0.7x; 04|09 9 -> 7, 7.2x -> 0.8x; 04|10 23 -> 2, 10.0x -> 2.5x.
+  - Rerunning with tiny differences (the window one row-range wider) moves a single join's gap by about 2-3 deg
+    (04|05 read 10.8 one run, 13.4 the next).
+  - Edges by kind (mean L* step, after / the same cells as built): inside a piece 0.46 / 0.44; between two pieces
+    0.52 / 0.51; between the photos 0.61 / 0.98; at the band's edge 0.61 / 0.58.
+  - Tint (Fullbright): median 0.42 dE, 99th percentile 3.4, largest 13.8 (a few small spots at the joins where the
+    two sides meet halfway).
+  - Strand clarity on the turned fur, before -> after: 03 0.46 -> 0.42, 04 0.47 -> 0.42, 05 0.38 -> 0.35,
+    06 0.37 -> 0.33, 07 0.37 -> 0.36, 09 0.53 -> 0.50, 10 0.50 -> 0.45.
+  - At 4x: the V-shaped partings at 04|05, 03|04, 05|06, 06|07 become fans; 05|09, 07|09, 03|09 softer.
+- **Pinned (not fixed here):**
+  - The belly joins 03|10 and 04|10 lie mostly in cells kept as identity: parts of his shaded lower sides are darker
+    than L* 55 even in Fullbright (the line set for his marks and grey peet). So a line between 03/04's sharp shaded
+    fur and 10's soft belly fur stays there. Identity or shadow is the owner's call.
+  - 04|09: a faint step where the hand-over still follows the build's stepped line (the sides' grain already agreed,
+    so no piece crossed). The brightness step across it is 0.85x his fur's; what shows is texture (09 softer).
+  - The grid's top pole shows flat wedges (in 06|09's crops), the same before and after: older.
+- **In his model:** `python tools/grain_turn.py --apply` (the owner's words recorded in the report), then
+  `python tools/seam_optimizer.py --reuse-a`: the build turns his grain right after his fine layer is made (after
+  the ears and peets are restored), so every rebuild keeps it. `fine_surface.build` now also keeps, per fine cell,
+  the photo pixel it was given (`pix`), so the build's turn reads pixels exactly as placed.
+- **Checked after the rebuild** (against the copy kept in `.cache/before_grain_turn/`):
+  - Front photo: master check 637,497 of 637,497 identical in both colourings (photo colours, and the Fullbright
+    relit by the front photo's own light); 0 front cells changed.
+  - Ears and peets: 0 of 1,106,304 fine cells changed. Kept cells 0. Nothing changed outside the turned cells.
+  - own, r, keep, pixel_mm identical (his shape, holes and pixel size unchanged); the build grid (optimized.npz)
+    identical.
+  - 1,252,035 fine cells recoloured; the colours built are bit-for-bit the trial's, so the sheet shows his model.
+- **Sheet:** `docs/images/review/2026-12-26_step4_grain_turned_every_join_1.png` and `_2.png`.
+- **Next:** the owner's look at the sheet. Then the owner's call on the shaded lower sides (identity or shadow), which
+  decides whether the belly joins can be turned. Then step 5 (holes step two), each area with the owner's OK.

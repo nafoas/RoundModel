@@ -242,6 +242,7 @@ def build(keys, models, positions, gains, fb, own, rB, LB_photo, LB_fb, dL_photo
     r_f = np.full((R, C), np.nan, np.float32)
     lab_p = np.full((R, C, 3), np.nan, np.float32)
     lab_b = np.full((R, C, 3), np.nan, np.float32)
+    pix_f = np.full((R, C), -1, np.int32)                     # the photo pixel each fine cell was given
     rep = dict(fine_grid=[R, C], fine_cell_deg=cell_deg(), points_per_photo_pixel=SUB * SUB,
                target_mm=TARGET_MM, photos={})
     for i, k in enumerate(keys):
@@ -292,6 +293,7 @@ def build(keys, models, positions, gains, fb, own, rB, LB_photo, LB_fb, dL_photo
         sy, sx = src // W, src % W
         lab_p[ty, tx] = lab_of(col_p[sy, sx]) + np.nan_to_num(dp[ty, tx])
         lab_b[ty, tx] = lab_of(col_b[sy, sx]) + np.nan_to_num(db[ty, tx])
+        pix_f[ty, tx] = src
         if filt is not None:
             wv = np.asarray(sharp["weight"][ty, tx], np.float64)
             on = wv > 0                                           # weight 0: nothing added, exactly as before
@@ -362,7 +364,8 @@ def build(keys, models, positions, gains, fb, own, rB, LB_photo, LB_fb, dL_photo
     keep = (own_f > 0) & np.isfinite(r_f) & np.isfinite(lab_b[..., 0])
     out = dict(F=F, SUB=SUB, own=own_f, r=r_f, rgb_photo=np.where(keep[..., None], rgb_of(np.nan_to_num(lab_p)), 0),
                rgb_fullbright=np.where(keep[..., None], rgb_of(np.nan_to_num(lab_b)), 0), keep=keep,
-               pixel_mm=np.where(keep, size_mm, np.nan).astype(np.float32))
+               pixel_mm=np.where(keep, size_mm, np.nan).astype(np.float32),
+               pix=np.where(keep, pix_f, -1).astype(np.int32))  # (index into its photo's pixels; step 4 reads it)
     rep["fine_points"] = int(keep.sum())
     rep["definition_by_area"] = definition(out)
     return out, rep

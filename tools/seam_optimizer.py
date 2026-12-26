@@ -1097,6 +1097,10 @@ def main(argv) -> int:
             for name in ("own", "r", "rgb_photo", "rgb_fullbright", "keep", "pixel_mm"):
                 fine[name] = np.where(kf[..., None] if fine[name].ndim == 3 else kf, NOW_FINE[name], fine[name])
             rep_fine["ears_and_peets_kept_exactly_as_now_fine_cells"] = int(kf.sum())
+        import grain_turn                                         # step 4, his grain turned to meet at every join:
+        if grain_turn.applied():                                  # IN HIS MODEL (owner, 2026-12-26: "refine the
+            rep_fine["grain_turn"] = grain_turn.for_build(        # edges ... then apply it and extend it")
+                fine, own, LB, keys, positions, models, centre)
         Xf, cf = fine_surface.points(fine, centre, "rgb_photo")
         _, rep_fine["master_check_photo_colours"] = px.master_check(master, proj, Xf, cf)
         Xf, cf = fine_surface.points(fine, centre, "rgb_fullbright")

@@ -1440,6 +1440,11 @@ excuse and was withdrawn.)
   (`tools/grain_turn.py`): his own photo's fur in lock-shaped pieces, each turned whole, the edges between pieces
   picked pixel by pixel by a minimum cut, every pixel one pixel of its own photo taken in one step as the build takes
   pixels, its tint kept per pixel. Not applied until the owner has looked.
+- **In his model, at every join (owner, 2026-12-26): "refine the edges, make sure there is no hard cut between bnuy
+  grains, then apply it and extend it".** Edges refined (the tint evens his Fullbright only and treats every pixel the
+  same; pieces reach 1 mm across each join; cuts avoid running across strands; lessons 79, 80), then switched on in
+  the build (`tools/grain_turn.py --apply`; `seam_optimizer` turns his grain after his fine layer is made) at every
+  join that has free cells. 03|10 is left as built: turning it made it worse on the few cells it could touch (rule 5).
 
 ## Photos and repo (2026-11-07)
 
@@ -2219,6 +2224,27 @@ excuse and was withdrawn.)
      whole pieces too, never single pixels.
    - Rule: fur is laid in whole pieces from the photo's own pixels in one step; a score for fur is checked at 4x
      against strand clarity before it is believed.
+79. **The grain trial's tint flattened a difference of light** (found by me, 2026-12-26, while refining the edges;
+   never in his model).
+   - What happened: the trial tinted his photo-light colours the same way as his Fullbright, so where 04's and 05's
+     light differ (a step of 20 dE at the 90th percentile as built) the tint evened it out: tint up to 12 dE (99th
+     percentile).
+   - Cause: a difference between two photos' light is not a difference in his fur. Only his Fullbright (his true
+     colour) should be evened at a join; his light stays each photo's own, as the build made it.
+   - Fixed: the tint works on his Fullbright only; his photo-light colour is then the tinted Fullbright times the
+     light as built at that place (photo / Fullbright there; that ratio is smooth: its fine part is 0.0008). Tint
+     99th percentile now 3.4 dE.
+   - Same cause, re-checked: one definition filters each photo at its source and evens no colour between photos; the back blend
+     trial and the left pilot were never applied.
+   - Rule: at a join, only his Fullbright is made to meet; each photo's light is kept as his light.
+80. **"Every pixel taken exactly as the build takes it" was not exact** (found by me, 2026-12-26, before applying).
+   - What happened: for a fine cell with no photo point of its own (a slanted photo's pixel bigger than the cell),
+     the build copies the nearest cell that has one. The grain turn took the nearest point instead. Measured on
+     unturned spots: 09 gave back its own pixel only 88.4% of the time (04 99.2%, 05 99.6%).
+   - Fixed: the lookup now takes the nearest cell with a point, as the build does. 09 92.6%, 04 99.5%, 05 99.8%.
+     The rest are exact ties (two pixels equally near, 99.9% of the misses checked), not errors.
+   - Rule: "the same rule as the build" is measured, not assumed, for every kind of cell the build treats
+     differently.
 - **Lighting differs between photos** (owner, 2026-12-07): "because his belly up image has the light from above, it
   means that his belly is way more illuminated than the regions next to it. I don't entirely know the best way to
   fix this". Agreed (owner, 2026-12-07: "yes. This sounds good"; order: the master rule first, then this): he is

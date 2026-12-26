@@ -1,157 +1,429 @@
 {
- "about": "Regularizer step 4, a trial: his grain turned to meet at a join, pixel by pixel (nothing in his model changes).",
- "owner": "2026-12-26: \"trial piece turning, combined with a new technique that directly goes pixel by pixel, at his resolution, changing pixels' tint and orientation to go with the grain directly\"",
- "applied": false,
+ "about": "Regularizer step 4: his grain turned to meet at every join, pixel by pixel.",
+ "owner": [
+  "2026-12-26: \"trial piece turning, combined with a new technique that directly goes pixel by pixel, at his resolution, changing pixels' tint and orientation to go with the grain directly\"",
+  "2026-12-26: \"refine the edges, make sure there is no hard cut between bnuy grains, then apply it and extend it\""
+ ],
+ "applied": true,
+ "pairs": [
+  "06|09",
+  "03|04",
+  "05|06",
+  "06|07",
+  "04|05",
+  "05|09",
+  "07|09",
+  "03|09",
+  "04|09",
+  "04|10"
+ ],
  "parameters": {
   "band_mm": 5.0,
   "grain_mm": 1.0,
   "field_mm": 2.0,
+  "mix_mm": 1.0,
+  "grad_mm": 0.08,
   "along_mm": 3.0,
   "across_mm": 1.0,
   "overlap": 1.35,
   "shift_mm": 1.0,
   "shift_step_mm": 0.15,
+  "search_cells": 20000,
   "reach_mm": 2.0,
   "orig_deg": 15.0,
   "miss": 400.0,
   "seam_scale": 20,
   "fade_mm": 1.0,
-  "tint_mm": 1.0,
-  "seed": 0
+  "cross_mm": 1.0,
+  "across_cost": 3.0,
+  "seed": 0,
+  "joins": [
+   "06|09",
+   "03|04",
+   "05|06",
+   "06|07",
+   "04|05",
+   "05|09",
+   "07|09",
+   "03|09",
+   "04|09",
+   "04|10"
+  ],
+  "left_as_built": {
+   "03|10": "trialled 2026-12-26 at every join: on its 84 free join cells (the rest lie in cells kept as identity, his shaded lower side) the grain gap went 9.8 -> 13.7 deg and 10's strand clarity 0.49 -> 0.28, with no visible gain at 4x; the sides already met within 10 deg"
+  }
  },
  "protected": {
   "ears_and_peets_cells": 69144,
   "front_cells": 373736,
   "identity_cells": 74659
  },
+ "cells_turned": 1446221,
+ "photo_pixels": {
+  "03": {
+   "own_spot_gives_own_pixel": 0.998,
+   "own_spot_gives_own_cell": 0.998,
+   "turned_cells": 121503,
+   "from_the_photo_pixel": 121474,
+   "nearest_cell_instead": 29
+  },
+  "07": {
+   "own_spot_gives_own_pixel": 0.9827,
+   "own_spot_gives_own_cell": 0.9827,
+   "turned_cells": 135123,
+   "from_the_photo_pixel": 135113,
+   "nearest_cell_instead": 10
+  },
+  "09": {
+   "own_spot_gives_own_pixel": 0.9263,
+   "own_spot_gives_own_cell": 0.9263,
+   "turned_cells": 595952,
+   "from_the_photo_pixel": 595911,
+   "nearest_cell_instead": 41
+  },
+  "10": {
+   "own_spot_gives_own_pixel": 0.9789,
+   "own_spot_gives_own_cell": 0.9789,
+   "turned_cells": 13473,
+   "from_the_photo_pixel": 13473,
+   "nearest_cell_instead": 0
+  },
+  "04": {
+   "own_spot_gives_own_pixel": 0.9952,
+   "own_spot_gives_own_cell": 0.9952,
+   "turned_cells": 177141,
+   "from_the_photo_pixel": 174949,
+   "nearest_cell_instead": 2192
+  },
+  "06": {
+   "own_spot_gives_own_pixel": 0.9932,
+   "own_spot_gives_own_cell": 0.9932,
+   "turned_cells": 182506,
+   "from_the_photo_pixel": 180848,
+   "nearest_cell_instead": 1658
+  },
+  "05": {
+   "own_spot_gives_own_pixel": 0.998,
+   "own_spot_gives_own_cell": 0.998,
+   "turned_cells": 188796,
+   "from_the_photo_pixel": 188104,
+   "nearest_cell_instead": 692
+  }
+ },
  "joins": {
+  "06|09": {
+   "join_cells": 7143
+  },
+  "03|04": {
+   "join_cells": 4966
+  },
+  "05|06": {
+   "join_cells": 4414
+  },
+  "06|07": {
+   "join_cells": 3950
+  },
   "04|05": {
-   "cells_turned": 135069,
-   "photo_pixels": {
-    "04": {
-     "turned_cells": 68970,
-     "from_the_photo_pixel": 67756,
-     "nearest_cell_instead": 1214,
-     "own_spot_gives_own_pixel": 0.9863
-    },
-    "05": {
-     "turned_cells": 63647,
-     "from_the_photo_pixel": 63494,
-     "nearest_cell_instead": 153,
-     "own_spot_gives_own_pixel": 0.9959
-    }
+   "join_cells": 3560
+  },
+  "05|09": {
+   "join_cells": 2577
+  },
+  "07|09": {
+   "join_cells": 7769
+  },
+  "03|09": {
+   "join_cells": 4989
+  },
+  "04|09": {
+   "join_cells": 1052
+  },
+  "04|10": {
+   "join_cells": 2011
+  }
+ },
+ "pieces": {
+  "made": 7854,
+  "laid": 7767,
+  "not_needed": 87,
+  "cells_left_as_built": 31727,
+  "cells_showing_the_other_photo": 21421,
+  "shift_mm_median": 0.25
+ },
+ "tint": {
+  "fullbright": {
+   "median_dE": 0.42,
+   "p99_dE": 3.36,
+   "max_dE": 13.83
+  },
+  "photo": "the turned Fullbright in each place's own photo light, as built (photo / Fullbright there)"
+ },
+ "edges": {
+  "steps_inside": 2589507,
+  "edges_between_pieces": 313171,
+  "edges_between_photos": 14387,
+  "edges_without_a_step_of_their_own": 114,
+  "mean_Lstep": {
+   "inside_a_piece": {
+    "edges": 2553947,
+    "after": 0.459,
+    "after_p99": 5.03,
+    "same_cells_as_built": 0.442,
+    "after_the_copy_before_the_tint": 0.439
    },
-   "pieces": {
-    "made": 1340,
-    "laid": 1332,
-    "not_needed": 8,
-    "cells_left_as_built": 2452,
-    "shift_mm_median": 0.35
+   "between_two_pieces": {
+    "edges": 298888,
+    "after": 0.519,
+    "after_p99": 4.37,
+    "same_cells_as_built": 0.509,
+    "after_the_copy_before_the_tint": 0.819
    },
-   "tint": {
-    "photo": {
-     "median_dE": 0.19,
-     "p99_dE": 1.42,
-     "join_step_dE_median_before": 1.39
-    },
-    "fullbright": {
-     "median_dE": 0.17,
-     "p99_dE": 1.5,
-     "join_step_dE_median_before": 1.16
-    }
+   "between_the_photos": {
+    "edges": 14283,
+    "after": 0.611,
+    "after_p99": 4.39,
+    "same_cells_as_built": 0.979,
+    "after_the_copy_before_the_tint": 1.83
    },
-   "turn_at_join_deg": {
-    "median": 32.7,
-    "p90": 44.6
-   },
-   "picked_away_from_itself": 126078,
-   "pick_distance_mm": {
-    "median": 0.333,
-    "max": 2.118
-   },
-   "measured": {
-    "before": {
-     "join_cells": 1575,
-     "grain_difference_weighted_median_deg": 72.5,
-     "median_deg": 70.0,
-     "share_over_20_deg": 0.89,
-     "coherence_median": 0.44
-    },
-    "after": {
-     "join_cells": 1575,
-     "grain_difference_weighted_median_deg": 6.1,
-     "median_deg": 8.7,
-     "share_over_20_deg": 0.27,
-     "coherence_median": 0.39
-    },
-    "turn_by_distance": {
-     "0-1 mm": {
-      "asked_deg": 29.7,
-      "made_deg": 27.6,
-      "same_way": 0.97
-     },
-     "1-2 mm": {
-      "asked_deg": 23.6,
-      "made_deg": 21.1,
-      "same_way": 0.98
-     },
-     "2-3 mm": {
-      "asked_deg": 15.0,
-      "made_deg": 12.9,
-      "same_way": 0.98
-     },
-     "3-4 mm": {
-      "asked_deg": 6.5,
-      "made_deg": 6.3,
-      "same_way": 0.96
-     },
-     "4-5 mm": {
-      "asked_deg": 1.6,
-      "made_deg": 2.5,
-      "same_way": 1.0
-     }
-    },
-    "sharpness": {
-     "04": {
-      "strand_width_mm_before": 0.1291,
-      "strand_width_mm_after": 0.1209,
-      "detail_before": 14.817,
-      "detail_after": 15.183
-     },
-     "05": {
-      "strand_width_mm_before": 0.1303,
-      "strand_width_mm_after": 0.1189,
-      "detail_before": 13.447,
-      "detail_after": 13.278
-     }
-    },
-    "seams": {
-     "neighbour_pairs": 266718,
-     "between_pieces": 36209,
-     "share": 0.136,
-     "cutting_across_strands": 14102,
-     "share_across": 0.39
-    },
-    "strand_clarity_on_turned_cells": {
-     "before": {
-      "04": 0.461,
-      "05": 0.438
-     },
-     "after": {
-      "04": 0.422,
-      "05": 0.4
-     }
-    }
+   "at_the_bands_edge": {
+    "edges": 35664,
+    "after": 0.607,
+    "after_p99": 6.35,
+    "same_cells_as_built": 0.577,
+    "after_the_copy_before_the_tint": 0.577
    }
   }
  },
+ "pick_distance_mm": {
+  "median": 0.252,
+  "max": 2.064
+ },
+ "measured": {
+  "joins": {
+   "06|09": {
+    "before": {
+     "join_cells": 465,
+     "grain_difference_weighted_median_deg": 11.7,
+     "share_over_20_deg": 0.46,
+     "clarity_median": 0.48
+    },
+    "after": {
+     "join_cells": 465,
+     "grain_difference_weighted_median_deg": 7.1,
+     "share_over_20_deg": 0.15,
+     "clarity_median": 0.46
+    },
+    "join_cells_near_what_is_kept_exactly": 794
+   },
+   "03|04": {
+    "before": {
+     "join_cells": 2244,
+     "grain_difference_weighted_median_deg": 77.0,
+     "share_over_20_deg": 0.84,
+     "clarity_median": 0.47
+    },
+    "after": {
+     "join_cells": 2244,
+     "grain_difference_weighted_median_deg": 7.2,
+     "share_over_20_deg": 0.18,
+     "clarity_median": 0.39
+    },
+    "join_cells_near_what_is_kept_exactly": 239
+   },
+   "05|06": {
+    "before": {
+     "join_cells": 1768,
+     "grain_difference_weighted_median_deg": 58.2,
+     "share_over_20_deg": 0.86,
+     "clarity_median": 0.42
+    },
+    "after": {
+     "join_cells": 1768,
+     "grain_difference_weighted_median_deg": 10.7,
+     "share_over_20_deg": 0.31,
+     "clarity_median": 0.36
+    },
+    "join_cells_near_what_is_kept_exactly": 293
+   },
+   "06|07": {
+    "before": {
+     "join_cells": 1645,
+     "grain_difference_weighted_median_deg": 75.3,
+     "share_over_20_deg": 0.81,
+     "clarity_median": 0.39
+    },
+    "after": {
+     "join_cells": 1645,
+     "grain_difference_weighted_median_deg": 9.4,
+     "share_over_20_deg": 0.14,
+     "clarity_median": 0.35
+    },
+    "join_cells_near_what_is_kept_exactly": 330
+   },
+   "04|05": {
+    "before": {
+     "join_cells": 1590,
+     "grain_difference_weighted_median_deg": 72.1,
+     "share_over_20_deg": 0.88,
+     "clarity_median": 0.44
+    },
+    "after": {
+     "join_cells": 1590,
+     "grain_difference_weighted_median_deg": 13.4,
+     "share_over_20_deg": 0.34,
+     "clarity_median": 0.4
+    },
+    "join_cells_near_what_is_kept_exactly": 191
+   },
+   "05|09": {
+    "before": {
+     "join_cells": 1087,
+     "grain_difference_weighted_median_deg": 67.1,
+     "share_over_20_deg": 0.71,
+     "clarity_median": 0.5
+    },
+    "after": {
+     "join_cells": 1087,
+     "grain_difference_weighted_median_deg": 6.9,
+     "share_over_20_deg": 0.12,
+     "clarity_median": 0.46
+    },
+    "join_cells_near_what_is_kept_exactly": 0
+   },
+   "07|09": {
+    "before": {
+     "join_cells": 944,
+     "grain_difference_weighted_median_deg": 33.9,
+     "share_over_20_deg": 0.84,
+     "clarity_median": 0.5
+    },
+    "after": {
+     "join_cells": 944,
+     "grain_difference_weighted_median_deg": 8.8,
+     "share_over_20_deg": 0.19,
+     "clarity_median": 0.44
+    },
+    "join_cells_near_what_is_kept_exactly": 2925
+   },
+   "03|09": {
+    "before": {
+     "join_cells": 698,
+     "grain_difference_weighted_median_deg": 25.5,
+     "share_over_20_deg": 0.78,
+     "clarity_median": 0.49
+    },
+    "after": {
+     "join_cells": 698,
+     "grain_difference_weighted_median_deg": 6.7,
+     "share_over_20_deg": 0.1,
+     "clarity_median": 0.53
+    },
+    "join_cells_near_what_is_kept_exactly": 1798
+   },
+   "04|09": {
+    "before": {
+     "join_cells": 458,
+     "grain_difference_weighted_median_deg": 8.8,
+     "share_over_20_deg": 0.38,
+     "clarity_median": 0.58
+    },
+    "after": {
+     "join_cells": 458,
+     "grain_difference_weighted_median_deg": 7.3,
+     "share_over_20_deg": 0.18,
+     "clarity_median": 0.54
+    },
+    "join_cells_near_what_is_kept_exactly": 68
+   },
+   "04|10": {
+    "before": {
+     "join_cells": 45,
+     "grain_difference_weighted_median_deg": 23.0,
+     "share_over_20_deg": 1.0,
+     "clarity_median": 0.59
+    },
+    "after": {
+     "join_cells": 45,
+     "grain_difference_weighted_median_deg": 1.8,
+     "share_over_20_deg": 0.0,
+     "clarity_median": 0.5
+    },
+    "join_cells_near_what_is_kept_exactly": 961
+   }
+  },
+  "turn_by_distance": {
+   "0-1 mm": {
+    "asked_deg": 4.6,
+    "made_deg": 9.7,
+    "same_way": 0.95
+   },
+   "1-2 mm": {
+    "asked_deg": 7.5,
+    "made_deg": 7.8,
+    "same_way": 0.97
+   },
+   "2-3 mm": {
+    "asked_deg": 5.4,
+    "made_deg": 5.5,
+    "same_way": 0.97
+   },
+   "3-4 mm": {
+    "asked_deg": 2.3,
+    "made_deg": 2.3,
+    "same_way": 0.96
+   },
+   "4-5 mm": {
+    "asked_deg": 0.5,
+    "made_deg": 1.3,
+    "same_way": 0.93
+   }
+  },
+  "strand_clarity_on_turned_cells": {
+   "03": {
+    "before": 0.464,
+    "after": 0.42
+   },
+   "07": {
+    "before": 0.373,
+    "after": 0.364
+   },
+   "09": {
+    "before": 0.528,
+    "after": 0.504
+   },
+   "10": {
+    "before": 0.497,
+    "after": 0.451
+   },
+   "04": {
+    "before": 0.466,
+    "after": 0.419
+   },
+   "06": {
+    "before": 0.369,
+    "after": 0.331
+   },
+   "05": {
+    "before": 0.382,
+    "after": 0.353
+   }
+  },
+  "seams": {
+   "neighbour_pairs": 2852106,
+   "between_pieces": 308181,
+   "share": 0.108,
+   "cutting_across_strands": 123161,
+   "share_across": 0.4
+  }
+ },
  "safe": {
-  "cells_changed": 116231,
+  "cells_changed": 1252035,
   "changed_outside_turned_cells": 0,
   "front_cells_changed": 0,
   "ears_and_peets_cells_changed": 0,
   "kept_cells_changed": 0,
   "surface_arrays": "own, r, keep, pixel_mm not touched (only colours are written)"
  },
- "seconds": 72
+ "seconds": 512,
+ "applied_by": "owner, 2026-12-26: \"refine the edges, make sure there is no hard cut between bnuy grains, then apply it and extend it\""
 }

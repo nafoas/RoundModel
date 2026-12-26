@@ -421,6 +421,21 @@ to fix them. It needs to have the same definition by the end of this."
      72.5 -> 6.1 deg; turn made 28/30 deg at the join; strand width away from piece edges within the measure's own
      +-5%; front, ears, peets, kept cells untouched. Not yet right: a few piece edges show at 4x (strand clarity
      0.46 -> 0.42 and 0.44 -> 0.40). For the owner's look before it goes in his model or to other joins.
+   - **In his model at every join (owner, 2026-12-26: "refine the edges, make sure there is no hard cut between bnuy
+     grains, then apply it and extend it"; sheet `docs/images/review/2026-12-26_step4_grain_turned_every_join_1.png`
+     and `_2.png`).** Edges refined first: the tint evens his Fullbright only, his light kept as each photo's own
+     (DECISIONS lesson 79), and treats every pixel alike; pieces reach 1 mm across each join so the hand-over goes
+     strand by strand; cuts avoid running across strands; one way of working over his whole surface (the top of the
+     grid too); every pixel taken as the build takes it (lesson 80). Switched on in the build (`grain_turn.py
+     --apply`; `seam_optimizer` turns his grain after his fine layer is made) at 10 joins: 06|09, 03|04, 05|06, 06|07,
+     04|05, 05|09, 07|09, 03|09, 04|09, 04|10. Grain gap 9-77 deg -> 2-13 deg; the brightness step across each cut
+     4-10x -> 0.7-1.6x the step inside his fur (04|10 2.5x). **Left as built:** 03|10 (turning it made it worse on
+     its few free cells, rule 5). **Pinned:** the belly joins 03|10 and 04|10 lie mostly in cells kept as identity
+     (his shaded lower sides read darker than L* 55 even in Fullbright, the line set for his marks and grey peet), so a
+     line between sharp shaded fur and 10's soft belly fur stays there: identity or shadow is the owner's call. A
+     faint step at 04|09 where the hand-over still follows the build's stepped line (texture, not grain or
+     brightness). Strand clarity on turned fur a little lower (e.g. 0.46 -> 0.42 on 03). The grid's top-pole wedges
+     (older, in 06|09's crops).
 5. **The front's freedom, used narrowly:** its pixels may move along their own lines of sight (the front view cannot
    change), to lay its stretched streaks along his sides better; and what the front camera cannot see may change.
    Every build runs the master check: 637,497 of 637,497 identical in both colourings, nothing outside his outline,

@@ -1348,6 +1348,162 @@
    }
   },
   "ears_and_peets_kept_exactly_as_now_fine_cells": 1106304,
+  "grain_turn": {
+   "cells_turned": 1446221,
+   "photo_pixels": {
+    "03": {
+     "own_spot_gives_own_pixel": 0.998,
+     "own_spot_gives_own_cell": 0.998,
+     "turned_cells": 121503,
+     "from_the_photo_pixel": 121474,
+     "nearest_cell_instead": 29
+    },
+    "07": {
+     "own_spot_gives_own_pixel": 0.9827,
+     "own_spot_gives_own_cell": 0.9827,
+     "turned_cells": 135123,
+     "from_the_photo_pixel": 135113,
+     "nearest_cell_instead": 10
+    },
+    "09": {
+     "own_spot_gives_own_pixel": 0.9263,
+     "own_spot_gives_own_cell": 0.9263,
+     "turned_cells": 595952,
+     "from_the_photo_pixel": 595911,
+     "nearest_cell_instead": 41
+    },
+    "10": {
+     "own_spot_gives_own_pixel": 0.9789,
+     "own_spot_gives_own_cell": 0.9789,
+     "turned_cells": 13473,
+     "from_the_photo_pixel": 13473,
+     "nearest_cell_instead": 0
+    },
+    "04": {
+     "own_spot_gives_own_pixel": 0.9952,
+     "own_spot_gives_own_cell": 0.9952,
+     "turned_cells": 177141,
+     "from_the_photo_pixel": 174949,
+     "nearest_cell_instead": 2192
+    },
+    "06": {
+     "own_spot_gives_own_pixel": 0.9932,
+     "own_spot_gives_own_cell": 0.9932,
+     "turned_cells": 182506,
+     "from_the_photo_pixel": 180848,
+     "nearest_cell_instead": 1658
+    },
+    "05": {
+     "own_spot_gives_own_pixel": 0.998,
+     "own_spot_gives_own_cell": 0.998,
+     "turned_cells": 188796,
+     "from_the_photo_pixel": 188104,
+     "nearest_cell_instead": 692
+    }
+   },
+   "joins": {
+    "06|09": {
+     "join_cells": 7143
+    },
+    "03|04": {
+     "join_cells": 4966
+    },
+    "05|06": {
+     "join_cells": 4414
+    },
+    "06|07": {
+     "join_cells": 3950
+    },
+    "04|05": {
+     "join_cells": 3560
+    },
+    "05|09": {
+     "join_cells": 2577
+    },
+    "07|09": {
+     "join_cells": 7769
+    },
+    "03|09": {
+     "join_cells": 4989
+    },
+    "04|09": {
+     "join_cells": 1052
+    },
+    "04|10": {
+     "join_cells": 2011
+    }
+   },
+   "pieces": {
+    "made": 7854,
+    "laid": 7767,
+    "not_needed": 87,
+    "cells_left_as_built": 31727,
+    "cells_showing_the_other_photo": 21421,
+    "shift_mm_median": 0.25
+   },
+   "tint": {
+    "fullbright": {
+     "median_dE": 0.42,
+     "p99_dE": 3.36,
+     "max_dE": 13.83
+    },
+    "photo": "the turned Fullbright in each place's own photo light, as built (photo / Fullbright there)"
+   },
+   "edges": {
+    "steps_inside": 2589507,
+    "edges_between_pieces": 313171,
+    "edges_between_photos": 14387,
+    "edges_without_a_step_of_their_own": 114,
+    "mean_Lstep": {
+     "inside_a_piece": {
+      "edges": 2553947,
+      "after": 0.459,
+      "after_p99": 5.03,
+      "same_cells_as_built": 0.442,
+      "after_the_copy_before_the_tint": 0.439
+     },
+     "between_two_pieces": {
+      "edges": 298888,
+      "after": 0.519,
+      "after_p99": 4.37,
+      "same_cells_as_built": 0.509,
+      "after_the_copy_before_the_tint": 0.819
+     },
+     "between_the_photos": {
+      "edges": 14283,
+      "after": 0.611,
+      "after_p99": 4.39,
+      "same_cells_as_built": 0.979,
+      "after_the_copy_before_the_tint": 1.83
+     },
+     "at_the_bands_edge": {
+      "edges": 35664,
+      "after": 0.607,
+      "after_p99": 6.35,
+      "same_cells_as_built": 0.577,
+      "after_the_copy_before_the_tint": 0.577
+     }
+    }
+   },
+   "pick_distance_mm": {
+    "median": 0.252,
+    "max": 2.064
+   },
+   "safe": {
+    "cells_changed": 1252035,
+    "changed_outside_turned_cells": 0,
+    "front_cells_changed": 0,
+    "ears_and_peets_cells_changed": 0,
+    "kept_cells_changed": 0,
+    "surface_arrays": "own, r, keep, pixel_mm not touched (only colours are written)"
+   },
+   "protected": {
+    "ears_and_peets_cells": 69144,
+    "front_cells": 373736,
+    "identity_cells": 74659
+   },
+   "seconds": 310
+  },
   "master_check_photo_colours": {
    "his_pixels": 637497,
    "identical_pixels": 637497,
