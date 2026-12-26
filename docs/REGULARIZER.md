@@ -387,6 +387,18 @@ to fix them. It needs to have the same definition by the end of this."
      28,185 pixels changed. Reading at full size: low on his side it becomes fur with 07's strands through it and the
      join shows less; higher up a hatched, woven look (the front's streaks stay, one stripe per patch, since each
      patch keeps its average). Not clearly better everywhere: not applied. Choices for the owner on the sheet.
+   - **His back, trialled (2026-12-26, a trial: nothing in his model changed; `tools/border_blend.py`,
+     `data/scene/overlay/border_blend.json`; sheet `docs/images/review/2026-12-26_step4_back_trial.png`).** On the flat
+     coat (owner rule 9), at 05's joins with 04, 06 and 09, from the two photos' own pixels (each read exactly as his
+     model has it): the hand-over line moved within 1.5 mm to where it crosses the fewest strands and the photos look
+     most alike (one photo per pixel), the colour difference shared halfway over 10 deg. 05 & 10 left alone (its join
+     lies in dark fur near the floor, kept clear as identity). Measured: colour already meets (same spot: 0.4, 0.5,
+     0.7 dE median); the two photos' strands do not correspond at any small shift (correlation -0.01 to 0.03), so they
+     cannot be moved to meet; what shows is texture: 05 the softest photo (sharpness 0.075 against 0.12-0.16) and each
+     photo's grain its own way. At his pixel size the trial is hard to tell from before: not better, not applied, and
+     not carried to other borders (rule 5). Safe throughout: surface identical, front 637,497/637,497 both colourings,
+     ears and peets 1,106,304/1,106,304 fine cells. Choices for the owner: (a) one definition near the joins (#29),
+     (b) the grain turned gradually over about 1 cm, (c) leave the back's joins for the strand coat.
 5. **The front's freedom, used narrowly:** its pixels may move along their own lines of sight (the front view cannot
    change), to lay its stretched streaks along his sides better; and what the front camera cannot see may change.
    Every build runs the master check: 637,497 of 637,497 identical in both colourings, nothing outside his outline,

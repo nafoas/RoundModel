@@ -1,0 +1,117 @@
+{
+ "trial_only": true,
+ "flat_coat": true,
+ "pairs": {
+  "05|04": {
+   "band_fine_cells": 45578,
+   "seam_fine_cells": 3560,
+   "cells_in_two_bands_left_as_they_are": 480,
+   "cells_one_photo_does_not_see_well": 0,
+   "cells_changing_photo": {
+    "05_to_04": 3858,
+    "04_to_05": 4472
+   },
+   "line_length_mm": {
+    "build_seam": 168.9,
+    "hand_over_line": 128.3
+   },
+   "colour_difference_across_band_dE": {
+    "fullbright_median": 0.38,
+    "fullbright_p90": 0.83,
+    "L_median": -0.21,
+    "a_median": -0.01,
+    "b_median": -0.01
+   },
+   "strands_meet_measured_only": {
+    "correlation_no_shift": -0.009,
+    "best_shift_fine_cells": [
+     2,
+     -3
+    ],
+    "correlation_best_shift": 0.016
+   }
+  },
+  "05|06": {
+   "band_fine_cells": 56273,
+   "seam_fine_cells": 4414,
+   "cells_in_two_bands_left_as_they_are": 1200,
+   "cells_one_photo_does_not_see_well": 3808,
+   "cells_changing_photo": {
+    "05_to_06": 7184,
+    "06_to_05": 5450
+   },
+   "line_length_mm": {
+    "build_seam": 194.3,
+    "hand_over_line": 167.8
+   },
+   "colour_difference_across_band_dE": {
+    "fullbright_median": 0.51,
+    "fullbright_p90": 1.02,
+    "L_median": 0.17,
+    "a_median": 0.06,
+    "b_median": -0.03
+   },
+   "strands_meet_measured_only": {
+    "correlation_no_shift": -0.01,
+    "best_shift_fine_cells": [
+     -4,
+     -2
+    ],
+    "correlation_best_shift": 0.028
+   }
+  },
+  "05|09": {
+   "band_fine_cells": 54206,
+   "seam_fine_cells": 2577,
+   "cells_in_two_bands_left_as_they_are": 1680,
+   "cells_one_photo_does_not_see_well": 70396,
+   "cells_changing_photo": {
+    "05_to_09": 4889,
+    "09_to_05": 3641
+   },
+   "line_length_mm": {
+    "build_seam": 89.4,
+    "hand_over_line": 74.5
+   },
+   "colour_difference_across_band_dE": {
+    "fullbright_median": 0.67,
+    "fullbright_p90": 3.87,
+    "L_median": 0.04,
+    "a_median": -0.07,
+    "b_median": 0.01
+   },
+   "strands_meet_measured_only": {
+    "correlation_no_shift": -0.006,
+    "best_shift_fine_cells": [
+     2,
+     4
+    ],
+    "correlation_best_shift": 0.012
+   }
+  },
+  "05|10": {
+   "band_fine_cells": 0,
+   "seam_fine_cells": 1231,
+   "left_as_it_is": "every cell is kept clear: ears_or_peets within 6 cells of 0 of 1238 build cells, front within 6 cells of 0 of 1238 build cells, identity within 6 cells of 1238 of 1238 build cells"
+  }
+ },
+ "protected": {
+  "ears_and_peets_cells": 69144,
+  "front_cells": 373736,
+  "identity_cells": 74659
+ },
+ "parameters": {
+  "cut_mm": 1.5,
+  "cos_min": 0.35,
+  "tensor_mm": 0.4,
+  "length_cost": 0.1,
+  "share": 0.5,
+  "fade_deg": 10.0,
+  "smooth_cells": 12,
+  "clear_cells": 6
+ },
+ "photo_cells_changed": 551323,
+ "fullbright_cells_changed": 380009,
+ "his_surface_unchanged": true,
+ "protected_fine_cells_identical": true
+}

@@ -3588,3 +3588,50 @@ Owner: "Apply tentatively".
   Regularizer and before the wisps and whiskers; joins lined up from the two photos' own pixels) and the step order;
   PLAN "Layers" 2; DECISIONS "His coat: flat now, strands towards the end".
 - **Next:** step 4 on his back, as a trial.
+
+## 2026-12-26 — Session 12, continued: step 4 on his back, the blend trial (flat coat; not applied)
+
+- **Asked:** begin step 4 on the flat coat (owner rule 9). Plan item 4: after the pilot on his left, his back.
+- **Built:** `tools/border_blend.py` (tests `tests/test_border_blend.py`). Reads each photo on his fine surface exactly
+  as the build makes it, now also on cells it does not make. It follows the build step by step: stage A's move with
+  the owner's changes, the earlier bend, 10's whole-photo belly move, the ear pixels left out where his ears come
+  from other photos, and the meet bend (not over his ears or peets). Checked on each photo's own cells
+  (`--check-sampler`), within one level: 09 99.99%, 10 99.9%, 04 99.9%, 06 99.9%; 05 99.6% (photo light) and
+  98.7% (Fullbright), 99.4% within three. The 05 remainder is the build's own seam blend, carried per build cell;
+  it is used only for 05's colour just outside its own area.
+  Two misses found by that check and fixed: photo 10's belly move, and the ear pixels left out of 09.
+- **The trial** (`python tools/border_blend.py`, `--draw`): at 05's joins with 04, 06 and 09, in a band 1.5 mm
+  either side:
+  - the hand-over line moved to where it crosses the fewest strands and the two photos look most alike, each pixel
+    taking ONE photo's colour;
+  - the colour difference shared halfway, fading over 10 deg (as the build's seam blend), never at the front, his
+    ears and peets, or his identity pixels, nor within 2 mm of them;
+  - whether strands could be moved to meet: measured only.
+
+  Parameters fixed before the first run. 05 & 10: nothing to blend (the whole join is within 6 cells of dark fur near
+  the floor, which counts as identity).
+- **Results:**
+  - Colour across the joins already meets: the same spot differs by 0.38 (05/04), 0.51 (05/06) and 0.67 (05/09) dE
+    median.
+  - Strands do not correspond between photos at any shift up to 0.35 mm: correlation -0.01 to 0.03.
+  - Lines 169 → 128 mm (04), 194 → 168 mm (06), 89 → 75 mm (09), counting their stairs.
+  - 29,494 cells changed photo. 380,009 Fullbright cells recoloured: 269,494 by one level, 63,647 by 2-3, 46,868 by
+    more (20,169 where the line moved; 26,369 in 09 beside its join with 05 near the top of his head, where the
+    photos differ most).
+  - At his pixel size (1:1) before and after are hard to tell apart; at 2× the lines are smoother but every join
+    still shows. What shows is texture: 05 is the softest photo (sharpness 0.075, strands 2.0 px; 04 and 06 0.16,
+    09 0.12), and each photo's grain runs its own way.
+  - So: not better. Not applied, and not carried to his other borders (rule 5).
+- **Safe:**
+  - His surface arrays are identical (own, r, keep, pixel size), so shape, holes, size and inside-showing are
+    unchanged.
+  - Front photo 637,497 of 637,497 identical, photo colours and Fullbright relit (outside 0, empty 0).
+  - Ears and peets 1,106,304 of 1,106,304 fine cells identical.
+- **Sheet:** `docs/images/review/2026-12-26_step4_back_trial.png`, with the choices (a) one definition near the joins
+  (#29: the sharper photos softened toward 05 gradually, never sharpening 05), (b) the grain turned gradually over
+  about 1 cm, (c) leave the back's joins for the strand coat.
+- **Slip caught before sending:** the sheet first said "most by a fraction of a level", and then a count I had typed
+  before checking (28,016). Both were replaced by the measured split above.
+- Photos used: 05, 04, 06, 09, 10 (as his model has them); no other rabbit's photo. check.py: does not exist. First
+  pass, not yet verified.
+- **Next:** the owner's choice for his back's joins; then the other borders the same way, or step 5 (holes step two).
